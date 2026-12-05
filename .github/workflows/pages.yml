@@ -1,0 +1,56 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Show Node version
+        run: node --version
+      - name: Test the checking engine
+        run: node app/test/engine.test.js
+      - name: Regenerate the question bank
+        run: node app/build/gen_bank.js
+      - name: The bank must be the one that was proved in Lean
+        run: git diff --exit-code app/build/out/bank.json
+      - name: The Lean certificates must match the bank
+        run: |
+          node app/build/gen_lean.js "$RUNNER_TEMP/cert" > /dev/null
+          diff -r "$RUNNER_TEMP/cert" lean/Algebra/Cert
+      - name: Test the learner model
+        run: node app/test/model.test.js
+      - name: Build the site
+        run: node app/build/build_site.js
+      - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

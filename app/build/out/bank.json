@@ -1,0 +1,9867 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "skill": "sub",
+   "level": 1,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "2x + 8",
+   "steps": [
+    {
+     "to": "2*4 + 8",
+     "why": "put"
+    },
+    {
+     "to": "16",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "4"
+   },
+   "id": "sub-1"
+  },
+  {
+   "skill": "sub",
+   "level": 1,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "6x + 2",
+   "steps": [
+    {
+     "to": "6*6 + 2",
+     "why": "put"
+    },
+    {
+     "to": "38",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "6"
+   },
+   "id": "sub-2"
+  },
+  {
+   "skill": "sub",
+   "level": 1,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "3x + 2",
+   "steps": [
+    {
+     "to": "3*2 + 2",
+     "why": "put"
+    },
+    {
+     "to": "8",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "2"
+   },
+   "id": "sub-3"
+  },
+  {
+   "skill": "sub",
+   "level": 1,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "6x + 8",
+   "steps": [
+    {
+     "to": "6*4 + 8",
+     "why": "put"
+    },
+    {
+     "to": "32",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "4"
+   },
+   "id": "sub-4"
+  },
+  {
+   "skill": "sub",
+   "level": 1,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "2x + 1",
+   "steps": [
+    {
+     "to": "2*5 + 1",
+     "why": "put"
+    },
+    {
+     "to": "11",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "5"
+   },
+   "id": "sub-5"
+  },
+  {
+   "skill": "sub",
+   "level": 1,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "6x + 6",
+   "steps": [
+    {
+     "to": "6*4 + 6",
+     "why": "put"
+    },
+    {
+     "to": "30",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "4"
+   },
+   "id": "sub-6"
+  },
+  {
+   "skill": "sub",
+   "level": 1,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "4x + 1",
+   "steps": [
+    {
+     "to": "4*4 + 1",
+     "why": "put"
+    },
+    {
+     "to": "17",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "4"
+   },
+   "id": "sub-7"
+  },
+  {
+   "skill": "sub",
+   "level": 1,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "6x - 6",
+   "steps": [
+    {
+     "to": "6*6 - 6",
+     "why": "put"
+    },
+    {
+     "to": "30",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "6"
+   },
+   "id": "sub-8"
+  },
+  {
+   "skill": "sub",
+   "level": 1,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "2x - 1",
+   "steps": [
+    {
+     "to": "2*5 - 1",
+     "why": "put"
+    },
+    {
+     "to": "9",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "5"
+   },
+   "id": "sub-9"
+  },
+  {
+   "skill": "sub",
+   "level": 1,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "2x - 3",
+   "steps": [
+    {
+     "to": "2*2 - 3",
+     "why": "put"
+    },
+    {
+     "to": "1",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "2"
+   },
+   "id": "sub-10"
+  },
+  {
+   "skill": "sub",
+   "level": 1,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "2x - 3",
+   "steps": [
+    {
+     "to": "2*5 - 3",
+     "why": "put"
+    },
+    {
+     "to": "7",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "5"
+   },
+   "id": "sub-11"
+  },
+  {
+   "skill": "sub",
+   "level": 1,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "5x - 2",
+   "steps": [
+    {
+     "to": "5*2 - 2",
+     "why": "put"
+    },
+    {
+     "to": "8",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "2"
+   },
+   "id": "sub-12"
+  },
+  {
+   "skill": "sub",
+   "level": 2,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "2(x + 5)",
+   "steps": [
+    {
+     "to": "2(3 + 5)",
+     "why": "put"
+    },
+    {
+     "to": "16",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "3"
+   },
+   "id": "sub-13"
+  },
+  {
+   "skill": "sub",
+   "level": 2,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "2(x + 6)",
+   "steps": [
+    {
+     "to": "2(2 + 6)",
+     "why": "put"
+    },
+    {
+     "to": "16",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "2"
+   },
+   "id": "sub-14"
+  },
+  {
+   "skill": "sub",
+   "level": 2,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "4(x + 3)",
+   "steps": [
+    {
+     "to": "4(4 + 3)",
+     "why": "put"
+    },
+    {
+     "to": "28",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "4"
+   },
+   "id": "sub-15"
+  },
+  {
+   "skill": "sub",
+   "level": 2,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "4(x + 4)",
+   "steps": [
+    {
+     "to": "4(4 + 4)",
+     "why": "put"
+    },
+    {
+     "to": "32",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "4"
+   },
+   "id": "sub-16"
+  },
+  {
+   "skill": "sub",
+   "level": 2,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "3(x + 6)",
+   "steps": [
+    {
+     "to": "3(2 + 6)",
+     "why": "put"
+    },
+    {
+     "to": "24",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "2"
+   },
+   "id": "sub-17"
+  },
+  {
+   "skill": "sub",
+   "level": 2,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 1",
+   "steps": [
+    {
+     "to": "6^2 + 1",
+     "why": "put"
+    },
+    {
+     "to": "37",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "6"
+   },
+   "id": "sub-18"
+  },
+  {
+   "skill": "sub",
+   "level": 2,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 7",
+   "steps": [
+    {
+     "to": "5^2 + 7",
+     "why": "put"
+    },
+    {
+     "to": "32",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "5"
+   },
+   "id": "sub-19"
+  },
+  {
+   "skill": "sub",
+   "level": 2,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 5",
+   "steps": [
+    {
+     "to": "4^2 + 5",
+     "why": "put"
+    },
+    {
+     "to": "21",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "4"
+   },
+   "id": "sub-20"
+  },
+  {
+   "skill": "sub",
+   "level": 2,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 6",
+   "steps": [
+    {
+     "to": "6^2 + 6",
+     "why": "put"
+    },
+    {
+     "to": "42",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "6"
+   },
+   "id": "sub-21"
+  },
+  {
+   "skill": "sub",
+   "level": 2,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "2x^2",
+   "steps": [
+    {
+     "to": "2*3^2",
+     "why": "put"
+    },
+    {
+     "to": "18",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "3"
+   },
+   "id": "sub-22"
+  },
+  {
+   "skill": "sub",
+   "level": 2,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "5x^2",
+   "steps": [
+    {
+     "to": "5*4^2",
+     "why": "put"
+    },
+    {
+     "to": "80",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "4"
+   },
+   "id": "sub-23"
+  },
+  {
+   "skill": "sub",
+   "level": 2,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "3x^2",
+   "steps": [
+    {
+     "to": "3*2^2",
+     "why": "put"
+    },
+    {
+     "to": "12",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "2"
+   },
+   "id": "sub-24"
+  },
+  {
+   "skill": "sub",
+   "level": 2,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "3x^2",
+   "steps": [
+    {
+     "to": "3*3^2",
+     "why": "put"
+    },
+    {
+     "to": "27",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "3"
+   },
+   "id": "sub-25"
+  },
+  {
+   "skill": "sub",
+   "level": 2,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "4x^2",
+   "steps": [
+    {
+     "to": "4*3^2",
+     "why": "put"
+    },
+    {
+     "to": "36",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "3"
+   },
+   "id": "sub-26"
+  },
+  {
+   "skill": "sub",
+   "level": 3,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "3x + 1",
+   "steps": [
+    {
+     "to": "3(-3) + 1",
+     "why": "put"
+    },
+    {
+     "to": "-8",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "-3"
+   },
+   "id": "sub-27"
+  },
+  {
+   "skill": "sub",
+   "level": 3,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "5x + 6",
+   "steps": [
+    {
+     "to": "5(-4) + 6",
+     "why": "put"
+    },
+    {
+     "to": "-14",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "-4"
+   },
+   "id": "sub-28"
+  },
+  {
+   "skill": "sub",
+   "level": 3,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "3x + 8",
+   "steps": [
+    {
+     "to": "3(-5) + 8",
+     "why": "put"
+    },
+    {
+     "to": "-7",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "-5"
+   },
+   "id": "sub-29"
+  },
+  {
+   "skill": "sub",
+   "level": 3,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "4x + 5",
+   "steps": [
+    {
+     "to": "4(-5) + 5",
+     "why": "put"
+    },
+    {
+     "to": "-15",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "-5"
+   },
+   "id": "sub-30"
+  },
+  {
+   "skill": "sub",
+   "level": 3,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "20 - 3x",
+   "steps": [
+    {
+     "to": "20 - 3(-2)",
+     "why": "put"
+    },
+    {
+     "to": "26",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "-2"
+   },
+   "id": "sub-31"
+  },
+  {
+   "skill": "sub",
+   "level": 3,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "17 - 3x",
+   "steps": [
+    {
+     "to": "17 - 3(-3)",
+     "why": "put"
+    },
+    {
+     "to": "26",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "-3"
+   },
+   "id": "sub-32"
+  },
+  {
+   "skill": "sub",
+   "level": 3,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "12 - 2x",
+   "steps": [
+    {
+     "to": "12 - 2(-2)",
+     "why": "put"
+    },
+    {
+     "to": "16",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "-2"
+   },
+   "id": "sub-33"
+  },
+  {
+   "skill": "sub",
+   "level": 3,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "13 - 2x",
+   "steps": [
+    {
+     "to": "13 - 2(-2)",
+     "why": "put"
+    },
+    {
+     "to": "17",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "-2"
+   },
+   "id": "sub-34"
+  },
+  {
+   "skill": "sub",
+   "level": 3,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 6",
+   "steps": [
+    {
+     "to": "(-5)^2 + 6",
+     "why": "put"
+    },
+    {
+     "to": "31",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "-5"
+   },
+   "id": "sub-35"
+  },
+  {
+   "skill": "sub",
+   "level": 3,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 9",
+   "steps": [
+    {
+     "to": "(-5)^2 + 9",
+     "why": "put"
+    },
+    {
+     "to": "34",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "-5"
+   },
+   "id": "sub-36"
+  },
+  {
+   "skill": "sub",
+   "level": 3,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 4",
+   "steps": [
+    {
+     "to": "(-3)^2 + 4",
+     "why": "put"
+    },
+    {
+     "to": "13",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "-3"
+   },
+   "id": "sub-37"
+  },
+  {
+   "skill": "sub",
+   "level": 3,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "2x^2",
+   "steps": [
+    {
+     "to": "2(-3)^2",
+     "why": "put"
+    },
+    {
+     "to": "18",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "-3"
+   },
+   "id": "sub-38"
+  },
+  {
+   "skill": "sub",
+   "level": 3,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "2x^2",
+   "steps": [
+    {
+     "to": "2(-4)^2",
+     "why": "put"
+    },
+    {
+     "to": "32",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "-4"
+   },
+   "id": "sub-39"
+  },
+  {
+   "skill": "sub",
+   "level": 3,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "4x^2",
+   "steps": [
+    {
+     "to": "4(-2)^2",
+     "why": "put"
+    },
+    {
+     "to": "16",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "-2"
+   },
+   "id": "sub-40"
+  },
+  {
+   "skill": "sub",
+   "level": 3,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "(x + 8)/2",
+   "steps": [
+    {
+     "to": "(6 + 8)/2",
+     "why": "put"
+    },
+    {
+     "to": "7",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "6"
+   },
+   "id": "sub-41"
+  },
+  {
+   "skill": "sub",
+   "level": 3,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "(x + 1)/2",
+   "steps": [
+    {
+     "to": "(9 + 1)/2",
+     "why": "put"
+    },
+    {
+     "to": "5",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "9"
+   },
+   "id": "sub-42"
+  },
+  {
+   "skill": "sub",
+   "level": 3,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "(x + 7)/3",
+   "steps": [
+    {
+     "to": "(5 + 7)/3",
+     "why": "put"
+    },
+    {
+     "to": "4",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "5"
+   },
+   "id": "sub-43"
+  },
+  {
+   "skill": "sub",
+   "level": 3,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "(x + 4)/2",
+   "steps": [
+    {
+     "to": "(8 + 4)/2",
+     "why": "put"
+    },
+    {
+     "to": "6",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "8"
+   },
+   "id": "sub-44"
+  },
+  {
+   "skill": "collect",
+   "level": 1,
+   "kind": "simplify",
+   "vars": [
+    "x"
+   ],
+   "start": "3x + 4 + 5x + 3",
+   "steps": [
+    {
+     "to": "8x + 7",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-1"
+  },
+  {
+   "skill": "collect",
+   "level": 1,
+   "kind": "simplify",
+   "vars": [
+    "x"
+   ],
+   "start": "2x + 1 + 2x + 4",
+   "steps": [
+    {
+     "to": "4x + 5",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-2"
+  },
+  {
+   "skill": "collect",
+   "level": 1,
+   "kind": "simplify",
+   "vars": [
+    "x"
+   ],
+   "start": "4x + 3 + 2x + 3",
+   "steps": [
+    {
+     "to": "6x + 6",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-3"
+  },
+  {
+   "skill": "collect",
+   "level": 1,
+   "kind": "simplify",
+   "vars": [
+    "x"
+   ],
+   "start": "6x + 1 + 2x + 4",
+   "steps": [
+    {
+     "to": "8x + 5",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-4"
+  },
+  {
+   "skill": "collect",
+   "level": 1,
+   "kind": "simplify",
+   "vars": [
+    "x"
+   ],
+   "start": "6x + 5 + 6x + 1",
+   "steps": [
+    {
+     "to": "12x + 6",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-5"
+  },
+  {
+   "skill": "collect",
+   "level": 1,
+   "kind": "simplify",
+   "vars": [
+    "x"
+   ],
+   "start": "7x + 5 + 2x + 8",
+   "steps": [
+    {
+     "to": "9x + 13",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-6"
+  },
+  {
+   "skill": "collect",
+   "level": 1,
+   "kind": "simplify",
+   "vars": [
+    "x"
+   ],
+   "start": "6x + 7 + 4x + 5",
+   "steps": [
+    {
+     "to": "10x + 12",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-7"
+  },
+  {
+   "skill": "collect",
+   "level": 1,
+   "kind": "simplify",
+   "vars": [
+    "x"
+   ],
+   "start": "8x + 3 - x - 7",
+   "steps": [
+    {
+     "to": "7x - 4",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-8"
+  },
+  {
+   "skill": "collect",
+   "level": 1,
+   "kind": "simplify",
+   "vars": [
+    "x"
+   ],
+   "start": "4x + 9 - 3x - 3",
+   "steps": [
+    {
+     "to": "x + 6",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-9"
+  },
+  {
+   "skill": "collect",
+   "level": 1,
+   "kind": "simplify",
+   "vars": [
+    "x"
+   ],
+   "start": "7x + 7 - 2x - 2",
+   "steps": [
+    {
+     "to": "5x + 5",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-10"
+  },
+  {
+   "skill": "collect",
+   "level": 1,
+   "kind": "simplify",
+   "vars": [
+    "x"
+   ],
+   "start": "5x + 6 - 2x - 3",
+   "steps": [
+    {
+     "to": "3x + 3",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-11"
+  },
+  {
+   "skill": "collect",
+   "level": 1,
+   "kind": "simplify",
+   "vars": [
+    "x"
+   ],
+   "start": "8x + 5 - 3x - 8",
+   "steps": [
+    {
+     "to": "5x - 3",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-12"
+  },
+  {
+   "skill": "collect",
+   "level": 1,
+   "kind": "simplify",
+   "vars": [
+    "x"
+   ],
+   "start": "4x + 5 - 2x - 4",
+   "steps": [
+    {
+     "to": "2x + 1",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-13"
+  },
+  {
+   "skill": "collect",
+   "level": 1,
+   "kind": "simplify",
+   "vars": [
+    "x"
+   ],
+   "start": "7x + 9 - x - 2",
+   "steps": [
+    {
+     "to": "6x + 7",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-14"
+  },
+  {
+   "skill": "collect",
+   "level": 2,
+   "kind": "simplify",
+   "vars": [
+    "a",
+    "b"
+   ],
+   "start": "4a + 3b + 6a + 4b",
+   "steps": [
+    {
+     "to": "10a + 7b",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-15"
+  },
+  {
+   "skill": "collect",
+   "level": 2,
+   "kind": "simplify",
+   "vars": [
+    "a",
+    "b"
+   ],
+   "start": "5a + 4b + 4a + 2b",
+   "steps": [
+    {
+     "to": "9a + 6b",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-16"
+  },
+  {
+   "skill": "collect",
+   "level": 2,
+   "kind": "simplify",
+   "vars": [
+    "a",
+    "b"
+   ],
+   "start": "7a + 5b + 4a + 6b",
+   "steps": [
+    {
+     "to": "11a + 11b",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-17"
+  },
+  {
+   "skill": "collect",
+   "level": 2,
+   "kind": "simplify",
+   "vars": [
+    "a",
+    "b"
+   ],
+   "start": "2a + b + 3a + 2b",
+   "steps": [
+    {
+     "to": "5a + 3b",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-18"
+  },
+  {
+   "skill": "collect",
+   "level": 2,
+   "kind": "simplify",
+   "vars": [
+    "a",
+    "b"
+   ],
+   "start": "2a + 4b + 3a + 2b",
+   "steps": [
+    {
+     "to": "5a + 6b",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-19"
+  },
+  {
+   "skill": "collect",
+   "level": 2,
+   "kind": "simplify",
+   "vars": [
+    "a",
+    "b"
+   ],
+   "start": "4a + 5b - 3a - 2b",
+   "steps": [
+    {
+     "to": "a + 3b",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-20"
+  },
+  {
+   "skill": "collect",
+   "level": 2,
+   "kind": "simplify",
+   "vars": [
+    "a",
+    "b"
+   ],
+   "start": "5a + 4b - 2a + 5b",
+   "steps": [
+    {
+     "to": "3a + 9b",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-21"
+  },
+  {
+   "skill": "collect",
+   "level": 2,
+   "kind": "simplify",
+   "vars": [
+    "a",
+    "b"
+   ],
+   "start": "7a + 6b - a - b",
+   "steps": [
+    {
+     "to": "6a + 5b",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-22"
+  },
+  {
+   "skill": "collect",
+   "level": 2,
+   "kind": "simplify",
+   "vars": [
+    "a",
+    "b"
+   ],
+   "start": "6a + 3b - 3a + 4b",
+   "steps": [
+    {
+     "to": "3a + 7b",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-23"
+  },
+  {
+   "skill": "collect",
+   "level": 2,
+   "kind": "simplify",
+   "vars": [
+    "a",
+    "b"
+   ],
+   "start": "7a + 3b - a + 6b",
+   "steps": [
+    {
+     "to": "6a + 9b",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-24"
+  },
+  {
+   "skill": "collect",
+   "level": 2,
+   "kind": "simplify",
+   "vars": [
+    "a",
+    "b"
+   ],
+   "start": "4a + b - 2a + 4b",
+   "steps": [
+    {
+     "to": "2a + 5b",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-25"
+  },
+  {
+   "skill": "collect",
+   "level": 3,
+   "kind": "simplify",
+   "vars": [
+    "x"
+   ],
+   "start": "4x^2 + 4x + x^2 - 5x",
+   "steps": [
+    {
+     "to": "5x^2 - x",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-26"
+  },
+  {
+   "skill": "collect",
+   "level": 3,
+   "kind": "simplify",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 4x + x^2 - x",
+   "steps": [
+    {
+     "to": "2x^2 + 3x",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-27"
+  },
+  {
+   "skill": "collect",
+   "level": 3,
+   "kind": "simplify",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 5x + x^2 - 3x",
+   "steps": [
+    {
+     "to": "2x^2 + 2x",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-28"
+  },
+  {
+   "skill": "collect",
+   "level": 3,
+   "kind": "simplify",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 2x + 3x^2 - 3x",
+   "steps": [
+    {
+     "to": "4x^2 - x",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-29"
+  },
+  {
+   "skill": "collect",
+   "level": 3,
+   "kind": "simplify",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 5x + x^2 - 2x",
+   "steps": [
+    {
+     "to": "2x^2 + 3x",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-30"
+  },
+  {
+   "skill": "collect",
+   "level": 3,
+   "kind": "simplify",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 3x + x^2 - 4x",
+   "steps": [
+    {
+     "to": "2x^2 - x",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-31"
+  },
+  {
+   "skill": "collect",
+   "level": 3,
+   "kind": "simplify",
+   "vars": [
+    "x",
+    "y"
+   ],
+   "start": "6x + 5y + 8 + 2x + 5y",
+   "steps": [
+    {
+     "to": "8x + 10y + 8",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-32"
+  },
+  {
+   "skill": "collect",
+   "level": 3,
+   "kind": "simplify",
+   "vars": [
+    "x",
+    "y"
+   ],
+   "start": "6x + 2y + 5 + x + 3y",
+   "steps": [
+    {
+     "to": "7x + 5y + 5",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-33"
+  },
+  {
+   "skill": "collect",
+   "level": 3,
+   "kind": "simplify",
+   "vars": [
+    "x",
+    "y"
+   ],
+   "start": "3x + 3y + 7 + x + 5y",
+   "steps": [
+    {
+     "to": "4x + 8y + 7",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-34"
+  },
+  {
+   "skill": "collect",
+   "level": 3,
+   "kind": "simplify",
+   "vars": [
+    "x",
+    "y"
+   ],
+   "start": "6x + 3y + 4 + 2x + 5y",
+   "steps": [
+    {
+     "to": "8x + 8y + 4",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-35"
+  },
+  {
+   "skill": "collect",
+   "level": 3,
+   "kind": "simplify",
+   "vars": [
+    "x",
+    "y"
+   ],
+   "start": "2x + y + 8 + x + 4y",
+   "steps": [
+    {
+     "to": "3x + 5y + 8",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-36"
+  },
+  {
+   "skill": "expand1",
+   "level": 1,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "5(x + 6)",
+   "steps": [
+    {
+     "to": "5x + 30",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-1"
+  },
+  {
+   "skill": "expand1",
+   "level": 1,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "4(x + 1)",
+   "steps": [
+    {
+     "to": "4x + 4",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-2"
+  },
+  {
+   "skill": "expand1",
+   "level": 1,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "5(x + 7)",
+   "steps": [
+    {
+     "to": "5x + 35",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-3"
+  },
+  {
+   "skill": "expand1",
+   "level": 1,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "2(x + 6)",
+   "steps": [
+    {
+     "to": "2x + 12",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-4"
+  },
+  {
+   "skill": "expand1",
+   "level": 1,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "4(x + 2)",
+   "steps": [
+    {
+     "to": "4x + 8",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-5"
+  },
+  {
+   "skill": "expand1",
+   "level": 1,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "3(x + 1)",
+   "steps": [
+    {
+     "to": "3x + 3",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-6"
+  },
+  {
+   "skill": "expand1",
+   "level": 1,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "6(x - 6)",
+   "steps": [
+    {
+     "to": "6x - 36",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-7"
+  },
+  {
+   "skill": "expand1",
+   "level": 1,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "2(x - 4)",
+   "steps": [
+    {
+     "to": "2x - 8",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-8"
+  },
+  {
+   "skill": "expand1",
+   "level": 1,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "2(x - 6)",
+   "steps": [
+    {
+     "to": "2x - 12",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-9"
+  },
+  {
+   "skill": "expand1",
+   "level": 1,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "3(x - 2)",
+   "steps": [
+    {
+     "to": "3x - 6",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-10"
+  },
+  {
+   "skill": "expand1",
+   "level": 1,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "7(x - 1)",
+   "steps": [
+    {
+     "to": "7x - 7",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-11"
+  },
+  {
+   "skill": "expand1",
+   "level": 2,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "3(2x + 2)",
+   "steps": [
+    {
+     "to": "6x + 6",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-12"
+  },
+  {
+   "skill": "expand1",
+   "level": 2,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "4(2x + 5)",
+   "steps": [
+    {
+     "to": "8x + 20",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-13"
+  },
+  {
+   "skill": "expand1",
+   "level": 2,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "2(2x + 4)",
+   "steps": [
+    {
+     "to": "4x + 8",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-14"
+  },
+  {
+   "skill": "expand1",
+   "level": 2,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "5(3x + 3)",
+   "steps": [
+    {
+     "to": "15x + 15",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-15"
+  },
+  {
+   "skill": "expand1",
+   "level": 2,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "2(2x + 2)",
+   "steps": [
+    {
+     "to": "4x + 4",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-16"
+  },
+  {
+   "skill": "expand1",
+   "level": 2,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "-5(x - 5)",
+   "steps": [
+    {
+     "to": "-5x + 25",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-17"
+  },
+  {
+   "skill": "expand1",
+   "level": 2,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "-4(x - 1)",
+   "steps": [
+    {
+     "to": "-4x + 4",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-18"
+  },
+  {
+   "skill": "expand1",
+   "level": 2,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "-5(x - 2)",
+   "steps": [
+    {
+     "to": "-5x + 10",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-19"
+  },
+  {
+   "skill": "expand1",
+   "level": 2,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "-6(x + 7)",
+   "steps": [
+    {
+     "to": "-6x - 42",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-20"
+  },
+  {
+   "skill": "expand1",
+   "level": 2,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "-2(x + 4)",
+   "steps": [
+    {
+     "to": "-2x - 8",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-21"
+  },
+  {
+   "skill": "expand1",
+   "level": 2,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "-3(x + 7)",
+   "steps": [
+    {
+     "to": "-3x - 21",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-22"
+  },
+  {
+   "skill": "expand1",
+   "level": 2,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "x(x + 4)",
+   "steps": [
+    {
+     "to": "x^2 + 4x",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-23"
+  },
+  {
+   "skill": "expand1",
+   "level": 2,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "x(x + 5)",
+   "steps": [
+    {
+     "to": "x^2 + 5x",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-24"
+  },
+  {
+   "skill": "expand1",
+   "level": 2,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "x(x + 8)",
+   "steps": [
+    {
+     "to": "x^2 + 8x",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-25"
+  },
+  {
+   "skill": "expand1",
+   "level": 2,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "2x(x - 5)",
+   "steps": [
+    {
+     "to": "2x^2 - 10x",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-26"
+  },
+  {
+   "skill": "expand1",
+   "level": 2,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "2x(x - 3)",
+   "steps": [
+    {
+     "to": "2x^2 - 6x",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-27"
+  },
+  {
+   "skill": "expand1",
+   "level": 2,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "4x(x - 1)",
+   "steps": [
+    {
+     "to": "4x^2 - 4x",
+     "why": "expand"
+    }
+   ],
+   "id": "expand1-28"
+  },
+  {
+   "skill": "expand1",
+   "level": 3,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "2(x + 5) + 2(x + 5)",
+   "steps": [
+    {
+     "to": "2x + 10 + 2x + 10",
+     "why": "expand"
+    },
+    {
+     "to": "4x + 20",
+     "why": "collect"
+    }
+   ],
+   "id": "expand1-29"
+  },
+  {
+   "skill": "expand1",
+   "level": 3,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "5(x + 5) + 2(x + 2)",
+   "steps": [
+    {
+     "to": "5x + 25 + 2x + 4",
+     "why": "expand"
+    },
+    {
+     "to": "7x + 29",
+     "why": "collect"
+    }
+   ],
+   "id": "expand1-30"
+  },
+  {
+   "skill": "expand1",
+   "level": 3,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "2(x + 2) + 5(x + 2)",
+   "steps": [
+    {
+     "to": "2x + 4 + 5x + 10",
+     "why": "expand"
+    },
+    {
+     "to": "7x + 14",
+     "why": "collect"
+    }
+   ],
+   "id": "expand1-31"
+  },
+  {
+   "skill": "expand1",
+   "level": 3,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "4(x + 6) + 2(x + 2)",
+   "steps": [
+    {
+     "to": "4x + 24 + 2x + 4",
+     "why": "expand"
+    },
+    {
+     "to": "6x + 28",
+     "why": "collect"
+    }
+   ],
+   "id": "expand1-32"
+  },
+  {
+   "skill": "expand1",
+   "level": 3,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "2(x + 2) + 2(x + 6)",
+   "steps": [
+    {
+     "to": "2x + 4 + 2x + 12",
+     "why": "expand"
+    },
+    {
+     "to": "4x + 16",
+     "why": "collect"
+    }
+   ],
+   "id": "expand1-33"
+  },
+  {
+   "skill": "expand1",
+   "level": 3,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "5(x + 4) - 2(x - 3)",
+   "steps": [
+    {
+     "to": "5x + 20 - 2x + 6",
+     "why": "expand"
+    },
+    {
+     "to": "3x + 26",
+     "why": "collect"
+    }
+   ],
+   "id": "expand1-34"
+  },
+  {
+   "skill": "expand1",
+   "level": 3,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "6(x + 5) - 2(x - 5)",
+   "steps": [
+    {
+     "to": "6x + 30 - 2x + 10",
+     "why": "expand"
+    },
+    {
+     "to": "4x + 40",
+     "why": "collect"
+    }
+   ],
+   "id": "expand1-35"
+  },
+  {
+   "skill": "expand1",
+   "level": 3,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "7(x + 2) - 2(x - 5)",
+   "steps": [
+    {
+     "to": "7x + 14 - 2x + 10",
+     "why": "expand"
+    },
+    {
+     "to": "5x + 24",
+     "why": "collect"
+    }
+   ],
+   "id": "expand1-36"
+  },
+  {
+   "skill": "expand1",
+   "level": 3,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "6(x + 1) - 3(x - 3)",
+   "steps": [
+    {
+     "to": "6x + 6 - 3x + 9",
+     "why": "expand"
+    },
+    {
+     "to": "3x + 15",
+     "why": "collect"
+    }
+   ],
+   "id": "expand1-37"
+  },
+  {
+   "skill": "expand1",
+   "level": 3,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "4(x + 1) - 3(x - 2)",
+   "steps": [
+    {
+     "to": "4x + 4 - 3x + 6",
+     "why": "expand"
+    },
+    {
+     "to": "x + 10",
+     "why": "collect"
+    }
+   ],
+   "id": "expand1-38"
+  },
+  {
+   "skill": "factor1",
+   "level": 1,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "10x + 2",
+   "steps": [
+    {
+     "to": "2(5x + 1)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-1"
+  },
+  {
+   "skill": "factor1",
+   "level": 1,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "21x + 7",
+   "steps": [
+    {
+     "to": "7(3x + 1)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-2"
+  },
+  {
+   "skill": "factor1",
+   "level": 1,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "3x + 9",
+   "steps": [
+    {
+     "to": "3(x + 3)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-3"
+  },
+  {
+   "skill": "factor1",
+   "level": 1,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "2x + 16",
+   "steps": [
+    {
+     "to": "2(x + 8)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-4"
+  },
+  {
+   "skill": "factor1",
+   "level": 1,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "10x + 8",
+   "steps": [
+    {
+     "to": "2(5x + 4)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-5"
+  },
+  {
+   "skill": "factor1",
+   "level": 1,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "4x + 12",
+   "steps": [
+    {
+     "to": "4(x + 3)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-6"
+  },
+  {
+   "skill": "factor1",
+   "level": 1,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "12x - 32",
+   "steps": [
+    {
+     "to": "4(3x - 8)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-7"
+  },
+  {
+   "skill": "factor1",
+   "level": 1,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "5x - 25",
+   "steps": [
+    {
+     "to": "5(x - 5)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-8"
+  },
+  {
+   "skill": "factor1",
+   "level": 1,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "4x - 18",
+   "steps": [
+    {
+     "to": "2(2x - 9)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-9"
+  },
+  {
+   "skill": "factor1",
+   "level": 1,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "12x - 27",
+   "steps": [
+    {
+     "to": "3(4x - 9)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-10"
+  },
+  {
+   "skill": "factor1",
+   "level": 1,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "18x - 42",
+   "steps": [
+    {
+     "to": "6(3x - 7)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-11"
+  },
+  {
+   "skill": "factor1",
+   "level": 2,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 8x",
+   "steps": [
+    {
+     "to": "x(x + 8)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-12"
+  },
+  {
+   "skill": "factor1",
+   "level": 2,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 7x",
+   "steps": [
+    {
+     "to": "x(x + 7)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-13"
+  },
+  {
+   "skill": "factor1",
+   "level": 2,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 5x",
+   "steps": [
+    {
+     "to": "x(x + 5)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-14"
+  },
+  {
+   "skill": "factor1",
+   "level": 2,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 - 4x",
+   "steps": [
+    {
+     "to": "x(x - 4)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-15"
+  },
+  {
+   "skill": "factor1",
+   "level": 2,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 - 7x",
+   "steps": [
+    {
+     "to": "x(x - 7)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-16"
+  },
+  {
+   "skill": "factor1",
+   "level": 2,
+   "kind": "factorise",
+   "vars": [
+    "a",
+    "b"
+   ],
+   "start": "2a + 6b",
+   "steps": [
+    {
+     "to": "2(a + 3b)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-17"
+  },
+  {
+   "skill": "factor1",
+   "level": 2,
+   "kind": "factorise",
+   "vars": [
+    "a",
+    "b"
+   ],
+   "start": "2a + 10b",
+   "steps": [
+    {
+     "to": "2(a + 5b)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-18"
+  },
+  {
+   "skill": "factor1",
+   "level": 2,
+   "kind": "factorise",
+   "vars": [
+    "a",
+    "b"
+   ],
+   "start": "9a + 15b",
+   "steps": [
+    {
+     "to": "3(3a + 5b)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-19"
+  },
+  {
+   "skill": "factor1",
+   "level": 2,
+   "kind": "factorise",
+   "vars": [
+    "a",
+    "b"
+   ],
+   "start": "6a + 9b",
+   "steps": [
+    {
+     "to": "3(2a + 3b)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-20"
+  },
+  {
+   "skill": "factor1",
+   "level": 2,
+   "kind": "factorise",
+   "vars": [
+    "a",
+    "b"
+   ],
+   "start": "10a + 5b",
+   "steps": [
+    {
+     "to": "5(2a + b)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-21"
+  },
+  {
+   "skill": "factor1",
+   "level": 3,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "8x^2 + 4x",
+   "steps": [
+    {
+     "to": "4x(2x + 1)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-22"
+  },
+  {
+   "skill": "factor1",
+   "level": 3,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "12x^2 + 8x",
+   "steps": [
+    {
+     "to": "4x(3x + 2)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-23"
+  },
+  {
+   "skill": "factor1",
+   "level": 3,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "6x^2 + 3x",
+   "steps": [
+    {
+     "to": "3x(2x + 1)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-24"
+  },
+  {
+   "skill": "factor1",
+   "level": 3,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "12x^2 + 3x",
+   "steps": [
+    {
+     "to": "3x(4x + 1)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-25"
+  },
+  {
+   "skill": "factor1",
+   "level": 3,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "3x^2 + 15x",
+   "steps": [
+    {
+     "to": "3x(x + 5)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-26"
+  },
+  {
+   "skill": "factor1",
+   "level": 3,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "2x^2 + 6x",
+   "steps": [
+    {
+     "to": "2x(x + 3)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-27"
+  },
+  {
+   "skill": "factor1",
+   "level": 3,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "12x^2 + 9x",
+   "steps": [
+    {
+     "to": "3x(4x + 3)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-28"
+  },
+  {
+   "skill": "powers",
+   "level": 1,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "x^3 * x^6",
+   "steps": [
+    {
+     "to": "x^9",
+     "why": "powers"
+    }
+   ],
+   "id": "powers-1"
+  },
+  {
+   "skill": "powers",
+   "level": 1,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 * x^5",
+   "steps": [
+    {
+     "to": "x^7",
+     "why": "powers"
+    }
+   ],
+   "id": "powers-2"
+  },
+  {
+   "skill": "powers",
+   "level": 1,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 * x^3",
+   "steps": [
+    {
+     "to": "x^5",
+     "why": "powers"
+    }
+   ],
+   "id": "powers-3"
+  },
+  {
+   "skill": "powers",
+   "level": 1,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "x^4 * x^3",
+   "steps": [
+    {
+     "to": "x^7",
+     "why": "powers"
+    }
+   ],
+   "id": "powers-4"
+  },
+  {
+   "skill": "powers",
+   "level": 1,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "x^4 * x^5",
+   "steps": [
+    {
+     "to": "x^9",
+     "why": "powers"
+    }
+   ],
+   "id": "powers-5"
+  },
+  {
+   "skill": "powers",
+   "level": 1,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "x^6 * x^2",
+   "steps": [
+    {
+     "to": "x^8",
+     "why": "powers"
+    }
+   ],
+   "id": "powers-6"
+  },
+  {
+   "skill": "powers",
+   "level": 1,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "x * x^3",
+   "steps": [
+    {
+     "to": "x^4",
+     "why": "powers"
+    }
+   ],
+   "id": "powers-7"
+  },
+  {
+   "skill": "powers",
+   "level": 1,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "x * x^4",
+   "steps": [
+    {
+     "to": "x^5",
+     "why": "powers"
+    }
+   ],
+   "id": "powers-8"
+  },
+  {
+   "skill": "powers",
+   "level": 2,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "6x^5 * 4x^2",
+   "steps": [
+    {
+     "to": "24x^7",
+     "why": "powers"
+    }
+   ],
+   "id": "powers-9"
+  },
+  {
+   "skill": "powers",
+   "level": 2,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "2x^2 * 4x^5",
+   "steps": [
+    {
+     "to": "8x^7",
+     "why": "powers"
+    }
+   ],
+   "id": "powers-10"
+  },
+  {
+   "skill": "powers",
+   "level": 2,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "2x^2 * 5x^3",
+   "steps": [
+    {
+     "to": "10x^5",
+     "why": "powers"
+    }
+   ],
+   "id": "powers-11"
+  },
+  {
+   "skill": "powers",
+   "level": 2,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "4x^4 * 2x^4",
+   "steps": [
+    {
+     "to": "8x^8",
+     "why": "powers"
+    }
+   ],
+   "id": "powers-12"
+  },
+  {
+   "skill": "powers",
+   "level": 2,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "3x^5 * 6x^3",
+   "steps": [
+    {
+     "to": "18x^8",
+     "why": "powers"
+    }
+   ],
+   "id": "powers-13"
+  },
+  {
+   "skill": "powers",
+   "level": 2,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "5x^4 * 4x^5",
+   "steps": [
+    {
+     "to": "20x^9",
+     "why": "powers"
+    }
+   ],
+   "id": "powers-14"
+  },
+  {
+   "skill": "powers",
+   "level": 2,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "4x^5 * 6x^3",
+   "steps": [
+    {
+     "to": "24x^8",
+     "why": "powers"
+    }
+   ],
+   "id": "powers-15"
+  },
+  {
+   "skill": "powers",
+   "level": 2,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "6x^3 * 4x^5",
+   "steps": [
+    {
+     "to": "24x^8",
+     "why": "powers"
+    }
+   ],
+   "id": "powers-16"
+  },
+  {
+   "skill": "powers",
+   "level": 2,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "3x * x^6",
+   "steps": [
+    {
+     "to": "3x^7",
+     "why": "powers"
+    }
+   ],
+   "id": "powers-17"
+  },
+  {
+   "skill": "powers",
+   "level": 2,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "5x * x^5",
+   "steps": [
+    {
+     "to": "5x^6",
+     "why": "powers"
+    }
+   ],
+   "id": "powers-18"
+  },
+  {
+   "skill": "powers",
+   "level": 2,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "3x * x^3",
+   "steps": [
+    {
+     "to": "3x^4",
+     "why": "powers"
+    }
+   ],
+   "id": "powers-19"
+  },
+  {
+   "skill": "powers",
+   "level": 3,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "(x^2)^4",
+   "steps": [
+    {
+     "to": "x^8",
+     "why": "powpow"
+    }
+   ],
+   "id": "powers-20"
+  },
+  {
+   "skill": "powers",
+   "level": 3,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "(x^3)^2",
+   "steps": [
+    {
+     "to": "x^6",
+     "why": "powpow"
+    }
+   ],
+   "id": "powers-21"
+  },
+  {
+   "skill": "powers",
+   "level": 3,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "(x^2)^3",
+   "steps": [
+    {
+     "to": "x^6",
+     "why": "powpow"
+    }
+   ],
+   "id": "powers-22"
+  },
+  {
+   "skill": "powers",
+   "level": 3,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "(x^4)^2",
+   "steps": [
+    {
+     "to": "x^8",
+     "why": "powpow"
+    }
+   ],
+   "id": "powers-23"
+  },
+  {
+   "skill": "powers",
+   "level": 3,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "(4x^2)^2",
+   "steps": [
+    {
+     "to": "16x^4",
+     "why": "powpow"
+    }
+   ],
+   "id": "powers-24"
+  },
+  {
+   "skill": "powers",
+   "level": 3,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "(2x^5)^2",
+   "steps": [
+    {
+     "to": "4x^10",
+     "why": "powpow"
+    }
+   ],
+   "id": "powers-25"
+  },
+  {
+   "skill": "powers",
+   "level": 3,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "(4x^5)^2",
+   "steps": [
+    {
+     "to": "16x^10",
+     "why": "powpow"
+    }
+   ],
+   "id": "powers-26"
+  },
+  {
+   "skill": "powers",
+   "level": 3,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "(5x^2)^2",
+   "steps": [
+    {
+     "to": "25x^4",
+     "why": "powpow"
+    }
+   ],
+   "id": "powers-27"
+  },
+  {
+   "skill": "powers",
+   "level": 3,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "(3x)^3",
+   "steps": [
+    {
+     "to": "27x^3",
+     "why": "powpow"
+    }
+   ],
+   "id": "powers-28"
+  },
+  {
+   "skill": "powers",
+   "level": 3,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "(2x)^3",
+   "steps": [
+    {
+     "to": "8x^3",
+     "why": "powpow"
+    }
+   ],
+   "id": "powers-29"
+  },
+  {
+   "skill": "lineq",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x + 6 = 16",
+   "steps": [
+    {
+     "to": "x = 10",
+     "why": {
+      "op": "sub",
+      "k": "6"
+     }
+    }
+   ],
+   "id": "lineq-1"
+  },
+  {
+   "skill": "lineq",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x + 2 = 13",
+   "steps": [
+    {
+     "to": "x = 11",
+     "why": {
+      "op": "sub",
+      "k": "2"
+     }
+    }
+   ],
+   "id": "lineq-2"
+  },
+  {
+   "skill": "lineq",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x + 7 = 14",
+   "steps": [
+    {
+     "to": "x = 7",
+     "why": {
+      "op": "sub",
+      "k": "7"
+     }
+    }
+   ],
+   "id": "lineq-3"
+  },
+  {
+   "skill": "lineq",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x - 5 = 7",
+   "steps": [
+    {
+     "to": "x = 12",
+     "why": {
+      "op": "add",
+      "k": "5"
+     }
+    }
+   ],
+   "id": "lineq-4"
+  },
+  {
+   "skill": "lineq",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x - 7 = 9",
+   "steps": [
+    {
+     "to": "x = 16",
+     "why": {
+      "op": "add",
+      "k": "7"
+     }
+    }
+   ],
+   "id": "lineq-5"
+  },
+  {
+   "skill": "lineq",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x - 4 = 2",
+   "steps": [
+    {
+     "to": "x = 6",
+     "why": {
+      "op": "add",
+      "k": "4"
+     }
+    }
+   ],
+   "id": "lineq-6"
+  },
+  {
+   "skill": "lineq",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "2x = 6",
+   "steps": [
+    {
+     "to": "x = 3",
+     "why": {
+      "op": "div",
+      "k": "2"
+     }
+    }
+   ],
+   "id": "lineq-7"
+  },
+  {
+   "skill": "lineq",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "3x = 9",
+   "steps": [
+    {
+     "to": "x = 3",
+     "why": {
+      "op": "div",
+      "k": "3"
+     }
+    }
+   ],
+   "id": "lineq-8"
+  },
+  {
+   "skill": "lineq",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "2x = 10",
+   "steps": [
+    {
+     "to": "x = 5",
+     "why": {
+      "op": "div",
+      "k": "2"
+     }
+    }
+   ],
+   "id": "lineq-9"
+  },
+  {
+   "skill": "lineq",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x/3 = 3",
+   "steps": [
+    {
+     "to": "x = 9",
+     "why": {
+      "op": "mul",
+      "k": "3"
+     }
+    }
+   ],
+   "id": "lineq-10"
+  },
+  {
+   "skill": "lineq",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x/2 = 5",
+   "steps": [
+    {
+     "to": "x = 10",
+     "why": {
+      "op": "mul",
+      "k": "2"
+     }
+    }
+   ],
+   "id": "lineq-11"
+  },
+  {
+   "skill": "lineq",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "6x + 2 = 50",
+   "steps": [
+    {
+     "to": "6x = 48",
+     "why": {
+      "op": "sub",
+      "k": "2"
+     }
+    },
+    {
+     "to": "x = 8",
+     "why": {
+      "op": "div",
+      "k": "6"
+     }
+    }
+   ],
+   "id": "lineq-12"
+  },
+  {
+   "skill": "lineq",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "7x + 5 = 19",
+   "steps": [
+    {
+     "to": "7x = 14",
+     "why": {
+      "op": "sub",
+      "k": "5"
+     }
+    },
+    {
+     "to": "x = 2",
+     "why": {
+      "op": "div",
+      "k": "7"
+     }
+    }
+   ],
+   "id": "lineq-13"
+  },
+  {
+   "skill": "lineq",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "7x + 3 = 52",
+   "steps": [
+    {
+     "to": "7x = 49",
+     "why": {
+      "op": "sub",
+      "k": "3"
+     }
+    },
+    {
+     "to": "x = 7",
+     "why": {
+      "op": "div",
+      "k": "7"
+     }
+    }
+   ],
+   "id": "lineq-14"
+  },
+  {
+   "skill": "lineq",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "2x + 9 = 13",
+   "steps": [
+    {
+     "to": "2x = 4",
+     "why": {
+      "op": "sub",
+      "k": "9"
+     }
+    },
+    {
+     "to": "x = 2",
+     "why": {
+      "op": "div",
+      "k": "2"
+     }
+    }
+   ],
+   "id": "lineq-15"
+  },
+  {
+   "skill": "lineq",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "5x + 4 = 44",
+   "steps": [
+    {
+     "to": "5x = 40",
+     "why": {
+      "op": "sub",
+      "k": "4"
+     }
+    },
+    {
+     "to": "x = 8",
+     "why": {
+      "op": "div",
+      "k": "5"
+     }
+    }
+   ],
+   "id": "lineq-16"
+  },
+  {
+   "skill": "lineq",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "4x - 3 = 5",
+   "steps": [
+    {
+     "to": "4x = 8",
+     "why": {
+      "op": "add",
+      "k": "3"
+     }
+    },
+    {
+     "to": "x = 2",
+     "why": {
+      "op": "div",
+      "k": "4"
+     }
+    }
+   ],
+   "id": "lineq-17"
+  },
+  {
+   "skill": "lineq",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "7x - 1 = 48",
+   "steps": [
+    {
+     "to": "7x = 49",
+     "why": {
+      "op": "add",
+      "k": "1"
+     }
+    },
+    {
+     "to": "x = 7",
+     "why": {
+      "op": "div",
+      "k": "7"
+     }
+    }
+   ],
+   "id": "lineq-18"
+  },
+  {
+   "skill": "lineq",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "3x - 3 = 18",
+   "steps": [
+    {
+     "to": "3x = 21",
+     "why": {
+      "op": "add",
+      "k": "3"
+     }
+    },
+    {
+     "to": "x = 7",
+     "why": {
+      "op": "div",
+      "k": "3"
+     }
+    }
+   ],
+   "id": "lineq-19"
+  },
+  {
+   "skill": "lineq",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "3x - 1 = 11",
+   "steps": [
+    {
+     "to": "3x = 12",
+     "why": {
+      "op": "add",
+      "k": "1"
+     }
+    },
+    {
+     "to": "x = 4",
+     "why": {
+      "op": "div",
+      "k": "3"
+     }
+    }
+   ],
+   "id": "lineq-20"
+  },
+  {
+   "skill": "lineq",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x/2 + 2 = 4",
+   "steps": [
+    {
+     "to": "x/2 = 2",
+     "why": {
+      "op": "sub",
+      "k": "2"
+     }
+    },
+    {
+     "to": "x = 4",
+     "why": {
+      "op": "mul",
+      "k": "2"
+     }
+    }
+   ],
+   "id": "lineq-21"
+  },
+  {
+   "skill": "lineq",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x/5 + 1 = 6",
+   "steps": [
+    {
+     "to": "x/5 = 5",
+     "why": {
+      "op": "sub",
+      "k": "1"
+     }
+    },
+    {
+     "to": "x = 25",
+     "why": {
+      "op": "mul",
+      "k": "5"
+     }
+    }
+   ],
+   "id": "lineq-22"
+  },
+  {
+   "skill": "lineq",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x/5 + 6 = 10",
+   "steps": [
+    {
+     "to": "x/5 = 4",
+     "why": {
+      "op": "sub",
+      "k": "6"
+     }
+    },
+    {
+     "to": "x = 20",
+     "why": {
+      "op": "mul",
+      "k": "5"
+     }
+    }
+   ],
+   "id": "lineq-23"
+  },
+  {
+   "skill": "lineq",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "7x + 1 = 3x + 25",
+   "steps": [
+    {
+     "to": "4x + 1 = 25",
+     "why": {
+      "op": "sub",
+      "k": "3x"
+     }
+    },
+    {
+     "to": "4x = 24",
+     "why": {
+      "op": "sub",
+      "k": "1"
+     }
+    },
+    {
+     "to": "x = 6",
+     "why": {
+      "op": "div",
+      "k": "4"
+     }
+    }
+   ],
+   "id": "lineq-24"
+  },
+  {
+   "skill": "lineq",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "4x + 3 = 3x + 6",
+   "steps": [
+    {
+     "to": "x + 3 = 6",
+     "why": {
+      "op": "sub",
+      "k": "3x"
+     }
+    },
+    {
+     "to": "x = 3",
+     "why": {
+      "op": "sub",
+      "k": "3"
+     }
+    }
+   ],
+   "id": "lineq-25"
+  },
+  {
+   "skill": "lineq",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "4x + 1 = 2x + 5",
+   "steps": [
+    {
+     "to": "2x + 1 = 5",
+     "why": {
+      "op": "sub",
+      "k": "2x"
+     }
+    },
+    {
+     "to": "2x = 4",
+     "why": {
+      "op": "sub",
+      "k": "1"
+     }
+    },
+    {
+     "to": "x = 2",
+     "why": {
+      "op": "div",
+      "k": "2"
+     }
+    }
+   ],
+   "id": "lineq-26"
+  },
+  {
+   "skill": "lineq",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "4x + 2 = 3x + 3",
+   "steps": [
+    {
+     "to": "x + 2 = 3",
+     "why": {
+      "op": "sub",
+      "k": "3x"
+     }
+    },
+    {
+     "to": "x = 1",
+     "why": {
+      "op": "sub",
+      "k": "2"
+     }
+    }
+   ],
+   "id": "lineq-27"
+  },
+  {
+   "skill": "lineq",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "4x + 6 = 2x + 4",
+   "steps": [
+    {
+     "to": "2x + 6 = 4",
+     "why": {
+      "op": "sub",
+      "k": "2x"
+     }
+    },
+    {
+     "to": "2x = -2",
+     "why": {
+      "op": "sub",
+      "k": "6"
+     }
+    },
+    {
+     "to": "x = -1",
+     "why": {
+      "op": "div",
+      "k": "2"
+     }
+    }
+   ],
+   "id": "lineq-28"
+  },
+  {
+   "skill": "lineq",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "5x + 3 = 3x + 11",
+   "steps": [
+    {
+     "to": "2x + 3 = 11",
+     "why": {
+      "op": "sub",
+      "k": "3x"
+     }
+    },
+    {
+     "to": "2x = 8",
+     "why": {
+      "op": "sub",
+      "k": "3"
+     }
+    },
+    {
+     "to": "x = 4",
+     "why": {
+      "op": "div",
+      "k": "2"
+     }
+    }
+   ],
+   "id": "lineq-29"
+  },
+  {
+   "skill": "lineq",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "8x + 8 = 3x + 18",
+   "steps": [
+    {
+     "to": "5x + 8 = 18",
+     "why": {
+      "op": "sub",
+      "k": "3x"
+     }
+    },
+    {
+     "to": "5x = 10",
+     "why": {
+      "op": "sub",
+      "k": "8"
+     }
+    },
+    {
+     "to": "x = 2",
+     "why": {
+      "op": "div",
+      "k": "5"
+     }
+    }
+   ],
+   "id": "lineq-30"
+  },
+  {
+   "skill": "lineq",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "3(x + 5) = 27",
+   "steps": [
+    {
+     "to": "3x + 15 = 27",
+     "why": "expand"
+    },
+    {
+     "to": "3x = 12",
+     "why": {
+      "op": "sub",
+      "k": "15"
+     }
+    },
+    {
+     "to": "x = 4",
+     "why": {
+      "op": "div",
+      "k": "3"
+     }
+    }
+   ],
+   "id": "lineq-31"
+  },
+  {
+   "skill": "lineq",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "2(x + 1) = 10",
+   "steps": [
+    {
+     "to": "2x + 2 = 10",
+     "why": "expand"
+    },
+    {
+     "to": "2x = 8",
+     "why": {
+      "op": "sub",
+      "k": "2"
+     }
+    },
+    {
+     "to": "x = 4",
+     "why": {
+      "op": "div",
+      "k": "2"
+     }
+    }
+   ],
+   "id": "lineq-32"
+  },
+  {
+   "skill": "lineq",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "5(x + 3) = 30",
+   "steps": [
+    {
+     "to": "5x + 15 = 30",
+     "why": "expand"
+    },
+    {
+     "to": "5x = 15",
+     "why": {
+      "op": "sub",
+      "k": "15"
+     }
+    },
+    {
+     "to": "x = 3",
+     "why": {
+      "op": "div",
+      "k": "5"
+     }
+    }
+   ],
+   "id": "lineq-33"
+  },
+  {
+   "skill": "lineq",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "2(x - 1) = 14",
+   "steps": [
+    {
+     "to": "2x - 2 = 14",
+     "why": "expand"
+    },
+    {
+     "to": "2x = 16",
+     "why": {
+      "op": "add",
+      "k": "2"
+     }
+    },
+    {
+     "to": "x = 8",
+     "why": {
+      "op": "div",
+      "k": "2"
+     }
+    }
+   ],
+   "id": "lineq-34"
+  },
+  {
+   "skill": "lineq",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "2(x - 1) = 10",
+   "steps": [
+    {
+     "to": "2x - 2 = 10",
+     "why": "expand"
+    },
+    {
+     "to": "2x = 12",
+     "why": {
+      "op": "add",
+      "k": "2"
+     }
+    },
+    {
+     "to": "x = 6",
+     "why": {
+      "op": "div",
+      "k": "2"
+     }
+    }
+   ],
+   "id": "lineq-35"
+  },
+  {
+   "skill": "lineq",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "2(x - 1) = 16",
+   "steps": [
+    {
+     "to": "2x - 2 = 16",
+     "why": "expand"
+    },
+    {
+     "to": "2x = 18",
+     "why": {
+      "op": "add",
+      "k": "2"
+     }
+    },
+    {
+     "to": "x = 9",
+     "why": {
+      "op": "div",
+      "k": "2"
+     }
+    }
+   ],
+   "id": "lineq-36"
+  },
+  {
+   "skill": "lineq",
+   "level": 4,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "4x + 9 = 12",
+   "steps": [
+    {
+     "to": "4x = 3",
+     "why": {
+      "op": "sub",
+      "k": "9"
+     }
+    },
+    {
+     "to": "x = 3/4",
+     "why": {
+      "op": "div",
+      "k": "4"
+     }
+    }
+   ],
+   "id": "lineq-37"
+  },
+  {
+   "skill": "lineq",
+   "level": 4,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "3x + 1 = 12",
+   "steps": [
+    {
+     "to": "3x = 11",
+     "why": {
+      "op": "sub",
+      "k": "1"
+     }
+    },
+    {
+     "to": "x = 11/3",
+     "why": {
+      "op": "div",
+      "k": "3"
+     }
+    }
+   ],
+   "id": "lineq-38"
+  },
+  {
+   "skill": "lineq",
+   "level": 4,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "5x + 3 = 10",
+   "steps": [
+    {
+     "to": "5x = 7",
+     "why": {
+      "op": "sub",
+      "k": "3"
+     }
+    },
+    {
+     "to": "x = 7/5",
+     "why": {
+      "op": "div",
+      "k": "5"
+     }
+    }
+   ],
+   "id": "lineq-39"
+  },
+  {
+   "skill": "lineq",
+   "level": 4,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "2x + 6 = 9",
+   "steps": [
+    {
+     "to": "2x = 3",
+     "why": {
+      "op": "sub",
+      "k": "6"
+     }
+    },
+    {
+     "to": "x = 3/2",
+     "why": {
+      "op": "div",
+      "k": "2"
+     }
+    }
+   ],
+   "id": "lineq-40"
+  },
+  {
+   "skill": "lineq",
+   "level": 4,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "2x + 17 = 7",
+   "steps": [
+    {
+     "to": "2x = -10",
+     "why": {
+      "op": "sub",
+      "k": "17"
+     }
+    },
+    {
+     "to": "x = -5",
+     "why": {
+      "op": "div",
+      "k": "2"
+     }
+    }
+   ],
+   "id": "lineq-41"
+  },
+  {
+   "skill": "lineq",
+   "level": 4,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "4x + 19 = 7",
+   "steps": [
+    {
+     "to": "4x = -12",
+     "why": {
+      "op": "sub",
+      "k": "19"
+     }
+    },
+    {
+     "to": "x = -3",
+     "why": {
+      "op": "div",
+      "k": "4"
+     }
+    }
+   ],
+   "id": "lineq-42"
+  },
+  {
+   "skill": "lineq",
+   "level": 4,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "4x + 13 = 9",
+   "steps": [
+    {
+     "to": "4x = -4",
+     "why": {
+      "op": "sub",
+      "k": "13"
+     }
+    },
+    {
+     "to": "x = -1",
+     "why": {
+      "op": "div",
+      "k": "4"
+     }
+    }
+   ],
+   "id": "lineq-43"
+  },
+  {
+   "skill": "ineq",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x + 2 > 16",
+   "steps": [
+    {
+     "to": "x > 14",
+     "why": {
+      "op": "sub",
+      "k": "2"
+     }
+    }
+   ],
+   "id": "ineq-1"
+  },
+  {
+   "skill": "ineq",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x + 6 <= 8",
+   "steps": [
+    {
+     "to": "x <= 2",
+     "why": {
+      "op": "sub",
+      "k": "6"
+     }
+    }
+   ],
+   "id": "ineq-2"
+  },
+  {
+   "skill": "ineq",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x + 4 < 13",
+   "steps": [
+    {
+     "to": "x < 9",
+     "why": {
+      "op": "sub",
+      "k": "4"
+     }
+    }
+   ],
+   "id": "ineq-3"
+  },
+  {
+   "skill": "ineq",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "7x <= 49",
+   "steps": [
+    {
+     "to": "x <= 7",
+     "why": {
+      "op": "div",
+      "k": "7"
+     }
+    }
+   ],
+   "id": "ineq-4"
+  },
+  {
+   "skill": "ineq",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "6x > 18",
+   "steps": [
+    {
+     "to": "x > 3",
+     "why": {
+      "op": "div",
+      "k": "6"
+     }
+    }
+   ],
+   "id": "ineq-5"
+  },
+  {
+   "skill": "ineq",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "5x < 35",
+   "steps": [
+    {
+     "to": "x < 7",
+     "why": {
+      "op": "div",
+      "k": "5"
+     }
+    }
+   ],
+   "id": "ineq-6"
+  },
+  {
+   "skill": "ineq",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x - 8 >= 3",
+   "steps": [
+    {
+     "to": "x >= 11",
+     "why": {
+      "op": "add",
+      "k": "8"
+     }
+    }
+   ],
+   "id": "ineq-7"
+  },
+  {
+   "skill": "ineq",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x - 3 > 5",
+   "steps": [
+    {
+     "to": "x > 8",
+     "why": {
+      "op": "add",
+      "k": "3"
+     }
+    }
+   ],
+   "id": "ineq-8"
+  },
+  {
+   "skill": "ineq",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "4x + 1 > 9",
+   "steps": [
+    {
+     "to": "4x > 8",
+     "why": {
+      "op": "sub",
+      "k": "1"
+     }
+    },
+    {
+     "to": "x > 2",
+     "why": {
+      "op": "div",
+      "k": "4"
+     }
+    }
+   ],
+   "id": "ineq-9"
+  },
+  {
+   "skill": "ineq",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "5x + 8 < 18",
+   "steps": [
+    {
+     "to": "5x < 10",
+     "why": {
+      "op": "sub",
+      "k": "8"
+     }
+    },
+    {
+     "to": "x < 2",
+     "why": {
+      "op": "div",
+      "k": "5"
+     }
+    }
+   ],
+   "id": "ineq-10"
+  },
+  {
+   "skill": "ineq",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "2x + 5 >= 19",
+   "steps": [
+    {
+     "to": "2x >= 14",
+     "why": {
+      "op": "sub",
+      "k": "5"
+     }
+    },
+    {
+     "to": "x >= 7",
+     "why": {
+      "op": "div",
+      "k": "2"
+     }
+    }
+   ],
+   "id": "ineq-11"
+  },
+  {
+   "skill": "ineq",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "3x + 2 > 5",
+   "steps": [
+    {
+     "to": "3x > 3",
+     "why": {
+      "op": "sub",
+      "k": "2"
+     }
+    },
+    {
+     "to": "x > 1",
+     "why": {
+      "op": "div",
+      "k": "3"
+     }
+    }
+   ],
+   "id": "ineq-12"
+  },
+  {
+   "skill": "ineq",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "4x + 6 < 26",
+   "steps": [
+    {
+     "to": "4x < 20",
+     "why": {
+      "op": "sub",
+      "k": "6"
+     }
+    },
+    {
+     "to": "x < 5",
+     "why": {
+      "op": "div",
+      "k": "4"
+     }
+    }
+   ],
+   "id": "ineq-13"
+  },
+  {
+   "skill": "ineq",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "2x - 2 > 10",
+   "steps": [
+    {
+     "to": "2x > 12",
+     "why": {
+      "op": "add",
+      "k": "2"
+     }
+    },
+    {
+     "to": "x > 6",
+     "why": {
+      "op": "div",
+      "k": "2"
+     }
+    }
+   ],
+   "id": "ineq-14"
+  },
+  {
+   "skill": "ineq",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "5x - 8 > 2",
+   "steps": [
+    {
+     "to": "5x > 10",
+     "why": {
+      "op": "add",
+      "k": "8"
+     }
+    },
+    {
+     "to": "x > 2",
+     "why": {
+      "op": "div",
+      "k": "5"
+     }
+    }
+   ],
+   "id": "ineq-15"
+  },
+  {
+   "skill": "ineq",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "2x - 9 >= -1",
+   "steps": [
+    {
+     "to": "2x >= 8",
+     "why": {
+      "op": "add",
+      "k": "9"
+     }
+    },
+    {
+     "to": "x >= 4",
+     "why": {
+      "op": "div",
+      "k": "2"
+     }
+    }
+   ],
+   "id": "ineq-16"
+  },
+  {
+   "skill": "ineq",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "6x - 9 >= 27",
+   "steps": [
+    {
+     "to": "6x >= 36",
+     "why": {
+      "op": "add",
+      "k": "9"
+     }
+    },
+    {
+     "to": "x >= 6",
+     "why": {
+      "op": "div",
+      "k": "6"
+     }
+    }
+   ],
+   "id": "ineq-17"
+  },
+  {
+   "skill": "ineq",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "-5x <= 35",
+   "steps": [
+    {
+     "to": "x >= -7",
+     "why": {
+      "op": "div",
+      "k": "-5"
+     }
+    }
+   ],
+   "id": "ineq-18"
+  },
+  {
+   "skill": "ineq",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "-2x > 14",
+   "steps": [
+    {
+     "to": "x < -7",
+     "why": {
+      "op": "div",
+      "k": "-2"
+     }
+    }
+   ],
+   "id": "ineq-19"
+  },
+  {
+   "skill": "ineq",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "-4x > 20",
+   "steps": [
+    {
+     "to": "x < -5",
+     "why": {
+      "op": "div",
+      "k": "-4"
+     }
+    }
+   ],
+   "id": "ineq-20"
+  },
+  {
+   "skill": "ineq",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "-4x < 12",
+   "steps": [
+    {
+     "to": "x > -3",
+     "why": {
+      "op": "div",
+      "k": "-4"
+     }
+    }
+   ],
+   "id": "ineq-21"
+  },
+  {
+   "skill": "ineq",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "11 - 3x <= 2",
+   "steps": [
+    {
+     "to": "-3x <= -9",
+     "why": {
+      "op": "sub",
+      "k": "11"
+     }
+    },
+    {
+     "to": "x >= 3",
+     "why": {
+      "op": "div",
+      "k": "-3"
+     }
+    }
+   ],
+   "id": "ineq-22"
+  },
+  {
+   "skill": "ineq",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "18 - 5x >= 3",
+   "steps": [
+    {
+     "to": "-5x >= -15",
+     "why": {
+      "op": "sub",
+      "k": "18"
+     }
+    },
+    {
+     "to": "x <= 3",
+     "why": {
+      "op": "div",
+      "k": "-5"
+     }
+    }
+   ],
+   "id": "ineq-23"
+  },
+  {
+   "skill": "ineq",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "10 - 5x >= -10",
+   "steps": [
+    {
+     "to": "-5x >= -20",
+     "why": {
+      "op": "sub",
+      "k": "10"
+     }
+    },
+    {
+     "to": "x <= 4",
+     "why": {
+      "op": "div",
+      "k": "-5"
+     }
+    }
+   ],
+   "id": "ineq-24"
+  },
+  {
+   "skill": "ineq",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "14 - 3x > 11",
+   "steps": [
+    {
+     "to": "-3x > -3",
+     "why": {
+      "op": "sub",
+      "k": "14"
+     }
+    },
+    {
+     "to": "x < 1",
+     "why": {
+      "op": "div",
+      "k": "-3"
+     }
+    }
+   ],
+   "id": "ineq-25"
+  },
+  {
+   "skill": "ineq",
+   "level": 4,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "4x + 1 > 2x + 7",
+   "steps": [
+    {
+     "to": "2x + 1 > 7",
+     "why": {
+      "op": "sub",
+      "k": "2x"
+     }
+    },
+    {
+     "to": "2x > 6",
+     "why": {
+      "op": "sub",
+      "k": "1"
+     }
+    },
+    {
+     "to": "x > 3",
+     "why": {
+      "op": "div",
+      "k": "2"
+     }
+    }
+   ],
+   "id": "ineq-26"
+  },
+  {
+   "skill": "ineq",
+   "level": 4,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "7x + 9 < 3x + 29",
+   "steps": [
+    {
+     "to": "4x + 9 < 29",
+     "why": {
+      "op": "sub",
+      "k": "3x"
+     }
+    },
+    {
+     "to": "4x < 20",
+     "why": {
+      "op": "sub",
+      "k": "9"
+     }
+    },
+    {
+     "to": "x < 5",
+     "why": {
+      "op": "div",
+      "k": "4"
+     }
+    }
+   ],
+   "id": "ineq-27"
+  },
+  {
+   "skill": "ineq",
+   "level": 4,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "4x + 5 <= 3x + 6",
+   "steps": [
+    {
+     "to": "x + 5 <= 6",
+     "why": {
+      "op": "sub",
+      "k": "3x"
+     }
+    },
+    {
+     "to": "x <= 1",
+     "why": {
+      "op": "sub",
+      "k": "5"
+     }
+    }
+   ],
+   "id": "ineq-28"
+  },
+  {
+   "skill": "ineq",
+   "level": 4,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "7x + 1 <= 2x + 6",
+   "steps": [
+    {
+     "to": "5x + 1 <= 6",
+     "why": {
+      "op": "sub",
+      "k": "2x"
+     }
+    },
+    {
+     "to": "5x <= 5",
+     "why": {
+      "op": "sub",
+      "k": "1"
+     }
+    },
+    {
+     "to": "x <= 1",
+     "why": {
+      "op": "div",
+      "k": "5"
+     }
+    }
+   ],
+   "id": "ineq-29"
+  },
+  {
+   "skill": "ineq",
+   "level": 4,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "4x + 9 > 2x + 21",
+   "steps": [
+    {
+     "to": "2x + 9 > 21",
+     "why": {
+      "op": "sub",
+      "k": "2x"
+     }
+    },
+    {
+     "to": "2x > 12",
+     "why": {
+      "op": "sub",
+      "k": "9"
+     }
+    },
+    {
+     "to": "x > 6",
+     "why": {
+      "op": "div",
+      "k": "2"
+     }
+    }
+   ],
+   "id": "ineq-30"
+  },
+  {
+   "skill": "expand2",
+   "level": 1,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x + 2)(x + 9)",
+   "steps": [
+    {
+     "to": "x^2 + 9x + 2x + 18",
+     "why": "expand2"
+    },
+    {
+     "to": "x^2 + 11x + 18",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-1"
+  },
+  {
+   "skill": "expand2",
+   "level": 1,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x + 5)(x + 6)",
+   "steps": [
+    {
+     "to": "x^2 + 6x + 5x + 30",
+     "why": "expand2"
+    },
+    {
+     "to": "x^2 + 11x + 30",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-2"
+  },
+  {
+   "skill": "expand2",
+   "level": 1,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x + 5)(x + 9)",
+   "steps": [
+    {
+     "to": "x^2 + 9x + 5x + 45",
+     "why": "expand2"
+    },
+    {
+     "to": "x^2 + 14x + 45",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-3"
+  },
+  {
+   "skill": "expand2",
+   "level": 1,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x + 1)(x + 7)",
+   "steps": [
+    {
+     "to": "x^2 + 7x + x + 7",
+     "why": "expand2"
+    },
+    {
+     "to": "x^2 + 8x + 7",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-4"
+  },
+  {
+   "skill": "expand2",
+   "level": 1,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x + 1)(x + 4)",
+   "steps": [
+    {
+     "to": "x^2 + 4x + x + 4",
+     "why": "expand2"
+    },
+    {
+     "to": "x^2 + 5x + 4",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-5"
+  },
+  {
+   "skill": "expand2",
+   "level": 1,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x + 2)(x + 4)",
+   "steps": [
+    {
+     "to": "x^2 + 4x + 2x + 8",
+     "why": "expand2"
+    },
+    {
+     "to": "x^2 + 6x + 8",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-6"
+  },
+  {
+   "skill": "expand2",
+   "level": 1,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x + 1)(x + 9)",
+   "steps": [
+    {
+     "to": "x^2 + 9x + x + 9",
+     "why": "expand2"
+    },
+    {
+     "to": "x^2 + 10x + 9",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-7"
+  },
+  {
+   "skill": "expand2",
+   "level": 2,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x + 2)(x - 7)",
+   "steps": [
+    {
+     "to": "x^2 - 7x + 2x - 14",
+     "why": "expand2"
+    },
+    {
+     "to": "x^2 - 5x - 14",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-8"
+  },
+  {
+   "skill": "expand2",
+   "level": 2,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x + 1)(x - 5)",
+   "steps": [
+    {
+     "to": "x^2 - 5x + x - 5",
+     "why": "expand2"
+    },
+    {
+     "to": "x^2 - 4x - 5",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-9"
+  },
+  {
+   "skill": "expand2",
+   "level": 2,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x + 1)(x - 3)",
+   "steps": [
+    {
+     "to": "x^2 - 3x + x - 3",
+     "why": "expand2"
+    },
+    {
+     "to": "x^2 - 2x - 3",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-10"
+  },
+  {
+   "skill": "expand2",
+   "level": 2,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x + 4)(x - 6)",
+   "steps": [
+    {
+     "to": "x^2 - 6x + 4x - 24",
+     "why": "expand2"
+    },
+    {
+     "to": "x^2 - 2x - 24",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-11"
+  },
+  {
+   "skill": "expand2",
+   "level": 2,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x + 3)(x - 1)",
+   "steps": [
+    {
+     "to": "x^2 - x + 3x - 3",
+     "why": "expand2"
+    },
+    {
+     "to": "x^2 + 2x - 3",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-12"
+  },
+  {
+   "skill": "expand2",
+   "level": 2,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x - 4)(x - 5)",
+   "steps": [
+    {
+     "to": "x^2 - 5x - 4x + 20",
+     "why": "expand2"
+    },
+    {
+     "to": "x^2 - 9x + 20",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-13"
+  },
+  {
+   "skill": "expand2",
+   "level": 2,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x - 3)(x - 7)",
+   "steps": [
+    {
+     "to": "x^2 - 7x - 3x + 21",
+     "why": "expand2"
+    },
+    {
+     "to": "x^2 - 10x + 21",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-14"
+  },
+  {
+   "skill": "expand2",
+   "level": 2,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x - 2)(x - 7)",
+   "steps": [
+    {
+     "to": "x^2 - 7x - 2x + 14",
+     "why": "expand2"
+    },
+    {
+     "to": "x^2 - 9x + 14",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-15"
+  },
+  {
+   "skill": "expand2",
+   "level": 2,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x - 3)(x - 8)",
+   "steps": [
+    {
+     "to": "x^2 - 8x - 3x + 24",
+     "why": "expand2"
+    },
+    {
+     "to": "x^2 - 11x + 24",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-16"
+  },
+  {
+   "skill": "expand2",
+   "level": 3,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x + 7)^2",
+   "steps": [
+    {
+     "to": "(x + 7)(x + 7)",
+     "why": "twice"
+    },
+    {
+     "to": "x^2 + 7x + 7x + 49",
+     "why": "expand2"
+    },
+    {
+     "to": "x^2 + 14x + 49",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-17"
+  },
+  {
+   "skill": "expand2",
+   "level": 3,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x + 6)^2",
+   "steps": [
+    {
+     "to": "(x + 6)(x + 6)",
+     "why": "twice"
+    },
+    {
+     "to": "x^2 + 6x + 6x + 36",
+     "why": "expand2"
+    },
+    {
+     "to": "x^2 + 12x + 36",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-18"
+  },
+  {
+   "skill": "expand2",
+   "level": 3,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x + 3)^2",
+   "steps": [
+    {
+     "to": "(x + 3)(x + 3)",
+     "why": "twice"
+    },
+    {
+     "to": "x^2 + 3x + 3x + 9",
+     "why": "expand2"
+    },
+    {
+     "to": "x^2 + 6x + 9",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-19"
+  },
+  {
+   "skill": "expand2",
+   "level": 3,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x - 3)^2",
+   "steps": [
+    {
+     "to": "(x - 3)(x - 3)",
+     "why": "twice"
+    },
+    {
+     "to": "x^2 - 3x - 3x + 9",
+     "why": "expand2"
+    },
+    {
+     "to": "x^2 - 6x + 9",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-20"
+  },
+  {
+   "skill": "expand2",
+   "level": 3,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x - 5)^2",
+   "steps": [
+    {
+     "to": "(x - 5)(x - 5)",
+     "why": "twice"
+    },
+    {
+     "to": "x^2 - 5x - 5x + 25",
+     "why": "expand2"
+    },
+    {
+     "to": "x^2 - 10x + 25",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-21"
+  },
+  {
+   "skill": "expand2",
+   "level": 3,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x - 6)^2",
+   "steps": [
+    {
+     "to": "(x - 6)(x - 6)",
+     "why": "twice"
+    },
+    {
+     "to": "x^2 - 6x - 6x + 36",
+     "why": "expand2"
+    },
+    {
+     "to": "x^2 - 12x + 36",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-22"
+  },
+  {
+   "skill": "expand2",
+   "level": 3,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x + 8)(x - 8)",
+   "steps": [
+    {
+     "to": "x^2 - 8x + 8x - 64",
+     "why": "expand2"
+    },
+    {
+     "to": "x^2 - 64",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-23"
+  },
+  {
+   "skill": "expand2",
+   "level": 3,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x + 6)(x - 6)",
+   "steps": [
+    {
+     "to": "x^2 - 6x + 6x - 36",
+     "why": "expand2"
+    },
+    {
+     "to": "x^2 - 36",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-24"
+  },
+  {
+   "skill": "expand2",
+   "level": 3,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x + 3)(x - 3)",
+   "steps": [
+    {
+     "to": "x^2 - 3x + 3x - 9",
+     "why": "expand2"
+    },
+    {
+     "to": "x^2 - 9",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-25"
+  },
+  {
+   "skill": "expand2",
+   "level": 4,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(2x + 4)(x + 5)",
+   "steps": [
+    {
+     "to": "2x^2 + 10x + 4x + 20",
+     "why": "expand2"
+    },
+    {
+     "to": "2x^2 + 14x + 20",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-26"
+  },
+  {
+   "skill": "expand2",
+   "level": 4,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(2x + 2)(x + 4)",
+   "steps": [
+    {
+     "to": "2x^2 + 8x + 2x + 8",
+     "why": "expand2"
+    },
+    {
+     "to": "2x^2 + 10x + 8",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-27"
+  },
+  {
+   "skill": "expand2",
+   "level": 4,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(2x + 1)(x + 6)",
+   "steps": [
+    {
+     "to": "2x^2 + 12x + x + 6",
+     "why": "expand2"
+    },
+    {
+     "to": "2x^2 + 13x + 6",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-28"
+  },
+  {
+   "skill": "expand2",
+   "level": 4,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(2x - 1)(x + 2)",
+   "steps": [
+    {
+     "to": "2x^2 + 4x - x - 2",
+     "why": "expand2"
+    },
+    {
+     "to": "2x^2 + 3x - 2",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-29"
+  },
+  {
+   "skill": "expand2",
+   "level": 4,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(2x - 6)(x + 4)",
+   "steps": [
+    {
+     "to": "2x^2 + 8x - 6x - 24",
+     "why": "expand2"
+    },
+    {
+     "to": "2x^2 + 2x - 24",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-30"
+  },
+  {
+   "skill": "expand2",
+   "level": 4,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(3x - 6)(x + 6)",
+   "steps": [
+    {
+     "to": "3x^2 + 18x - 6x - 36",
+     "why": "expand2"
+    },
+    {
+     "to": "3x^2 + 12x - 36",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-31"
+  },
+  {
+   "skill": "factor2",
+   "level": 1,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 4x + 3",
+   "steps": [
+    {
+     "to": "(x + 1)(x + 3)",
+     "why": "pair"
+    }
+   ],
+   "id": "factor2-1"
+  },
+  {
+   "skill": "factor2",
+   "level": 1,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 13x + 40",
+   "steps": [
+    {
+     "to": "(x + 5)(x + 8)",
+     "why": "pair"
+    }
+   ],
+   "id": "factor2-2"
+  },
+  {
+   "skill": "factor2",
+   "level": 1,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 11x + 30",
+   "steps": [
+    {
+     "to": "(x + 5)(x + 6)",
+     "why": "pair"
+    }
+   ],
+   "id": "factor2-3"
+  },
+  {
+   "skill": "factor2",
+   "level": 1,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 8x + 7",
+   "steps": [
+    {
+     "to": "(x + 1)(x + 7)",
+     "why": "pair"
+    }
+   ],
+   "id": "factor2-4"
+  },
+  {
+   "skill": "factor2",
+   "level": 1,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 6x + 8",
+   "steps": [
+    {
+     "to": "(x + 2)(x + 4)",
+     "why": "pair"
+    }
+   ],
+   "id": "factor2-5"
+  },
+  {
+   "skill": "factor2",
+   "level": 1,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 10x + 9",
+   "steps": [
+    {
+     "to": "(x + 1)(x + 9)",
+     "why": "pair"
+    }
+   ],
+   "id": "factor2-6"
+  },
+  {
+   "skill": "factor2",
+   "level": 1,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 10x + 24",
+   "steps": [
+    {
+     "to": "(x + 4)(x + 6)",
+     "why": "pair"
+    }
+   ],
+   "id": "factor2-7"
+  },
+  {
+   "skill": "factor2",
+   "level": 2,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + x - 12",
+   "steps": [
+    {
+     "to": "(x + 4)(x - 3)",
+     "why": "pair"
+    }
+   ],
+   "id": "factor2-8"
+  },
+  {
+   "skill": "factor2",
+   "level": 2,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 - 6x - 7",
+   "steps": [
+    {
+     "to": "(x + 1)(x - 7)",
+     "why": "pair"
+    }
+   ],
+   "id": "factor2-9"
+  },
+  {
+   "skill": "factor2",
+   "level": 2,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 - 7x - 8",
+   "steps": [
+    {
+     "to": "(x + 1)(x - 8)",
+     "why": "pair"
+    }
+   ],
+   "id": "factor2-10"
+  },
+  {
+   "skill": "factor2",
+   "level": 2,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 4x - 32",
+   "steps": [
+    {
+     "to": "(x + 8)(x - 4)",
+     "why": "pair"
+    }
+   ],
+   "id": "factor2-11"
+  },
+  {
+   "skill": "factor2",
+   "level": 2,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 - 6x - 16",
+   "steps": [
+    {
+     "to": "(x + 2)(x - 8)",
+     "why": "pair"
+    }
+   ],
+   "id": "factor2-12"
+  },
+  {
+   "skill": "factor2",
+   "level": 2,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 3x - 18",
+   "steps": [
+    {
+     "to": "(x + 6)(x - 3)",
+     "why": "pair"
+    }
+   ],
+   "id": "factor2-13"
+  },
+  {
+   "skill": "factor2",
+   "level": 2,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 - 4x - 5",
+   "steps": [
+    {
+     "to": "(x + 1)(x - 5)",
+     "why": "pair"
+    }
+   ],
+   "id": "factor2-14"
+  },
+  {
+   "skill": "factor2",
+   "level": 2,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + x - 6",
+   "steps": [
+    {
+     "to": "(x + 3)(x - 2)",
+     "why": "pair"
+    }
+   ],
+   "id": "factor2-15"
+  },
+  {
+   "skill": "factor2",
+   "level": 3,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 - 9x + 20",
+   "steps": [
+    {
+     "to": "(x - 4)(x - 5)",
+     "why": "pair"
+    }
+   ],
+   "id": "factor2-16"
+  },
+  {
+   "skill": "factor2",
+   "level": 3,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 - 8x + 7",
+   "steps": [
+    {
+     "to": "(x - 1)(x - 7)",
+     "why": "pair"
+    }
+   ],
+   "id": "factor2-17"
+  },
+  {
+   "skill": "factor2",
+   "level": 3,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 - 8x + 12",
+   "steps": [
+    {
+     "to": "(x - 2)(x - 6)",
+     "why": "pair"
+    }
+   ],
+   "id": "factor2-18"
+  },
+  {
+   "skill": "factor2",
+   "level": 3,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 - 11x + 24",
+   "steps": [
+    {
+     "to": "(x - 3)(x - 8)",
+     "why": "pair"
+    }
+   ],
+   "id": "factor2-19"
+  },
+  {
+   "skill": "factor2",
+   "level": 3,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 - 7x + 12",
+   "steps": [
+    {
+     "to": "(x - 3)(x - 4)",
+     "why": "pair"
+    }
+   ],
+   "id": "factor2-20"
+  },
+  {
+   "skill": "factor2",
+   "level": 4,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 6x + 9",
+   "steps": [
+    {
+     "to": "(x + 3)^2",
+     "why": "pair"
+    }
+   ],
+   "id": "factor2-21"
+  },
+  {
+   "skill": "factor2",
+   "level": 4,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 8x + 16",
+   "steps": [
+    {
+     "to": "(x + 4)^2",
+     "why": "pair"
+    }
+   ],
+   "id": "factor2-22"
+  },
+  {
+   "skill": "factor2",
+   "level": 4,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 16x + 64",
+   "steps": [
+    {
+     "to": "(x + 8)^2",
+     "why": "pair"
+    }
+   ],
+   "id": "factor2-23"
+  },
+  {
+   "skill": "factor2",
+   "level": 4,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 - 16",
+   "steps": [
+    {
+     "to": "(x + 4)(x - 4)",
+     "why": "pair"
+    }
+   ],
+   "id": "factor2-24"
+  },
+  {
+   "skill": "factor2",
+   "level": 4,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 - 64",
+   "steps": [
+    {
+     "to": "(x + 8)(x - 8)",
+     "why": "pair"
+    }
+   ],
+   "id": "factor2-25"
+  },
+  {
+   "skill": "factor2",
+   "level": 4,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 - 9",
+   "steps": [
+    {
+     "to": "(x + 3)(x - 3)",
+     "why": "pair"
+    }
+   ],
+   "id": "factor2-26"
+  },
+  {
+   "skill": "quad",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 7x + 6 = 0",
+   "steps": [
+    {
+     "to": "(x + 1)(x + 6) = 0",
+     "why": "factor2"
+    },
+    {
+     "to": "x + 1 = 0 or x + 6 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = -1 or x = -6",
+     "why": "each"
+    }
+   ],
+   "id": "quad-1"
+  },
+  {
+   "skill": "quad",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 14x + 48 = 0",
+   "steps": [
+    {
+     "to": "(x + 6)(x + 8) = 0",
+     "why": "factor2"
+    },
+    {
+     "to": "x + 6 = 0 or x + 8 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = -6 or x = -8",
+     "why": "each"
+    }
+   ],
+   "id": "quad-2"
+  },
+  {
+   "skill": "quad",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 4x + 3 = 0",
+   "steps": [
+    {
+     "to": "(x + 1)(x + 3) = 0",
+     "why": "factor2"
+    },
+    {
+     "to": "x + 1 = 0 or x + 3 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = -1 or x = -3",
+     "why": "each"
+    }
+   ],
+   "id": "quad-3"
+  },
+  {
+   "skill": "quad",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 9x + 8 = 0",
+   "steps": [
+    {
+     "to": "(x + 1)(x + 8) = 0",
+     "why": "factor2"
+    },
+    {
+     "to": "x + 1 = 0 or x + 8 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = -1 or x = -8",
+     "why": "each"
+    }
+   ],
+   "id": "quad-4"
+  },
+  {
+   "skill": "quad",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 - 2x - 48 = 0",
+   "steps": [
+    {
+     "to": "(x - 8)(x + 6) = 0",
+     "why": "factor2"
+    },
+    {
+     "to": "x - 8 = 0 or x + 6 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = 8 or x = -6",
+     "why": "each"
+    }
+   ],
+   "id": "quad-5"
+  },
+  {
+   "skill": "quad",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 - 4x - 5 = 0",
+   "steps": [
+    {
+     "to": "(x - 5)(x + 1) = 0",
+     "why": "factor2"
+    },
+    {
+     "to": "x - 5 = 0 or x + 1 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = 5 or x = -1",
+     "why": "each"
+    }
+   ],
+   "id": "quad-6"
+  },
+  {
+   "skill": "quad",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 3x - 4 = 0",
+   "steps": [
+    {
+     "to": "(x - 1)(x + 4) = 0",
+     "why": "factor2"
+    },
+    {
+     "to": "x - 1 = 0 or x + 4 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = 1 or x = -4",
+     "why": "each"
+    }
+   ],
+   "id": "quad-7"
+  },
+  {
+   "skill": "quad",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 - 6x - 16 = 0",
+   "steps": [
+    {
+     "to": "(x - 8)(x + 2) = 0",
+     "why": "factor2"
+    },
+    {
+     "to": "x - 8 = 0 or x + 2 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = 8 or x = -2",
+     "why": "each"
+    }
+   ],
+   "id": "quad-8"
+  },
+  {
+   "skill": "quad",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 - 4x + 3 = 0",
+   "steps": [
+    {
+     "to": "(x - 3)(x - 1) = 0",
+     "why": "factor2"
+    },
+    {
+     "to": "x - 3 = 0 or x - 1 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = 3 or x = 1",
+     "why": "each"
+    }
+   ],
+   "id": "quad-9"
+  },
+  {
+   "skill": "quad",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 - 8x + 7 = 0",
+   "steps": [
+    {
+     "to": "(x - 7)(x - 1) = 0",
+     "why": "factor2"
+    },
+    {
+     "to": "x - 7 = 0 or x - 1 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = 7 or x = 1",
+     "why": "each"
+    }
+   ],
+   "id": "quad-10"
+  },
+  {
+   "skill": "quad",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 - 6x + 5 = 0",
+   "steps": [
+    {
+     "to": "(x - 5)(x - 1) = 0",
+     "why": "factor2"
+    },
+    {
+     "to": "x - 5 = 0 or x - 1 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = 5 or x = 1",
+     "why": "each"
+    }
+   ],
+   "id": "quad-11"
+  },
+  {
+   "skill": "quad",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 8x = 0",
+   "steps": [
+    {
+     "to": "x(x + 8) = 0",
+     "why": "factor"
+    },
+    {
+     "to": "x = 0 or x + 8 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = 0 or x = -8",
+     "why": "each"
+    }
+   ],
+   "id": "quad-12"
+  },
+  {
+   "skill": "quad",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 5x = 0",
+   "steps": [
+    {
+     "to": "x(x + 5) = 0",
+     "why": "factor"
+    },
+    {
+     "to": "x = 0 or x + 5 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = 0 or x = -5",
+     "why": "each"
+    }
+   ],
+   "id": "quad-13"
+  },
+  {
+   "skill": "quad",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 - 3x = 0",
+   "steps": [
+    {
+     "to": "x(x - 3) = 0",
+     "why": "factor"
+    },
+    {
+     "to": "x = 0 or x - 3 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = 0 or x = 3",
+     "why": "each"
+    }
+   ],
+   "id": "quad-14"
+  },
+  {
+   "skill": "quad",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 - 8x = 0",
+   "steps": [
+    {
+     "to": "x(x - 8) = 0",
+     "why": "factor"
+    },
+    {
+     "to": "x = 0 or x - 8 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = 0 or x = 8",
+     "why": "each"
+    }
+   ],
+   "id": "quad-15"
+  },
+  {
+   "skill": "quad",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 = 3x",
+   "steps": [
+    {
+     "to": "x^2 - 3x = 0",
+     "why": {
+      "op": "sub",
+      "k": "3x"
+     }
+    },
+    {
+     "to": "x(x - 3) = 0",
+     "why": "factor"
+    },
+    {
+     "to": "x = 0 or x - 3 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = 0 or x = 3",
+     "why": "each"
+    }
+   ],
+   "id": "quad-16"
+  },
+  {
+   "skill": "quad",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 = 6x",
+   "steps": [
+    {
+     "to": "x^2 - 6x = 0",
+     "why": {
+      "op": "sub",
+      "k": "6x"
+     }
+    },
+    {
+     "to": "x(x - 6) = 0",
+     "why": "factor"
+    },
+    {
+     "to": "x = 0 or x - 6 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = 0 or x = 6",
+     "why": "each"
+    }
+   ],
+   "id": "quad-17"
+  },
+  {
+   "skill": "quad",
+   "level": 2,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 = 8x",
+   "steps": [
+    {
+     "to": "x^2 - 8x = 0",
+     "why": {
+      "op": "sub",
+      "k": "8x"
+     }
+    },
+    {
+     "to": "x(x - 8) = 0",
+     "why": "factor"
+    },
+    {
+     "to": "x = 0 or x - 8 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = 0 or x = 8",
+     "why": "each"
+    }
+   ],
+   "id": "quad-18"
+  },
+  {
+   "skill": "quad",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 8x = -12",
+   "steps": [
+    {
+     "to": "x^2 + 8x + 12 = 0",
+     "why": {
+      "op": "add",
+      "k": "12"
+     }
+    },
+    {
+     "to": "(x + 2)(x + 6) = 0",
+     "why": "factor2"
+    },
+    {
+     "to": "x + 2 = 0 or x + 6 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = -2 or x = -6",
+     "why": "each"
+    }
+   ],
+   "id": "quad-19"
+  },
+  {
+   "skill": "quad",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 6x = -5",
+   "steps": [
+    {
+     "to": "x^2 + 6x + 5 = 0",
+     "why": {
+      "op": "add",
+      "k": "5"
+     }
+    },
+    {
+     "to": "(x + 1)(x + 5) = 0",
+     "why": "factor2"
+    },
+    {
+     "to": "x + 1 = 0 or x + 5 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = -1 or x = -5",
+     "why": "each"
+    }
+   ],
+   "id": "quad-20"
+  },
+  {
+   "skill": "quad",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 4x = -3",
+   "steps": [
+    {
+     "to": "x^2 + 4x + 3 = 0",
+     "why": {
+      "op": "add",
+      "k": "3"
+     }
+    },
+    {
+     "to": "(x + 1)(x + 3) = 0",
+     "why": "factor2"
+    },
+    {
+     "to": "x + 1 = 0 or x + 3 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = -1 or x = -3",
+     "why": "each"
+    }
+   ],
+   "id": "quad-21"
+  },
+  {
+   "skill": "quad",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 = 5x + 14",
+   "steps": [
+    {
+     "to": "x^2 - 5x = 14",
+     "why": {
+      "op": "sub",
+      "k": "5x"
+     }
+    },
+    {
+     "to": "x^2 - 5x - 14 = 0",
+     "why": {
+      "op": "sub",
+      "k": "14"
+     }
+    },
+    {
+     "to": "(x - 7)(x + 2) = 0",
+     "why": "factor2"
+    },
+    {
+     "to": "x - 7 = 0 or x + 2 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = 7 or x = -2",
+     "why": "each"
+    }
+   ],
+   "id": "quad-22"
+  },
+  {
+   "skill": "quad",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 = 1x + 6",
+   "steps": [
+    {
+     "to": "x^2 - x = 6",
+     "why": {
+      "op": "sub",
+      "k": "x"
+     }
+    },
+    {
+     "to": "x^2 - x - 6 = 0",
+     "why": {
+      "op": "sub",
+      "k": "6"
+     }
+    },
+    {
+     "to": "(x - 3)(x + 2) = 0",
+     "why": "factor2"
+    },
+    {
+     "to": "x - 3 = 0 or x + 2 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = 3 or x = -2",
+     "why": "each"
+    }
+   ],
+   "id": "quad-23"
+  },
+  {
+   "skill": "quad",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 = 1x + 12",
+   "steps": [
+    {
+     "to": "x^2 - x = 12",
+     "why": {
+      "op": "sub",
+      "k": "x"
+     }
+    },
+    {
+     "to": "x^2 - x - 12 = 0",
+     "why": {
+      "op": "sub",
+      "k": "12"
+     }
+    },
+    {
+     "to": "(x - 4)(x + 3) = 0",
+     "why": "factor2"
+    },
+    {
+     "to": "x - 4 = 0 or x + 3 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = 4 or x = -3",
+     "why": "each"
+    }
+   ],
+   "id": "quad-24"
+  },
+  {
+   "skill": "quad",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 6x + 9 = 0",
+   "steps": [
+    {
+     "to": "(x + 3)^2 = 0",
+     "why": "factor2"
+    },
+    {
+     "to": "x + 3 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = -3",
+     "why": {
+      "op": "sub",
+      "k": "3"
+     }
+    }
+   ],
+   "id": "quad-25"
+  },
+  {
+   "skill": "quad",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 14x + 49 = 0",
+   "steps": [
+    {
+     "to": "(x + 7)^2 = 0",
+     "why": "factor2"
+    },
+    {
+     "to": "x + 7 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = -7",
+     "why": {
+      "op": "sub",
+      "k": "7"
+     }
+    }
+   ],
+   "id": "quad-26"
+  },
+  {
+   "skill": "quad",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 10x + 25 = 0",
+   "steps": [
+    {
+     "to": "(x + 5)^2 = 0",
+     "why": "factor2"
+    },
+    {
+     "to": "x + 5 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = -5",
+     "why": {
+      "op": "sub",
+      "k": "5"
+     }
+    }
+   ],
+   "id": "quad-27"
+  }
+ ],
+ "worked": [
+  {
+   "skill": "sub",
+   "level": 1,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "2x + 7",
+   "steps": [
+    {
+     "to": "2*5 + 7",
+     "why": "put"
+    },
+    {
+     "to": "17",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "5"
+   },
+   "id": "sub-w45"
+  },
+  {
+   "skill": "sub",
+   "level": 2,
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "start": "3x^2",
+   "steps": [
+    {
+     "to": "3*4^2",
+     "why": "put"
+    },
+    {
+     "to": "48",
+     "why": "calc"
+    }
+   ],
+   "env": {
+    "x": "4"
+   },
+   "id": "sub-w46"
+  },
+  {
+   "skill": "collect",
+   "level": 1,
+   "kind": "simplify",
+   "vars": [
+    "x"
+   ],
+   "start": "5x + 3 + 2x - 8",
+   "steps": [
+    {
+     "to": "7x - 5",
+     "why": "collect"
+    }
+   ],
+   "id": "collect-w37"
+  },
+  {
+   "skill": "expand1",
+   "level": 3,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "3(x + 4) - 2(x - 5)",
+   "steps": [
+    {
+     "to": "3x + 12 - 2x + 10",
+     "why": "expand"
+    },
+    {
+     "to": "x + 22",
+     "why": "collect"
+    }
+   ],
+   "id": "expand1-w39"
+  },
+  {
+   "skill": "factor1",
+   "level": 1,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "8x + 12",
+   "steps": [
+    {
+     "to": "4(2x + 3)",
+     "why": "factor"
+    }
+   ],
+   "id": "factor1-w29"
+  },
+  {
+   "skill": "powers",
+   "level": 2,
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "start": "3x^2 * 4x^5",
+   "steps": [
+    {
+     "to": "12x^7",
+     "why": "powers"
+    }
+   ],
+   "id": "powers-w30"
+  },
+  {
+   "skill": "lineq",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "4x + 3 = 2x + 11",
+   "steps": [
+    {
+     "to": "2x + 3 = 11",
+     "why": {
+      "op": "sub",
+      "k": "2x"
+     }
+    },
+    {
+     "to": "2x = 8",
+     "why": {
+      "op": "sub",
+      "k": "3"
+     }
+    },
+    {
+     "to": "x = 4",
+     "why": {
+      "op": "div",
+      "k": "2"
+     }
+    }
+   ],
+   "id": "lineq-w44"
+  },
+  {
+   "skill": "ineq",
+   "level": 3,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "7 - 3x < 1",
+   "steps": [
+    {
+     "to": "-3x < -6",
+     "why": {
+      "op": "sub",
+      "k": "7"
+     }
+    },
+    {
+     "to": "x > 2",
+     "why": {
+      "op": "div",
+      "k": "-3"
+     }
+    }
+   ],
+   "id": "ineq-w31"
+  },
+  {
+   "skill": "expand2",
+   "level": 2,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x + 4)(x - 3)",
+   "steps": [
+    {
+     "to": "x^2 - 3x + 4x - 12",
+     "why": "expand2"
+    },
+    {
+     "to": "x^2 + x - 12",
+     "why": "collect"
+    }
+   ],
+   "id": "expand2-w32"
+  },
+  {
+   "skill": "factor2",
+   "level": 1,
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 7x + 12",
+   "steps": [
+    {
+     "to": "(x + 3)(x + 4)",
+     "why": "pair"
+    }
+   ],
+   "id": "factor2-w27"
+  },
+  {
+   "skill": "quad",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 2x - 15 = 0",
+   "steps": [
+    {
+     "to": "(x - 3)(x + 5) = 0",
+     "why": "factor2"
+    },
+    {
+     "to": "x - 3 = 0 or x + 5 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = 3 or x = -5",
+     "why": "each"
+    }
+   ],
+   "id": "quad-w28"
+  }
+ ],
+ "bugs": [
+  {
+   "id": "sub-b1",
+   "skill": "sub",
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "3x^2",
+    "6^2",
+    "36"
+   ],
+   "bad": 1,
+   "fix": "3*2^2",
+   "slip": "Powers come before multiplying. Square first, then multiply by 3.",
+   "env": {
+    "x": "2"
+   },
+   "witness": {
+    "left": "12",
+    "right": "36"
+   }
+  },
+  {
+   "id": "sub-b2",
+   "skill": "sub",
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "2x + 3",
+    "24 + 3",
+    "27"
+   ],
+   "bad": 1,
+   "fix": "2*4 + 3",
+   "slip": "2x means 2 times x. It does not mean the digits 2 and x written side by side.",
+   "env": {
+    "x": "4"
+   },
+   "witness": {
+    "left": "11",
+    "right": "27"
+   }
+  },
+  {
+   "id": "sub-b3",
+   "skill": "sub",
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "10 - 2x",
+    "8*3",
+    "24"
+   ],
+   "bad": 1,
+   "fix": "10 - 2*3",
+   "slip": "Multiply before you subtract.",
+   "env": {
+    "x": "3"
+   },
+   "witness": {
+    "left": "4",
+    "right": "24"
+   }
+  },
+  {
+   "id": "sub-b4",
+   "skill": "sub",
+   "kind": "substitute",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "x^2 + 1",
+    "-9 + 1",
+    "-8"
+   ],
+   "bad": 1,
+   "fix": "(-3)^2 + 1",
+   "slip": "A negative number squared is positive.",
+   "env": {
+    "x": "-3"
+   },
+   "witness": {
+    "left": "10",
+    "right": "-8"
+   }
+  },
+  {
+   "id": "collect-b1",
+   "skill": "collect",
+   "kind": "simplify",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "3x + 5 + 2x",
+    "10x"
+   ],
+   "bad": 1,
+   "fix": "5x + 5",
+   "slip": "Only like terms can be added together. 5x and 5 are different kinds of term.",
+   "witness": {
+    "env": {
+     "x": "0"
+    },
+    "left": "5",
+    "right": "0"
+   }
+  },
+  {
+   "id": "collect-b2",
+   "skill": "collect",
+   "kind": "simplify",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "2x + 3x + 4",
+    "5x^2 + 4"
+   ],
+   "bad": 1,
+   "fix": "5x + 4",
+   "slip": "Adding like terms counts how many there are. The power stays the same.",
+   "witness": {
+    "env": {
+     "x": "2"
+    },
+    "left": "14",
+    "right": "24"
+   }
+  },
+  {
+   "id": "collect-b3",
+   "skill": "collect",
+   "kind": "simplify",
+   "vars": [
+    "a",
+    "b"
+   ],
+   "lines": [
+    "5a + 2b - 3a + b",
+    "2a + 2b"
+   ],
+   "bad": 1,
+   "fix": "2a + 3b",
+   "slip": "A letter on its own counts as one of it, so b means 1b.",
+   "witness": {
+    "env": {
+     "a": "1",
+     "b": "1"
+    },
+    "left": "5",
+    "right": "4"
+   }
+  },
+  {
+   "id": "collect-b4",
+   "skill": "collect",
+   "kind": "simplify",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "7x - 2 - 3x + 5",
+    "4x - 7"
+   ],
+   "bad": 1,
+   "fix": "4x + 3",
+   "slip": "Each term keeps the sign in front of it.",
+   "witness": {
+    "env": {
+     "x": "1"
+    },
+    "left": "7",
+    "right": "-3"
+   }
+  },
+  {
+   "id": "expand1-b1",
+   "skill": "expand1",
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "3(x + 4)",
+    "3x + 4"
+   ],
+   "bad": 1,
+   "fix": "3x + 12",
+   "slip": "The number outside multiplies every term inside the bracket.",
+   "witness": {
+    "env": {
+     "x": "1"
+    },
+    "left": "15",
+    "right": "7"
+   }
+  },
+  {
+   "id": "expand1-b2",
+   "skill": "expand1",
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "-2(x - 3)",
+    "-2x - 6"
+   ],
+   "bad": 1,
+   "fix": "-2x + 6",
+   "slip": "A negative times a negative is positive.",
+   "witness": {
+    "env": {
+     "x": "1"
+    },
+    "left": "4",
+    "right": "-8"
+   }
+  },
+  {
+   "id": "expand1-b3",
+   "skill": "expand1",
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "2(x + 3) + 4(x - 1)",
+    "2x + 6 + 4x - 1",
+    "6x + 5"
+   ],
+   "bad": 1,
+   "fix": "2x + 6 + 4x - 4",
+   "slip": "The number outside multiplies every term inside the bracket.",
+   "witness": {
+    "env": {
+     "x": "1"
+    },
+    "left": "8",
+    "right": "11"
+   }
+  },
+  {
+   "id": "expand1-b4",
+   "skill": "expand1",
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "5(2x + 1)",
+    "7x + 5"
+   ],
+   "bad": 1,
+   "fix": "10x + 5",
+   "slip": "Expanding multiplies. It does not add.",
+   "witness": {
+    "env": {
+     "x": "1"
+    },
+    "left": "15",
+    "right": "12"
+   }
+  },
+  {
+   "id": "factor1-b1",
+   "skill": "factor1",
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "6x + 9",
+    "3(2x + 9)"
+   ],
+   "bad": 1,
+   "fix": "3(2x + 3)",
+   "slip": "Every term is divided by the common factor.",
+   "witness": {
+    "env": {
+     "x": "1"
+    },
+    "left": "15",
+    "right": "33"
+   }
+  },
+  {
+   "id": "factor1-b2",
+   "skill": "factor1",
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "x^2 + 5x",
+    "x(x + 5x)"
+   ],
+   "bad": 1,
+   "fix": "x(x + 5)",
+   "slip": "Every term is divided by the common factor.",
+   "witness": {
+    "env": {
+     "x": "2"
+    },
+    "left": "14",
+    "right": "24"
+   }
+  },
+  {
+   "id": "factor1-b3",
+   "skill": "factor1",
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "4x - 10",
+    "2(2x + 5)"
+   ],
+   "bad": 1,
+   "fix": "2(2x - 5)",
+   "slip": "The sign inside the bracket stays the same.",
+   "witness": {
+    "env": {
+     "x": "1"
+    },
+    "left": "-6",
+    "right": "14"
+   }
+  },
+  {
+   "id": "powers-b1",
+   "skill": "powers",
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "x^3 * x^4",
+    "x^12"
+   ],
+   "bad": 1,
+   "fix": "x^7",
+   "slip": "When you multiply powers of the same letter, you add the powers.",
+   "witness": {
+    "env": {
+     "x": "2"
+    },
+    "left": "128",
+    "right": "4096"
+   }
+  },
+  {
+   "id": "powers-b2",
+   "skill": "powers",
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "(x^3)^2",
+    "x^5"
+   ],
+   "bad": 1,
+   "fix": "x^6",
+   "slip": "For a power of a power, you multiply the powers.",
+   "witness": {
+    "env": {
+     "x": "2"
+    },
+    "left": "64",
+    "right": "32"
+   }
+  },
+  {
+   "id": "powers-b3",
+   "skill": "powers",
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "2x^3 * 5x^2",
+    "7x^5"
+   ],
+   "bad": 1,
+   "fix": "10x^5",
+   "slip": "The numbers in front are multiplied.",
+   "witness": {
+    "env": {
+     "x": "2"
+    },
+    "left": "320",
+    "right": "224"
+   }
+  },
+  {
+   "id": "powers-b4",
+   "skill": "powers",
+   "kind": "powers",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "(3x^2)^2",
+    "3x^4"
+   ],
+   "bad": 1,
+   "fix": "9x^4",
+   "slip": "The power applies to the number as well as the letter.",
+   "witness": {
+    "env": {
+     "x": "2"
+    },
+    "left": "144",
+    "right": "48"
+   }
+  },
+  {
+   "id": "lineq-b1",
+   "skill": "lineq",
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "3x + 5 = 20",
+    "3x = 25",
+    "x = 25/3"
+   ],
+   "bad": 1,
+   "fix": "3x = 15",
+   "slip": "To undo adding 5, subtract 5 from both sides.",
+   "witness": {
+    "x": "5",
+    "first": true,
+    "second": false
+   }
+  },
+  {
+   "id": "lineq-b2",
+   "skill": "lineq",
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "2(x + 3) = 14",
+    "2x + 3 = 14",
+    "2x = 11",
+    "x = 11/2"
+   ],
+   "bad": 1,
+   "fix": "2x + 6 = 14",
+   "slip": "The number outside multiplies every term inside the bracket.",
+   "witness": {
+    "x": "4",
+    "first": true,
+    "second": false
+   }
+  },
+  {
+   "id": "lineq-b3",
+   "skill": "lineq",
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "5x = 2x + 12",
+    "7x = 12",
+    "x = 12/7"
+   ],
+   "bad": 1,
+   "fix": "3x = 12",
+   "slip": "To collect the x terms, subtract 2x from both sides.",
+   "witness": {
+    "x": "4",
+    "first": true,
+    "second": false
+   }
+  },
+  {
+   "id": "lineq-b4",
+   "skill": "lineq",
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "x/4 = 3",
+    "x = 3/4"
+   ],
+   "bad": 1,
+   "fix": "x = 12",
+   "slip": "To undo dividing by 4, multiply both sides by 4.",
+   "witness": {
+    "x": "12",
+    "first": true,
+    "second": false
+   }
+  },
+  {
+   "id": "ineq-b1",
+   "skill": "ineq",
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "-2x < 6",
+    "x < -3"
+   ],
+   "bad": 1,
+   "fix": "x > -3",
+   "slip": "Dividing both sides by a negative number reverses the inequality sign.",
+   "witness": {
+    "x": "0",
+    "first": true,
+    "second": false
+   }
+  },
+  {
+   "id": "ineq-b2",
+   "skill": "ineq",
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "3x + 2 > 11",
+    "3x > 13",
+    "x > 13/3"
+   ],
+   "bad": 1,
+   "fix": "3x > 9",
+   "slip": "To undo adding 2, subtract 2 from both sides.",
+   "witness": {
+    "x": "4",
+    "first": true,
+    "second": false
+   }
+  },
+  {
+   "id": "ineq-b3",
+   "skill": "ineq",
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "10 - x >= 4",
+    "-x >= -6",
+    "x >= 6"
+   ],
+   "bad": 2,
+   "fix": "x <= 6",
+   "slip": "Multiplying both sides by a negative number reverses the inequality sign.",
+   "witness": {
+    "x": "0",
+    "first": true,
+    "second": false
+   }
+  },
+  {
+   "id": "expand2-b1",
+   "skill": "expand2",
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "(x + 3)^2",
+    "x^2 + 9"
+   ],
+   "bad": 1,
+   "fix": "x^2 + 6x + 9",
+   "slip": "Squaring a bracket means multiplying it by itself, which gives two middle terms.",
+   "witness": {
+    "env": {
+     "x": "2"
+    },
+    "left": "25",
+    "right": "13"
+   }
+  },
+  {
+   "id": "expand2-b2",
+   "skill": "expand2",
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "(x + 2)(x + 5)",
+    "x^2 + 10"
+   ],
+   "bad": 1,
+   "fix": "x^2 + 7x + 10",
+   "slip": "Every term in the first bracket multiplies every term in the second.",
+   "witness": {
+    "env": {
+     "x": "2"
+    },
+    "left": "28",
+    "right": "14"
+   }
+  },
+  {
+   "id": "expand2-b3",
+   "skill": "expand2",
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "(x - 3)(x + 2)",
+    "x^2 + 2x - 3x + 6",
+    "x^2 - x + 6"
+   ],
+   "bad": 1,
+   "fix": "x^2 + 2x - 3x - 6",
+   "slip": "A negative times a positive is negative.",
+   "witness": {
+    "env": {
+     "x": "2"
+    },
+    "left": "-4",
+    "right": "8"
+   }
+  },
+  {
+   "id": "expand2-b4",
+   "skill": "expand2",
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "(x - 4)^2",
+    "x^2 - 16"
+   ],
+   "bad": 1,
+   "fix": "x^2 - 8x + 16",
+   "slip": "Squaring a bracket means multiplying it by itself, which gives two middle terms.",
+   "witness": {
+    "env": {
+     "x": "2"
+    },
+    "left": "4",
+    "right": "-12"
+   }
+  },
+  {
+   "id": "factor2-b1",
+   "skill": "factor2",
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "x^2 + 5x + 6",
+    "(x + 1)(x + 6)"
+   ],
+   "bad": 1,
+   "fix": "(x + 2)(x + 3)",
+   "slip": "The two numbers must multiply to give 6 and also add to give 5.",
+   "witness": {
+    "env": {
+     "x": "2"
+    },
+    "left": "20",
+    "right": "24"
+   }
+  },
+  {
+   "id": "factor2-b2",
+   "skill": "factor2",
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "x^2 - 5x + 6",
+    "(x + 2)(x + 3)"
+   ],
+   "bad": 1,
+   "fix": "(x - 2)(x - 3)",
+   "slip": "To add to a negative and multiply to a positive, both numbers are negative.",
+   "witness": {
+    "env": {
+     "x": "2"
+    },
+    "left": "0",
+    "right": "20"
+   }
+  },
+  {
+   "id": "factor2-b3",
+   "skill": "factor2",
+   "kind": "factorise",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "x^2 + x - 6",
+    "(x + 2)(x - 3)"
+   ],
+   "bad": 1,
+   "fix": "(x - 2)(x + 3)",
+   "slip": "Check the middle term by adding the two numbers.",
+   "witness": {
+    "env": {
+     "x": "2"
+    },
+    "left": "0",
+    "right": "-4"
+   }
+  },
+  {
+   "id": "quad-b1",
+   "skill": "quad",
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "x^2 = 3x",
+    "x = 3"
+   ],
+   "bad": 1,
+   "fix": "x^2 - 3x = 0",
+   "slip": "Dividing both sides by x loses the solution x = 0.",
+   "witness": {
+    "x": "0",
+    "first": true,
+    "second": false
+   }
+  },
+  {
+   "id": "quad-b2",
+   "skill": "quad",
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "x^2 + 5x + 6 = 0",
+    "(x + 2)(x + 3) = 0",
+    "x = 2 or x = 3"
+   ],
+   "bad": 2,
+   "fix": "x = -2 or x = -3",
+   "slip": "A bracket is zero when x is the opposite of the number in it.",
+   "witness": {
+    "x": "2",
+    "first": false,
+    "second": true
+   }
+  },
+  {
+   "id": "quad-b3",
+   "skill": "quad",
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "x^2 - x - 6 = 0",
+    "(x - 2)(x + 3) = 0",
+    "x = 2 or x = -3"
+   ],
+   "bad": 1,
+   "fix": "(x + 2)(x - 3) = 0",
+   "slip": "Check the factorising by adding the two numbers to get the middle term.",
+   "witness": {
+    "x": "2",
+    "first": false,
+    "second": true
+   }
+  },
+  {
+   "id": "quad-b4",
+   "skill": "quad",
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "lines": [
+    "x^2 + 4x = 5",
+    "x(x + 4) = 5",
+    "x = 5 or x + 4 = 5",
+    "x = 5 or x = 1"
+   ],
+   "bad": 2,
+   "fix": "x^2 + 4x - 5 = 0",
+   "slip": "The rule about a product being zero only works when the right side is 0.",
+   "witness": {
+    "x": "5",
+    "first": false,
+    "second": true
+   }
+  }
+ ],
+ "classify": [
+  {
+   "id": "ident-1",
+   "skill": "ident",
+   "vars": [
+    "x"
+   ],
+   "start": "2(x + 3) = 2x + 6",
+   "cls": "always"
+  },
+  {
+   "id": "ident-2",
+   "skill": "ident",
+   "vars": [
+    "x"
+   ],
+   "start": "x + x = 2x",
+   "cls": "always"
+  },
+  {
+   "id": "ident-3",
+   "skill": "ident",
+   "vars": [
+    "x"
+   ],
+   "start": "3(x - 1) = 3x - 3",
+   "cls": "always"
+  },
+  {
+   "id": "ident-4",
+   "skill": "ident",
+   "vars": [
+    "x"
+   ],
+   "start": "(x + 1)^2 = x^2 + 2x + 1",
+   "cls": "always"
+  },
+  {
+   "id": "ident-5",
+   "skill": "ident",
+   "vars": [
+    "x"
+   ],
+   "start": "5x - 2x = 3x",
+   "cls": "always"
+  },
+  {
+   "id": "ident-6",
+   "skill": "ident",
+   "vars": [
+    "x"
+   ],
+   "start": "x(x + 4) = x^2 + 4x",
+   "cls": "always"
+  },
+  {
+   "id": "ident-7",
+   "skill": "ident",
+   "vars": [
+    "x"
+   ],
+   "start": "(x + 2)(x + 3) = x^2 + 5x + 6",
+   "cls": "always"
+  },
+  {
+   "id": "ident-8",
+   "skill": "ident",
+   "vars": [
+    "x"
+   ],
+   "start": "4(x + 2) - 8 = 4x",
+   "cls": "always"
+  },
+  {
+   "id": "ident-9",
+   "skill": "ident",
+   "vars": [
+    "x"
+   ],
+   "start": "2x + 3 = 11",
+   "cls": "sometimes",
+   "sol": "x = 4"
+  },
+  {
+   "id": "ident-10",
+   "skill": "ident",
+   "vars": [
+    "x"
+   ],
+   "start": "2x = x + 5",
+   "cls": "sometimes",
+   "sol": "x = 5"
+  },
+  {
+   "id": "ident-11",
+   "skill": "ident",
+   "vars": [
+    "x"
+   ],
+   "start": "(x + 3)^2 = x^2 + 9",
+   "cls": "sometimes",
+   "sol": "x = 0"
+  },
+  {
+   "id": "ident-12",
+   "skill": "ident",
+   "vars": [
+    "x"
+   ],
+   "start": "3x + 5 = 8x",
+   "cls": "sometimes",
+   "sol": "x = 1"
+  },
+  {
+   "id": "ident-13",
+   "skill": "ident",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 = 9",
+   "cls": "sometimes",
+   "sol": "x = 3 or x = -3"
+  },
+  {
+   "id": "ident-14",
+   "skill": "ident",
+   "vars": [
+    "x"
+   ],
+   "start": "2(x + 3) = 3x + 6",
+   "cls": "sometimes",
+   "sol": "x = 0"
+  },
+  {
+   "id": "ident-15",
+   "skill": "ident",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 = 5x",
+   "cls": "sometimes",
+   "sol": "x = 0 or x = 5"
+  },
+  {
+   "id": "ident-16",
+   "skill": "ident",
+   "vars": [
+    "x"
+   ],
+   "start": "4x - 1 = 2x + 7",
+   "cls": "sometimes",
+   "sol": "x = 4"
+  },
+  {
+   "id": "ident-17",
+   "skill": "ident",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 = 2x",
+   "cls": "sometimes",
+   "sol": "x = 0 or x = 2"
+  },
+  {
+   "id": "ident-18",
+   "skill": "ident",
+   "vars": [
+    "x"
+   ],
+   "start": "5x = 5",
+   "cls": "sometimes",
+   "sol": "x = 1"
+  },
+  {
+   "id": "ident-19",
+   "skill": "ident",
+   "vars": [
+    "x"
+   ],
+   "start": "x + 1 = x",
+   "cls": "never"
+  },
+  {
+   "id": "ident-20",
+   "skill": "ident",
+   "vars": [
+    "x"
+   ],
+   "start": "2(x + 3) = 2x + 5",
+   "cls": "never"
+  },
+  {
+   "id": "ident-21",
+   "skill": "ident",
+   "vars": [
+    "x"
+   ],
+   "start": "3x - 3x = 4",
+   "cls": "never"
+  },
+  {
+   "id": "ident-22",
+   "skill": "ident",
+   "vars": [
+    "x"
+   ],
+   "start": "x + 2 = x - 2",
+   "cls": "never"
+  },
+  {
+   "id": "ident-23",
+   "skill": "ident",
+   "vars": [
+    "x"
+   ],
+   "start": "4(x + 1) = 4x + 1",
+   "cls": "never"
+  },
+  {
+   "id": "ident-24",
+   "skill": "ident",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 1 = 0",
+   "cls": "never"
+  }
+ ],
+ "facts": {
+  "1(x + 1)": {
+   "a": "1(x + 1)",
+   "b": "x + 1",
+   "vars": [
+    "x"
+   ]
+  },
+  "1(x + 2)": {
+   "a": "1(x + 2)",
+   "b": "x + 2",
+   "vars": [
+    "x"
+   ]
+  },
+  "1(x + 3)": {
+   "a": "1(x + 3)",
+   "b": "x + 3",
+   "vars": [
+    "x"
+   ]
+  },
+  "1(x + 4)": {
+   "a": "1(x + 4)",
+   "b": "x + 4",
+   "vars": [
+    "x"
+   ]
+  },
+  "1(x + 5)": {
+   "a": "1(x + 5)",
+   "b": "x + 5",
+   "vars": [
+    "x"
+   ]
+  },
+  "1(x + 6)": {
+   "a": "1(x + 6)",
+   "b": "x + 6",
+   "vars": [
+    "x"
+   ]
+  },
+  "1(x + 7)": {
+   "a": "1(x + 7)",
+   "b": "x + 7",
+   "vars": [
+    "x"
+   ]
+  },
+  "1(x + 8)": {
+   "a": "1(x + 8)",
+   "b": "x + 8",
+   "vars": [
+    "x"
+   ]
+  },
+  "2(x + 1)": {
+   "a": "2(x + 1)",
+   "b": "2x + 2",
+   "vars": [
+    "x"
+   ]
+  },
+  "2(x + 2)": {
+   "a": "2(x + 2)",
+   "b": "2x + 4",
+   "vars": [
+    "x"
+   ]
+  },
+  "2(x + 3)": {
+   "a": "2(x + 3)",
+   "b": "2x + 6",
+   "vars": [
+    "x"
+   ]
+  },
+  "2(x + 4)": {
+   "a": "2(x + 4)",
+   "b": "2x + 8",
+   "vars": [
+    "x"
+   ]
+  },
+  "2(x + 5)": {
+   "a": "2(x + 5)",
+   "b": "2x + 10",
+   "vars": [
+    "x"
+   ]
+  },
+  "2(x + 6)": {
+   "a": "2(x + 6)",
+   "b": "2x + 12",
+   "vars": [
+    "x"
+   ]
+  },
+  "2(x + 7)": {
+   "a": "2(x + 7)",
+   "b": "2x + 14",
+   "vars": [
+    "x"
+   ]
+  },
+  "2(x + 8)": {
+   "a": "2(x + 8)",
+   "b": "2x + 16",
+   "vars": [
+    "x"
+   ]
+  },
+  "3(x + 1)": {
+   "a": "3(x + 1)",
+   "b": "3x + 3",
+   "vars": [
+    "x"
+   ]
+  },
+  "3(x + 2)": {
+   "a": "3(x + 2)",
+   "b": "3x + 6",
+   "vars": [
+    "x"
+   ]
+  },
+  "3(x + 3)": {
+   "a": "3(x + 3)",
+   "b": "3x + 9",
+   "vars": [
+    "x"
+   ]
+  },
+  "3(x + 4)": {
+   "a": "3(x + 4)",
+   "b": "3x + 12",
+   "vars": [
+    "x"
+   ]
+  },
+  "3(x + 5)": {
+   "a": "3(x + 5)",
+   "b": "3x + 15",
+   "vars": [
+    "x"
+   ]
+  },
+  "3(x + 6)": {
+   "a": "3(x + 6)",
+   "b": "3x + 18",
+   "vars": [
+    "x"
+   ]
+  },
+  "3(x + 7)": {
+   "a": "3(x + 7)",
+   "b": "3x + 21",
+   "vars": [
+    "x"
+   ]
+  },
+  "3(x + 8)": {
+   "a": "3(x + 8)",
+   "b": "3x + 24",
+   "vars": [
+    "x"
+   ]
+  },
+  "4(x + 1)": {
+   "a": "4(x + 1)",
+   "b": "4x + 4",
+   "vars": [
+    "x"
+   ]
+  },
+  "4(x + 2)": {
+   "a": "4(x + 2)",
+   "b": "4x + 8",
+   "vars": [
+    "x"
+   ]
+  },
+  "4(x + 3)": {
+   "a": "4(x + 3)",
+   "b": "4x + 12",
+   "vars": [
+    "x"
+   ]
+  },
+  "4(x + 4)": {
+   "a": "4(x + 4)",
+   "b": "4x + 16",
+   "vars": [
+    "x"
+   ]
+  },
+  "4(x + 5)": {
+   "a": "4(x + 5)",
+   "b": "4x + 20",
+   "vars": [
+    "x"
+   ]
+  },
+  "4(x + 6)": {
+   "a": "4(x + 6)",
+   "b": "4x + 24",
+   "vars": [
+    "x"
+   ]
+  },
+  "4(x + 7)": {
+   "a": "4(x + 7)",
+   "b": "4x + 28",
+   "vars": [
+    "x"
+   ]
+  },
+  "4(x + 8)": {
+   "a": "4(x + 8)",
+   "b": "4x + 32",
+   "vars": [
+    "x"
+   ]
+  },
+  "5(x + 1)": {
+   "a": "5(x + 1)",
+   "b": "5x + 5",
+   "vars": [
+    "x"
+   ]
+  },
+  "5(x + 2)": {
+   "a": "5(x + 2)",
+   "b": "5x + 10",
+   "vars": [
+    "x"
+   ]
+  },
+  "5(x + 3)": {
+   "a": "5(x + 3)",
+   "b": "5x + 15",
+   "vars": [
+    "x"
+   ]
+  },
+  "5(x + 4)": {
+   "a": "5(x + 4)",
+   "b": "5x + 20",
+   "vars": [
+    "x"
+   ]
+  },
+  "5(x + 5)": {
+   "a": "5(x + 5)",
+   "b": "5x + 25",
+   "vars": [
+    "x"
+   ]
+  },
+  "5(x + 6)": {
+   "a": "5(x + 6)",
+   "b": "5x + 30",
+   "vars": [
+    "x"
+   ]
+  },
+  "5(x + 7)": {
+   "a": "5(x + 7)",
+   "b": "5x + 35",
+   "vars": [
+    "x"
+   ]
+  },
+  "5(x + 8)": {
+   "a": "5(x + 8)",
+   "b": "5x + 40",
+   "vars": [
+    "x"
+   ]
+  },
+  "6(x + 1)": {
+   "a": "6(x + 1)",
+   "b": "6x + 6",
+   "vars": [
+    "x"
+   ]
+  },
+  "6(x + 2)": {
+   "a": "6(x + 2)",
+   "b": "6x + 12",
+   "vars": [
+    "x"
+   ]
+  },
+  "6(x + 3)": {
+   "a": "6(x + 3)",
+   "b": "6x + 18",
+   "vars": [
+    "x"
+   ]
+  },
+  "6(x + 4)": {
+   "a": "6(x + 4)",
+   "b": "6x + 24",
+   "vars": [
+    "x"
+   ]
+  },
+  "6(x + 5)": {
+   "a": "6(x + 5)",
+   "b": "6x + 30",
+   "vars": [
+    "x"
+   ]
+  },
+  "6(x + 6)": {
+   "a": "6(x + 6)",
+   "b": "6x + 36",
+   "vars": [
+    "x"
+   ]
+  },
+  "6(x + 7)": {
+   "a": "6(x + 7)",
+   "b": "6x + 42",
+   "vars": [
+    "x"
+   ]
+  },
+  "6(x + 8)": {
+   "a": "6(x + 8)",
+   "b": "6x + 48",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 1)(x + 1)": {
+   "a": "(x + 1)(x + 1)",
+   "b": "x^2 + 2x + 1",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 1)(x + 2)": {
+   "a": "(x + 1)(x + 2)",
+   "b": "x^2 + 3x + 2",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 1)(x + 3)": {
+   "a": "(x + 1)(x + 3)",
+   "b": "x^2 + 4x + 3",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 1)(x + 4)": {
+   "a": "(x + 1)(x + 4)",
+   "b": "x^2 + 5x + 4",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 1)(x + 5)": {
+   "a": "(x + 1)(x + 5)",
+   "b": "x^2 + 6x + 5",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 1)(x + 6)": {
+   "a": "(x + 1)(x + 6)",
+   "b": "x^2 + 7x + 6",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 1)(x + 7)": {
+   "a": "(x + 1)(x + 7)",
+   "b": "x^2 + 8x + 7",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 1)(x + 8)": {
+   "a": "(x + 1)(x + 8)",
+   "b": "x^2 + 9x + 8",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 2)(x + 1)": {
+   "a": "(x + 2)(x + 1)",
+   "b": "x^2 + 3x + 2",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 2)(x + 2)": {
+   "a": "(x + 2)(x + 2)",
+   "b": "x^2 + 4x + 4",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 2)(x + 3)": {
+   "a": "(x + 2)(x + 3)",
+   "b": "x^2 + 5x + 6",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 2)(x + 4)": {
+   "a": "(x + 2)(x + 4)",
+   "b": "x^2 + 6x + 8",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 2)(x + 5)": {
+   "a": "(x + 2)(x + 5)",
+   "b": "x^2 + 7x + 10",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 2)(x + 6)": {
+   "a": "(x + 2)(x + 6)",
+   "b": "x^2 + 8x + 12",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 2)(x + 7)": {
+   "a": "(x + 2)(x + 7)",
+   "b": "x^2 + 9x + 14",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 2)(x + 8)": {
+   "a": "(x + 2)(x + 8)",
+   "b": "x^2 + 10x + 16",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 3)(x + 1)": {
+   "a": "(x + 3)(x + 1)",
+   "b": "x^2 + 4x + 3",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 3)(x + 2)": {
+   "a": "(x + 3)(x + 2)",
+   "b": "x^2 + 5x + 6",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 3)(x + 3)": {
+   "a": "(x + 3)(x + 3)",
+   "b": "x^2 + 6x + 9",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 3)(x + 4)": {
+   "a": "(x + 3)(x + 4)",
+   "b": "x^2 + 7x + 12",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 3)(x + 5)": {
+   "a": "(x + 3)(x + 5)",
+   "b": "x^2 + 8x + 15",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 3)(x + 6)": {
+   "a": "(x + 3)(x + 6)",
+   "b": "x^2 + 9x + 18",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 3)(x + 7)": {
+   "a": "(x + 3)(x + 7)",
+   "b": "x^2 + 10x + 21",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 3)(x + 8)": {
+   "a": "(x + 3)(x + 8)",
+   "b": "x^2 + 11x + 24",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 4)(x + 1)": {
+   "a": "(x + 4)(x + 1)",
+   "b": "x^2 + 5x + 4",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 4)(x + 2)": {
+   "a": "(x + 4)(x + 2)",
+   "b": "x^2 + 6x + 8",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 4)(x + 3)": {
+   "a": "(x + 4)(x + 3)",
+   "b": "x^2 + 7x + 12",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 4)(x + 4)": {
+   "a": "(x + 4)(x + 4)",
+   "b": "x^2 + 8x + 16",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 4)(x + 5)": {
+   "a": "(x + 4)(x + 5)",
+   "b": "x^2 + 9x + 20",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 4)(x + 6)": {
+   "a": "(x + 4)(x + 6)",
+   "b": "x^2 + 10x + 24",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 4)(x + 7)": {
+   "a": "(x + 4)(x + 7)",
+   "b": "x^2 + 11x + 28",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 4)(x + 8)": {
+   "a": "(x + 4)(x + 8)",
+   "b": "x^2 + 12x + 32",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 5)(x + 1)": {
+   "a": "(x + 5)(x + 1)",
+   "b": "x^2 + 6x + 5",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 5)(x + 2)": {
+   "a": "(x + 5)(x + 2)",
+   "b": "x^2 + 7x + 10",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 5)(x + 3)": {
+   "a": "(x + 5)(x + 3)",
+   "b": "x^2 + 8x + 15",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 5)(x + 4)": {
+   "a": "(x + 5)(x + 4)",
+   "b": "x^2 + 9x + 20",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 5)(x + 5)": {
+   "a": "(x + 5)(x + 5)",
+   "b": "x^2 + 10x + 25",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 5)(x + 6)": {
+   "a": "(x + 5)(x + 6)",
+   "b": "x^2 + 11x + 30",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 5)(x + 7)": {
+   "a": "(x + 5)(x + 7)",
+   "b": "x^2 + 12x + 35",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 5)(x + 8)": {
+   "a": "(x + 5)(x + 8)",
+   "b": "x^2 + 13x + 40",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 6)(x + 1)": {
+   "a": "(x + 6)(x + 1)",
+   "b": "x^2 + 7x + 6",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 6)(x + 2)": {
+   "a": "(x + 6)(x + 2)",
+   "b": "x^2 + 8x + 12",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 6)(x + 3)": {
+   "a": "(x + 6)(x + 3)",
+   "b": "x^2 + 9x + 18",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 6)(x + 4)": {
+   "a": "(x + 6)(x + 4)",
+   "b": "x^2 + 10x + 24",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 6)(x + 5)": {
+   "a": "(x + 6)(x + 5)",
+   "b": "x^2 + 11x + 30",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 6)(x + 6)": {
+   "a": "(x + 6)(x + 6)",
+   "b": "x^2 + 12x + 36",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 6)(x + 7)": {
+   "a": "(x + 6)(x + 7)",
+   "b": "x^2 + 13x + 42",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 6)(x + 8)": {
+   "a": "(x + 6)(x + 8)",
+   "b": "x^2 + 14x + 48",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 7)(x + 1)": {
+   "a": "(x + 7)(x + 1)",
+   "b": "x^2 + 8x + 7",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 7)(x + 2)": {
+   "a": "(x + 7)(x + 2)",
+   "b": "x^2 + 9x + 14",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 7)(x + 3)": {
+   "a": "(x + 7)(x + 3)",
+   "b": "x^2 + 10x + 21",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 7)(x + 4)": {
+   "a": "(x + 7)(x + 4)",
+   "b": "x^2 + 11x + 28",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 7)(x + 5)": {
+   "a": "(x + 7)(x + 5)",
+   "b": "x^2 + 12x + 35",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 7)(x + 6)": {
+   "a": "(x + 7)(x + 6)",
+   "b": "x^2 + 13x + 42",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 7)(x + 7)": {
+   "a": "(x + 7)(x + 7)",
+   "b": "x^2 + 14x + 49",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 7)(x + 8)": {
+   "a": "(x + 7)(x + 8)",
+   "b": "x^2 + 15x + 56",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 8)(x + 1)": {
+   "a": "(x + 8)(x + 1)",
+   "b": "x^2 + 9x + 8",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 8)(x + 2)": {
+   "a": "(x + 8)(x + 2)",
+   "b": "x^2 + 10x + 16",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 8)(x + 3)": {
+   "a": "(x + 8)(x + 3)",
+   "b": "x^2 + 11x + 24",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 8)(x + 4)": {
+   "a": "(x + 8)(x + 4)",
+   "b": "x^2 + 12x + 32",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 8)(x + 5)": {
+   "a": "(x + 8)(x + 5)",
+   "b": "x^2 + 13x + 40",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 8)(x + 6)": {
+   "a": "(x + 8)(x + 6)",
+   "b": "x^2 + 14x + 48",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 8)(x + 7)": {
+   "a": "(x + 8)(x + 7)",
+   "b": "x^2 + 15x + 56",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x + 8)(x + 8)": {
+   "a": "(x + 8)(x + 8)",
+   "b": "x^2 + 16x + 64",
+   "vars": [
+    "x"
+   ]
+  },
+  "x * x": {
+   "a": "x * x",
+   "b": "x^2",
+   "vars": [
+    "x"
+   ]
+  },
+  "x * x^2": {
+   "a": "x * x^2",
+   "b": "x^3",
+   "vars": [
+    "x"
+   ]
+  },
+  "x * x^3": {
+   "a": "x * x^3",
+   "b": "x^4",
+   "vars": [
+    "x"
+   ]
+  },
+  "x * x^4": {
+   "a": "x * x^4",
+   "b": "x^5",
+   "vars": [
+    "x"
+   ]
+  },
+  "x * x^5": {
+   "a": "x * x^5",
+   "b": "x^6",
+   "vars": [
+    "x"
+   ]
+  },
+  "x^2 * x": {
+   "a": "x^2 * x",
+   "b": "x^3",
+   "vars": [
+    "x"
+   ]
+  },
+  "x^2 * x^2": {
+   "a": "x^2 * x^2",
+   "b": "x^4",
+   "vars": [
+    "x"
+   ]
+  },
+  "x^2 * x^3": {
+   "a": "x^2 * x^3",
+   "b": "x^5",
+   "vars": [
+    "x"
+   ]
+  },
+  "x^2 * x^4": {
+   "a": "x^2 * x^4",
+   "b": "x^6",
+   "vars": [
+    "x"
+   ]
+  },
+  "x^2 * x^5": {
+   "a": "x^2 * x^5",
+   "b": "x^7",
+   "vars": [
+    "x"
+   ]
+  },
+  "x^3 * x": {
+   "a": "x^3 * x",
+   "b": "x^4",
+   "vars": [
+    "x"
+   ]
+  },
+  "x^3 * x^2": {
+   "a": "x^3 * x^2",
+   "b": "x^5",
+   "vars": [
+    "x"
+   ]
+  },
+  "x^3 * x^3": {
+   "a": "x^3 * x^3",
+   "b": "x^6",
+   "vars": [
+    "x"
+   ]
+  },
+  "x^3 * x^4": {
+   "a": "x^3 * x^4",
+   "b": "x^7",
+   "vars": [
+    "x"
+   ]
+  },
+  "x^3 * x^5": {
+   "a": "x^3 * x^5",
+   "b": "x^8",
+   "vars": [
+    "x"
+   ]
+  },
+  "x^4 * x": {
+   "a": "x^4 * x",
+   "b": "x^5",
+   "vars": [
+    "x"
+   ]
+  },
+  "x^4 * x^2": {
+   "a": "x^4 * x^2",
+   "b": "x^6",
+   "vars": [
+    "x"
+   ]
+  },
+  "x^4 * x^3": {
+   "a": "x^4 * x^3",
+   "b": "x^7",
+   "vars": [
+    "x"
+   ]
+  },
+  "x^4 * x^4": {
+   "a": "x^4 * x^4",
+   "b": "x^8",
+   "vars": [
+    "x"
+   ]
+  },
+  "x^4 * x^5": {
+   "a": "x^4 * x^5",
+   "b": "x^9",
+   "vars": [
+    "x"
+   ]
+  },
+  "x^5 * x": {
+   "a": "x^5 * x",
+   "b": "x^6",
+   "vars": [
+    "x"
+   ]
+  },
+  "x^5 * x^2": {
+   "a": "x^5 * x^2",
+   "b": "x^7",
+   "vars": [
+    "x"
+   ]
+  },
+  "x^5 * x^3": {
+   "a": "x^5 * x^3",
+   "b": "x^8",
+   "vars": [
+    "x"
+   ]
+  },
+  "x^5 * x^4": {
+   "a": "x^5 * x^4",
+   "b": "x^9",
+   "vars": [
+    "x"
+   ]
+  },
+  "x^5 * x^5": {
+   "a": "x^5 * x^5",
+   "b": "x^10",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x)^2": {
+   "a": "(x)^2",
+   "b": "x^2",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x)^3": {
+   "a": "(x)^3",
+   "b": "x^3",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x^2)^2": {
+   "a": "(x^2)^2",
+   "b": "x^4",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x^2)^3": {
+   "a": "(x^2)^3",
+   "b": "x^6",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x^3)^2": {
+   "a": "(x^3)^2",
+   "b": "x^6",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x^3)^3": {
+   "a": "(x^3)^3",
+   "b": "x^9",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x^4)^2": {
+   "a": "(x^4)^2",
+   "b": "x^8",
+   "vars": [
+    "x"
+   ]
+  },
+  "(x^4)^3": {
+   "a": "(x^4)^3",
+   "b": "x^12",
+   "vars": [
+    "x"
+   ]
+  },
+  "6x + 9|3": {
+   "a": "6x + 9",
+   "b": "3(2x + 3)",
+   "vars": [
+    "x"
+   ],
+   "full": true
+  },
+  "8x + 12|2": {
+   "a": "8x + 12",
+   "b": "2(4x + 6)",
+   "vars": [
+    "x"
+   ],
+   "full": false
+  },
+  "8x + 12|4": {
+   "a": "8x + 12",
+   "b": "4(2x + 3)",
+   "vars": [
+    "x"
+   ],
+   "full": true
+  },
+  "10x - 15|5": {
+   "a": "10x - 15",
+   "b": "5(2x - 3)",
+   "vars": [
+    "x"
+   ],
+   "full": true
+  },
+  "12x + 18|2": {
+   "a": "12x + 18",
+   "b": "2(6x + 9)",
+   "vars": [
+    "x"
+   ],
+   "full": false
+  },
+  "12x + 18|3": {
+   "a": "12x + 18",
+   "b": "3(4x + 6)",
+   "vars": [
+    "x"
+   ],
+   "full": false
+  },
+  "12x + 18|6": {
+   "a": "12x + 18",
+   "b": "6(2x + 3)",
+   "vars": [
+    "x"
+   ],
+   "full": true
+  }
+ },
+ "values": {
+  "2x + 7|-6": {
+   "expr": "2x + 7",
+   "x": "-6",
+   "put": "2(-6) + 7",
+   "value": "-5"
+  },
+  "2x + 7|-5": {
+   "expr": "2x + 7",
+   "x": "-5",
+   "put": "2(-5) + 7",
+   "value": "-3"
+  },
+  "2x + 7|-4": {
+   "expr": "2x + 7",
+   "x": "-4",
+   "put": "2(-4) + 7",
+   "value": "-1"
+  },
+  "2x + 7|-3": {
+   "expr": "2x + 7",
+   "x": "-3",
+   "put": "2(-3) + 7",
+   "value": "1"
+  },
+  "2x + 7|-2": {
+   "expr": "2x + 7",
+   "x": "-2",
+   "put": "2(-2) + 7",
+   "value": "3"
+  },
+  "2x + 7|-1": {
+   "expr": "2x + 7",
+   "x": "-1",
+   "put": "2(-1) + 7",
+   "value": "5"
+  },
+  "2x + 7|0": {
+   "expr": "2x + 7",
+   "x": "0",
+   "put": "2*0 + 7",
+   "value": "7"
+  },
+  "2x + 7|1": {
+   "expr": "2x + 7",
+   "x": "1",
+   "put": "2*1 + 7",
+   "value": "9"
+  },
+  "2x + 7|2": {
+   "expr": "2x + 7",
+   "x": "2",
+   "put": "2*2 + 7",
+   "value": "11"
+  },
+  "2x + 7|3": {
+   "expr": "2x + 7",
+   "x": "3",
+   "put": "2*3 + 7",
+   "value": "13"
+  },
+  "2x + 7|4": {
+   "expr": "2x + 7",
+   "x": "4",
+   "put": "2*4 + 7",
+   "value": "15"
+  },
+  "2x + 7|5": {
+   "expr": "2x + 7",
+   "x": "5",
+   "put": "2*5 + 7",
+   "value": "17"
+  },
+  "2x + 7|6": {
+   "expr": "2x + 7",
+   "x": "6",
+   "put": "2*6 + 7",
+   "value": "19"
+  },
+  "2x + 7|7": {
+   "expr": "2x + 7",
+   "x": "7",
+   "put": "2*7 + 7",
+   "value": "21"
+  },
+  "2x + 7|8": {
+   "expr": "2x + 7",
+   "x": "8",
+   "put": "2*8 + 7",
+   "value": "23"
+  },
+  "3x^2|-6": {
+   "expr": "3x^2",
+   "x": "-6",
+   "put": "3(-6)^2",
+   "value": "108"
+  },
+  "3x^2|-5": {
+   "expr": "3x^2",
+   "x": "-5",
+   "put": "3(-5)^2",
+   "value": "75"
+  },
+  "3x^2|-4": {
+   "expr": "3x^2",
+   "x": "-4",
+   "put": "3(-4)^2",
+   "value": "48"
+  },
+  "3x^2|-3": {
+   "expr": "3x^2",
+   "x": "-3",
+   "put": "3(-3)^2",
+   "value": "27"
+  },
+  "3x^2|-2": {
+   "expr": "3x^2",
+   "x": "-2",
+   "put": "3(-2)^2",
+   "value": "12"
+  },
+  "3x^2|-1": {
+   "expr": "3x^2",
+   "x": "-1",
+   "put": "3(-1)^2",
+   "value": "3"
+  },
+  "3x^2|0": {
+   "expr": "3x^2",
+   "x": "0",
+   "put": "3*0^2",
+   "value": "0"
+  },
+  "3x^2|1": {
+   "expr": "3x^2",
+   "x": "1",
+   "put": "3*1^2",
+   "value": "3"
+  },
+  "3x^2|2": {
+   "expr": "3x^2",
+   "x": "2",
+   "put": "3*2^2",
+   "value": "12"
+  },
+  "3x^2|3": {
+   "expr": "3x^2",
+   "x": "3",
+   "put": "3*3^2",
+   "value": "27"
+  },
+  "3x^2|4": {
+   "expr": "3x^2",
+   "x": "4",
+   "put": "3*4^2",
+   "value": "48"
+  },
+  "3x^2|5": {
+   "expr": "3x^2",
+   "x": "5",
+   "put": "3*5^2",
+   "value": "75"
+  },
+  "3x^2|6": {
+   "expr": "3x^2",
+   "x": "6",
+   "put": "3*6^2",
+   "value": "108"
+  },
+  "3x^2|7": {
+   "expr": "3x^2",
+   "x": "7",
+   "put": "3*7^2",
+   "value": "147"
+  },
+  "3x^2|8": {
+   "expr": "3x^2",
+   "x": "8",
+   "put": "3*8^2",
+   "value": "192"
+  },
+  "10 - 2x|-6": {
+   "expr": "10 - 2x",
+   "x": "-6",
+   "put": "10 - 2(-6)",
+   "value": "22"
+  },
+  "10 - 2x|-5": {
+   "expr": "10 - 2x",
+   "x": "-5",
+   "put": "10 - 2(-5)",
+   "value": "20"
+  },
+  "10 - 2x|-4": {
+   "expr": "10 - 2x",
+   "x": "-4",
+   "put": "10 - 2(-4)",
+   "value": "18"
+  },
+  "10 - 2x|-3": {
+   "expr": "10 - 2x",
+   "x": "-3",
+   "put": "10 - 2(-3)",
+   "value": "16"
+  },
+  "10 - 2x|-2": {
+   "expr": "10 - 2x",
+   "x": "-2",
+   "put": "10 - 2(-2)",
+   "value": "14"
+  },
+  "10 - 2x|-1": {
+   "expr": "10 - 2x",
+   "x": "-1",
+   "put": "10 - 2(-1)",
+   "value": "12"
+  },
+  "10 - 2x|0": {
+   "expr": "10 - 2x",
+   "x": "0",
+   "put": "10 - 2*0",
+   "value": "10"
+  },
+  "10 - 2x|1": {
+   "expr": "10 - 2x",
+   "x": "1",
+   "put": "10 - 2*1",
+   "value": "8"
+  },
+  "10 - 2x|2": {
+   "expr": "10 - 2x",
+   "x": "2",
+   "put": "10 - 2*2",
+   "value": "6"
+  },
+  "10 - 2x|3": {
+   "expr": "10 - 2x",
+   "x": "3",
+   "put": "10 - 2*3",
+   "value": "4"
+  },
+  "10 - 2x|4": {
+   "expr": "10 - 2x",
+   "x": "4",
+   "put": "10 - 2*4",
+   "value": "2"
+  },
+  "10 - 2x|5": {
+   "expr": "10 - 2x",
+   "x": "5",
+   "put": "10 - 2*5",
+   "value": "0"
+  },
+  "10 - 2x|6": {
+   "expr": "10 - 2x",
+   "x": "6",
+   "put": "10 - 2*6",
+   "value": "-2"
+  },
+  "10 - 2x|7": {
+   "expr": "10 - 2x",
+   "x": "7",
+   "put": "10 - 2*7",
+   "value": "-4"
+  },
+  "10 - 2x|8": {
+   "expr": "10 - 2x",
+   "x": "8",
+   "put": "10 - 2*8",
+   "value": "-6"
+  },
+  "2(x + 5)|-6": {
+   "expr": "2(x + 5)",
+   "x": "-6",
+   "put": "2(-6 + 5)",
+   "value": "-2"
+  },
+  "2(x + 5)|-5": {
+   "expr": "2(x + 5)",
+   "x": "-5",
+   "put": "2(-5 + 5)",
+   "value": "0"
+  },
+  "2(x + 5)|-4": {
+   "expr": "2(x + 5)",
+   "x": "-4",
+   "put": "2(-4 + 5)",
+   "value": "2"
+  },
+  "2(x + 5)|-3": {
+   "expr": "2(x + 5)",
+   "x": "-3",
+   "put": "2(-3 + 5)",
+   "value": "4"
+  },
+  "2(x + 5)|-2": {
+   "expr": "2(x + 5)",
+   "x": "-2",
+   "put": "2(-2 + 5)",
+   "value": "6"
+  },
+  "2(x + 5)|-1": {
+   "expr": "2(x + 5)",
+   "x": "-1",
+   "put": "2(-1 + 5)",
+   "value": "8"
+  },
+  "2(x + 5)|0": {
+   "expr": "2(x + 5)",
+   "x": "0",
+   "put": "2(0 + 5)",
+   "value": "10"
+  },
+  "2(x + 5)|1": {
+   "expr": "2(x + 5)",
+   "x": "1",
+   "put": "2(1 + 5)",
+   "value": "12"
+  },
+  "2(x + 5)|2": {
+   "expr": "2(x + 5)",
+   "x": "2",
+   "put": "2(2 + 5)",
+   "value": "14"
+  },
+  "2(x + 5)|3": {
+   "expr": "2(x + 5)",
+   "x": "3",
+   "put": "2(3 + 5)",
+   "value": "16"
+  },
+  "2(x + 5)|4": {
+   "expr": "2(x + 5)",
+   "x": "4",
+   "put": "2(4 + 5)",
+   "value": "18"
+  },
+  "2(x + 5)|5": {
+   "expr": "2(x + 5)",
+   "x": "5",
+   "put": "2(5 + 5)",
+   "value": "20"
+  },
+  "2(x + 5)|6": {
+   "expr": "2(x + 5)",
+   "x": "6",
+   "put": "2(6 + 5)",
+   "value": "22"
+  },
+  "2(x + 5)|7": {
+   "expr": "2(x + 5)",
+   "x": "7",
+   "put": "2(7 + 5)",
+   "value": "24"
+  },
+  "2(x + 5)|8": {
+   "expr": "2(x + 5)",
+   "x": "8",
+   "put": "2(8 + 5)",
+   "value": "26"
+  },
+  "x^2 + 1|-6": {
+   "expr": "x^2 + 1",
+   "x": "-6",
+   "put": "(-6)^2 + 1",
+   "value": "37"
+  },
+  "x^2 + 1|-5": {
+   "expr": "x^2 + 1",
+   "x": "-5",
+   "put": "(-5)^2 + 1",
+   "value": "26"
+  },
+  "x^2 + 1|-4": {
+   "expr": "x^2 + 1",
+   "x": "-4",
+   "put": "(-4)^2 + 1",
+   "value": "17"
+  },
+  "x^2 + 1|-3": {
+   "expr": "x^2 + 1",
+   "x": "-3",
+   "put": "(-3)^2 + 1",
+   "value": "10"
+  },
+  "x^2 + 1|-2": {
+   "expr": "x^2 + 1",
+   "x": "-2",
+   "put": "(-2)^2 + 1",
+   "value": "5"
+  },
+  "x^2 + 1|-1": {
+   "expr": "x^2 + 1",
+   "x": "-1",
+   "put": "(-1)^2 + 1",
+   "value": "2"
+  },
+  "x^2 + 1|0": {
+   "expr": "x^2 + 1",
+   "x": "0",
+   "put": "0^2 + 1",
+   "value": "1"
+  },
+  "x^2 + 1|1": {
+   "expr": "x^2 + 1",
+   "x": "1",
+   "put": "1^2 + 1",
+   "value": "2"
+  },
+  "x^2 + 1|2": {
+   "expr": "x^2 + 1",
+   "x": "2",
+   "put": "2^2 + 1",
+   "value": "5"
+  },
+  "x^2 + 1|3": {
+   "expr": "x^2 + 1",
+   "x": "3",
+   "put": "3^2 + 1",
+   "value": "10"
+  },
+  "x^2 + 1|4": {
+   "expr": "x^2 + 1",
+   "x": "4",
+   "put": "4^2 + 1",
+   "value": "17"
+  },
+  "x^2 + 1|5": {
+   "expr": "x^2 + 1",
+   "x": "5",
+   "put": "5^2 + 1",
+   "value": "26"
+  },
+  "x^2 + 1|6": {
+   "expr": "x^2 + 1",
+   "x": "6",
+   "put": "6^2 + 1",
+   "value": "37"
+  },
+  "x^2 + 1|7": {
+   "expr": "x^2 + 1",
+   "x": "7",
+   "put": "7^2 + 1",
+   "value": "50"
+  },
+  "x^2 + 1|8": {
+   "expr": "x^2 + 1",
+   "x": "8",
+   "put": "8^2 + 1",
+   "value": "65"
+  }
+ },
+ "pairs": [
+  {
+   "a": "3x + 2x",
+   "b": "5x",
+   "same": true
+  },
+  {
+   "a": "3x + 5",
+   "b": "8x",
+   "same": false,
+   "env": {
+    "x": "0"
+   },
+   "left": "5",
+   "right": "0"
+  },
+  {
+   "a": "2x + 3x",
+   "b": "5x^2",
+   "same": false,
+   "env": {
+    "x": "2"
+   },
+   "left": "10",
+   "right": "20"
+  },
+  {
+   "a": "4x + 3 + 2x",
+   "b": "6x + 3",
+   "same": true
+  },
+  {
+   "a": "x + x",
+   "b": "x^2",
+   "same": false,
+   "env": {
+    "x": "1"
+   },
+   "left": "2",
+   "right": "1"
+  },
+  {
+   "a": "2x * 3",
+   "b": "6x",
+   "same": true
+  }
+ ],
+ "sets": [
+  {
+   "start": "2x + 3 < 11",
+   "sol": "x < 4"
+  },
+  {
+   "start": "-2x < 6",
+   "sol": "x > -3"
+  },
+  {
+   "start": "10 - x >= 4",
+   "sol": "x <= 6"
+  },
+  {
+   "start": "3x - 1 > 8",
+   "sol": "x > 3"
+  }
+ ],
+ "balance": {
+  "3x + 1 = x + 9 > 3x = x + 8": true,
+  "3x + 1 = x + 9 > 2x + 1 = 9": true,
+  "2x + 1 = 9 > 2x = 8": true,
+  "2x = 8 > x = 4": true,
+  "3x = x + 8 > 2x = 8": true,
+  "5x + 2 = 2x + 11 > 5x + 1 = 2x + 10": true,
+  "5x + 2 = 2x + 11 > 5x = 2x + 9": true,
+  "5x + 2 = 2x + 11 > 4x + 2 = x + 11": true,
+  "4x + 2 = x + 11 > 4x + 1 = x + 10": true,
+  "4x + 2 = x + 11 > 4x = x + 9": true,
+  "4x + 2 = x + 11 > 3x + 2 = 11": true,
+  "3x + 2 = 11 > 3x + 1 = 10": true,
+  "3x + 2 = 11 > 3x = 9": true,
+  "3x = 9 > x = 3": true,
+  "3x + 1 = 10 > 3x = 9": true,
+  "4x = x + 9 > 3x = 9": true,
+  "4x + 1 = x + 10 > 4x = x + 9": true,
+  "4x + 1 = x + 10 > 3x + 1 = 10": true,
+  "5x = 2x + 9 > 4x = x + 9": true,
+  "5x + 1 = 2x + 10 > 5x = 2x + 9": true,
+  "5x + 1 = 2x + 10 > 4x + 1 = x + 10": true,
+  "4x = 12 > x = 3": true,
+  "3x + 2 = x + 10 > 3x + 1 = x + 9": true,
+  "3x + 2 = x + 10 > 3x = x + 8": true,
+  "3x + 2 = x + 10 > 2x + 2 = 10": true,
+  "2x + 2 = 10 > 2x + 1 = 9": true,
+  "2x + 2 = 10 > 2x = 8": true,
+  "2x + 3 = 11 > 2x + 2 = 10": true,
+  "2x + 3 = 11 > 2x = 8": true
+ },
+ "explore": {
+  "sub": [
+   "2x + 7",
+   "3x^2",
+   "10 - 2x",
+   "2(x + 5)",
+   "x^2 + 1"
+  ],
+  "factor1": [
+   [
+    6,
+    9
+   ],
+   [
+    8,
+    12
+   ],
+   [
+    10,
+    -15
+   ],
+   [
+    12,
+    18
+   ]
+  ],
+  "collect": [
+   [
+    "3x + 2x",
+    "5x"
+   ],
+   [
+    "3x + 5",
+    "8x"
+   ],
+   [
+    "2x + 3x",
+    "5x^2"
+   ],
+   [
+    "4x + 3 + 2x",
+    "6x + 3"
+   ],
+   [
+    "x + x",
+    "x^2"
+   ],
+   [
+    "2x * 3",
+    "6x"
+   ]
+  ],
+  "ineq": [
+   [
+    "2x + 3 < 11",
+    "x < 4"
+   ],
+   [
+    "-2x < 6",
+    "x > -3"
+   ],
+   [
+    "10 - x >= 4",
+    "x <= 6"
+   ],
+   [
+    "3x - 1 > 8",
+    "x > 3"
+   ]
+  ],
+  "balance": [
+   {
+    "lx": 2,
+    "lu": 3,
+    "rx": 0,
+    "ru": 11
+   },
+   {
+    "lx": 3,
+    "lu": 2,
+    "rx": 1,
+    "ru": 10
+   },
+   {
+    "lx": 4,
+    "lu": 0,
+    "rx": 0,
+    "ru": 12
+   },
+   {
+    "lx": 5,
+    "lu": 2,
+    "rx": 2,
+    "ru": 11
+   },
+   {
+    "lx": 3,
+    "lu": 1,
+    "rx": 1,
+    "ru": 9
+   }
+  ]
+ },
+ "skills": [
+  {
+   "id": "sub",
+   "needs": []
+  },
+  {
+   "id": "collect",
+   "needs": [
+    "sub"
+   ]
+  },
+  {
+   "id": "expand1",
+   "needs": [
+    "collect"
+   ]
+  },
+  {
+   "id": "factor1",
+   "needs": [
+    "expand1"
+   ]
+  },
+  {
+   "id": "powers",
+   "needs": [
+    "collect"
+   ]
+  },
+  {
+   "id": "lineq",
+   "needs": [
+    "expand1"
+   ]
+  },
+  {
+   "id": "ineq",
+   "needs": [
+    "lineq"
+   ]
+  },
+  {
+   "id": "expand2",
+   "needs": [
+    "expand1"
+   ]
+  },
+  {
+   "id": "factor2",
+   "needs": [
+    "expand2",
+    "factor1"
+   ]
+  },
+  {
+   "id": "quad",
+   "needs": [
+    "factor2",
+    "lineq"
+   ]
+  },
+  {
+   "id": "ident",
+   "needs": [
+    "lineq",
+    "expand1"
+   ]
+  }
+ ]
+}
