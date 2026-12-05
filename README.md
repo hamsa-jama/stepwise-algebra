@@ -7,9 +7,8 @@ one line at a time. Every line gets a verdict with evidence:
 - **Broken here**: it does not, and the app shows a number that proves it.
 - **Can't check yet**: the checker will not guess. Split the step into smaller ones.
 
-Practice is scheduled by the method used in ERG (https://erg.h-jama.workers.dev/#/t/js/method):
-FSRS-6 memory per idea, Elo ability per skill, grades inferred from behaviour, interleaved sessions,
-cold reads before primers, confidence ratings and calibration.
+Practice is scheduled by this method: FSRS-6 memory per idea, Elo ability per skill, grades inferred from
+behaviour, interleaved sessions, cold reads before primers, confidence ratings and calibration.
 
 ## Status (5 December 2026)
 
@@ -21,8 +20,8 @@ First release. Everything below has been run and passes (`./app/build/check_all.
 | Question bank (`app/build/gen_bank.js`) | 332 practice questions, 37 find-the-mistake tasks, 24 always/sometimes/never questions, 11 worked examples, 11 skills. |
 | Lean proofs of the bank (`lean/Algebra/Cert`) | 1,304 theorems, zero errors, zero warnings, standard axioms only. |
 | Engine checked against Lean (`lean/Algebra/Fuzz`) | 6,043 engine verdicts each confirmed by a Lean theorem. |
-| Learner model (`app/src/model.js`) | 5,314 test assertions pass. |
-| App (`app/src/app.js`, `runners.js`, `pictures.js`) | Walked through in headless Chrome on a desktop and a phone-sized screen: 424 checks, no console errors, no sideways scrolling. |
+| Learner model (`app/src/model.js`) | 5,341 test assertions pass. |
+| App (`app/src/app.js`, `runners.js`, `pictures.js`) | Walked through in headless Chrome on a desktop and a phone-sized screen: 520 checks, no console errors, no sideways scrolling. |
 
 ## How it teaches
 
