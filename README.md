@@ -1,0 +1,118 @@
+# Stepwise Algebra
+
+A trainer for GCSE and IGCSE algebra, built to grow towards A level. The learner types their own working
+one line at a time. Every line gets a verdict with evidence:
+
+- **Checked**: the line has the same value (or the same solutions) as the line above.
+- **Broken here**: it does not, and the app shows a number that proves it.
+- **Can't check yet**: the checker will not guess. Split the step into smaller ones.
+
+Practice is scheduled by the method used in ERG (https://erg.h-jama.workers.dev/#/t/js/method):
+FSRS-6 memory per idea, Elo ability per skill, grades inferred from behaviour, interleaved sessions,
+cold reads before primers, confidence ratings and calibration.
+
+## Status (5 December 2026)
+
+First release. Everything below has been run and passes (`./app/build/check_all.sh`).
+
+| Part | State |
+|---|---|
+| Checking engine (`app/src/engine.js`) | 18,068 test assertions pass. |
+| Question bank (`app/build/gen_bank.js`) | 332 practice questions, 37 find-the-mistake tasks, 24 always/sometimes/never questions, 11 worked examples, 11 skills. |
+| Lean proofs of the bank (`lean/Algebra/Cert`) | 1,304 theorems, zero errors, zero warnings, standard axioms only. |
+| Engine checked against Lean (`lean/Algebra/Fuzz`) | 6,043 engine verdicts each confirmed by a Lean theorem. |
+| Learner model (`app/src/model.js`) | 5,314 test assertions pass. |
+| App (`app/src/app.js`, `runners.js`, `pictures.js`) | Walked through in headless Chrome on a desktop and a phone-sized screen: 424 checks, no console errors, no sideways scrolling. |
+
+## How it teaches
+
+- **Sessions** of mixed questions. Due reviews come first, then new ideas aimed at about 85% predicted success.
+- **Cold read, then primer.** The first question of a new skill comes before its explanation.
+- **Confidence before every answer.** A miss you were certain about is flagged and comes back first.
+- **Three kinds of question:** write the working line by line, find the mistake in someone else's working,
+  and decide whether a statement is always, sometimes or never true.
+- **Why?** After a correct solution, pick the rule behind one step.
+- **Placement and test-outs** skip what you already know. No streaks, points or leaderboards.
+- **Ledger:** calibration (confidence against accuracy, Brier score), memory, a forgetting-curve explorer,
+  settings and a backup code.
+- **Method page:** the research, the algorithms and the limits, in the app.
+
+## What "no errors" covers
+
+1. **Proved in Lean before release:** every question, answer, worked step, named operation, stored
+   counterexample and every symbolic statement shown by the pictures.
+2. **Exact but not proved:** the live checking of lines a learner types. It uses exact fractions, accepts
+   only when two independent methods agree, was tested against Lean on 6,043 cases, and refuses when unsure.
+   Of the test cases, 60 came back "can't check" and 6 correct verdicts had no Lean proof template.
+3. **Reviewed by people only:** wording, curve shapes, syllabus coverage.
+
+## Layout
+
+```
+app/src/index.html     page shell
+app/src/app.css        styles
+app/src/engine.js      parser, exact arithmetic, identity and solution-set checking, form checks
+app/src/model.js       FSRS-6, Elo, grade inference, session composer, progress
+app/src/pictures.js    number line, tables, graph, balance scale, area model, explorers
+app/src/runners.js     question screens: ladder, find the mistake, always/sometimes/never, Why?, primer
+app/src/app.js         state, bench, sessions, skill pages, ledger, method
+app/build/gen_bank.js  generates the question bank (build/out/bank.json)
+app/build/gen_lean.js  emits one Lean theorem per claim in the bank
+app/build/gen_fuzz.js  emits Lean theorems for thousands of engine verdicts
+app/build/check_lean.js release gate: fails on any error, warning, sorry or non-standard axiom
+app/build/build_site.js assembles the static site in dist/
+app/build/lean.sh      bank -> Lean -> gate
+app/build/fuzz.sh      engine verdicts -> Lean -> gate
+app/build/check_all.sh runs every check in order
+app/test/              engine tests, model tests, browser walk-through
+lean/                  Lean project (Mathlib); Algebra/Cert and Algebra/Fuzz are generated
+lean/Algebra/Examples.lean  six hand-written examples from GCSE to A level
+plan/                  the two planning drafts and reviews
+.github/workflows/pages.yml  tests, rebuilds and deploys the site to GitHub Pages on every push to main
+```
+
+## Run it locally
+
+```sh
+node app/build/gen_bank.js
+node app/build/build_site.js
+open dist/index.html        # or serve dist/ with any static server
+```
+
+Progress is stored in the browser (localStorage). There is no server.
+
+## Deploying
+
+Pushing to `main` runs `.github/workflows/pages.yml`. It runs the engine and model tests, regenerates the
+bank and fails if it differs from the committed bank that Lean proved, checks that the committed Lean
+certificates match the bank, builds `dist/` and deploys it to GitHub Pages. In the repository settings,
+Pages must use "GitHub Actions" as its source. The workflow does not compile Lean; run `./app/build/lean.sh`
+before committing a changed bank.
+
+## Running the checks
+
+Needs Node 20 or later, and Lean via elan (https://lean-lang.org).
+
+```sh
+node app/test/engine.test.js
+node app/build/gen_bank.js
+node app/test/model.test.js
+
+cd lean && lake exe cache get && cd ..   # once: downloads prebuilt Mathlib
+./app/build/lean.sh                      # proves the bank
+./app/build/fuzz.sh                      # checks the engine against Lean
+./app/build/check_all.sh                 # everything, including the browser walk-through
+```
+
+The Lean scripts end with `GATE PASSED` or `GATE FAILED`. The browser walk-through needs Python Playwright
+and Chrome.
+
+## Scope of this first release
+
+GCSE and IGCSE Foundation core: substitution, collecting like terms, expanding one bracket, common
+factors, multiplying powers, linear equations, linear inequalities, expanding two brackets, factorising
+quadratics, solving quadratics by factorising, equation or identity. Higher tier, the A-level bridge,
+A level and Further Maths are later phases (see `plan/`).
+
+Not checked yet: division by a letter, surds, solutions that are irrational, simultaneous equations,
+rearranging formulae with several letters. The checker answers "can't check yet" for these.
