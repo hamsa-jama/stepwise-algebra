@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stepwise Algebra</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317223d'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-style='italic' font-size='22' text-anchor='middle' fill='%23f6f8fc'%3Ex%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <a class="brand" href="#bench" aria-label="Stepwise Algebra, back to the bench">
+    <span class="brand-mark" aria-hidden="true"><i>x</i></span>
+    <span class="brand-name">Stepwise <b>Algebra</b></span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="#bench" data-nav="bench">Bench <span class="due" id="due-count" hidden></span></a>
+    <a href="#ledger" data-nav="ledger">Ledger</a>
+    <a href="#method" data-nav="method">Method</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+  <noscript><p class="note">This page needs JavaScript to check your working.</p></noscript>
+  <div id="view"><p class="note">Loading the question bank…</p></div>
+</main>
+<footer class="foot">
+  <p>GCSE and IGCSE Foundation algebra, first release. Every question, answer and worked step in this app was proved in Lean before release. <a href="#method">What that does and does not cover</a>.</p>
+</footer>
+<div id="live" class="sr" aria-live="polite"></div>
+<script src="engine.js"></script>
+<script src="model.js"></script>
+<script src="bank.js"></script>
+<script src="pictures.js"></script>
+<script src="runners.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

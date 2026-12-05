@@ -1,0 +1,7 @@
+lean/.lake/
+node_modules/
+app/build/out/*.log
+app/test/shots/
+dist/
+.DS_Store
+__pycache__/
