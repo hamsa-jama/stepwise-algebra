@@ -171,22 +171,27 @@
   }
   function endSession() {
     var d = ses.done, right = d.filter(function (x) { return x.right; }).length, h = '';
+    if (!d.length) {
+      ses = null;
+      view.innerHTML = '<div class="sheet panel" id="summary"><div class="ask">Nothing to practise</div><h1 class="today">There are no questions ready right now.</h1><div class="chips"><a class="btn" href="#bench">Back to the bench</a></div></div>';
+      return;
+    }
     if (ses.mode === 'placement') {
       state.placed = true;
       var outs = SKILLS.filter(function (s) { return Md.sk(state, s.id).out; });
-      h = '<div class="sheet panel"><div class="ask">Placement finished</div><h1 class="today">' + right + ' of ' + d.length + ' right first time.</h1>' +
+      h = '<div class="sheet panel" id="summary"><div class="ask">Placement finished</div><h1 class="today">' + right + ' of ' + d.length + ' right first time.</h1>' +
         '<p>' + (outs.length ? 'Already yours: ' + outs.map(function (s) { return esc(s.name); }).join(', ') + '. Those ideas will still come back as reviews so they stay.' : 'Nothing was skipped. You will start from the foundations, which is a good place to start.') + '</p>' +
         '<div class="chips"><button type="button" class="btn" data-act="start">Start your first session</button><a class="btn ghost" href="#bench">Back to the bench</a></div></div>';
     } else {
       if (ses.mode === 'testout') {
         var all = d.length === 3 && ses.clean === 3, s = Md.sk(state, ses.focus);
         if (all) { s.out = true; s.theta = Math.max(s.theta, 0.8); }
-        h = '<div class="sheet panel"><div class="ask">Test out: ' + esc(SK[ses.focus].name) + '</div><h1 class="today">' + (all ? 'Passed. This skill is marked proficient.' : (ses.clean || 0) + ' of 3 right first time without a hint. Not passed this time.') + '</h1>' +
+        h = '<div class="sheet panel" id="summary"><div class="ask">Test out: ' + esc(SK[ses.focus].name) + '</div><h1 class="today">' + (all ? 'Passed. This skill is marked proficient.' : (ses.clean || 0) + ' of 3 right first time without a hint. Not passed this time.') + '</h1>' +
           '<div class="chips"><a class="btn" href="#bench">Back to the bench</a></div></div>';
       } else {
         state.sessions++;
         var sup = d.filter(function (x) { return x.surprise; }).length, sum = Md.summary(state, CARDS, now()), rk = Md.rank(Md.expertise(state, CARDS, B.skills));
-        h = '<div class="sheet panel"><div class="ask">Session finished</div><h1 class="today">' + right + ' of ' + d.length + ' right first time.</h1>' +
+        h = '<div class="sheet panel" id="summary"><div class="ask">Session finished</div><h1 class="today">' + right + ' of ' + d.length + ' right first time.</h1>' +
           '<p>' + (sup ? sup + ' confident miss' + (sup > 1 ? 'es' : '') + ' flagged to come back first. ' : '') + 'You have met ' + sum.known + ' of ' + sum.total + ' ideas. ' +
           (sum.due ? sum.due + ' are due now.' : sum.nextDue ? 'The next review is in ' + days((sum.nextDue - now()) / DAY) + '.' : '') + '</p>' +
           '<p>Rank: <strong>' + rk.name + '</strong>' + (rk.next ? ', ' + rk.toGo.toFixed(2) + ' to go to ' + rk.next + '.' : '.') + '</p>' +
@@ -286,7 +291,7 @@
       ['Peak-end rule', 'Kahneman et al. 1993', 'Sessions open with a warm-up and finish on a likely success.'],
       ['Autonomy and competence', 'Ryan & Deci 2000', 'Test-outs, focused practice, visible ability. No streaks, points or leaderboards.']
     ];
-    view.innerHTML = '<div class="prose wide"><h1>Method</h1><p>What this app does, why, and the exact rules. Nothing here is hidden from you. The learning method follows ERG, adapted from code to algebra.</p>' +
+    view.innerHTML = '<div class="prose wide"><h1>Method</h1><p>What this app does, why, and the exact rules. Nothing here is hidden from you.</p>' +
       '<h2>The answer key is a proof</h2><p>Every question, answer, worked step, named rule and stored counterexample in this app was proved in Lean, a proof checker, before release. Your own lines are checked in your browser by a small exact checker.</p>' +
       '<div class="levels"><div class="sheet level"><span class="tag good">Proved in Lean</span><p>Everything the app shows you as fact: questions, answers, model solutions, hints, the mistakes in find-the-mistake questions, and what the pictures state.</p></div>' +
       '<div class="sheet level"><span class="tag warn">Exact, tested, not proved</span><p>The checking of lines you type. It uses exact fractions, never rounded decimals. It accepts a line only when two independent methods agree, and it says "can\'t check yet" when it is unsure. So a correct line can sometimes get "can\'t check yet".</p></div>' +
@@ -297,7 +302,7 @@
       '<p class="note">In the Lean comparison, ' + (st.fuzzUnknown || 0) + ' test lines got "can\'t check" and ' + (st.fuzzNoProof || 0) + ' correct verdicts had no Lean proof written for them. No verdict disagreed with Lean.</p>' +
       '<h2>What the research says, and what this app does about it</h2><div class="pic"><table class="tbl research"><tr><th>Finding</th><th>Source</th><th>In this app</th></tr>' +
       rows.map(function (r) { return '<tr><th>' + r[0] + '</th><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('') + '</table></div>' +
-      '<p class="note">Sources are listed as cited by ERG and by this project\'s planning review. Several were measured outside school algebra, and effects vary. A well-designed trial of an algebra tutor found no gain in its first year. This app makes no promise about grades.</p>' +
+      '<p class="note">Several of these findings were measured outside school algebra, and effects vary. A well-designed trial of an algebra tutor found no gain in its first year. This app makes no promise about grades.</p>' +
       '<h2>Memory: FSRS-6</h2><p>Each idea is a card with difficulty D (1 to 10) and stability S, the number of days until recall falls to 90%. The chance you remember it after t days is:</p>' +
       '<pre>R(t, S) = (1 + F·t/S) ^ (−w20),   F = 0.9^(−1/w20) − 1\nrecall:   S′ = S · (1 + e^w8 · (11 − D) · S^(−w9) · (e^(w10·(1 − R)) − 1) · hard · easy)\nlapse:    S′ = min(w11 · D^(−w12) · ((S+1)^w13 − 1) · e^(w14·(1 − R)),  S / e^(w17·w18))\nsame day: S′ = S · e^(w17·(G − 3 + w18)) · S^(−w19)\ninterval: I = S / F · (r^(−1/w20) − 1),  r = desired retention</pre>' +
       '<p>The weights are the published defaults. They were fitted to flashcard reviews, not to school algebra, so treat the intervals as a sensible starting point. Grades are inferred from what you do, not self-rated:</p>' +

@@ -1,4 +1,4 @@
-/* Learner model, after the ERG method: FSRS-6 memory per idea, Elo ability per skill on a Rasch model,
+/* Learner model: FSRS-6 memory per idea, Elo ability per skill on a Rasch model,
    grades inferred from behaviour, and a session composer with a flow controller.
    Pure functions over a plain state object, so the same code runs in the page and in the tests. */
 (function (root, factory) {
@@ -163,7 +163,8 @@
     if (i >= ses.size) return null;
     var fresh = function (c) { return !ses.seen[c.id]; };
     var due = dueCards(state, cards, now, ses.focus).filter(fresh);
-    var news = newToday(state, now) < DAILY_CAP ? newCandidates(state, cards, skills, ses.focus).filter(fresh) : [];
+    // the daily cap protects mixed sessions; focused practice is the learner's own choice, so it is not capped
+    var news = ses.focus || newToday(state, now) < DAILY_CAP ? newCandidates(state, cards, skills, ses.focus).filter(fresh) : [];
     var known = cards.filter(function (c) { return state.cards[c.id] && (!ses.focus || c.skill === ses.focus) && fresh(c); });
     var pick = null, why = '';
     var easiest = function (list) { return pickNear(state, list, 1, now, ses.last); };

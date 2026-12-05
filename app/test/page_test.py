@@ -46,10 +46,10 @@ def answer_item(page, miss=False):
 
 def run_session(page, label, max_steps=60):
     kinds, steps = [], 0
-    page.wait_for_selector('.session-head, h1.today')
+    page.wait_for_selector('.session-head, #summary')
     while steps < max_steps:
         steps += 1
-        if page.locator('h1.today').count(): break
+        if page.locator('#summary').count(): break
         if page.locator('.session-head .tag', has_text='Primer').count():
             ok(page.locator('#q .explore .out').count() == 1, 'primer has an explorer'); kinds.append('primer')
         else:
@@ -63,7 +63,8 @@ def run_session(page, label, max_steps=60):
                 ok(page.locator('#whybox .reason.right').count() == 1, 'Why? can be answered'); kinds.append('why')
         ok(page.locator('[data-act=next]').count() == 1, f'{label}: Next is offered')
         page.click('[data-act=next]')
-    ok(page.locator('h1.today').count() == 1, f'{label}: session reaches its summary')
+    ok(page.locator('#summary').count() == 1, f'{label}: session reaches its summary')
+    ok(len(kinds) > 0, f'{label}: session had questions')
     return kinds
 
 def main(p):
@@ -97,8 +98,8 @@ def main(p):
         kinds = run_session(page, 'placement'); ok(kinds.count('solve') >= 3, 'placement asks several questions')
         page.screenshot(path=f'{SHOTS}/{name}-placement-end.png', full_page=True)
         # normal sessions
-        page.click('[data-act=start]'); kinds = run_session(page, 'session 1'); overflow('summary')
-        page.click('[data-act=start]'); kinds += run_session(page, 'session 2')
+        page.click('[data-act=start]'); page.wait_for_selector('.session-head'); kinds = run_session(page, 'session 1'); overflow('summary')
+        page.click('[data-act=start]'); page.wait_for_selector('.session-head'); kinds += run_session(page, 'session 2')
         # every skill page and explorer
         ids = page.evaluate('BANK.skills.map(s => s.id)')
         for sid in ids:
@@ -117,9 +118,9 @@ def main(p):
             overflow('skill ' + sid)
             if sid in ('lineq', 'expand2'): page.screenshot(path=f'{SHOTS}/{name}-skill-{sid}.png', full_page=True)
         # focused practice and test out
-        page.goto(URL + '#skill-quad'); page.click('[data-act=focus]'); kinds += run_session(page, 'focused')
+        page.goto(URL + '#skill-quad'); page.click('[data-act=focus]'); page.wait_for_selector('.session-head'); kinds += run_session(page, 'focused')
         page.goto(URL + '#skill-ident'); page.wait_for_selector('#primer')
-        if page.locator('[data-act=testout]').count(): page.click('[data-act=testout]'); kinds += run_session(page, 'test out')
+        if page.locator('[data-act=testout]').count(): page.click('[data-act=testout]'); page.wait_for_selector('.session-head'); kinds += run_session(page, 'test out')
         # ledger
         page.goto(URL + '#ledger'); page.wait_for_selector('#fc-pic svg')
         for sel, v in [('#fc-s', '30'), ('#fc-t', '45')]:
@@ -130,7 +131,9 @@ def main(p):
         page.click('[data-act=jump][data-d="7"]'); page.goto(URL + '#bench'); page.wait_for_selector('.benchtop')
         ok(page.locator('#due-count').is_visible(), 'ideas come due after jumping ahead a week')
         page.screenshot(path=f'{SHOTS}/{name}-bench.png', full_page=True); overflow('bench')
-        page.click('[data-act=start]'); kinds += run_session(page, 'review session')
+        page.click('[data-act=start]'); page.wait_for_selector('.session-head')
+        ok(page.locator('.session-head .tag', has_text='Warm-up').count() + page.locator('.session-head .tag', has_text='Review').count() >= 1, 'a session after a week away opens with a review')
+        kinds += run_session(page, 'review session')
         # backup round trip, then reset
         page.goto(URL + '#ledger'); code = page.input_value('#bk-out'); ok(json.loads(code)['v'] == 2, 'backup code is valid JSON')
         page.fill('#bk-in', 'nonsense'); page.click('[data-act=restore]'); page.fill('#bk-in', code); page.click('[data-act=restore]')
