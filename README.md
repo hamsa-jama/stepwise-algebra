@@ -20,17 +20,17 @@ behaviour, interleaved sessions, cold reads before primers, confidence ratings a
 
 ## Status (6 December 2026)
 
-Third release: one move per line is required, each line shows its reason, and a picture follows the working. Everything below has been run and passes (`./app/build/check_all.sh`).
+Fourth release: practice questions no longer repeat. Each level of each skill draws on a large proved set. The bank and its proofs are generated and proved on every change, and are no longer committed. Everything below has been run and passes (`./app/build/check_all.sh`).
 
 | Part | State |
 |---|---|
 | Checking engine (`app/src/engine.js`) | 18,068 test assertions pass. |
-| Question bank (`app/build/gen_bank.js`) | 332 practice questions, 37 find-the-mistake tasks, 24 always/sometimes/never questions, 11 worked examples, 11 skills, 3 investigations (25 claims and 14 worked routes), 184 multiplication-grid cells. |
-| Lean proofs of the bank (`lean/Algebra/Cert`) | 1,593 theorems, zero errors, zero warnings, standard axioms only. |
-| One move per line (`stepSize` in `app/src/engine.js`) | 6,298 test assertions pass. Every line of every model solution is accepted as one move. A jump straight to the answer is handed back in all 183 multi-step questions, and 253 of 266 two-moves-in-one lines are handed back. The 13 let through are deliberate: 10 where a square goes straight to its four terms (writing it as a product first is optional) and 3 where two terms are taken to one side, leaving 0. A sweep of over 2,500 single moves on linear equations and inequalities checks that each is accepted and labelled with the move that was made. |
-| Engine checked against Lean (`lean/Algebra/Fuzz`) | 6,043 engine verdicts each confirmed by a Lean theorem. |
-| Learner model (`app/src/model.js`) | 5,298 test assertions pass. |
-| Investigations (`app/src/investigate.js`) | 307 test assertions pass: every stage points at proved data, proved answers are accepted, tempting ones are refuted with a witness. |
+| Question bank (`app/build/gen_bank.js`) | 3,090 questions for practice: 2,932 set as practice (between 37 and 194 for each level of each skill) and 158 kept back as the correct workings shown in find-the-mistake tasks; 37 find-the-mistake tasks, 24 always/sometimes/never questions, 11 worked examples, 11 skills, 3 investigations (25 claims and 14 worked routes), the welcome demo, 558 multiplication-grid cells. |
+| Lean proofs of the bank (`lean/Algebra/Cert`) | 9,194 theorems, zero errors, zero warnings, standard axioms only. |
+| One move per line (`stepSize` in `app/src/engine.js`) | 23,454 test assertions pass. Every line of every model solution is accepted as one move. A jump straight to the answer is handed back in all 1,580 multi-step questions, and 2,022 of 2,073 two-moves-in-one lines are handed back. The 51 let through are deliberate: 31 where a square goes straight to its four terms (writing it as a product first is optional) and 20 where two terms are taken to one side, leaving 0. A sweep of over 2,500 single moves on linear equations and inequalities checks that each is accepted and labelled with the move that was made. |
+| Engine checked against Lean (`lean/Algebra/Fuzz`) | 6,839 engine verdicts each confirmed by a Lean theorem, on every eighth question of each family of questions and every worked example. |
+| Learner model (`app/src/model.js`) | 5,464 test assertions pass, including that every set is served in full before any question comes back, that no two questions are the same in any order of terms, that no practice question is also a question shown elsewhere in the app, and that every shape of question in a level appears within its first few questions. |
+| Investigations (`app/src/investigate.js`) | 314 test assertions pass: every stage points at proved data, proved answers are accepted, tempting ones are refuted with a witness. |
 | App (`app/src/app.js`, `runners.js`, `investigate.js`, `pictures.js`) | Walked through in headless Chrome on a desktop and a phone-sized screen, including every investigation from start to finish, jumps being handed back, the pictures of each line, and every hint's reason matching the line it gives: 1,272 checks, no console errors, no sideways scrolling. |
 
 ## How it teaches
@@ -45,6 +45,13 @@ Third release: one move per line is required, each line shows its reason, and a 
   multiplication grid for brackets, pieces for like terms. It can be closed.
 - **Plenty of practice before a skill counts.** Unless the learner tests out, a skill is proficient only
   after at least six answers, and the memory model then brings it back over days and weeks.
+- **No question twice.** A practice question does not come back until every other question in its set has
+  been used, and the sets are large. The same question in a different order of terms counts as the same
+  question, and no practice question is also the question of a worked example, a find-the-mistake task, an
+  always/sometimes/never statement, an investigation step or the welcome demo. Inside each
+  level the shapes of question take turns, smaller numbers first. Find-the-mistake and
+  always/sometimes/never questions come from smaller hand-designed sets and can repeat sooner.
+  Investigations are done once. When a release changes the bank, every set starts again from its beginning.
 - **Sessions** of mixed questions. Due reviews come first, then new ideas aimed at about 85% predicted success.
 - **Cold read, then investigation or primer.** The first question of a new skill comes before its explanation.
 - **Confidence before every answer.** A wrong answer you were certain about is flagged and comes back first.
@@ -64,8 +71,8 @@ Third release: one move per line is required, each line shows its reason, and a 
 2. **Exact but not proved:** the live checking of lines a learner types; the judgement of whether a
    correct line is one move or several, and the label put on it (judgements about the size and kind of a
    step, never about whether it is true); and the balance scale and pieces drawn from the learner's own line. It uses exact fractions, accepts
-   only when two independent methods agree, was tested against Lean on 6,043 cases, and refuses when unsure.
-   Of the test cases, 60 came back "can't check" and 6 correct verdicts had no Lean proof template.
+   only when two independent methods agree, was tested against Lean on 6,839 cases, and refuses when unsure.
+   Of the test cases, 57 came back "can't check" and 4 correct verdicts had no Lean proof template.
 3. **Reviewed by people only:** wording, curve shapes, syllabus coverage.
 
 ## Layout
@@ -79,7 +86,7 @@ app/src/pictures.js    number line, tables, graph, balance scale, area model, ex
 app/src/runners.js     question screens: ladder, find the mistake, always/sometimes/never, Why?, primer
 app/src/investigate.js investigations: conjecture, test, explain, compare, vary
 app/src/app.js         state, bench, sessions, skill pages, ledger, method
-app/build/gen_bank.js  generates the question bank (build/out/bank.json)
+app/build/gen_bank.js  generates the question bank (build/out/bank.json, not committed)
 app/build/gen_lean.js  emits one Lean theorem per claim in the bank
 app/build/gen_fuzz.js  emits Lean theorems for thousands of engine verdicts
 app/build/check_lean.js release gate: fails on any error, warning, sorry or non-standard axiom
@@ -88,7 +95,7 @@ app/build/lean.sh      bank -> Lean -> gate
 app/build/fuzz.sh      engine verdicts -> Lean -> gate
 app/build/check_all.sh runs every check in order
 app/test/              engine, model, investigation and one-move-per-line tests, browser walk-through
-lean/                  Lean project (Mathlib); Algebra/Cert and Algebra/Fuzz are generated
+lean/                  Lean project (Mathlib); Algebra/Cert and Algebra/Fuzz are generated by the build and not committed
 lean/Algebra/Examples.lean  six hand-written examples from GCSE to A level
 plan/                  the two planning drafts and reviews
 .github/workflows/pages.yml  tests, rebuilds and deploys the site to GitHub Pages on every push to main
@@ -106,11 +113,16 @@ Progress is stored in the browser (localStorage). There is no server.
 
 ## Deploying
 
-Pushing to `main` runs `.github/workflows/pages.yml`. It runs the engine, model, investigation and one-move-per-line tests, regenerates the
-bank and fails if it differs from the committed bank that Lean proved, checks that the committed Lean
-certificates match the bank, builds `dist/` and deploys it to GitHub Pages. In the repository settings,
-Pages must use "GitHub Actions" as its source. The workflow does not compile Lean; run `./app/build/lean.sh`
-before committing a changed bank.
+The question bank and its Lean proofs are generated files and are not committed. Every pull request and every
+push to `main` runs `.github/workflows/pages.yml`, which has two jobs:
+
+- **Prove:** generates the bank from `app/build/gen_bank.js`, installs Lean, fetches the prebuilt Mathlib,
+  proves every question, answer and worked step, and checks the engine's verdicts against Lean. It fails on
+  any error, warning, `sorry` or non-standard axiom.
+- **Test and build:** runs the engine, model, investigation and one-move-per-line tests and builds `dist/`.
+
+The site is deployed to GitHub Pages from `main` only when both jobs pass, so nothing unproved can go live.
+In the repository settings, Pages must use "GitHub Actions" as its source.
 
 ## Running the checks
 

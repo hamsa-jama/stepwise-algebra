@@ -192,6 +192,9 @@ def main(p):
         ok(page.locator('#demo .evidence.good h3', has_text='Solved').count() == 1 and 'ollect' in page.locator('#demo .line .why').nth(1).inner_text(), 'demo accepts the collected line as the second move')
         # from the foundations: cold read, primer, new ideas, find the mistake
         page.click('[data-act=start]'); page.wait_for_selector('.session-head')
+        shown_first = page.locator('.work').first.get_attribute('data-item')
+        page.reload(); page.wait_for_selector('.hero h1'); page.click('[data-act=start]'); page.wait_for_selector('.session-head')
+        ok(shown_first and page.locator('.work').first.get_attribute('data-item') != shown_first, 'a question that was shown does not come back after a reload')
         ok(page.locator('.session-head .tag', has_text='Cold read').count() == 1, 'first contact with a skill is a cold read')
         first = run_session(page, 'foundations')
         for k in ('solve', 'bug', 'primer', 'why'): ok(k in first, f'{name}: foundations session has a {k} screen: {first}')
@@ -231,6 +234,8 @@ def main(p):
         ok(inside == ['investigation', 'primer', 'skipped'], f'{name}: in sessions the investigation was worked, swapped and skipped in turn: {inside}')
         page.goto(URL + '#bench'); page.wait_for_selector('.invs')
         ok(page.locator('.invs .tag.good', has_text='Done').count() == 1, 'only the investigation that was finished is marked done')
+        page.goto(URL + '#skill-lineq'); page.wait_for_selector('#unseen')
+        ok('have not met yet' in page.locator('#unseen').inner_text() and str(page.evaluate("Model.buildCards(BANK, BANK.skills).filter(c => c.skill === 'lineq' && c.kind === 'solve').reduce((t, c) => t + c.pool.length, 0)")) in page.locator('#unseen').inner_text(), 'the skill page counts the practice questions not yet met')
         # the three investigations, start to finish
         page.goto(URL + '#bench'); page.wait_for_selector('.invs')
         ok(page.locator('.invs .invcard').count() == 3, 'the bench lists three investigations')
@@ -274,6 +279,7 @@ def main(p):
         ok(f"{page.evaluate('BANK.stats.theorems'):,}" in page.locator('.stats').inner_text() and page.evaluate('BANK.stats.theorems') >= 1373, 'method page shows the proof count')
         ok('Conjecture' in page.locator('.prose').inner_text(), 'method page explains investigations')
         ok('One move per line' in page.locator('.prose').inner_text(), 'method page explains the one-move rule')
+        ok('No question twice' in page.locator('.prose').inner_text(), 'method page explains that questions do not repeat')
         page.screenshot(path=f'{SHOTS}/{name}-method.png', full_page=True)
         print(name, 'kinds seen:', {k: kinds.count(k) for k in set(kinds)})
         for k in ('solve', 'classify', 'why'): ok(k in kinds, f'{name}: saw a {k} screen')

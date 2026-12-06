@@ -12,7 +12,7 @@
     expand: 'Multiply out the bracket', expand2: 'Multiply every term in one bracket by every term in the other',
     twice: 'Write the square as two brackets', factor: 'Take out the common factor', factor2: 'Factorise the quadratic',
     pair: 'Find two numbers that multiply to give the last number and add to give the middle number',
-    powers: 'Multiply the numbers and add the powers', powpow: 'Multiply the powers',
+    powers: 'Multiply the numbers and add the powers', powpow: 'Multiply the powers', powall: 'Raise the number to the power, and multiply the powers',
     zero: 'A product is 0 only when one of its factors is 0', each: 'Solve each small equation',
     dots: 'A difference of two squares factorises: <span class="m"><i>a</i><sup>2</sup> − <i>b</i><sup>2</sup> = (<i>a</i> − <i>b</i>)(<i>a</i> + <i>b</i>)</span>',
     square: 'Write the left side as a square', roots: 'Two numbers have this square, one positive and one negative'
@@ -204,7 +204,8 @@
       });
     } else {
       opts.push({ label: REASON[s.why], right: true });
-      var pool = POOL[it.kind === 'solve' ? 'solve' : it.kind === 'substitute' ? 'substitute' : 'expr'].filter(function (k) { return k !== s.why && REASON[k] !== REASON[s.why]; });
+      var kin = [['powers', 'powpow', 'powall'], ['pair', 'dots']].filter(function (g) { return g.indexOf(s.why) >= 0; })[0] || []; // reasons that overlap are never offered as wrong reasons for one another
+      var pool = POOL[it.kind === 'solve' ? 'solve' : it.kind === 'substitute' ? 'substitute' : 'expr'].filter(function (k) { return k !== s.why && REASON[k] !== REASON[s.why] && kin.indexOf(k) < 0; });
       shuffled(pool, it.id + idx).slice(0, 2).forEach(function (k) { opts.push({ label: REASON[k], right: false }); });
     }
     return { prev: prev, cur: cur, opts: shuffled(opts, it.id + 'o' + idx) };

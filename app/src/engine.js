@@ -986,6 +986,22 @@
     return one('tidy'); // shapes with no rule (such as merging a repeated solution) are let through
   }
 
+  /* ---------- a question's shape, with terms and factors in a fixed order ----------
+     Two questions with the same key are the same question written in a different order. */
+  function shapeKey(n) {
+    switch (n.t) {
+      case 'num': return qstr(n.v);
+      case 'var': return n.name;
+      case 'neg': return '-(' + shapeKey(n.a) + ')';
+      case 'pow': return '(' + shapeKey(n.a) + ')^' + n.n;
+      case 'div': return '(' + shapeKey(n.a) + ')/(' + shapeKey(n.b) + ')';
+      case 'mul': return factorsOf(n).map(shapeKey).sort().join('*');
+      case 'add': case 'sub': return '[' + signedTerms(n, 1).map(function (t) { return (t.sign < 0 ? '-' : '+') + shapeKey(t.node); }).sort().join('') + ']';
+      case 'rel': return shapeKey(n.a) + n.op + shapeKey(n.b);
+    }
+    return n.items.map(shapeKey).sort().join('|');
+  }
+
   /* ---------- products that can be drawn as a multiplication grid ---------- */
   function plainSum(n) { return n.t === 'add' || n.t === 'sub'; }
   function sumTerms(n) { return signedTerms(n, 1).map(function (t) { return (t.sign < 0 ? '-' : '') + toText(t.node); }); }
@@ -1022,7 +1038,7 @@
 
   return {
     balText: balText, balMoves: balMoves, balSolved: balSolved,
-    checkStep: checkStep, finished: finished, isSquareForm: isSquareForm, gridOf: gridOf, stepSize: stepSize, rawTerms: rawTerms, brackets: brackets, opCount: opCount, MOVES: MOVE, bracketKeys: bracketKeys,
+    checkStep: checkStep, finished: finished, isSquareForm: isSquareForm, gridOf: gridOf, shapeKey: shapeKey, stepSize: stepSize, rawTerms: rawTerms, brackets: brackets, opCount: opCount, MOVES: MOVE, bracketKeys: bracketKeys,
     AlgError: AlgError,
     Q: Q, qadd: qadd, qsub: qsub, qmul: qmul, qdiv: qdiv, qneg: qneg, qcmp: qcmp, qeq: qeq, qsign: qsign,
     qisInt: qisInt, qstr: qstr, qnum: qnum, qparse: qparse, qHTML: qHTML, qpow: qpow,

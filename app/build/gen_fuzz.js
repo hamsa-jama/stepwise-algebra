@@ -54,7 +54,9 @@ function stPair(file, a, b, note) {
 }
 
 // 1. every bank line against every slip of the next line
-bank.items.concat(bank.worked).forEach(it => {
+// the bank is large, so the cross-check takes a sample of it: every eighth question of each family of questions, and every worked example
+const turn = {};
+bank.items.concat(bank.worked).filter(it => { if (it.fam === undefined) return true; const k = (turn[it.fam] = (turn[it.fam] || 0) + 1) - 1; return k % 8 === 0; }).forEach(it => {
   const vars = it.vars, start = P(it.start, vars);
   let prev = start;
   it.steps.forEach((s, i) => {
