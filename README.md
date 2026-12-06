@@ -20,16 +20,16 @@ behaviour, interleaved sessions, cold reads before primers, confidence ratings a
 
 ## Status (6 December 2026)
 
-Third release: one move per line is required, each line shows its reason, and a picture follows the working. Everything below has been run and passes (`./app/build/check_all.sh`).
+Fourth release: practice questions no longer repeat. Each level of each skill draws on a large proved set. Everything below has been run and passes (`./app/build/check_all.sh`).
 
 | Part | State |
 |---|---|
 | Checking engine (`app/src/engine.js`) | 18,068 test assertions pass. |
-| Question bank (`app/build/gen_bank.js`) | 332 practice questions, 37 find-the-mistake tasks, 24 always/sometimes/never questions, 11 worked examples, 11 skills, 3 investigations (25 claims and 14 worked routes), 184 multiplication-grid cells. |
-| Lean proofs of the bank (`lean/Algebra/Cert`) | 1,593 theorems, zero errors, zero warnings, standard axioms only. |
-| One move per line (`stepSize` in `app/src/engine.js`) | 6,298 test assertions pass. Every line of every model solution is accepted as one move. A jump straight to the answer is handed back in all 183 multi-step questions, and 253 of 266 two-moves-in-one lines are handed back. The 13 let through are deliberate: 10 where a square goes straight to its four terms (writing it as a product first is optional) and 3 where two terms are taken to one side, leaving 0. A sweep of over 2,500 single moves on linear equations and inequalities checks that each is accepted and labelled with the move that was made. |
-| Engine checked against Lean (`lean/Algebra/Fuzz`) | 6,043 engine verdicts each confirmed by a Lean theorem. |
-| Learner model (`app/src/model.js`) | 5,298 test assertions pass. |
+| Question bank (`app/build/gen_bank.js`) | 3,162 practice questions (between 42 and 195 for each level of each skill), 37 find-the-mistake tasks, 24 always/sometimes/never questions, 11 worked examples, 11 skills, 3 investigations (25 claims and 14 worked routes), 534 multiplication-grid cells. |
+| Lean proofs of the bank (`lean/Algebra/Cert`) | 9,327 theorems, zero errors, zero warnings, standard axioms only. |
+| One move per line (`stepSize` in `app/src/engine.js`) | 23,948 test assertions pass. Every line of every model solution is accepted as one move. A jump straight to the answer is handed back in all 1,611 multi-step questions, and 2,075 of 2,128 two-moves-in-one lines are handed back. The 53 let through are deliberate: 32 where a square goes straight to its four terms (writing it as a product first is optional) and 21 where two terms are taken to one side, leaving 0. A sweep of over 2,500 single moves on linear equations and inequalities checks that each is accepted and labelled with the move that was made. |
+| Engine checked against Lean (`lean/Algebra/Fuzz`) | 6,434 engine verdicts each confirmed by a Lean theorem, on an even sample of the bank. |
+| Learner model (`app/src/model.js`) | 5,373 test assertions pass, including that every set is served in full before any question comes back. |
 | Investigations (`app/src/investigate.js`) | 307 test assertions pass: every stage points at proved data, proved answers are accepted, tempting ones are refuted with a witness. |
 | App (`app/src/app.js`, `runners.js`, `investigate.js`, `pictures.js`) | Walked through in headless Chrome on a desktop and a phone-sized screen, including every investigation from start to finish, jumps being handed back, the pictures of each line, and every hint's reason matching the line it gives: 1,272 checks, no console errors, no sideways scrolling. |
 
@@ -45,6 +45,9 @@ Third release: one move per line is required, each line shows its reason, and a 
   multiplication grid for brackets, pieces for like terms. It can be closed.
 - **Plenty of practice before a skill counts.** Unless the learner tests out, a skill is proficient only
   after at least six answers, and the memory model then brings it back over days and weeks.
+- **No question twice.** A practice question does not come back until every other question in its set has
+  been used, and the sets are large. Find-the-mistake and always/sometimes/never questions come from smaller
+  hand-designed sets and can repeat sooner. Investigations are done once.
 - **Sessions** of mixed questions. Due reviews come first, then new ideas aimed at about 85% predicted success.
 - **Cold read, then investigation or primer.** The first question of a new skill comes before its explanation.
 - **Confidence before every answer.** A wrong answer you were certain about is flagged and comes back first.
@@ -64,8 +67,8 @@ Third release: one move per line is required, each line shows its reason, and a 
 2. **Exact but not proved:** the live checking of lines a learner types; the judgement of whether a
    correct line is one move or several, and the label put on it (judgements about the size and kind of a
    step, never about whether it is true); and the balance scale and pieces drawn from the learner's own line. It uses exact fractions, accepts
-   only when two independent methods agree, was tested against Lean on 6,043 cases, and refuses when unsure.
-   Of the test cases, 60 came back "can't check" and 6 correct verdicts had no Lean proof template.
+   only when two independent methods agree, was tested against Lean on 6,434 cases, and refuses when unsure.
+   Of the test cases, 47 came back "can't check" and 4 correct verdicts had no Lean proof template.
 3. **Reviewed by people only:** wording, curve shapes, syllabus coverage.
 
 ## Layout
