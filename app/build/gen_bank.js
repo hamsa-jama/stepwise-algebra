@@ -33,6 +33,7 @@ const seen = new Set();
 function mkTask(it) {
   const t = { kind: it.kind, v: it.vars[0] };
   if (it.env) { t.env = {}; for (const k in it.env) t.env[k] = A.qparse(it.env[k]); }
+  if (it.goal) t.goal = it.goal;
   return t;
 }
 function validate(it) {
@@ -49,6 +50,8 @@ function validate(it) {
       if (!A.sameSides(res, cur)) throw new Error('operation does not give the line in ' + it.id + ': ' + s.to);
     }
     if (A.toText(cur) === A.toText(prev)) throw new Error('step changes nothing in ' + it.id + ': ' + s.to);
+    const size = A.stepSize(tk, prev, cur); // the app asks for one move per line, so every model line must be one move
+    if (!size.one) throw new Error('model step is more than one move in ' + it.id + ': ' + A.toText(prev) + ' -> ' + s.to);
     prev = cur;
   });
   if (!A.finished(tk, prev).done) throw new Error('last line not finished in ' + it.id + ': ' + it.steps[it.steps.length - 1].to);
@@ -65,9 +68,10 @@ function add(list, it) {
   list.push(it);
   return true;
 }
-const item = (skill, level, kind, vars, start, steps, env) => {
+const item = (skill, level, kind, vars, start, steps, env, goal) => {
   const it = { skill, level, kind, vars, start, steps };
   if (env) it.env = env;
+  if (goal) it.goal = goal;
   return it;
 };
 
@@ -448,7 +452,7 @@ function claim(id, kind, a, b, vars) { // every claim an investigation relies on
   }
   bank.claims[id] = c; return id;
 }
-function route(tag, kind, start, steps) { const it = item('inv', 1, kind, ['x'], start, steps); it.tag = tag; add(bank.extra, it); return it.id; }
+function route(tag, kind, start, steps, more) { const it = item('inv', 1, kind, (more && more.vars) || ['x'], start, steps); it.tag = tag; add(bank.extra, it); return it.id; }
 const yes = (id, kind, a, b, vars) => { claim(id, kind, a, b, vars || ['x']); if (!bank.claims[id].same) throw new Error('expected true: ' + id); return id; };
 const no = (id, kind, a, b, vars) => { claim(id, kind, a, b, vars || ['x']); if (bank.claims[id].same) throw new Error('expected false: ' + id); return id; };
 const arith = (id, a, b) => yes(id, 'identity', a, b, []); // a piece of arithmetic quoted in the text
@@ -473,9 +477,12 @@ const arith = (id, a, b) => yes(id, 'identity', a, b, []); // a piece of arithme
         { t: 'The border is the same area as one strip, 3 wide and `2x + 3` long', right: true, why: 'The line `3(2x + 3)` is the border straightened out: 3 metres wide and `2x + 3` metres long.' },
         { t: 'That the answer is only approximate', why: 'Every line in both routes is exact, and each one was proved.' },
         { t: 'A different final answer', why: 'Both routes end on `6x + 9`.' }] } },
-    { phase: 'Compare', type: 'claim', kind: 'identity', vars: ['x'], prompt: 'Use whichever route you prefer on a border of 5 metres.', base: '(x + 5)^2 - x^2', target: yes('ex-5', 'identity', '(x + 5)^2 - x^2', '10x + 25') },
-    { phase: 'Vary', type: 'claim', kind: 'identity', vars: ['x'], prompt: 'Now the plot shrinks by 3 metres each way. Predict the change in area first, then work it out.', base: '(x - 3)^2 - x^2', target: yes('ex-neg', 'identity', '(x - 3)^2 - x^2', '-6x + 9') },
-    { phase: 'Vary', type: 'claim', kind: 'identity', vars: ['a', 'x'], prompt: 'Last one. A border of `a` metres, for any `a`. Write the general rule.', base: '(x + a)^2 - x^2', target: yes('ex-gen', 'identity', '(x + a)^2 - x^2', '2ax + a^2', ['a', 'x']) }
+    { phase: 'Compare', type: 'solve', prompt: 'Use whichever route you prefer on a border of 5 metres. Show each line.', target: yes('ex-5', 'identity', '(x + 5)^2 - x^2', '10x + 25'),
+      item: route('ex-5', 'expand', '(x + 5)^2 - x^2', [{ to: '(x + 5)(x + 5) - x^2', why: 'twice' }, { to: 'x^2 + 5x + 5x + 25 - x^2', why: 'expand2' }, { to: '10x + 25', why: 'collect' }]) },
+    { phase: 'Vary', type: 'solve', prompt: 'Now the plot shrinks by 3 metres each way. Predict the change in area first, then work it out line by line.', target: yes('ex-neg', 'identity', '(x - 3)^2 - x^2', '-6x + 9'),
+      item: route('ex-neg', 'expand', '(x - 3)^2 - x^2', [{ to: '(x - 3)(x - 3) - x^2', why: 'twice' }, { to: 'x^2 - 3x - 3x + 9 - x^2', why: 'expand2' }, { to: '-6x + 9', why: 'collect' }]) },
+    { phase: 'Vary', type: 'solve', prompt: 'Last one. A border of `a` metres, for any `a`. Work out the general rule, line by line.', target: yes('ex-gen', 'identity', '(x + a)^2 - x^2', '2ax + a^2', ['a', 'x']),
+      item: route('ex-gen', 'expand', '(x + a)^2 - x^2', [{ to: '(x + a)(x + a) - x^2', why: 'twice' }, { to: 'x^2 + ax + ax + a^2 - x^2', why: 'expand2' }, { to: '2ax + a^2', why: 'collect' }], { vars: ['a', 'x'] }) }
   ] });
 })();
 // 2. linear equations: when do two price plans cost the same?
@@ -490,7 +497,7 @@ const arith = (id, a, b) => yes(id, 'identity', a, b, []); // a piece of arithme
   bank.investigations.push({ skill: 'lineq', title: 'Where do two price plans cross?', found: ['le-main', 'le-24', 'le-3p'],
     hook: 'Plan A costs £12 a month plus 5p a minute. Plan B costs £20 a month plus 1p a minute. In pence, for `x` minutes, Plan A costs `1200 + 5x` and Plan B costs `2000 + x`.', stages: [
     { phase: 'Conjecture', type: 'guess', v: 'x', prompt: 'For how many minutes do the two plans cost the same? Commit to a number, then test it. Try as many numbers as you like.', statement: base, labels: ['Plan A', 'Plan B'], unit: 'p' },
-    { phase: 'Test', type: 'solve', item: rA, prompt: 'Trial and error gets there slowly. Algebra goes straight to it, and shows there is no other answer. Solve the equation, one line at a time.', chart: { labels: ['Plan A', 'Plan B'], x: '200', y: '2200', xmax: 400, xlabel: 'minutes', ylabel: 'pence', both: 'both plans cost', note: 'Below that, Plan A is cheaper. Above it, Plan B is.' }, solution: yes('le-main', 'statement', base, 'x = 200') },
+    { phase: 'Test', type: 'solve', item: rA, prompt: 'Trial and error gets there slowly. Algebra goes straight to it, and shows there is no other answer. Solve the equation, one line at a time.', chart: { labels: ['Plan A', 'Plan B'], x: '200', y: '2200', xmax: 400, xlabel: 'minutes', ylabel: 'pence', both: 'both plans cost', note: 'Below that, Plan A is cheaper. Above it, Plan B is.' }, solution: yes('le-main', 'statement', base, 'x = 200'), target: 'le-main' },
     { phase: 'Explain', type: 'explain', prompt: 'Solving means rewriting the equation line by line. What must every line keep the same?', options: [
       { t: 'The values of `x` that make it true', right: true, why: 'Each line looks different, but `x = 200` makes every one of them true and no other value does.' },
       { t: 'The left-hand side', why: 'The left side changes on almost every line. What stays fixed is which `x` makes the line true.' },
@@ -504,16 +511,17 @@ const arith = (id, a, b) => yes(id, 'identity', a, b, []); // a piece of arithme
       { t: 'More minutes', right: true, why: 'Plan B now starts further ahead in cost, so Plan A takes longer to catch up.' },
       { t: 'Fewer minutes', why: 'Plan B became dearer at the start, so Plan A needs longer to catch up, not less.' },
       { t: 'It stays where it is', why: 'The prices per minute are unchanged, but the gap Plan A has to close got bigger.' }] },
-    { phase: 'Vary', type: 'solve', item: solveIt, prompt: 'Now find the new crossing point exactly.' },
-    { phase: 'Vary', type: 'claim', kind: 'statement', vars: ['x'], prompt: 'Back to the original fees, but Plan A drops to 3p a minute. Where do the plans cross now?', base: '1200 + 3x = 2000 + x', target: yes('le-3p', 'statement', '1200 + 3x = 2000 + x', 'x = 400') }
+    { phase: 'Vary', type: 'solve', item: solveIt, prompt: 'Now find the new crossing point exactly, line by line.', target: 'le-24' },
+    { phase: 'Vary', type: 'solve', prompt: 'Back to the original fees, but Plan A drops to 3p a minute. Where do the plans cross now? Show each line.', target: yes('le-3p', 'statement', '1200 + 3x = 2000 + x', 'x = 400'),
+      item: route('le-3p', 'solve', '1200 + 3x = 2000 + x', linearSteps('1200 + 3x = 2000 + x')) }
   ] });
 })();
 // 3. quadratics: a garden with a known area
 (function () {
   const base = 'x(x + 2) = 35';
-  const rA = route('qd-a', 'solve', base, quadSteps(base));
+  const rA = route('qd-a', 'solve', base, [{ to: 'x^2 + 2x = 35', why: 'expand' }].concat(quadSteps('x^2 + 2x = 35')));
   const rB = route('qd-b', 'solve', base, [{ to: 'x^2 + 2x = 35', why: 'expand' }, { to: 'x^2 + 2x + 1 = 36', why: { op: 'add', k: '1' } }, { to: '(x + 1)^2 = 36', why: 'square' }, { to: 'x + 1 = 6 or x + 1 = -6', why: 'roots' }, { to: 'x = 5 or x = -7', why: 'each' }]);
-  const solveIt = route('qd-solve', 'solve', 'x(x + 2) = 48', quadSteps('x(x + 2) = 48'));
+  const solveIt = route('qd-solve', 'solve', 'x(x + 2) = 48', [{ to: 'x^2 + 2x = 48', why: 'expand' }].concat(quadSteps('x^2 + 2x = 48')));
   arith('qd-57', '5 * 7', '35'); arith('qd-neg', '-7 * (-7 + 2)', '35'); arith('qd-7', '7 * (7 + 2)', '63');
   yes('qd-34', 'identity', 'x^2 + 2x + 1', '(x + 1)^2'); arith('qd-35', '34 + 1', '35');
   yes('qd-tempt2', 'statement', 'x = 35 or x + 2 = 35', 'x = 35 or x = 33');
@@ -531,15 +539,32 @@ const arith = (id, a, b) => yes(id, 'identity', a, b, []); // a piece of arithme
         { t: 'When the quadratic has no whole-number factors to spot', right: true, why: 'Factorising needs a pair of numbers you can find. Completing the square needs no search: add 1 to both sides and `x^2 + 2x = 34` becomes `(x + 1)^2 = 35`.' },
         { t: 'Never. It is always the longer route', why: 'It is longer here. But when you cannot find factors, Route A has nowhere to go and Route B still works.' },
         { t: 'Only when both solutions are positive', why: 'Sign plays no part. Route B found −7 here as easily as 5.' }] } },
-    { phase: 'Compare', type: 'claim', kind: 'statement', vars: ['x'], form: 'square', prompt: 'Try the key move of Route B yourself. Add the right number to both sides, then write the left side as a square.', base: 'x^2 + 6x = 16', target: yes('qd-sq', 'statement', 'x^2 + 6x = 16', '(x + 3)^2 = 25') },
+    { phase: 'Compare', type: 'solve', prompt: 'Try the key move of Route B yourself. Add the right number to both sides, then write the left side as a square. That is two lines.', target: yes('qd-sq', 'statement', 'x^2 + 6x = 16', '(x + 3)^2 = 25'),
+      item: (() => { const it = item('inv', 1, 'solve', ['x'], 'x^2 + 6x = 16', [{ to: 'x^2 + 6x + 9 = 25', why: { op: 'add', k: '9' } }, { to: '(x + 3)^2 = 25', why: 'square' }], undefined, 'square'); it.tag = 'qd-sq'; add(bank.extra, it); return it.id; })() },
     { phase: 'Explain', type: 'explain', prompt: 'The algebra gives two solutions, 5 and −7. What does the garden make of that?', options: [
       { t: 'Both solve the equation, but only 5 can be a width', right: true, why: '−7 does satisfy the equation: −7 × −5 is 35. The context rules it out, not the algebra.' },
       { t: '−7 is a slip in the algebra', why: 'Check it: −7 × −5 is 35. It is a real solution of the equation.' },
       { t: 'The garden could be 7 metres wide', why: 'A width of 7 gives 7 × 9 = 63. The solution is −7, and a width cannot be negative.' }] },
-    { phase: 'Vary', type: 'solve', item: solveIt, prompt: 'Same shape of garden, but the area is 48 square metres.' },
-    { phase: 'Vary', type: 'claim', kind: 'statement', vars: ['x'], prompt: 'Now the garden is 4 metres longer than it is wide, with area 45. Give every solution of the equation.', base: 'x(x + 4) = 45', target: yes('qd-45', 'statement', 'x(x + 4) = 45', 'x = 5 or x = -9') }
+    { phase: 'Vary', type: 'solve', item: solveIt, prompt: 'Same shape of garden, but the area is 48 square metres. Solve it line by line.', target: 'qd-48' },
+    { phase: 'Vary', type: 'solve', prompt: 'Now the garden is 4 metres longer than it is wide, with area 45. Find every solution of the equation, line by line.', target: yes('qd-45', 'statement', 'x(x + 4) = 45', 'x = 5 or x = -9'),
+      item: route('qd-45', 'solve', 'x(x + 4) = 45', [{ to: 'x^2 + 4x = 45', why: 'expand' }].concat(quadSteps('x^2 + 4x = 45'))) }
   ] });
 })();
+/* ================= multiplication grids: every cell the working picture can show ================= */
+bank.grid = {};
+[...bank.items, ...bank.worked, ...bank.extra].forEach(it => {
+  [it.start, ...it.steps.map(s => s.to)].forEach(text => {
+    const n = P(text, it.vars), sides = n.t === 'rel' ? [n.a, n.b] : n.t === 'or' || n.t === 'and' ? [] : [n];
+    sides.forEach(side => A.gridOf(side).forEach(g => g.rows.forEach(r => g.cols.forEach(c => {
+      const key = r + ' * ' + c; if (bank.grid[key]) return;
+      const pr = P(r, it.vars), pc = P(c, it.vars), vars = Object.keys(A.astVars(pc, A.astVars(pr))).sort();
+      const b = A.toText(A.polyToAst(A.pMul(A.toPoly(pr), A.toPoly(pc)))), a = '(' + r + ')*(' + c + ')';
+      if (A.identity(P(a, vars), P(b, vars)).verdict !== 'proved') throw new Error('grid cell not proved: ' + key);
+      bank.grid[key] = { a, b, vars };
+    }))));
+  });
+});
+console.log('grid cells:', Object.keys(bank.grid).length);
 console.log('investigations:', bank.investigations.length, 'claims:', Object.keys(bank.claims).length, 'routes and extra items:', bank.extra.length);
 
 bank.skills = [

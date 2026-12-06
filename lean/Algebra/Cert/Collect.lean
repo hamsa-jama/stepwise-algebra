@@ -194,49 +194,49 @@ theorem c824 (x : ℝ) : (((((5:ℝ) * x) + (3:ℝ)) + ((2:ℝ) * x)) - (8:ℝ))
 #print axioms c824
 
 -- collect-b1 line 2 is WRONG: 3x + 5 + 2x  ->  10x
-theorem c935 : ¬ ∀ x : ℝ, ((((3:ℝ) * x) + (5:ℝ)) + ((2:ℝ) * x)) = ((10:ℝ) * x) := by
+theorem c967 : ¬ ∀ x : ℝ, ((((3:ℝ) * x) + (5:ℝ)) + ((2:ℝ) * x)) = ((10:ℝ) * x) := by
   intro h
   have h2 := h (0:ℝ)
   norm_num at h2
-#print axioms c935
+#print axioms c967
 
 -- collect-b1 correction: 3x + 5 + 2x  ->  5x + 5
-theorem c936 (x : ℝ) : ((((3:ℝ) * x) + (5:ℝ)) + ((2:ℝ) * x)) = (((5:ℝ) * x) + (5:ℝ)) := by
+theorem c968 (x : ℝ) : ((((3:ℝ) * x) + (5:ℝ)) + ((2:ℝ) * x)) = (((5:ℝ) * x) + (5:ℝ)) := by
   ring
-#print axioms c936
+#print axioms c968
 
 -- collect-b2 line 2 is WRONG: 2x + 3x + 4  ->  5x^2 + 4
-theorem c937 : ¬ ∀ x : ℝ, ((((2:ℝ) * x) + ((3:ℝ) * x)) + (4:ℝ)) = (((5:ℝ) * (x^2)) + (4:ℝ)) := by
+theorem c969 : ¬ ∀ x : ℝ, ((((2:ℝ) * x) + ((3:ℝ) * x)) + (4:ℝ)) = (((5:ℝ) * (x^2)) + (4:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c937
+#print axioms c969
 
 -- collect-b2 correction: 2x + 3x + 4  ->  5x + 4
-theorem c938 (x : ℝ) : ((((2:ℝ) * x) + ((3:ℝ) * x)) + (4:ℝ)) = (((5:ℝ) * x) + (4:ℝ)) := by
+theorem c970 (x : ℝ) : ((((2:ℝ) * x) + ((3:ℝ) * x)) + (4:ℝ)) = (((5:ℝ) * x) + (4:ℝ)) := by
   ring
-#print axioms c938
+#print axioms c970
 
 -- collect-b3 line 2 is WRONG: 5a + 2b - 3a + b  ->  2a + 2b
-theorem c939 : ¬ ∀ a b : ℝ, (((((5:ℝ) * a) + ((2:ℝ) * b)) - ((3:ℝ) * a)) + b) = (((2:ℝ) * a) + ((2:ℝ) * b)) := by
+theorem c971 : ¬ ∀ a b : ℝ, (((((5:ℝ) * a) + ((2:ℝ) * b)) - ((3:ℝ) * a)) + b) = (((2:ℝ) * a) + ((2:ℝ) * b)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c939
+#print axioms c971
 
 -- collect-b3 correction: 5a + 2b - 3a + b  ->  2a + 3b
-theorem c940 (a b : ℝ) : (((((5:ℝ) * a) + ((2:ℝ) * b)) - ((3:ℝ) * a)) + b) = (((2:ℝ) * a) + ((3:ℝ) * b)) := by
+theorem c972 (a b : ℝ) : (((((5:ℝ) * a) + ((2:ℝ) * b)) - ((3:ℝ) * a)) + b) = (((2:ℝ) * a) + ((3:ℝ) * b)) := by
   ring
-#print axioms c940
+#print axioms c972
 
 -- collect-b4 line 2 is WRONG: 7x - 2 - 3x + 5  ->  4x - 7
-theorem c941 : ¬ ∀ x : ℝ, (((((7:ℝ) * x) - (2:ℝ)) - ((3:ℝ) * x)) + (5:ℝ)) = (((4:ℝ) * x) - (7:ℝ)) := by
+theorem c973 : ¬ ∀ x : ℝ, (((((7:ℝ) * x) - (2:ℝ)) - ((3:ℝ) * x)) + (5:ℝ)) = (((4:ℝ) * x) - (7:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c941
+#print axioms c973
 
 -- collect-b4 correction: 7x - 2 - 3x + 5  ->  4x + 3
-theorem c942 (x : ℝ) : (((((7:ℝ) * x) - (2:ℝ)) - ((3:ℝ) * x)) + (5:ℝ)) = (((4:ℝ) * x) + (3:ℝ)) := by
+theorem c974 (x : ℝ) : (((((7:ℝ) * x) - (2:ℝ)) - ((3:ℝ) * x)) + (5:ℝ)) = (((4:ℝ) * x) + (3:ℝ)) := by
   ring
-#print axioms c942
+#print axioms c974

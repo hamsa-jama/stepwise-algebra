@@ -157,13 +157,19 @@
       var py = p.y + 120, g = '';
       g += '<path d="M' + p.x + ' ' + p.y + ' L' + (p.x - 78) + ' ' + py + ' M' + p.x + ' ' + p.y + ' L' + (p.x + 78) + ' ' + py + '" stroke="var(--muted)" stroke-width="1.5" fill="none"/>';
       g += '<path d="M' + (p.x - 86) + ' ' + py + ' h172 l-10 10 h-152 z" fill="var(--ink)"/>';
-      var x0 = p.x - 76, i;
-      for (i = 0; i < bags; i++) {
+      var x0 = p.x - 76, i, many = bags > 4, inBag = reveal ? num(xval) : 'x'; // more than four bags: one bag and a count
+      for (i = 0; i < (many ? 1 : bags); i++) {
         var bx = x0 + i * 30;
         g += '<path d="M' + (bx + 3) + ' ' + (py - 2) + ' q-6 -22 8 -30 l-3 -7 h10 l-3 7 q14 8 8 30 z" fill="var(--accent)"/>';
-        g += '<text x="' + (bx + 13) + '" y="' + (py - 9) + '" font-size="15" text-anchor="middle" class="mt" font-style="' + (reveal ? 'normal' : 'italic') + '" style="fill:var(--accent-ink)">' + (reveal ? num(xval) : 'x') + '</text>';
+        g += '<text x="' + (bx + 13) + '" y="' + (py - 9) + '" font-size="' + (inBag.length > 2 ? 10 : 15) + '" text-anchor="middle" class="mt" font-style="' + (reveal ? 'normal' : 'italic') + '" style="fill:var(--accent-ink)">' + inBag + '</text>';
       }
-      var ux = x0 + bags * 30 + (bags ? 4 : 0), perRow = Math.max(3, Math.floor((p.x + 78 - ux) / 14));
+      if (many) g += '<text x="' + (x0 + 32) + '" y="' + (py - 9) + '" font-size="16" class="mt" font-weight="600">× ' + bags + '</text>';
+      var ux = x0 + (many ? 70 : bags * 30) + (bags ? 4 : 0), perRow = Math.max(3, Math.floor((p.x + 78 - ux) / 14));
+      if (units > 12) { // too many squares to draw: one block marked with its weight
+        var bw = 20 + String(units).length * 10;
+        g += '<rect x="' + ux + '" y="' + (py - 32) + '" width="' + bw + '" height="30" rx="3" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.5"/><text x="' + (ux + bw / 2) + '" y="' + (py - 11) + '" font-size="16" text-anchor="middle" class="mt" font-weight="600">' + units + '</text>';
+        units = 0;
+      }
       for (i = 0; i < units; i++) {
         var col = i % perRow, row = Math.floor(i / perRow);
         g += '<rect x="' + (ux + col * 14) + '" y="' + (py - 14 - row * 14) + '" width="12" height="12" rx="2" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.5"/>';
@@ -415,5 +421,88 @@
     });
   };
 
-  window.Pics = { numberLine: numberLine, valueTable: valueTable, truthTable: truthTable, graph: graph, areaSvg: areaSvg, explore: E, M: M, esc: esc, num: num, qs: qs };
+  /* ---------- pictures that follow the working: one drawing of the line just checked ----------
+     Each is a drawing of what the learner's own line says. Grid cells come from the proved bank (BANK.grid). */
+  function pretty(t) { return String(t).replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/\*/g, '×').replace(/-/g, '−'); }
+  function linSide(n, v) { // a side of the form ax + b with whole, non-negative a and b that fits on a pan
+    var p = A.toPoly(n), vs = A.pVars(p), a = 0, b = 0, ok = true;
+    if (A.pDeg(p) > 1 || vs.length > 1 || (vs.length === 1 && vs[0] !== v)) return null;
+    p.forEach(function (t) { if (t.c.d !== 1n || t.c.n < 0n || t.c.n > 9999n) ok = false; else if (Object.keys(t.m).length) a = Number(t.c.n); else b = Number(t.c.n); });
+    return ok && a <= 99 ? { x: a, u: b } : null;
+  }
+  function liveBalance(cur, v) {
+    if (cur.t !== 'rel' || cur.op !== '=') return '';
+    var l = linSide(cur.a, v), r = linSide(cur.b, v);
+    if (!l || !r || l.x === r.x) return '';
+    var s = { lx: l.x, lu: l.u, rx: r.x, ru: r.u };
+    if ((s.ru - s.lu) / (s.lx - s.rx) < 0) return ''; // a bag cannot hold a negative amount
+    var solved = A.balSolved(s), val = s.lx ? s.ru : s.lu;
+    return '<div class="pic">' + balanceSvg(s, 0, val, solved) + '</div><p class="note">' + (solved
+      ? 'One bag balances a weight of ' + val + '. That is what this line says.'
+      : 'This line as a scale. Each bag hides the same number, <span class="m"><i>' + v + '</i></span>. Each small square weighs 1' + (Math.max(s.lu, s.ru) > 12 ? ', and a block weighs the number written on it' : '') + '. A legal move does the same thing to both pans, so the scale stays level.') + '</p>';
+  }
+  function gridSvg(g, reveal) {
+    function side(list) { return list.map(function (t) { return { len: /[a-z]/.test(t) ? 5 : 3, label: pretty(t) }; }); }
+    return areaSvg(side(g.cols), side(g.rows), function (r, c) {
+      var a = g.rows[r], b = g.cols[c], f = B.grid && (B.grid[a + ' * ' + b] || B.grid[b + ' * ' + a]);
+      return reveal && f ? pretty(f.b) : pretty(a) + ' × ' + pretty(b);
+    });
+  }
+  function liveGrid(start, cur, kind) {
+    var gs, reveal, note;
+    if (kind === 'solve') {
+      if (cur.t !== 'rel' || cur.op !== '=') return '';
+      var za = A.toPoly(cur.a).size === 0, zb = A.toPoly(cur.b).size === 0;
+      if (za === zb) return '';
+      gs = A.gridOf(za ? cur.b : cur.a).filter(function (g) { return g.rows.length > 1; });
+      if (gs.length !== 1) return '';
+      reveal = true; note = 'The factorised side as a multiplication grid. Each cell is its row times its column, and together the cells make that side.';
+    } else {
+      gs = A.gridOf(start);
+      if (!gs.length || gs.length > 2) return '';
+      reveal = cur !== start && A.brackets(cur) === 0;
+      note = reveal ? 'Each cell is one term of the multiplied-out line: its row times its column. Cells with the same letters are like terms.'
+        : 'A multiplication grid for the brackets. Each cell is its row times its column. Work out each cell, and the cells are the terms of your next line.';
+    }
+    return '<div class="pic grids">' + gs.map(function (g) { return gridSvg(g, reveal); }).join('') + '</div><p class="note">' + note + '</p>';
+  }
+  function liveTiles(cur) { // like terms as pieces: big squares for x², bars for x, small squares for 1
+    var ts = A.signedTerms(cur, 1), gs = [], total = 0, letters = {}, i;
+    for (i = 0; i < ts.length; i++) {
+      var info = A.monomialInfo(ts[i].node); if (!info || info.coef.d !== 1n || info.coef.n < 0n || info.coef.n > 12n) return '';
+      var m = /^([a-z])\^([12])$/.exec(info.key), kind = info.key === '' ? 'u' : m ? (m[2] === '2' ? 'q' : 'b') : null;
+      if (!kind) return '';
+      if (m) letters[m[1]] = 1;
+      gs.push({ n: Number(info.coef.n), kind: kind, v: m ? m[1] : '', neg: ts[i].sign < 0 }); total += Number(info.coef.n);
+    }
+    var names = Object.keys(letters).sort();
+    if (!gs.length || gs.length > 8 || total > 44 || names.length > 2) return '';
+    var W = 520, x = 8, y = 6, rowH = 58, s = '', size = { u: [11, 11], b: [11, 40], q: [40, 40] };
+    gs.forEach(function (g, gi) {
+      var w = size[g.kind][0], h = size[g.kind][1], gw = g.n * (w + 4) + 26;
+      if (x + gw > W && x > 8) { x = 8; y += rowH; }
+      if (gi > 0 || g.neg) s += '<text x="' + (x + 6) + '" y="' + (y + 28) + '" font-size="18" text-anchor="middle" class="mt">' + (g.neg ? '−' : '+') + '</text>';
+      x += 18;
+      var col = g.kind === 'u' ? 'var(--ink)' : names.indexOf(g.v) === 0 ? 'var(--accent)' : 'var(--margin)';
+      for (var k = 0; k < g.n; k++) {
+        s += '<rect x="' + x + '" y="' + (y + 44 - h) + '" width="' + w + '" height="' + h + '" rx="2" ' + (g.neg ? 'fill="none" stroke-dasharray="3 2"' : 'fill="color-mix(in srgb, ' + col + ' ' + (g.kind === 'u' ? '18%' : '55%') + ', var(--sheet))"') + ' stroke="' + col + '" stroke-width="1.5"/>';
+        x += w + 4;
+      }
+      x += 8;
+    });
+    var key = names.map(function (v) { return 'bars are <span class="m"><i>' + v + '</i></span>'; });
+    if (gs.some(function (g) { return g.kind === 'q'; })) key.push('big squares are a letter squared');
+    key.push('small squares are 1');
+    return '<div class="pic">' + svg(W, y + rowH, s, 'The terms of this line as pieces') + '</div><p class="note">This line as pieces: ' + key.join(', ') + '. Dashed pieces are being taken away. Only pieces of the same shape and colour can be counted together.</p>';
+  }
+  function live(it, task, start, cur) {
+    try {
+      if (it.kind === 'solve') return liveBalance(cur, task.v) || liveGrid(start, cur, 'solve');
+      if (it.kind === 'expand') return liveGrid(start, cur, 'expand');
+      if (it.kind === 'simplify') return liveTiles(cur);
+    } catch (e) { if (!e.isAlg) throw e; }
+    return '';
+  }
+
+  window.Pics = { live: live, numberLine: numberLine, valueTable: valueTable, truthTable: truthTable, graph: graph, areaSvg: areaSvg, explore: E, M: M, esc: esc, num: num, qs: qs };
 })();

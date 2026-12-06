@@ -9849,6 +9849,82 @@
   {
    "skill": "inv",
    "level": 1,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x + 5)^2 - x^2",
+   "steps": [
+    {
+     "to": "(x + 5)(x + 5) - x^2",
+     "why": "twice"
+    },
+    {
+     "to": "x^2 + 5x + 5x + 25 - x^2",
+     "why": "expand2"
+    },
+    {
+     "to": "10x + 25",
+     "why": "collect"
+    }
+   ],
+   "tag": "ex-5",
+   "id": "inv-3"
+  },
+  {
+   "skill": "inv",
+   "level": 1,
+   "kind": "expand",
+   "vars": [
+    "x"
+   ],
+   "start": "(x - 3)^2 - x^2",
+   "steps": [
+    {
+     "to": "(x - 3)(x - 3) - x^2",
+     "why": "twice"
+    },
+    {
+     "to": "x^2 - 3x - 3x + 9 - x^2",
+     "why": "expand2"
+    },
+    {
+     "to": "-6x + 9",
+     "why": "collect"
+    }
+   ],
+   "tag": "ex-neg",
+   "id": "inv-4"
+  },
+  {
+   "skill": "inv",
+   "level": 1,
+   "kind": "expand",
+   "vars": [
+    "a",
+    "x"
+   ],
+   "start": "(x + a)^2 - x^2",
+   "steps": [
+    {
+     "to": "(x + a)(x + a) - x^2",
+     "why": "twice"
+    },
+    {
+     "to": "x^2 + ax + ax + a^2 - x^2",
+     "why": "expand2"
+    },
+    {
+     "to": "2ax + a^2",
+     "why": "collect"
+    }
+   ],
+   "tag": "ex-gen",
+   "id": "inv-5"
+  },
+  {
+   "skill": "inv",
+   "level": 1,
    "kind": "solve",
    "vars": [
     "x"
@@ -9878,7 +9954,7 @@
     }
    ],
    "tag": "le-a",
-   "id": "inv-3"
+   "id": "inv-6"
   },
   {
    "skill": "inv",
@@ -9912,7 +9988,7 @@
     }
    ],
    "tag": "le-b",
-   "id": "inv-4"
+   "id": "inv-7"
   },
   {
    "skill": "inv",
@@ -9946,7 +10022,41 @@
     }
    ],
    "tag": "le-solve",
-   "id": "inv-5"
+   "id": "inv-8"
+  },
+  {
+   "skill": "inv",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "1200 + 3x = 2000 + x",
+   "steps": [
+    {
+     "to": "2x + 1200 = 2000",
+     "why": {
+      "op": "sub",
+      "k": "x"
+     }
+    },
+    {
+     "to": "2x = 800",
+     "why": {
+      "op": "sub",
+      "k": "1200"
+     }
+    },
+    {
+     "to": "x = 400",
+     "why": {
+      "op": "div",
+      "k": "2"
+     }
+    }
+   ],
+   "tag": "le-3p",
+   "id": "inv-9"
   },
   {
    "skill": "inv",
@@ -9957,6 +10067,10 @@
    ],
    "start": "x(x + 2) = 35",
    "steps": [
+    {
+     "to": "x^2 + 2x = 35",
+     "why": "expand"
+    },
     {
      "to": "x^2 + 2x - 35 = 0",
      "why": {
@@ -9978,7 +10092,7 @@
     }
    ],
    "tag": "qd-a",
-   "id": "inv-6"
+   "id": "inv-10"
   },
   {
    "skill": "inv",
@@ -10014,7 +10128,7 @@
     }
    ],
    "tag": "qd-b",
-   "id": "inv-7"
+   "id": "inv-11"
   },
   {
    "skill": "inv",
@@ -10025,6 +10139,10 @@
    ],
    "start": "x(x + 2) = 48",
    "steps": [
+    {
+     "to": "x^2 + 2x = 48",
+     "why": "expand"
+    },
     {
      "to": "x^2 + 2x - 48 = 0",
      "why": {
@@ -10046,7 +10164,68 @@
     }
    ],
    "tag": "qd-solve",
-   "id": "inv-8"
+   "id": "inv-12"
+  },
+  {
+   "skill": "inv",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x^2 + 6x = 16",
+   "steps": [
+    {
+     "to": "x^2 + 6x + 9 = 25",
+     "why": {
+      "op": "add",
+      "k": "9"
+     }
+    },
+    {
+     "to": "(x + 3)^2 = 25",
+     "why": "square"
+    }
+   ],
+   "goal": "square",
+   "tag": "qd-sq",
+   "id": "inv-13"
+  },
+  {
+   "skill": "inv",
+   "level": 1,
+   "kind": "solve",
+   "vars": [
+    "x"
+   ],
+   "start": "x(x + 4) = 45",
+   "steps": [
+    {
+     "to": "x^2 + 4x = 45",
+     "why": "expand"
+    },
+    {
+     "to": "x^2 + 4x - 45 = 0",
+     "why": {
+      "op": "sub",
+      "k": "45"
+     }
+    },
+    {
+     "to": "(x - 5)(x + 9) = 0",
+     "why": "factor2"
+    },
+    {
+     "to": "x - 5 = 0 or x + 9 = 0",
+     "why": "zero"
+    },
+    {
+     "to": "x = 5 or x = -9",
+     "why": "each"
+    }
+   ],
+   "tag": "qd-45",
+   "id": "inv-14"
   }
  ],
  "claims": {
@@ -10359,37 +10538,24 @@
     },
     {
      "phase": "Compare",
-     "type": "claim",
-     "kind": "identity",
-     "vars": [
-      "x"
-     ],
-     "prompt": "Use whichever route you prefer on a border of 5 metres.",
-     "base": "(x + 5)^2 - x^2",
-     "target": "ex-5"
+     "type": "solve",
+     "prompt": "Use whichever route you prefer on a border of 5 metres. Show each line.",
+     "target": "ex-5",
+     "item": "inv-3"
     },
     {
      "phase": "Vary",
-     "type": "claim",
-     "kind": "identity",
-     "vars": [
-      "x"
-     ],
-     "prompt": "Now the plot shrinks by 3 metres each way. Predict the change in area first, then work it out.",
-     "base": "(x - 3)^2 - x^2",
-     "target": "ex-neg"
+     "type": "solve",
+     "prompt": "Now the plot shrinks by 3 metres each way. Predict the change in area first, then work it out line by line.",
+     "target": "ex-neg",
+     "item": "inv-4"
     },
     {
      "phase": "Vary",
-     "type": "claim",
-     "kind": "identity",
-     "vars": [
-      "a",
-      "x"
-     ],
-     "prompt": "Last one. A border of `a` metres, for any `a`. Write the general rule.",
-     "base": "(x + a)^2 - x^2",
-     "target": "ex-gen"
+     "type": "solve",
+     "prompt": "Last one. A border of `a` metres, for any `a`. Work out the general rule, line by line.",
+     "target": "ex-gen",
+     "item": "inv-5"
     }
    ]
   },
@@ -10418,7 +10584,7 @@
     {
      "phase": "Test",
      "type": "solve",
-     "item": "inv-3",
+     "item": "inv-6",
      "prompt": "Trial and error gets there slowly. Algebra goes straight to it, and shows there is no other answer. Solve the equation, one line at a time.",
      "chart": {
       "labels": [
@@ -10433,7 +10599,8 @@
       "both": "both plans cost",
       "note": "Below that, Plan A is cheaper. Above it, Plan B is."
      },
-     "solution": "le-main"
+     "solution": "le-main",
+     "target": "le-main"
     },
     {
      "phase": "Explain",
@@ -10459,8 +10626,8 @@
      "phase": "Compare",
      "type": "routes",
      "prompt": "Here are two valid routes. They take terms away in a different order and meet at the same line.",
-     "a": "inv-3",
-     "b": "inv-4",
+     "a": "inv-6",
+     "b": "inv-7",
      "labels": [
       "Route A: minutes first",
       "Route B: monthly fee first"
@@ -10507,19 +10674,16 @@
     {
      "phase": "Vary",
      "type": "solve",
-     "item": "inv-5",
-     "prompt": "Now find the new crossing point exactly."
+     "item": "inv-8",
+     "prompt": "Now find the new crossing point exactly, line by line.",
+     "target": "le-24"
     },
     {
      "phase": "Vary",
-     "type": "claim",
-     "kind": "statement",
-     "vars": [
-      "x"
-     ],
-     "prompt": "Back to the original fees, but Plan A drops to 3p a minute. Where do the plans cross now?",
-     "base": "1200 + 3x = 2000 + x",
-     "target": "le-3p"
+     "type": "solve",
+     "prompt": "Back to the original fees, but Plan A drops to 3p a minute. Where do the plans cross now? Show each line.",
+     "target": "le-3p",
+     "item": "inv-9"
     }
    ]
   },
@@ -10584,8 +10748,8 @@
      "phase": "Compare",
      "type": "routes",
      "prompt": "Here are two valid routes. Route A makes one side 0 and factorises. Route B completes the square.",
-     "a": "inv-6",
-     "b": "inv-7",
+     "a": "inv-10",
+     "b": "inv-11",
      "labels": [
       "Route A: factorise",
       "Route B: complete the square"
@@ -10612,15 +10776,10 @@
     },
     {
      "phase": "Compare",
-     "type": "claim",
-     "kind": "statement",
-     "vars": [
-      "x"
-     ],
-     "form": "square",
-     "prompt": "Try the key move of Route B yourself. Add the right number to both sides, then write the left side as a square.",
-     "base": "x^2 + 6x = 16",
-     "target": "qd-sq"
+     "type": "solve",
+     "prompt": "Try the key move of Route B yourself. Add the right number to both sides, then write the left side as a square. That is two lines.",
+     "target": "qd-sq",
+     "item": "inv-13"
     },
     {
      "phase": "Explain",
@@ -10645,23 +10804,1104 @@
     {
      "phase": "Vary",
      "type": "solve",
-     "item": "inv-8",
-     "prompt": "Same shape of garden, but the area is 48 square metres."
+     "item": "inv-12",
+     "prompt": "Same shape of garden, but the area is 48 square metres. Solve it line by line.",
+     "target": "qd-48"
     },
     {
      "phase": "Vary",
-     "type": "claim",
-     "kind": "statement",
-     "vars": [
-      "x"
-     ],
-     "prompt": "Now the garden is 4 metres longer than it is wide, with area 45. Give every solution of the equation.",
-     "base": "x(x + 4) = 45",
-     "target": "qd-45"
+     "type": "solve",
+     "prompt": "Now the garden is 4 metres longer than it is wide, with area 45. Find every solution of the equation, line by line.",
+     "target": "qd-45",
+     "item": "inv-14"
     }
    ]
   }
  ],
+ "grid": {
+  "2 * x": {
+   "a": "(2)*(x)",
+   "b": "2x",
+   "vars": [
+    "x"
+   ]
+  },
+  "2 * 5": {
+   "a": "(2)*(5)",
+   "b": "10",
+   "vars": []
+  },
+  "2 * 3": {
+   "a": "(2)*(3)",
+   "b": "6",
+   "vars": []
+  },
+  "2 * 6": {
+   "a": "(2)*(6)",
+   "b": "12",
+   "vars": []
+  },
+  "2 * 2": {
+   "a": "(2)*(2)",
+   "b": "4",
+   "vars": []
+  },
+  "4 * x": {
+   "a": "(4)*(x)",
+   "b": "4x",
+   "vars": [
+    "x"
+   ]
+  },
+  "4 * 3": {
+   "a": "(4)*(3)",
+   "b": "12",
+   "vars": []
+  },
+  "4 * 4": {
+   "a": "(4)*(4)",
+   "b": "16",
+   "vars": []
+  },
+  "3 * x": {
+   "a": "(3)*(x)",
+   "b": "3x",
+   "vars": [
+    "x"
+   ]
+  },
+  "3 * 6": {
+   "a": "(3)*(6)",
+   "b": "18",
+   "vars": []
+  },
+  "3 * 2": {
+   "a": "(3)*(2)",
+   "b": "6",
+   "vars": []
+  },
+  "5 * x": {
+   "a": "(5)*(x)",
+   "b": "5x",
+   "vars": [
+    "x"
+   ]
+  },
+  "5 * 6": {
+   "a": "(5)*(6)",
+   "b": "30",
+   "vars": []
+  },
+  "4 * 1": {
+   "a": "(4)*(1)",
+   "b": "4",
+   "vars": []
+  },
+  "5 * 7": {
+   "a": "(5)*(7)",
+   "b": "35",
+   "vars": []
+  },
+  "4 * 2": {
+   "a": "(4)*(2)",
+   "b": "8",
+   "vars": []
+  },
+  "3 * 1": {
+   "a": "(3)*(1)",
+   "b": "3",
+   "vars": []
+  },
+  "6 * x": {
+   "a": "(6)*(x)",
+   "b": "6x",
+   "vars": [
+    "x"
+   ]
+  },
+  "6 * -6": {
+   "a": "(6)*(-6)",
+   "b": "-36",
+   "vars": []
+  },
+  "2 * -4": {
+   "a": "(2)*(-4)",
+   "b": "-8",
+   "vars": []
+  },
+  "2 * -6": {
+   "a": "(2)*(-6)",
+   "b": "-12",
+   "vars": []
+  },
+  "3 * -2": {
+   "a": "(3)*(-2)",
+   "b": "-6",
+   "vars": []
+  },
+  "7 * x": {
+   "a": "(7)*(x)",
+   "b": "7x",
+   "vars": [
+    "x"
+   ]
+  },
+  "7 * -1": {
+   "a": "(7)*(-1)",
+   "b": "-7",
+   "vars": []
+  },
+  "3 * 2x": {
+   "a": "(3)*(2x)",
+   "b": "6x",
+   "vars": [
+    "x"
+   ]
+  },
+  "4 * 2x": {
+   "a": "(4)*(2x)",
+   "b": "8x",
+   "vars": [
+    "x"
+   ]
+  },
+  "4 * 5": {
+   "a": "(4)*(5)",
+   "b": "20",
+   "vars": []
+  },
+  "2 * 2x": {
+   "a": "(2)*(2x)",
+   "b": "4x",
+   "vars": [
+    "x"
+   ]
+  },
+  "2 * 4": {
+   "a": "(2)*(4)",
+   "b": "8",
+   "vars": []
+  },
+  "5 * 3x": {
+   "a": "(5)*(3x)",
+   "b": "15x",
+   "vars": [
+    "x"
+   ]
+  },
+  "5 * 3": {
+   "a": "(5)*(3)",
+   "b": "15",
+   "vars": []
+  },
+  "-5 * x": {
+   "a": "(-5)*(x)",
+   "b": "-5x",
+   "vars": [
+    "x"
+   ]
+  },
+  "-5 * -5": {
+   "a": "(-5)*(-5)",
+   "b": "25",
+   "vars": []
+  },
+  "-4 * x": {
+   "a": "(-4)*(x)",
+   "b": "-4x",
+   "vars": [
+    "x"
+   ]
+  },
+  "-4 * -1": {
+   "a": "(-4)*(-1)",
+   "b": "4",
+   "vars": []
+  },
+  "-5 * -2": {
+   "a": "(-5)*(-2)",
+   "b": "10",
+   "vars": []
+  },
+  "-6 * x": {
+   "a": "(-6)*(x)",
+   "b": "-6x",
+   "vars": [
+    "x"
+   ]
+  },
+  "-6 * 7": {
+   "a": "(-6)*(7)",
+   "b": "-42",
+   "vars": []
+  },
+  "-2 * x": {
+   "a": "(-2)*(x)",
+   "b": "-2x",
+   "vars": [
+    "x"
+   ]
+  },
+  "-2 * 4": {
+   "a": "(-2)*(4)",
+   "b": "-8",
+   "vars": []
+  },
+  "-3 * x": {
+   "a": "(-3)*(x)",
+   "b": "-3x",
+   "vars": [
+    "x"
+   ]
+  },
+  "-3 * 7": {
+   "a": "(-3)*(7)",
+   "b": "-21",
+   "vars": []
+  },
+  "x * x": {
+   "a": "(x)*(x)",
+   "b": "x^2",
+   "vars": [
+    "x"
+   ]
+  },
+  "x * 4": {
+   "a": "(x)*(4)",
+   "b": "4x",
+   "vars": [
+    "x"
+   ]
+  },
+  "x * 5": {
+   "a": "(x)*(5)",
+   "b": "5x",
+   "vars": [
+    "x"
+   ]
+  },
+  "x * 8": {
+   "a": "(x)*(8)",
+   "b": "8x",
+   "vars": [
+    "x"
+   ]
+  },
+  "2x * x": {
+   "a": "(2x)*(x)",
+   "b": "2x^2",
+   "vars": [
+    "x"
+   ]
+  },
+  "2x * -5": {
+   "a": "(2x)*(-5)",
+   "b": "-10x",
+   "vars": [
+    "x"
+   ]
+  },
+  "2x * -3": {
+   "a": "(2x)*(-3)",
+   "b": "-6x",
+   "vars": [
+    "x"
+   ]
+  },
+  "4x * x": {
+   "a": "(4x)*(x)",
+   "b": "4x^2",
+   "vars": [
+    "x"
+   ]
+  },
+  "4x * -1": {
+   "a": "(4x)*(-1)",
+   "b": "-4x",
+   "vars": [
+    "x"
+   ]
+  },
+  "5 * 5": {
+   "a": "(5)*(5)",
+   "b": "25",
+   "vars": []
+  },
+  "5 * 2": {
+   "a": "(5)*(2)",
+   "b": "10",
+   "vars": []
+  },
+  "4 * 6": {
+   "a": "(4)*(6)",
+   "b": "24",
+   "vars": []
+  },
+  "5 * 4": {
+   "a": "(5)*(4)",
+   "b": "20",
+   "vars": []
+  },
+  "-2 * -3": {
+   "a": "(-2)*(-3)",
+   "b": "6",
+   "vars": []
+  },
+  "6 * 5": {
+   "a": "(6)*(5)",
+   "b": "30",
+   "vars": []
+  },
+  "-2 * -5": {
+   "a": "(-2)*(-5)",
+   "b": "10",
+   "vars": []
+  },
+  "7 * 2": {
+   "a": "(7)*(2)",
+   "b": "14",
+   "vars": []
+  },
+  "6 * 1": {
+   "a": "(6)*(1)",
+   "b": "6",
+   "vars": []
+  },
+  "-3 * -3": {
+   "a": "(-3)*(-3)",
+   "b": "9",
+   "vars": []
+  },
+  "-3 * -2": {
+   "a": "(-3)*(-2)",
+   "b": "6",
+   "vars": []
+  },
+  "2 * 5x": {
+   "a": "(2)*(5x)",
+   "b": "10x",
+   "vars": [
+    "x"
+   ]
+  },
+  "2 * 1": {
+   "a": "(2)*(1)",
+   "b": "2",
+   "vars": []
+  },
+  "7 * 3x": {
+   "a": "(7)*(3x)",
+   "b": "21x",
+   "vars": [
+    "x"
+   ]
+  },
+  "7 * 1": {
+   "a": "(7)*(1)",
+   "b": "7",
+   "vars": []
+  },
+  "3 * 3": {
+   "a": "(3)*(3)",
+   "b": "9",
+   "vars": []
+  },
+  "2 * 8": {
+   "a": "(2)*(8)",
+   "b": "16",
+   "vars": []
+  },
+  "4 * 3x": {
+   "a": "(4)*(3x)",
+   "b": "12x",
+   "vars": [
+    "x"
+   ]
+  },
+  "4 * -8": {
+   "a": "(4)*(-8)",
+   "b": "-32",
+   "vars": []
+  },
+  "5 * -5": {
+   "a": "(5)*(-5)",
+   "b": "-25",
+   "vars": []
+  },
+  "2 * -9": {
+   "a": "(2)*(-9)",
+   "b": "-18",
+   "vars": []
+  },
+  "3 * 4x": {
+   "a": "(3)*(4x)",
+   "b": "12x",
+   "vars": [
+    "x"
+   ]
+  },
+  "3 * -9": {
+   "a": "(3)*(-9)",
+   "b": "-27",
+   "vars": []
+  },
+  "6 * 3x": {
+   "a": "(6)*(3x)",
+   "b": "18x",
+   "vars": [
+    "x"
+   ]
+  },
+  "6 * -7": {
+   "a": "(6)*(-7)",
+   "b": "-42",
+   "vars": []
+  },
+  "x * 7": {
+   "a": "(x)*(7)",
+   "b": "7x",
+   "vars": [
+    "x"
+   ]
+  },
+  "x * -4": {
+   "a": "(x)*(-4)",
+   "b": "-4x",
+   "vars": [
+    "x"
+   ]
+  },
+  "x * -7": {
+   "a": "(x)*(-7)",
+   "b": "-7x",
+   "vars": [
+    "x"
+   ]
+  },
+  "2 * a": {
+   "a": "(2)*(a)",
+   "b": "2a",
+   "vars": [
+    "a"
+   ]
+  },
+  "2 * 3b": {
+   "a": "(2)*(3b)",
+   "b": "6b",
+   "vars": [
+    "b"
+   ]
+  },
+  "2 * 5b": {
+   "a": "(2)*(5b)",
+   "b": "10b",
+   "vars": [
+    "b"
+   ]
+  },
+  "3 * 3a": {
+   "a": "(3)*(3a)",
+   "b": "9a",
+   "vars": [
+    "a"
+   ]
+  },
+  "3 * 5b": {
+   "a": "(3)*(5b)",
+   "b": "15b",
+   "vars": [
+    "b"
+   ]
+  },
+  "3 * 2a": {
+   "a": "(3)*(2a)",
+   "b": "6a",
+   "vars": [
+    "a"
+   ]
+  },
+  "3 * 3b": {
+   "a": "(3)*(3b)",
+   "b": "9b",
+   "vars": [
+    "b"
+   ]
+  },
+  "5 * 2a": {
+   "a": "(5)*(2a)",
+   "b": "10a",
+   "vars": [
+    "a"
+   ]
+  },
+  "5 * b": {
+   "a": "(5)*(b)",
+   "b": "5b",
+   "vars": [
+    "b"
+   ]
+  },
+  "4x * 2x": {
+   "a": "(4x)*(2x)",
+   "b": "8x^2",
+   "vars": [
+    "x"
+   ]
+  },
+  "4x * 1": {
+   "a": "(4x)*(1)",
+   "b": "4x",
+   "vars": [
+    "x"
+   ]
+  },
+  "4x * 3x": {
+   "a": "(4x)*(3x)",
+   "b": "12x^2",
+   "vars": [
+    "x"
+   ]
+  },
+  "4x * 2": {
+   "a": "(4x)*(2)",
+   "b": "8x",
+   "vars": [
+    "x"
+   ]
+  },
+  "3x * 2x": {
+   "a": "(3x)*(2x)",
+   "b": "6x^2",
+   "vars": [
+    "x"
+   ]
+  },
+  "3x * 1": {
+   "a": "(3x)*(1)",
+   "b": "3x",
+   "vars": [
+    "x"
+   ]
+  },
+  "3x * 4x": {
+   "a": "(3x)*(4x)",
+   "b": "12x^2",
+   "vars": [
+    "x"
+   ]
+  },
+  "3x * x": {
+   "a": "(3x)*(x)",
+   "b": "3x^2",
+   "vars": [
+    "x"
+   ]
+  },
+  "3x * 5": {
+   "a": "(3x)*(5)",
+   "b": "15x",
+   "vars": [
+    "x"
+   ]
+  },
+  "2x * 3": {
+   "a": "(2x)*(3)",
+   "b": "6x",
+   "vars": [
+    "x"
+   ]
+  },
+  "3x * 3": {
+   "a": "(3x)*(3)",
+   "b": "9x",
+   "vars": [
+    "x"
+   ]
+  },
+  "3 * 5": {
+   "a": "(3)*(5)",
+   "b": "15",
+   "vars": []
+  },
+  "2 * -1": {
+   "a": "(2)*(-1)",
+   "b": "-2",
+   "vars": []
+  },
+  "x * 9": {
+   "a": "(x)*(9)",
+   "b": "9x",
+   "vars": [
+    "x"
+   ]
+  },
+  "2 * 9": {
+   "a": "(2)*(9)",
+   "b": "18",
+   "vars": []
+  },
+  "x * 6": {
+   "a": "(x)*(6)",
+   "b": "6x",
+   "vars": [
+    "x"
+   ]
+  },
+  "5 * 9": {
+   "a": "(5)*(9)",
+   "b": "45",
+   "vars": []
+  },
+  "1 * x": {
+   "a": "(1)*(x)",
+   "b": "x",
+   "vars": [
+    "x"
+   ]
+  },
+  "1 * 7": {
+   "a": "(1)*(7)",
+   "b": "7",
+   "vars": []
+  },
+  "1 * 4": {
+   "a": "(1)*(4)",
+   "b": "4",
+   "vars": []
+  },
+  "1 * 9": {
+   "a": "(1)*(9)",
+   "b": "9",
+   "vars": []
+  },
+  "2 * -7": {
+   "a": "(2)*(-7)",
+   "b": "-14",
+   "vars": []
+  },
+  "x * -5": {
+   "a": "(x)*(-5)",
+   "b": "-5x",
+   "vars": [
+    "x"
+   ]
+  },
+  "1 * -5": {
+   "a": "(1)*(-5)",
+   "b": "-5",
+   "vars": []
+  },
+  "x * -3": {
+   "a": "(x)*(-3)",
+   "b": "-3x",
+   "vars": [
+    "x"
+   ]
+  },
+  "1 * -3": {
+   "a": "(1)*(-3)",
+   "b": "-3",
+   "vars": []
+  },
+  "x * -6": {
+   "a": "(x)*(-6)",
+   "b": "-6x",
+   "vars": [
+    "x"
+   ]
+  },
+  "4 * -6": {
+   "a": "(4)*(-6)",
+   "b": "-24",
+   "vars": []
+  },
+  "x * -1": {
+   "a": "(x)*(-1)",
+   "b": "-x",
+   "vars": [
+    "x"
+   ]
+  },
+  "3 * -1": {
+   "a": "(3)*(-1)",
+   "b": "-3",
+   "vars": []
+  },
+  "-4 * -5": {
+   "a": "(-4)*(-5)",
+   "b": "20",
+   "vars": []
+  },
+  "-3 * -7": {
+   "a": "(-3)*(-7)",
+   "b": "21",
+   "vars": []
+  },
+  "-2 * -7": {
+   "a": "(-2)*(-7)",
+   "b": "14",
+   "vars": []
+  },
+  "x * -8": {
+   "a": "(x)*(-8)",
+   "b": "-8x",
+   "vars": [
+    "x"
+   ]
+  },
+  "-3 * -8": {
+   "a": "(-3)*(-8)",
+   "b": "24",
+   "vars": []
+  },
+  "7 * 7": {
+   "a": "(7)*(7)",
+   "b": "49",
+   "vars": []
+  },
+  "6 * 6": {
+   "a": "(6)*(6)",
+   "b": "36",
+   "vars": []
+  },
+  "x * 3": {
+   "a": "(x)*(3)",
+   "b": "3x",
+   "vars": [
+    "x"
+   ]
+  },
+  "-6 * -6": {
+   "a": "(-6)*(-6)",
+   "b": "36",
+   "vars": []
+  },
+  "8 * x": {
+   "a": "(8)*(x)",
+   "b": "8x",
+   "vars": [
+    "x"
+   ]
+  },
+  "8 * -8": {
+   "a": "(8)*(-8)",
+   "b": "-64",
+   "vars": []
+  },
+  "3 * -3": {
+   "a": "(3)*(-3)",
+   "b": "-9",
+   "vars": []
+  },
+  "2x * 5": {
+   "a": "(2x)*(5)",
+   "b": "10x",
+   "vars": [
+    "x"
+   ]
+  },
+  "2x * 4": {
+   "a": "(2x)*(4)",
+   "b": "8x",
+   "vars": [
+    "x"
+   ]
+  },
+  "2x * 6": {
+   "a": "(2x)*(6)",
+   "b": "12x",
+   "vars": [
+    "x"
+   ]
+  },
+  "1 * 6": {
+   "a": "(1)*(6)",
+   "b": "6",
+   "vars": []
+  },
+  "2x * 2": {
+   "a": "(2x)*(2)",
+   "b": "4x",
+   "vars": [
+    "x"
+   ]
+  },
+  "-1 * x": {
+   "a": "(-1)*(x)",
+   "b": "-x",
+   "vars": [
+    "x"
+   ]
+  },
+  "-1 * 2": {
+   "a": "(-1)*(2)",
+   "b": "-2",
+   "vars": []
+  },
+  "-6 * 4": {
+   "a": "(-6)*(4)",
+   "b": "-24",
+   "vars": []
+  },
+  "3x * 6": {
+   "a": "(3x)*(6)",
+   "b": "18x",
+   "vars": [
+    "x"
+   ]
+  },
+  "-6 * 6": {
+   "a": "(-6)*(6)",
+   "b": "-36",
+   "vars": []
+  },
+  "1 * 3": {
+   "a": "(1)*(3)",
+   "b": "3",
+   "vars": []
+  },
+  "5 * 8": {
+   "a": "(5)*(8)",
+   "b": "40",
+   "vars": []
+  },
+  "4 * -3": {
+   "a": "(4)*(-3)",
+   "b": "-12",
+   "vars": []
+  },
+  "1 * -7": {
+   "a": "(1)*(-7)",
+   "b": "-7",
+   "vars": []
+  },
+  "1 * -8": {
+   "a": "(1)*(-8)",
+   "b": "-8",
+   "vars": []
+  },
+  "8 * -4": {
+   "a": "(8)*(-4)",
+   "b": "-32",
+   "vars": []
+  },
+  "2 * -8": {
+   "a": "(2)*(-8)",
+   "b": "-16",
+   "vars": []
+  },
+  "6 * -3": {
+   "a": "(6)*(-3)",
+   "b": "-18",
+   "vars": []
+  },
+  "x * -2": {
+   "a": "(x)*(-2)",
+   "b": "-2x",
+   "vars": [
+    "x"
+   ]
+  },
+  "-1 * -7": {
+   "a": "(-1)*(-7)",
+   "b": "7",
+   "vars": []
+  },
+  "-2 * -6": {
+   "a": "(-2)*(-6)",
+   "b": "12",
+   "vars": []
+  },
+  "-3 * -4": {
+   "a": "(-3)*(-4)",
+   "b": "12",
+   "vars": []
+  },
+  "8 * 8": {
+   "a": "(8)*(8)",
+   "b": "64",
+   "vars": []
+  },
+  "4 * -4": {
+   "a": "(4)*(-4)",
+   "b": "-16",
+   "vars": []
+  },
+  "6 * 8": {
+   "a": "(6)*(8)",
+   "b": "48",
+   "vars": []
+  },
+  "1 * 8": {
+   "a": "(1)*(8)",
+   "b": "8",
+   "vars": []
+  },
+  "-8 * x": {
+   "a": "(-8)*(x)",
+   "b": "-8x",
+   "vars": [
+    "x"
+   ]
+  },
+  "-8 * 6": {
+   "a": "(-8)*(6)",
+   "b": "-48",
+   "vars": []
+  },
+  "x * 1": {
+   "a": "(x)*(1)",
+   "b": "x",
+   "vars": [
+    "x"
+   ]
+  },
+  "-5 * 1": {
+   "a": "(-5)*(1)",
+   "b": "-5",
+   "vars": []
+  },
+  "-1 * 4": {
+   "a": "(-1)*(4)",
+   "b": "-4",
+   "vars": []
+  },
+  "x * 2": {
+   "a": "(x)*(2)",
+   "b": "2x",
+   "vars": [
+    "x"
+   ]
+  },
+  "-8 * 2": {
+   "a": "(-8)*(2)",
+   "b": "-16",
+   "vars": []
+  },
+  "-3 * -1": {
+   "a": "(-3)*(-1)",
+   "b": "3",
+   "vars": []
+  },
+  "-7 * x": {
+   "a": "(-7)*(x)",
+   "b": "-7x",
+   "vars": [
+    "x"
+   ]
+  },
+  "-7 * -1": {
+   "a": "(-7)*(-1)",
+   "b": "7",
+   "vars": []
+  },
+  "-5 * -1": {
+   "a": "(-5)*(-1)",
+   "b": "5",
+   "vars": []
+  },
+  "1 * 5": {
+   "a": "(1)*(5)",
+   "b": "5",
+   "vars": []
+  },
+  "-7 * 2": {
+   "a": "(-7)*(2)",
+   "b": "-14",
+   "vars": []
+  },
+  "-3 * 2": {
+   "a": "(-3)*(2)",
+   "b": "-6",
+   "vars": []
+  },
+  "-4 * 3": {
+   "a": "(-4)*(3)",
+   "b": "-12",
+   "vars": []
+  },
+  "3 * 4": {
+   "a": "(3)*(4)",
+   "b": "12",
+   "vars": []
+  },
+  "-3 * 5": {
+   "a": "(-3)*(5)",
+   "b": "-15",
+   "vars": []
+  },
+  "x + 3 * x + 3": {
+   "a": "(x + 3)*(x + 3)",
+   "b": "x^2 + 6x + 9",
+   "vars": [
+    "x"
+   ]
+  },
+  "x + 3 * x": {
+   "a": "(x + 3)*(x)",
+   "b": "x^2 + 3x",
+   "vars": [
+    "x"
+   ]
+  },
+  "-x * x + 3": {
+   "a": "(-x)*(x + 3)",
+   "b": "-x^2 - 3x",
+   "vars": [
+    "x"
+   ]
+  },
+  "-x * x": {
+   "a": "(-x)*(x)",
+   "b": "-x^2",
+   "vars": [
+    "x"
+   ]
+  },
+  "x * a": {
+   "a": "(x)*(a)",
+   "b": "ax",
+   "vars": [
+    "a",
+    "x"
+   ]
+  },
+  "a * x": {
+   "a": "(a)*(x)",
+   "b": "ax",
+   "vars": [
+    "a",
+    "x"
+   ]
+  },
+  "a * a": {
+   "a": "(a)*(a)",
+   "b": "a^2",
+   "vars": [
+    "a"
+   ]
+  },
+  "-5 * 7": {
+   "a": "(-5)*(7)",
+   "b": "-35",
+   "vars": []
+  },
+  "1 * 1": {
+   "a": "(1)*(1)",
+   "b": "1",
+   "vars": []
+  },
+  "-6 * 8": {
+   "a": "(-6)*(8)",
+   "b": "-48",
+   "vars": []
+  },
+  "-5 * 9": {
+   "a": "(-5)*(9)",
+   "b": "-45",
+   "vars": []
+  }
+ },
  "skills": [
   {
    "id": "sub",

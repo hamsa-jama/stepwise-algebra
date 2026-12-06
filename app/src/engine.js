@@ -757,7 +757,11 @@
       throw e;
     }
   }
+  function isSquareForm(s) { // (something with the letter)^2 = a number
+    return s.t === 'rel' && s.op === '=' && s.a.t === 'pow' && s.a.n === 2 && Object.keys(astVars(s.a)).length > 0 && isNumberLiteral(s.b).ok;
+  }
   function finished(task, cur) {
+    if (task.goal === 'square') return { done: isSquareForm(cur), note: 'Keep going until the left side is written as a square and the right side is a number.' };
     switch (task.kind) {
       case 'substitute':
         var lit = isStatement(cur) ? { ok: false } : isNumberLiteral(cur);
@@ -770,6 +774,185 @@
       default:
         return { done: isSimplified(cur), note: 'It is not in its simplest form yet.' };
     }
+  }
+
+  /* ---------- how big is a step? one move per line ----------
+     Called only for a line that checkStep has already proved. It never says a line is wrong:
+     it says whether the line is ONE move from the line above, and names the move.
+     Maths inside a label or message sits between backticks. */
+  function isSum(n) { return n.t === 'add' || n.t === 'sub' || (n.t === 'neg' && isSum(n.a)); }
+  function rawTerms(n) { // how many terms there would be with every bracket multiplied out and nothing collected
+    switch (n.t) {
+      case 'num': case 'var': return 1;
+      case 'neg': case 'div': return rawTerms(n.a);
+      case 'add': case 'sub': return rawTerms(n.a) + rawTerms(n.b);
+      case 'mul': return rawTerms(n.a) * rawTerms(n.b);
+      case 'pow': return Math.pow(rawTerms(n.a), n.n);
+    }
+    return 1;
+  }
+  function brackets(n) { // products, quotients and powers that still have a sum to multiply out
+    switch (n.t) {
+      case 'num': case 'var': return 0;
+      case 'neg': return brackets(n.a);
+      case 'add': case 'sub': return brackets(n.a) + brackets(n.b);
+      case 'div': return (isSum(n.a) ? 1 : 0) + brackets(n.a);
+      case 'pow': return (isSum(n.a) ? 1 : 0) + brackets(n.a);
+      case 'mul':
+        var fs = factorsOf(n), k = 0, any = false;
+        fs.forEach(function (f) { if (isSum(f)) any = true; k += brackets(f); });
+        return k + (any ? 1 : 0);
+    }
+    return 0;
+  }
+  function opCount(n) { // operations still to be worked out
+    switch (n.t) {
+      case 'num': case 'var': return 0;
+      case 'neg': return opCount(n.a);
+      case 'pow': return 1 + opCount(n.a);
+      default: return 1 + opCount(n.a) + opCount(n.b);
+    }
+  }
+  var MOVE = {
+    expand: 'Multiply out the brackets', collect: 'Collect like terms', factor: 'Factorise', rewrite: 'Rewrite it, same value', arith: 'Work out the arithmetic',
+    powers: 'Use the laws of powers', put: 'Put the number in place of the letter', calc: 'Work out the value', swap: 'Swap the two sides',
+    clear: 'Take everything to one side, leaving 0', zero: 'A product is 0 only when one of its factors is 0',
+    roots: 'Two numbers have this square, one positive and one negative', each: 'Solve each small equation', tidy: 'Tidy up'
+  };
+  function one(move, label) { return { one: true, move: move, label: label || MOVE[move] }; }
+  function jump(why) { return { one: false, why: why }; }
+  function exprStep(prev, cur, kind) {
+    var b0 = brackets(prev), b1 = brackets(cur), r0 = rawTerms(prev), r1 = rawTerms(cur);
+    var expanded = b1 < b0, factored = b1 > b0, collected = r1 < r0;
+    if (expanded && collected) return jump('That is right, but it does two things in one line: it multiplies out the brackets and it collects like terms. First write the line with the brackets multiplied out and nothing combined yet.');
+    if (factored && collected) return jump('That is right, but it does two things in one line: it collects like terms and it factorises. Collect the like terms first.');
+    if (expanded) return one(b1 === 0 || kind === 'expand' ? 'expand' : kind === 'factorise' ? 'factor' : 'rewrite');
+    if (factored) return one(b0 === 0 || kind === 'factorise' ? 'factor' : 'rewrite');
+    if (collected) return one(Object.keys(astVars(prev)).length ? 'collect' : 'arith');
+    return one(kind === 'powers' ? 'powers' : 'rewrite');
+  }
+  function pTermAst(d) { // a one-term polynomial as a tree, without its sign
+    var t; d.forEach(function (x) { t = x; });
+    var q = new Map(); q.set(mkey(t.m), { c: t.c.n < 0n ? qneg(t.c) : t.c, m: t.m });
+    return { ast: polyToAst(q), neg: t.c.n < 0n };
+  }
+  function scaleOf(A1, B1, pa, pb) { // the number k with A1 = k*pa and B1 = k*pb, or null
+    var base = pIsZero(pa) ? pb : pa, img = pIsZero(pa) ? B1 : A1, key = null;
+    base.forEach(function (t, k0) { if (key === null) key = k0; });
+    if (key === null || !img.has(key)) return null;
+    var k = qdiv(img.get(key).c, base.get(key).c);
+    return pEq(A1, pScale(pa, k)) && pEq(B1, pScale(pb, k)) ? k : null;
+  }
+  function varFactors(n, v) { // the factors of a product that contain the letter, with a power counted once
+    return factorsOf(n).map(function (f) { return f.t === 'pow' ? f.a : f.t === 'neg' ? f.a : f; }).filter(function (f) { return astVars(f)[v]; });
+  }
+  function zeroProduct(p, v) { // the product on the non-zero side of "product = 0", or null
+    if (p.op !== '=') return null;
+    var side = pIsZero(toPoly(p.b)) ? p.a : pIsZero(toPoly(p.a)) ? p.b : null;
+    if (!side) return null;
+    if (side.t === 'neg') side = side.a;
+    if (side.t !== 'mul' && !(side.t === 'pow' && isSum(side.a))) return null;
+    var fs = varFactors(side, v);
+    return fs.length ? fs.map(toPoly) : null;
+  }
+  function sameUpToSign(a, b) { return pEq(a, b) || pEq(a, pScale(b, Q(-1))); }
+  function relStep(p, c, v) {
+    var pa = toPoly(p.a), pb = toPoly(p.b), ca = toPoly(c.a), cb = toPoly(c.b), i;
+    if (pEq(ca, pa) && pEq(cb, pb)) { // each side rewritten, values unchanged
+      var ea = exprStep(p.a, c.a), eb = exprStep(p.b, c.b);
+      if (!ea.one) return ea; if (!eb.one) return eb;
+      return ea.move !== 'rewrite' ? ea : eb;
+    }
+    if (pEq(ca, pb) && pEq(cb, pa)) return one('swap');
+    var tries = [[ca, cb], [cb, ca]];
+    var sameBrackets = brackets(c.a) + brackets(c.b) === brackets(p.a) + brackets(p.b);
+    for (i = 0; i < 2; i++) {
+      var A1 = tries[i][0], B1 = tries[i][1], d = pAdd(A1, pa, -1);
+      if (!pIsZero(d) && pEq(d, pAdd(B1, pb, -1))) { // the same thing added to both sides
+        if (!sameBrackets) return jump('That keeps the solutions, but it does two things in one line: it adds or subtracts on both sides and it also ' + (brackets(c.a) + brackets(c.b) < brackets(p.a) + brackets(p.b) ? 'multiplies out brackets' : 'factorises') + '. Do one, write the line, then do the other.');
+        if (d.size === 1) { var t = pTermAst(d); return one(t.neg ? 'sub' : 'add', (t.neg ? 'Subtract `' : 'Add `') + toText(t.ast) + (t.neg ? '` from both sides' : '` to both sides')); }
+        if (pIsZero(A1) || pIsZero(B1)) return one('clear');
+        return jump('That keeps the solutions, but it changes both sides by more than one term in a single line. Add or subtract one term at a time.');
+      }
+      var k = scaleOf(A1, B1, pa, pb);
+      if (k !== null && k.n !== 0n && !qeq(k, Q1)) {
+        var inv = qdiv(Q1, k), flip = p.op !== '=' && k.n < 0n ? ', which turns the sign round' : '';
+        return one('scale', (qisInt(inv) && !qisInt(k) || qeq(k, Q(-1)) ? 'Divide both sides by `' + qstr(inv) + '`' : 'Multiply both sides by `' + qstr(k) + '`') + flip);
+      }
+    }
+    var zp = zeroProduct(p, v);
+    if (zp && c.op === '=' && (pIsZero(ca) || pIsZero(cb))) { var q0 = pAdd(ca, cb, -1); if (zp.every(function (f) { return sameUpToSign(f, q0); })) return one('zero'); }
+    return jump('That has the same solutions, but more than one thing changed between the two lines. Do one thing to both sides, write the result, then do the next.');
+  }
+  function splitStep(p, items, v) { // one equation becomes "... or ..."
+    if (p.op !== '=' || items.some(function (m) { return m.t !== 'rel' || m.op !== '='; })) return one('rewrite');
+    var qs = items.map(function (m) { return pAdd(toPoly(m.a), toPoly(m.b), -1); }), zp = zeroProduct(p, v);
+    var zeroSided = items.every(function (m) { return pIsZero(toPoly(m.a)) || pIsZero(toPoly(m.b)); }); // each part must read "factor = 0", not its solution
+    if (zp) {
+      if (zeroSided && qs.every(function (q) { return zp.some(function (f) { return sameUpToSign(f, q); }); }) && zp.every(function (f) { return qs.some(function (q) { return sameUpToSign(f, q); }); })) return one('zero');
+      return jump('That has the same solutions, but it skips a line. A product is 0 only when one of its factors is 0, so first write each factor equal to 0. Then solve each small equation.');
+    }
+    var sides = [[p.a, p.b], [p.b, p.a]];
+    for (var i = 0; i < 2; i++) {
+      var sq = sides[i][0], nb = toPoly(sides[i][1]);
+      if (sq.t === 'pow' && sq.n === 2 && pIsConst(nb) && items.length === 2) {
+        var E = toPoly(sq.a), n0 = pConstVal(nb), rs = [];
+        items.forEach(function (m) { // each part must read "what was squared = a number"
+          [[m.a, m.b], [m.b, m.a]].forEach(function (s2) { var r = toPoly(s2[1]); if (pEq(toPoly(s2[0]), E) && pIsConst(r) && qeq(qmul(pConstVal(r), pConstVal(r)), n0)) rs.push(pConstVal(r)); });
+        });
+        if (rs.length === 2 && qeq(rs[0], qneg(rs[1]))) return one('roots');
+        return jump('That has the same solutions, but it skips a line. Two numbers have this square, so first write what was squared equal to each of them. Then solve each small equation.');
+      }
+    }
+    return jump('That has the same solutions, but it skips the working. Get one side to 0 and factorise, or write the equation as a square equal to a number, and show each line.');
+  }
+  function permutations(n) { return n === 1 ? [[0]] : n === 2 ? [[0, 1], [1, 0]] : [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]; }
+  function stepSize(task, prev, cur) {
+    if (task.kind === 'substitute') {
+      if (!Object.keys(astVars(prev)).length) return one('calc');
+      return opCount(cur) >= opCount(prev) ? one('put') : jump('That is the right value, but show the substitution first. Write the expression again with the number in place of the letter, and work nothing out yet.');
+    }
+    if (task.kind !== 'solve') return exprStep(prev, cur, task.kind);
+    var v = task.v;
+    if (prev.t === 'rel' && cur.t === 'rel') return relStep(prev, cur, v);
+    if (prev.t === 'rel' && cur.t === 'or') return splitStep(prev, cur.items, v);
+    if (prev.t === 'or' && cur.t === 'or' && prev.items.length === cur.items.length && prev.items.length <= 3 &&
+        prev.items.concat(cur.items).every(function (m) { return m.t === 'rel'; })) {
+      var perms = permutations(prev.items.length), moved = null;
+      for (var i = 0; i < perms.length; i++) {
+        var ok = true, label = null;
+        for (var j = 0; j < perms[i].length && ok; j++) {
+          var a = prev.items[j], b = cur.items[perms[i][j]];
+          if (sameSides(a, b) && toText(a) === toText(b)) continue;
+          var r = relStep(a, b, v);
+          if (!r.one) ok = false; else label = r;
+        }
+        if (ok) { moved = label || one('tidy'); break; }
+      }
+      if (moved) return moved.move === 'tidy' ? moved : one('each');
+      return jump('That has the same solutions, but at least one of the small equations moved more than one step. Solve each small equation one step at a time.');
+    }
+    return one('tidy'); // shapes with no rule (such as merging a repeated solution) are let through
+  }
+
+  /* ---------- products that can be drawn as a multiplication grid ---------- */
+  function plainSum(n) { return n.t === 'add' || n.t === 'sub'; }
+  function sumTerms(n) { return signedTerms(n, 1).map(function (t) { return (t.sign < 0 ? '-' : '') + toText(t.node); }); }
+  function gridOf(n) { // [{ rows: [text], cols: [text] }], one for each product of brackets in a sum
+    var out = [];
+    if (isStatement(n)) return out;
+    signedTerms(n, 1).forEach(function (t) {
+      var fs = [];
+      factorsOf(t.node).forEach(function (f) { if (f.t === 'pow' && f.n === 2 && plainSum(f.a)) fs.push(f.a, f.a); else fs.push(f); });
+      var sums = fs.filter(plainSum), rest = fs.filter(function (f) { return !plainSum(f); });
+      if (rest.some(function (f) { return brackets(f) > 0 || f.t === 'div' || f.t === 'neg'; })) return;
+      if (sums.length === 2 && !rest.length && t.sign > 0) out.push({ rows: sumTerms(sums[0]), cols: sumTerms(sums[1]) });
+      else if (sums.length === 1 && rest.length) {
+        var outer = rest.reduce(function (a, b) { return { t: 'mul', a: a, b: b, imp: true }; });
+        out.push({ rows: [(t.sign < 0 ? '-' : '') + toText(outer)], cols: sumTerms(sums[0]) });
+      }
+    });
+    return out.filter(function (g) { return g.rows.length <= 3 && g.cols.length <= 3; });
   }
 
   /* ---------- the balance-scale picture: x bags and unit weights on two pans ---------- */
@@ -788,7 +971,7 @@
 
   return {
     balText: balText, balMoves: balMoves, balSolved: balSolved,
-    checkStep: checkStep, finished: finished,
+    checkStep: checkStep, finished: finished, isSquareForm: isSquareForm, gridOf: gridOf, stepSize: stepSize, rawTerms: rawTerms, brackets: brackets, opCount: opCount, MOVES: MOVE,
     AlgError: AlgError,
     Q: Q, qadd: qadd, qsub: qsub, qmul: qmul, qdiv: qdiv, qneg: qneg, qcmp: qcmp, qeq: qeq, qsign: qsign,
     qisInt: qisInt, qstr: qstr, qnum: qnum, qparse: qparse, qHTML: qHTML, qpow: qpow,

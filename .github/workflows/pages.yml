@@ -36,6 +36,8 @@ jobs:
         run: node app/test/model.test.js
       - name: Test the investigations
         run: node app/test/investigate.test.js
+      - name: Test the one-move-per-line rule
+        run: node app/test/steps.test.js
       - name: Build the site
         run: node app/build/build_site.js
       - uses: actions/configure-pages@v5

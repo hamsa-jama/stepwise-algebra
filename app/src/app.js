@@ -110,7 +110,8 @@
     }
     view.innerHTML = h + invList() + skillsList();
     var demo = document.getElementById('demo');
-    if (demo) R.Ladder(demo, { id: 'demo', kind: 'expand', vars: ['x'], start: '(x + 3)^2', steps: [{ to: 'x^2 + 6x + 9', why: 'collect' }] }, { conf: false, attempt: 'x^2 + 9', help: false });
+    var demoItem = B.items.filter(function (i) { return i.start === '(x + 3)^2'; })[0]; // a proved question from the bank
+    if (demo && demoItem) R.Ladder(demo, demoItem, { conf: false, attempt: 'x^2 + 9', help: false });
   }
 
   /* ---------- sessions ---------- */
@@ -320,6 +321,7 @@
       ['Hypercorrection', 'Butterfield & Metcalfe 2001', 'A wrong answer you were certain about is flagged as a surprise and comes back first.'],
       ['Metacognitive calibration', 'Dunlosky & Rawson 2012', 'The Ledger sets your stated confidence against your accuracy and reports a Brier score.'],
       ['Self-explanation', 'Chi et al. 1994; Rittle-Johnson et al. 2017; Bisra et al. 2018', 'After a correct solution, Why? asks you to pick the rule behind one step. Investigations ask why a result holds and why a tempting answer fails.'],
+      ['Worked steps and the expertise reversal effect', 'Sweller & Cooper 1985; Kalyuga et al. 2003', 'Every model solution shows one move per line with its reason, and your own working must do the same. Step-by-step guidance helps novices most and can hold back experts, so test-outs skip skills you already have.'],
       ['Refutation and erroneous examples', 'Tippett 2010; Booth et al. 2013', 'A broken line is refuted with a number you can check. Find-the-mistake questions use real misconceptions.'],
       ['Concreteness fading', 'Fyfe et al. 2014', 'Primers start from a picture (balance, area, number line) and move to symbols.'],
       ['Learning is not performance', 'Soderstrom & Bjork 2015', 'Proficient means you perform well now. Durable also needs stable memory (21 days).'],
@@ -332,6 +334,9 @@
       '<div class="levels"><div class="sheet level"><span class="tag good">Proved in Lean</span><p>Everything the app shows you as fact: questions, answers, model solutions, hints, the mistakes in find-the-mistake questions, and what the pictures state.</p></div>' +
       '<div class="sheet level"><span class="tag warn">Exact, tested, not proved</span><p>The checking of lines you type. It uses exact fractions, never rounded decimals. It accepts a line only when two independent methods agree, and it says "can\'t check yet" when it is unsure. So a correct line can sometimes get "can\'t check yet".</p></div>' +
       '<div class="sheet level"><span class="tag">Reviewed by people</span><p>The wording of explanations, the shape of drawn curves, and which topics are covered.</p></div></div>' +
+      '<h2>One move per line</h2><p>Working is written one move at a time, and the app requires it. A line that is correct but does two things at once, such as multiplying out brackets and collecting terms together, is not marked wrong. It is handed back with a note saying which two moves it combined, and you write the line in between. Nothing is marked against you for that.</p>' +
+      '<p>Each checked line is labelled with the move it made, such as “Subtract 6 from both sides”, so the reason sits next to the step. Where a picture helps, one is drawn for the line you have just had checked: a balance scale for an equation, a multiplication grid for brackets, pieces for like terms. A skill counts as proficient only after at least six worked answers, and the memory model then brings it back over days and weeks.</p>' +
+      '<p class="note">Writing every step helps while a method is new. It can slow down someone who already has the method, which is why test-outs let you skip a skill you can already do.</p>' +
       '<h2>Understanding first: investigations</h2><p>Practice alone can produce answers without understanding. So some skills open with an investigation: one real question, worked in the five moves a mathematician uses.</p>' +
       '<ol><li><strong>Conjecture.</strong> You commit to an answer before any method is shown.</li><li><strong>Test.</strong> A picture, a table or a graph checks it. One value that disagrees rules a conjecture out.</li><li><strong>Explain.</strong> You say why the result holds, and why the tempting wrong answer fails.</li><li><strong>Compare.</strong> Two proved routes sit side by side, and you say what each one shows.</li><li><strong>Vary.</strong> One condition changes. You predict the effect, then work it out, up to the general rule.</li></ol>' +
       '<p>Investigations are untimed and ungraded. Spaced practice on the same skill follows in your sessions, so the understanding comes first and the fluency is built on it. ' + (B.investigations || []).length + ' investigations are in this release.</p>' +
@@ -351,7 +356,7 @@
       '<h2>Session composer</h2><ul><li>Due reviews come first, surprises on top, then lowest recall. They fill up to 70% of a session.</li><li>New ideas come from open skills, picked so predicted success is near 85%. At most ' + Md.DAILY_CAP + ' new ideas a day.</li>' +
       '<li>The first question of an unseen skill is a cold read, followed by its investigation if it has one, or its primer.</li><li>Order: warm-up, mixed middle, an easier finisher.</li><li>If nothing is due, the session practises the ideas closest to being forgotten.</li></ul>' +
       '<h2>Flow controller</h2><p>Two wrong answers in a row swap the next new question for an easier one (target 93%). Four confident right answers in a row swap it for a stretch (target 70%). A note tells you when it happens. A wrong answer also queues a fresh version of the same idea a few questions later.</p>' +
-      '<h2>Progress</h2><p>A skill is open when the skills before it are proficient. It is proficient when ability reaches 0.4 after three answers, or recent accuracy reaches 75%, or you test out. It is durable when most of its ideas are met and their median stability passes 21 days. The expertise index is the mean over skills of 0.6 × ability + 0.4 × durability.</p>' +
+      '<h2>Progress</h2><p>A skill is open when the skills before it are proficient. It is proficient when ability reaches 0.4 after at least six worked answers, or accuracy over your last six to eight answers reaches 75%, or you test out. It is durable when most of its ideas are met and their median stability passes 21 days. The expertise index is the mean over skills of 0.6 × ability + 0.4 × durability.</p>' +
       '<h2>Live parameters</h2><p>Desired retention: ' + pct(state.settings.retention) + '. Change it in the Ledger.</p><p class="weights">' + w.map(function (x, i) { return '<span>w' + i + ' ' + x + '</span>'; }).join(' ') + '</p>' +
       '<h2>Not in this release</h2><p>Higher tier, the A-level bridge, A level and Further Maths. The checker does not yet handle dividing by a letter, surds, solutions that are not whole numbers or fractions, simultaneous equations, or rearranging formulae with several letters. It answers "can\'t check yet" for those.</p></div>';
   }

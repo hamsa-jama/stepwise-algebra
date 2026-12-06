@@ -25,10 +25,12 @@ def answer_item(page, miss=False):
             page.fill('.entry input[type=text]', '1234')
             page.click('form.entry button[type=submit]')
             ok(page.locator('.evidence.bad, .evidence.warn').count() > 0, 'a wrong line gets evidence or a refusal')
+        check_jump(page, page.locator('.work').first)
         for _ in range(8):
             if not page.locator('form.entry').is_visible(): break
             page.click('[data-hint]'); page.click('[data-use]'); page.click('form.entry button[type=submit]')
         ok(page.locator('.evidence.good h3', has_text='Solved').count() == 1, 'ladder reaches Solved by following proved lines')
+        ok(page.locator('.work .line .why').count() >= 1 and all(len(t) > 8 for t in page.locator('.work .line .why').all_inner_texts()), 'every checked line carries its reason')
         return 'solve'
     if page.locator('[data-cls]').count():
         page.locator('[data-conf=lean]').first.click(); page.locator('[data-cls]').nth(1 if miss else 0).click()
@@ -43,6 +45,21 @@ def answer_item(page, miss=False):
             page.fill('.own input', 'abc'); page.click('.own button')
         return 'bug'
     return None
+
+ITEMS_JS = '(id) => [...BANK.items, ...BANK.worked, ...BANK.extra].find(i => i.id === id)'
+def check_jump(page, work):
+    """One move per line: the final answer typed straight away is correct but is handed back, with no penalty."""
+    it = page.evaluate(ITEMS_JS, work.get_attribute('data-item'))
+    if not it: return
+    kind = it['kind']; LAST['pics'] = LAST.get('pics', {})
+    if work.locator('details.livepic:not([hidden])').count():
+        LAST['pics'][kind] = LAST['pics'].get(kind, 0) + 1
+        ok(work.locator('details.livepic svg').count() >= 1 and len(work.locator('details.livepic .note').inner_text()) > 30, f'{kind}: the picture of the line has a drawing and a caption')
+    if len(it['steps']) < 2: return
+    work.locator('.entry input[type=text]').fill(it['steps'][-1]['to']); work.locator('form.entry button[type=submit]').click()
+    ok(work.locator('.evidence.jump').count() == 1 and 'more than one step' in work.locator('.evidence.jump h3').inner_text(), f"{kind}: {it['start']} straight to {it['steps'][-1]['to']} is handed back as more than one step")
+    ok(work.locator('.line').count() == 0 and work.locator('.evidence.bad').count() == 0, f'{kind}: a jump adds no line and is not marked wrong')
+    LAST['jumps'] = LAST.get('jumps', 0) + 1
 
 def walk_investigation(page, label, full=True):
     """Work through the investigation on screen: wrong answers first, then the proved ones."""
@@ -82,7 +99,8 @@ def walk_investigation(page, label, full=True):
                 ok(st.locator('table.tries tr').count() == n + 1 or n == 0, f'{label}: trial {t} adds a row')
             ok(st.locator('.echo.err').count() == 0 and st.locator('table.tries tr').count() == 4, f'{label}: three trials are tabled')
         elif kind == 'solve':
-            st.locator('.entry input[type=text]').fill('x = 1'); st.locator('form.entry button[type=submit]').click()
+            check_jump(page, st.locator('.work'))
+            st.locator('.entry input[type=text]').fill('x = 1' if st.locator('.work').get_attribute('data-kind') == 'solve' else 'x + 1'); st.locator('form.entry button[type=submit]').click()
             ok(st.locator('.evidence.bad').count() == 1, f'{label}: a wrong line in the embedded working gets evidence')
             for _ in range(8):
                 if not st.locator('form.entry').is_visible(): break
@@ -101,12 +119,6 @@ def walk_investigation(page, label, full=True):
                 if b.is_enabled(): b.click()
                 if st.locator('.reason.right').count(): break
             ok(st.locator('.reason.right').count() == 1 and st.locator('.ofb .tag.good').count() == 1, f'{label}: the reason can be found')
-        elif kind == 'claim':
-            if full:
-                st.locator('.ientry input').fill('x + 1' if '=' not in ans else 'x = 1'); st.locator('.ientry button[type=submit]').click()
-                ok(st.locator('.fb .evidence.bad').count() == 1, f'{label}: a wrong claim is refuted with evidence')
-            st.locator('.ientry input').fill(ans); st.locator('.ientry button[type=submit]').click()
-            ok(st.locator('.fb .evidence.good').count() == 1, f'{label}: the proved answer {ans} is accepted')
         else: ok(False, f'{label}: unknown stage {kind}')
         ok(st.locator('[data-go]').count() == 1, f'{label}: {kind} can be continued')
         st.locator('[data-go]').click()
@@ -162,8 +174,16 @@ def main(p):
         ok('25' in page.locator('#demo .evidence.bad').inner_text() and '13' in page.locator('#demo .evidence.bad').inner_text(), 'demo evidence has the exact values 25 and 13')
         page.screenshot(path=f'{SHOTS}/{name}-welcome.png', full_page=True); overflow('welcome')
         page.fill('#demo input[type=text]', '1/2x'); ok(page.locator('#demo .echo.err').count() == 1, 'ambiguous input is refused with a message')
+        ok(page.locator('#demo details.livepic svg').count() == 1 and '×' in page.locator('#demo details.livepic svg').text_content(), 'demo shows a multiplication grid with its cells still to work out')
         page.fill('#demo input[type=text]', 'x^2 + 6x + 9'); page.click('#demo button[type=submit]')
-        ok(page.locator('#demo .evidence.good h3', has_text='Solved').count() == 1, 'demo accepts the right expansion')
+        ok(page.locator('#demo .evidence.jump').count() == 1 and page.locator('#demo .line').count() == 0, 'demo hands back the right answer when it skips the multiplied-out line')
+        page.fill('#demo input[type=text]', 'x^2 + 3x + 3x + 9'); page.click('#demo button[type=submit]')
+        ok('Multiply out the brackets' in page.locator('#demo .line .why').inner_text(), 'the checked line is labelled with its move')
+        ok('3x' in page.locator('#demo details.livepic svg').text_content() and '×' not in page.locator('#demo details.livepic svg').text_content(), 'the grid fills in once the brackets are multiplied out')
+        page.locator('#demo details.livepic summary').click(); ok(not page.locator('#demo details.livepic svg').is_visible(), 'the picture can be closed')
+        page.locator('#demo details.livepic summary').click()
+        page.fill('#demo input[type=text]', 'x^2 + 6x + 9'); page.click('#demo button[type=submit]')
+        ok(page.locator('#demo .evidence.good h3', has_text='Solved').count() == 1 and 'Collect like terms' in page.locator('#demo .line .why').nth(1).inner_text(), 'demo accepts the collected line as the second move')
         # from the foundations: cold read, primer, new ideas, find the mistake
         page.click('[data-act=start]'); page.wait_for_selector('.session-head')
         ok(page.locator('.session-head .tag', has_text='Cold read').count() == 1, 'first contact with a skill is a cold read')
@@ -212,12 +232,16 @@ def main(p):
             page.goto(URL + '#skill-' + sid); page.wait_for_selector('a[href="#investigate-' + sid + '"]')
             page.click('a.btn[href="#investigate-' + sid + '"]')
             seen = walk_investigation(page, f'{name} {sid} investigation')
-            for k in ('explain', 'routes', 'claim'): ok(k in seen, f'{sid} investigation has a {k} step')
+            for k in ('explain', 'routes', 'solve'): ok(k in seen, f'{sid} investigation has a {k} step')
+            ok(page.locator('.istage .fb .tag.good', has_text='Proved').count() >= 2, f'{sid}: worked steps end on the proved result')
             overflow('investigation ' + sid); page.screenshot(path=f'{SHOTS}/{name}-investigate-{sid}.png', full_page=True)
             ok(page.locator('#after [data-act=focus]').count() == 1, 'a finished investigation offers practice')
             page.goto(URL + '#bench'); page.wait_for_selector('.invs')
         ok(page.locator('.invs .tag.good', has_text='Done').count() == 3, 'finished investigations are marked on the bench')
         page.goto(URL + '#investigate-nothing'); page.wait_for_selector('.invs')
+        ok(LAST.get('jumps', 0) >= 8, f"{name}: jumps to the answer were handed back in many questions: {LAST.get('jumps', 0)}")
+        for k in ('solve', 'expand', 'simplify'): ok(LAST.get('pics', {}).get(k, 0) >= 1, f"{name}: a picture of the line was drawn for {k} questions: {LAST.get('pics')}")
+        LAST['jumps'] = 0; LAST['pics'] = {}
         # focused practice and test out
         page.goto(URL + '#skill-quad'); page.click('[data-act=focus]'); page.wait_for_selector('.session-head'); kinds += run_session(page, 'focused')
         page.goto(URL + '#skill-ident'); page.wait_for_selector('#primer')
@@ -243,6 +267,7 @@ def main(p):
         page.goto(URL + '#method'); page.wait_for_selector('table.research'); overflow('method')
         ok(f"{page.evaluate('BANK.stats.theorems'):,}" in page.locator('.stats').inner_text() and page.evaluate('BANK.stats.theorems') >= 1373, 'method page shows the proof count')
         ok('Conjecture' in page.locator('.prose').inner_text(), 'method page explains investigations')
+        ok('One move per line' in page.locator('.prose').inner_text(), 'method page explains the one-move rule')
         page.screenshot(path=f'{SHOTS}/{name}-method.png', full_page=True)
         print(name, 'kinds seen:', {k: kinds.count(k) for k in set(kinds)})
         for k in ('solve', 'classify', 'why'): ok(k in kinds, f'{name}: saw a {k} screen')
