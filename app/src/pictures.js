@@ -438,7 +438,7 @@
     var s = { lx: l.x, lu: l.u, rx: r.x, ru: r.u };
     if ((s.ru - s.lu) / (s.lx - s.rx) < 0) return ''; // a bag cannot hold a negative amount
     var solved = A.balSolved(s), val = s.lx ? s.ru : s.lu;
-    return '<div class="pic bal">' + balanceSvg(s, 0, val, solved) + '</div><p class="note">' + (solved
+    return '<div class="pic bal">' + balanceSvg(s, 0, val, solved) + '</div><p class="note scrollhint">Slide the picture sideways to see both pans.</p><p class="note">' + (solved
       ? 'One bag balances a weight of ' + val + '. That is what this line says.'
       : 'This line as a scale. Each bag hides the same number, <span class="m"><i>' + v + '</i></span>. Each small square weighs 1' + (Math.max(s.lu, s.ru) > 12 ? ', and a block weighs the number written on it' : '') + '. A legal move does the same thing to both pans, so the scale stays level.') + '</p>';
   }

@@ -823,7 +823,7 @@
   }
   function bracketKeys(n, acc) { // each bracket that is multiplied, divided or raised to a power, with how often it appears
     acc = acc || {};
-    function note(f) { var q = toPoly(f); if (!pIsConst(q)) { var k = polyKey(q); acc[k] = (acc[k] || 0) + 1; } }
+    function note(f) { var q = toPoly(f); if (q.size > 1) { var k = polyKey(q); acc[k] = (acc[k] || 0) + 1; } } // a bracket worth a single term, such as (3x - x), is only waiting to be collected
     switch (n.t) {
       case 'num': case 'var': break;
       case 'neg': bracketKeys(n.a, acc); break;
@@ -883,8 +883,8 @@
     var key = null; f.forEach(function (t, k0) { if (key === null) key = k0; });
     return q.has(key) && pEq(q, pScale(f, qdiv(q.get(key).c, f.get(key).c)));
   }
-  function varFactors(n, v) { // the factors of a product that contain the letter, with a power counted once
-    return factorsOf(n).map(function (f) { return f.t === 'pow' ? f.a : f.t === 'neg' ? f.a : f; }).filter(function (f) { return astVars(f)[v]; });
+  function varFactors(n, v) { // the factors of a product that contain the letter; a power may be written as its base or as the power
+    return factorsOf(n).filter(function (f) { return astVars(f)[v]; }).map(function (f) { return f.t === 'pow' ? [f.a, f] : f.t === 'neg' ? [f.a] : [f]; });
   }
   function zeroProduct(p, v) { // the factors with the letter on the non-zero side of "product = 0", or null
     if (p.op !== '=') return null;
@@ -893,18 +893,15 @@
     if (side.t === 'neg') side = side.a;
     if (side.t !== 'mul' && side.t !== 'pow') return null;
     var fs = varFactors(side, v);
-    return fs.length ? fs.map(toPoly) : null;
+    return fs.length ? fs.map(function (forms) { return forms.map(toPoly); }) : null;
   }
+  function fits(f, q) { return f.some(function (g) { return propTo(g, q); }); } // q is one of the ways of writing this factor, times a number
   function sameBrackets(p, c) { // the same brackets, the same number of times, taking both sides together
     var a = bracketKeys(p.b, bracketKeys(p.a)), b = bracketKeys(c.b, bracketKeys(c.a));
     return Object.keys(a).concat(Object.keys(b)).every(function (k) { return (a[k] || 0) === (b[k] || 0); });
   }
-  function scaleClean(p, c) { // dividing may strip the number outside a single bracket, but it must not multiply brackets out as well
-    var after = bracketKeys(c.b, bracketKeys(c.a));
-    return [p.a, p.b].every(function (side) {
-      var lost = Object.keys(bracketKeys(side)).some(function (k) { return !after[k]; });
-      return !lost || signedTerms(side, 1).length === 1;
-    });
+  function scaleClean(p, c) { // multiplying or dividing both sides leaves the number of terms alone; fewer terms means something was collected as well
+    return rawTerms(c.a) + rawTerms(c.b) >= rawTerms(p.a) + rawTerms(p.b);
   }
   function relStep(p, c, v) {
     var pa = toPoly(p.a), pb = toPoly(p.b), ca = toPoly(c.a), cb = toPoly(c.b), i, ineq = p.op !== '=', turn = ', which turns the sign round';
@@ -920,7 +917,7 @@
     for (i = 0; i < 2; i++) { // first with the sides where they were, then with the sides swapped as well
       var A1 = tries[i][0], B1 = tries[i][1], k = scaleOf(A1, B1, pa, pb);
       if (k !== null && k.n !== 0n && !qeq(k, Q1)) { // both sides multiplied or divided by the same number
-        if (!scaleClean(p, c)) return jump('That keeps the solutions, but it does two things in one line: it multiplies or divides both sides and it also multiplies out brackets.' + TWO);
+        if (!scaleClean(p, c)) return jump('That keeps the solutions, but it does two things in one line: it multiplies or divides both sides and it also collects terms.' + TWO);
         var inv = qdiv(Q1, k), neg = ineq && k.n < 0n;
         return one('scale', ((qisInt(inv) && !qisInt(k)) || qeq(k, Q(-1)) ? 'Divide both sides by `' + qstr(inv) + '`' : 'Multiply both sides by `' + qstr(k) + '`') + (neg ? turn : '') + (tries[i][2] ? swapped(neg) : ''));
       }
@@ -934,7 +931,7 @@
       }
     }
     var zp = zeroProduct(p, v);
-    if (zp && c.op === '=' && (pIsZero(ca) || pIsZero(cb))) { var q0 = pAdd(ca, cb, -1); if (zp.every(function (f) { return propTo(f, q0); })) return one('zero'); }
+    if (zp && c.op === '=' && (pIsZero(ca) || pIsZero(cb))) { var q0 = pAdd(ca, cb, -1); if (zp.every(function (f) { return fits(f, q0); })) return one('zero'); }
     return jump(multi ? 'That keeps the solutions, but it changes both sides by more than one term in a single line. Add or subtract one term at a time.'
       : 'That has the same solutions, but more than one thing changed between the two lines. Do one thing to both sides, write the result, then do the next.');
   }
@@ -943,7 +940,7 @@
     var qs = items.map(function (m) { return pAdd(toPoly(m.a), toPoly(m.b), -1); }), zp = zeroProduct(p, v);
     var zeroSided = items.every(function (m) { return pIsZero(toPoly(m.a)) || pIsZero(toPoly(m.b)); }); // each part must read "factor = 0", not its solution
     if (zp) {
-      if (zeroSided && qs.every(function (q) { return zp.some(function (f) { return propTo(f, q); }); }) && zp.every(function (f) { return qs.some(function (q) { return propTo(f, q); }); })) return one('zero');
+      if (zeroSided && qs.every(function (q) { return zp.some(function (f) { return fits(f, q); }); }) && zp.every(function (f) { return qs.some(function (q) { return fits(f, q); }); })) return one('zero');
       return jump('That has the same solutions, but it skips a line. A product is 0 only when one of its factors is 0, so first write each factor equal to 0. Then solve each small equation.');
     }
     var sides = [[p.a, p.b], [p.b, p.a]];

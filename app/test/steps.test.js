@@ -105,8 +105,21 @@ jump('solve', '10 = 2(x + 1) + 3x + 4', '5x + 6 = 10');
 // multiplying by -1 with the letter on either side
 lab('-12 = -x', 'x = 12', 'Divide both sides by `-1`, then swap the sides'); lab('-x = 5', 'x = -5', 'Divide both sides by `-1`'); lab('-x = 5', '-5 = x', 'Divide both sides by `-1`, then swap the sides');
 lab('-x > 2', 'x < -2', 'Divide both sides by `-1`, which turns the sign round'); lab('-x > 2', '-2 > x', 'Divide both sides by `-1`, which turns the sign round, then swap the sides, which turns the sign round again');
-// dividing must not multiply brackets out as well
+// dividing every term is one move; dividing and collecting in the same line is two
 one('solve', '2(x + 3) = 10', 'x + 3 = 5', 'scale'); one('solve', '(x + 1)/2 = 3', 'x + 1 = 6', 'scale'); jump('solve', '2(x + 3) + 4(x - 1) = 20', '3x + 1 = 10');
+one('solve', '2(x + 1) + 6 = 10', 'x + 1 + 3 = 5', 'scale'); one('solve', '2(x + 1) + 4(x + 2) = 20', '(x + 1) + 2(x + 2) = 10', 'scale'); one('solve', '(x + 3)/2 + 1 = 7', 'x + 3 + 2 = 14', 'scale');
+jump('solve', '2(x + 1) + 6 = 10', 'x + 4 = 5'); jump('solve', '2x = 50 - 2', 'x = 24');
+// a bracket worth a single term is collected, not multiplied out (the difference-of-squares route of the border investigation)
+(function () {
+  const T = (a, b) => A.stepSize({ kind: 'expand', v: 'a' }, A.parse(a, { vars: ['a', 'x'] }), A.parse(b, { vars: ['a', 'x'] }));
+  let r = T('(x + a)^2 - x^2', '((x + a) - x)((x + a) + x)'); ok(r.one, 'border of a: the difference of two squares is one move');
+  r = T('((x + a) - x)((x + a) + x)', 'a(2x + a)'); ok(r.one && r.move === 'collect', 'border of a: collecting inside each bracket is one move, got ' + (r.one ? r.move : 'a jump'));
+  r = T('((x + a) - x)((x + a) + x)', '((x + a) - x)(2x + a)'); ok(r.one, 'border of a: collecting inside one bracket is one move');
+  r = T('a(2x + a)', '2ax + a^2'); ok(r.one && r.move === 'expand', 'border of a: multiplying out is one move');
+  r = T('((x + a) - x)((x + a) + x)', '2ax + a^2'); ok(!r.one, 'border of a: collecting and multiplying out together is handed back');
+})();
+one('solve', '(3x - x)(x + 1) = 0', '2x(x + 1) = 0', 'collect'); one('solve', '(x + 1 - 1)(x + 2) = 0', 'x(x + 2) = 0', 'collect'); one('expand', '((x + 3) - x)((x + 3) + x)', '3(2x + 3)', 'collect');
+one('solve', 'x^2(x - 1) = 0', 'x^2 = 0 or x - 1 = 0', 'zero'); one('solve', 'x^2(x - 1) = 0', 'x = 0 or x - 1 = 0', 'zero');
 // a number in front of a factor, and a square equal to 0
 one('solve', '2x(x + 2) = 0', '2x = 0 or x + 2 = 0', 'zero'); one('solve', '2x(x + 2) = 0', 'x = 0 or x + 2 = 0', 'zero'); one('solve', 'x^2 = 0', 'x = 0', 'zero'); one('solve', 'x^2 = 0', 'x = 0 or x = 0', 'zero');
 

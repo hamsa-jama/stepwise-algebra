@@ -57,7 +57,8 @@ def check_jump(page, work):
     kind = it['kind']; LAST['pics'] = LAST.get('pics', {})
     if work.locator('details.livepic:not([hidden])').count():
         LAST['pics'][kind] = LAST['pics'].get(kind, 0) + 1
-        ok(work.locator('details.livepic svg').count() >= 1 and len(work.locator('details.livepic .note').inner_text()) > 30, f'{kind}: the picture of the line has a drawing and a caption')
+        if work.locator('.scrollhint').count(): ok(work.locator('.scrollhint').is_visible() == (page.viewport_size['width'] <= 640), f'{kind}: the slide-sideways note shows only on a narrow screen')
+        ok(work.locator('details.livepic svg').count() >= 1 and len(work.locator('details.livepic .note:not(.scrollhint)').inner_text()) > 30, f'{kind}: the picture of the line has a drawing and a caption')
     if len(it['steps']) < 2: return
     work.locator('.entry input[type=text]').fill(it['steps'][-1]['to']); work.locator('form.entry button[type=submit]').click()
     ok(work.locator('.evidence.jump').count() == 1 and 'more than one step' in work.locator('.evidence.jump h3').inner_text(), f"{kind}: {it['start']} straight to {it['steps'][-1]['to']} is handed back as more than one step")
