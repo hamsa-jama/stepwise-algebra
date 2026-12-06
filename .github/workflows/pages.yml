@@ -1,4 +1,8 @@
-name: Deploy to GitHub Pages
+name: Prove, test and deploy
+
+# The question bank and its Lean proofs are generated, not committed. Every run builds the bank from
+# app/build/gen_bank.js, proves it in Lean and tests the app. The site is deployed from main only when
+# both jobs pass.
 
 on:
   push:
@@ -12,26 +16,52 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  prove:
+    name: Prove the question bank in Lean
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - name: Generate the question bank
+        run: node app/build/gen_bank.js
+      - name: Install Lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the prebuilt Mathlib
+        working-directory: lean
+        run: lake exe cache get
+      - name: Prove every question, answer and worked step
+        run: ./app/build/lean.sh
+      - name: Check the engine's verdicts against Lean
+        run: ./app/build/fuzz.sh
+      - name: Keep the build logs if a proof fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-logs
+          path: app/build/out/*.log
+
   build:
+    name: Test the app and build the site
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
       - name: Show Node version
         run: node --version
+      - name: Generate the question bank
+        run: node app/build/gen_bank.js
       - name: Test the checking engine
         run: node app/test/engine.test.js
-      - name: Regenerate the question bank
-        run: node app/build/gen_bank.js
-      - name: The bank must be the one that was proved in Lean
-        run: git diff --exit-code app/build/out/bank.json
-      - name: The Lean certificates must match the bank
+      - name: Generate the Lean files, for the counts shown on the site
         run: |
-          node app/build/gen_lean.js "$RUNNER_TEMP/cert" > /dev/null
-          diff -r "$RUNNER_TEMP/cert" lean/Algebra/Cert
+          mkdir -p lean/Algebra/Cert lean/Algebra/Fuzz
+          node app/build/gen_lean.js lean/Algebra/Cert | tail -1
+          node app/build/gen_fuzz.js lean/Algebra/Fuzz | tail -2
       - name: Test the learner model
         run: node app/test/model.test.js
       - name: Test the investigations
@@ -49,7 +79,7 @@ jobs:
 
   deploy:
     if: github.event_name != 'pull_request'
-    needs: build
+    needs: [prove, build]
     runs-on: ubuntu-latest
     environment:
       name: github-pages

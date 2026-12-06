@@ -6,7 +6,22 @@ const fs = require('fs'), path = require('path');
 let seed = 20261205;
 function rnd(n) { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed % n; }
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function take(a, n) { return shuffle(a).slice(0, n); }
+// Each family of questions is a grid of sensible numbers. The pool takes a large sample of every grid (all of it when
+// the grid is small), so that a learner does not meet the same question twice. Every question taken is proved in Lean.
+const SCALE = 8, MIN = 50;
+let FAM = 0; // each call to take() starts a new family: one shape of question over a grid of numbers
+function magnitude(t) { return Math.max(0, ...(Array.isArray(t) ? t : [t]).filter(v => typeof v === 'number').map(Math.abs)); }
+function take(a, n) {
+  const picked = shuffle(a).slice(0, Math.max(n * SCALE, MIN));
+  // within a family the smaller numbers come first, in three bands, so nobody starts a shape on its largest numbers
+  const ranked = picked.map((t, i) => [magnitude(t), i, t]).sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+  const band = Math.ceil(ranked.length / 3) || 1, out = [];
+  for (let b = 0; b < 3; b++) out.push(...ranked.slice(b * band, (b + 1) * band).sort((p, q) => p[1] - q[1]).map(x => x[2]));
+  FAM++;
+  return out;
+}
+const shapeKey = A.shapeKey; // a question's shape with terms and factors in a fixed order
+const questionKey = (text, vars, env) => shapeKey(P(text, vars)) + '|' + JSON.stringify(env || {});
 function range(lo, hi) { const r = []; for (let i = lo; i <= hi; i++) r.push(i); return r; }
 function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a; }
 function combos() { // cartesian product of arrays
@@ -27,7 +42,7 @@ function sum(terms) { // [[coef, 'x^2'], [coef, 'x'], [const, '']] -> "3x + 5 - 
 const P = (t, vars) => A.parse(t, vars ? { vars } : undefined);
 const canon = t => A.toText(A.polyToAst(A.toPoly(P(t))));
 
-const bank = { version: 1, items: [], worked: [], bugs: [], classify: [] };
+const bank = { version: 2, items: [], worked: [], bugs: [], classify: [] };
 const seen = new Set();
 
 function mkTask(it) {
@@ -60,11 +75,18 @@ function validate(it) {
 }
 let counter = {};
 function add(list, it) {
-  const key = it.skill + '|' + it.start + '|' + JSON.stringify(it.env || {}) + '|' + (it.tag || '');
-  if (seen.has(key)) return false;
+  const keyOf = x => x.skill + '|' + questionKey(x.start, x.vars, x.env) + '|' + (x.tag || '');
+  const key = keyOf(it);
+  if (seen.has(key)) { // a worked example keeps its place; the practice question with the same numbers gives way
+    if (list !== bank.worked) return false;
+    const i = bank.items.findIndex(x => keyOf(x) === key);
+    if (i < 0) return false;
+    bank.items.splice(i, 1);
+  }
   counter[it.skill] = (counter[it.skill] || 0) + 1;
   it.id = it.skill + '-' + (list === bank.worked ? 'w' : '') + counter[it.skill];
   validate(it);
+  if (list === bank.items) it.fam = FAM;
   seen.add(key);
   list.push(it);
   return true;
@@ -210,13 +232,14 @@ add(bank.worked, f1(1, ['x'], '8x + 12', '4(2x + 3)'));
 
 /* ================= multiplying powers ================= */
 const pw = (level, start, ans, why) => item('powers', level, 'powers', ['x'], start, [{ to: ans, why }]);
-take(combos(range(2, 6), range(2, 6)), 6).forEach(([a, b]) => add(bank.items, pw(1, `x^${a} * x^${b}`, `x^${a + b}`, 'powers')));
-take(range(2, 7), 2).forEach(a => add(bank.items, pw(1, `x * x^${a}`, `x^${a + 1}`, 'powers')));
+take(combos(range(2, 9), range(2, 9)).filter(([a, b]) => a <= b && a + b <= 12), 6).forEach(([a, b]) => add(bank.items, pw(1, `x^${a} * x^${b}`, `x^${a + b}`, 'powers')));
+take(combos(range(2, 5), range(2, 5), range(2, 8)).filter(([a, b, c]) => a <= b && b <= c && a + b + c <= 10), 3).forEach(([a, b, c]) => add(bank.items, pw(1, `x^${a} * x^${b} * x^${c}`, `x^${a + b + c}`, 'powers')));
+take(range(2, 11), 2).forEach(a => add(bank.items, pw(1, `x * x^${a}`, `x^${a + 1}`, 'powers')));
 take(combos(range(2, 6), range(2, 5), range(2, 6), range(2, 5)), 8).forEach(([k, a, m, b]) => add(bank.items, pw(2, `${k}x^${a} * ${m}x^${b}`, `${k * m}x^${a + b}`, 'powers')));
 take(combos(range(2, 5), range(1, 5)), 3).forEach(([k, a]) => add(bank.items, pw(2, `${k}x * x^${a + 1}`, `${k}x^${a + 2}`, 'powers')));
-take(combos(range(2, 4), range(2, 4)).filter(([a, b]) => a * b <= 12), 4).forEach(([a, b]) => add(bank.items, pw(3, `(x^${a})^${b}`, `x^${a * b}`, 'powpow')));
-take(combos(range(2, 5), range(2, 5)), 4).forEach(([k, a]) => add(bank.items, pw(3, `(${k}x^${a})^2`, `${k * k}x^${2 * a}`, 'powpow')));
-take([2, 3], 2).forEach(k => add(bank.items, pw(3, `(${k}x)^3`, `${k * k * k}x^3`, 'powpow')));
+take(combos(range(2, 6), range(2, 6)).filter(([a, b]) => a * b <= 12), 4).forEach(([a, b]) => add(bank.items, pw(3, `(x^${a})^${b}`, `x^${a * b}`, 'powpow')));
+take(combos(range(2, 9), range(2, 6)), 4).forEach(([k, a]) => add(bank.items, pw(3, `(${k}x^${a})^2`, `${k * k}x^${2 * a}`, 'powall')));
+take([2, 3, 4, 5], 2).forEach(k => add(bank.items, pw(3, `(${k}x)^3`, `${k * k * k}x^3`, 'powall')));
 add(bank.worked, pw(2, '3x^2 * 4x^5', '12x^7', 'powers'));
 
 /* ================= linear equations ================= */
@@ -226,7 +249,7 @@ take(combos(range(2, 9), range(1, 12)), 3).forEach(([a, b]) => add(bank.items, l
 take(combos(range(2, 9), range(2, 9)), 3).forEach(([a, s]) => add(bank.items, le(1, `${a}x = ${a * s}`)));
 take(combos(range(2, 6), range(2, 9)), 2).forEach(([a, b]) => add(bank.items, le(1, `x/${a} = ${b}`)));
 take(combos(range(2, 7), range(1, 9), range(1, 9)), 5).forEach(([a, b, s]) => add(bank.items, le(2, `${a}x + ${b} = ${a * s + b}`)));
-take(combos(range(2, 7), range(1, 9), range(2, 9)), 4).forEach(([a, b, s]) => add(bank.items, le(2, `${a}x - ${b} = ${a * s - b}`)));
+take(combos(range(2, 7), range(1, 9), range(2, 9)).filter(([a, b, s]) => a * s > b), 4).forEach(([a, b, s]) => add(bank.items, le(2, `${a}x - ${b} = ${a * s - b}`)));
 take(combos(range(2, 5), range(1, 6), range(2, 6)), 3).forEach(([a, b, s]) => add(bank.items, le(2, `x/${a} + ${b} = ${s + b}`)));
 take(combos(range(4, 8), range(1, 9), range(2, 3), range(-4, 6)).filter(([a, b, c, s]) => s !== 0 && (a - c) * s + b > 0), 7).forEach(([a, b, c, s]) => add(bank.items, le(3, `${a}x + ${b} = ${c}x + ${(a - c) * s + b}`)));
 take(combos(range(2, 5), range(1, 6), range(1, 7)), 3).forEach(([a, b, s]) => add(bank.items, le(3, `${a}(x + ${b}) = ${a * (s + b)}`)));
@@ -238,11 +261,11 @@ add(bank.worked, le(3, '4x + 3 = 2x + 11'));
 /* ================= linear inequalities ================= */
 const iq = (level, start) => item('ineq', level, 'solve', ['x'], start, linearSteps(start));
 const OPS = ['<', '>', '<=', '>='];
-take(combos(range(2, 9), range(8, 16), OPS), 3).forEach(([a, b, o]) => add(bank.items, iq(1, `x + ${a} ${o} ${b}`)));
+take(combos(range(2, 9), range(8, 16), OPS).filter(([a, b]) => b > a), 3).forEach(([a, b, o]) => add(bank.items, iq(1, `x + ${a} ${o} ${b}`)));
 take(combos(range(2, 7), range(2, 8), OPS), 3).forEach(([a, s, o]) => add(bank.items, iq(1, `${a}x ${o} ${a * s}`)));
 take(combos(range(2, 9), range(1, 9), OPS), 2).forEach(([a, b, o]) => add(bank.items, iq(1, `x - ${a} ${o} ${b}`)));
 take(combos(range(2, 6), range(1, 9), range(1, 8), OPS), 5).forEach(([a, b, s, o]) => add(bank.items, iq(2, `${a}x + ${b} ${o} ${a * s + b}`)));
-take(combos(range(2, 6), range(1, 9), range(2, 8), OPS), 4).forEach(([a, b, s, o]) => add(bank.items, iq(2, `${a}x - ${b} ${o} ${a * s - b}`)));
+take(combos(range(2, 6), range(1, 9), range(2, 8), OPS).filter(([a, b, s]) => a * s > b), 4).forEach(([a, b, s, o]) => add(bank.items, iq(2, `${a}x - ${b} ${o} ${a * s - b}`)));
 take(combos(range(2, 6), range(2, 8), OPS), 4).forEach(([a, s, o]) => add(bank.items, iq(3, `-${a}x ${o} ${a * s}`)));
 take(combos(range(2, 5), range(10, 20), range(1, 4), OPS), 4).forEach(([a, b, s, o]) => add(bank.items, iq(3, `${b} - ${a}x ${o} ${b - a * s}`)));
 take(combos(range(4, 7), range(1, 9), range(2, 3), range(1, 6), OPS), 5).forEach(([a, b, c, s, o]) => add(bank.items, iq(4, `${a}x + ${b} ${o} ${c}x + ${(a - c) * s + b}`)));
@@ -260,12 +283,12 @@ function ex2sq(level, p) {
   const mid = sum([[1, 'x^2'], [p, 'x'], [p, 'x'], [p * p, '']]);
   return item('expand2', level, 'expand', ['x'], start, [{ to: brk(1, p) + brk(1, p), why: 'twice' }, { to: mid, why: 'expand2' }, { to: canon(mid), why: 'collect' }]);
 }
-take(combos(range(1, 9), range(1, 9)).filter(([p, q]) => p < q), 7).forEach(([p, q]) => add(bank.items, ex2(1, 1, p, q)));
+take(combos(range(1, 12), range(1, 12)).filter(([p, q]) => p < q), 7).forEach(([p, q]) => add(bank.items, ex2(1, 1, p, q)));
 take(combos(range(1, 8), range(1, 8)).filter(([p, q]) => p !== q), 5).forEach(([p, q]) => add(bank.items, ex2(2, 1, p, -q)));
 take(combos(range(1, 8), range(1, 8)).filter(([p, q]) => p < q), 4).forEach(([p, q]) => add(bank.items, ex2(2, 1, -p, -q)));
-take(range(2, 9), 3).forEach(p => add(bank.items, ex2sq(3, p)));
-take(range(2, 9), 3).forEach(p => add(bank.items, ex2sq(3, -p)));
-take(range(2, 9), 3).forEach(p => add(bank.items, ex2(3, 1, p, -p)));
+take(range(2, 15), 3).forEach(p => add(bank.items, ex2sq(3, p)));
+take(range(2, 15), 3).forEach(p => add(bank.items, ex2sq(3, -p)));
+take(range(2, 15), 3).forEach(p => add(bank.items, ex2(3, 1, p, -p)));
 take(combos([2, 3], range(1, 6), range(1, 6)), 3).forEach(([m, p, q]) => add(bank.items, ex2(4, m, p, q)));
 take(combos([2, 3], range(1, 6), range(1, 6)), 3).forEach(([m, p, q]) => add(bank.items, ex2(4, m, -p, q)));
 add(bank.worked, ex2(2, 1, 4, -3));
@@ -274,26 +297,28 @@ add(bank.worked, ex2(2, 1, 4, -3));
 function qtext(b, c) { return sum([[1, 'x^2'], [b, 'x'], [c, '']]); }
 function f2(level, p, q) { // (x + p)(x + q)
   const ans = p === q ? brk(1, p) + '^2' : brk(1, p) + brk(1, q);
-  return item('factor2', level, 'factorise', ['x'], qtext(p + q, p * q), [{ to: ans, why: 'pair' }]);
+  return item('factor2', level, 'factorise', ['x'], qtext(p + q, p * q), [{ to: ans, why: p === -q ? 'dots' : 'pair' }]); // a difference of two squares has no middle number to find a pair for
 }
-take(combos(range(1, 9), range(1, 9)).filter(([p, q]) => p < q), 7).forEach(([p, q]) => add(bank.items, f2(1, p, q)));
+take(combos(range(1, 12), range(1, 12)).filter(([p, q]) => p < q), 7).forEach(([p, q]) => add(bank.items, f2(1, p, q)));
 take(combos(range(1, 8), range(1, 8)).filter(([p, q]) => p !== q), 8).forEach(([p, q]) => add(bank.items, f2(2, p, -q)));
-take(combos(range(1, 8), range(1, 8)).filter(([p, q]) => p < q), 5).forEach(([p, q]) => add(bank.items, f2(3, -p, -q)));
-take(range(2, 8), 3).forEach(p => add(bank.items, f2(4, p, p)));
-take(range(2, 9), 3).forEach(p => add(bank.items, f2(4, p, -p)));
+take(combos(range(1, 11), range(1, 11)).filter(([p, q]) => p < q), 5).forEach(([p, q]) => add(bank.items, f2(3, -p, -q)));
+take(range(2, 15), 3).forEach(p => add(bank.items, f2(4, p, p)));
+take(range(2, 15), 3).forEach(p => add(bank.items, f2(4, -p, -p)));
+take(range(2, 15), 3).forEach(p => add(bank.items, f2(4, p, -p)));
 add(bank.worked, f2(1, 3, 4));
 
 /* ================= solving quadratics by factorising ================= */
 const qd = (level, start) => item('quad', level, 'solve', ['x'], start, quadSteps(start));
-take(combos(range(1, 8), range(1, 8)).filter(([p, q]) => p < q), 4).forEach(([p, q]) => add(bank.items, qd(1, qtext(p + q, p * q) + ' = 0')));
-take(combos(range(1, 8), range(1, 8)).filter(([p, q]) => p !== q), 4).forEach(([p, q]) => add(bank.items, qd(1, qtext(p - q, -p * q) + ' = 0')));
+// Levels 1 and 3 never share a quadratic: where the same pair of numbers could serve both, level 1 takes the pairs with an even sum and level 3 the pairs with an odd sum.
+take(combos(range(1, 10), range(1, 10)).filter(([p, q]) => p < q && (p + q) % 2 === 0), 4).forEach(([p, q]) => add(bank.items, qd(1, qtext(p + q, p * q) + ' = 0')));
+take(combos(range(1, 8), range(1, 8)).filter(([p, q]) => p > q || (p < q && (p + q) % 2 === 0)), 4).forEach(([p, q]) => add(bank.items, qd(1, qtext(p - q, -p * q) + ' = 0')));
 take(combos(range(1, 8), range(1, 8)).filter(([p, q]) => p < q), 3).forEach(([p, q]) => add(bank.items, qd(1, qtext(-p - q, p * q) + ' = 0')));
-take(range(2, 9), 2).forEach(a => add(bank.items, qd(2, `x^2 + ${a}x = 0`)));
-take(range(2, 9), 2).forEach(a => add(bank.items, qd(2, `x^2 - ${a}x = 0`)));
-take(range(2, 9), 3).forEach(a => add(bank.items, qd(2, `x^2 = ${a}x`)));
-take(combos(range(1, 7), range(1, 7)).filter(([p, q]) => p < q), 3).forEach(([p, q]) => add(bank.items, qd(3, `x^2 + ${p + q}x = -${p * q}`)));
-take(combos(range(1, 7), range(1, 7)).filter(([p, q]) => p < q), 3).forEach(([p, q]) => add(bank.items, qd(3, 'x^2 = ' + sum([[q - p, 'x'], [p * q, '']]))));
-take(range(2, 7), 3).forEach(p => add(bank.items, qd(3, qtext(2 * p, p * p) + ' = 0')));
+take(range(2, 24), 2).forEach(a => add(bank.items, qd(2, `x^2 + ${a}x = 0`)));
+take(range(2, 24).filter(a => a % 2 === 0), 2).forEach(a => add(bank.items, qd(2, `x^2 - ${a}x = 0`)));
+take(range(2, 24).filter(a => a % 2 === 1), 3).forEach(a => add(bank.items, qd(2, `x^2 = ${a}x`)));
+take(combos(range(1, 9), range(1, 9)).filter(([p, q]) => p < q && (p + q) % 2 === 1), 3).forEach(([p, q]) => add(bank.items, qd(3, `x^2 + ${p + q}x = -${p * q}`)));
+take(combos(range(1, 9), range(1, 9)).filter(([p, q]) => p < q && (p + q) % 2 === 1), 3).forEach(([p, q]) => add(bank.items, qd(3, 'x^2 = ' + sum([[q - p, 'x'], [p * q, '']]))));
+take(range(2, 12), 3).forEach(p => add(bank.items, qd(3, qtext(2 * p, p * p) + ' = 0')));
 add(bank.worked, qd(1, 'x^2 + 2x - 15 = 0'));
 
 /* ================= always, sometimes or never true ================= */
@@ -551,6 +576,38 @@ const arith = (id, a, b) => yes(id, 'identity', a, b, []); // a piece of arithme
       item: route('qd-45', 'solve', 'x(x + 4) = 45', [{ to: 'x^2 + 4x = 45', why: 'expand' }].concat(quadSteps('x^2 + 4x = 45'))) }
   ] });
 })();
+// the question worked on the welcome screen
+route('demo', 'expand', '(x + 3)^2', [{ to: '(x + 3)(x + 3)', why: 'twice' }, { to: 'x^2 + 3x + 3x + 9', why: 'expand2' }, { to: 'x^2 + 6x + 9', why: 'collect' }]);
+
+/* ================= the practice sets: no question twice, every shape met early ================= */
+(function () {
+  // 1. a practice question is dropped if the same question is shown, with its answer, somewhere else in the app
+  const shown = new Set();
+  bank.bugs.forEach(b => shown.add(questionKey(b.lines[0], b.vars, b.env)));
+  bank.classify.forEach(c => shown.add(questionKey(c.start, c.vars || ['x'])));
+  bank.extra.forEach(e => shown.add(questionKey(e.start, e.vars, e.env)));
+  bank.worked.forEach(w => shown.add(questionKey(w.start, w.vars, w.env)));
+  let dropped = bank.items.filter(i => shown.has(questionKey(i.start, i.vars, i.env))).length;
+  bank.items = bank.items.filter(i => !shown.has(questionKey(i.start, i.vars, i.env)));
+  // 2. no two quadratic questions are the same quadratic: when two are, the one that asks for more rearranging stays
+  const quadKey = i => { const n = P(i.start, i.vars), d = A.pAdd(A.toPoly(n.a), A.toPoly(n.b), -1), t = [A.toText(A.polyToAst(d)), A.toText(A.polyToAst(A.pScale(d, A.Q(-1))))].sort(); return t[0]; };
+  const best = {};
+  bank.items.filter(i => i.skill === 'quad').forEach(i => { const k = quadKey(i); if (!best[k] || i.level > best[k].level) best[k] = i; });
+  const before = bank.items.length;
+  bank.items = bank.items.filter(i => i.skill !== 'quad' || best[quadKey(i)] === i);
+  dropped += before - bank.items.length;
+  // 3. inside each level the families take turns, so every shape of question is met within the first few
+  const size = {}, at = {};
+  bank.items.forEach(i => { size[i.fam] = (size[i.fam] || 0) + 1; });
+  bank.items.forEach(i => { i.turn = (at[i.fam] = (at[i.fam] || 0) + 1) - 1; });
+  const groups = new Map(); // level by level, in the order the levels were made
+  bank.items.forEach(i => { const k = i.skill + ':' + i.level; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(i); });
+  bank.items = [];
+  groups.forEach(g => { g.sort((p, q) => (p.turn / size[p.fam] - q.turn / size[q.fam]) || (p.fam - q.fam)); bank.items.push(...g); });
+  bank.items.forEach(i => { delete i.turn; });
+  console.log('practice sets: dropped', dropped, 'questions shown elsewhere or the same quadratic; families:', Object.keys(size).length);
+})();
+
 /* ================= multiplication grids: every cell the working picture can show ================= */
 bank.grid = {};
 [...bank.items, ...bank.worked, ...bank.extra].forEach(it => {

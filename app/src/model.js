@@ -63,12 +63,15 @@
       var levels = {};
       bank.items.forEach(function (i) { if (i.skill === s.id) (levels[i.level] = levels[i.level] || []).push(i.id); });
       var ls = Object.keys(levels).map(Number).sort();
-      ls.forEach(function (l, idx) {
+      var bugs = bank.bugs.filter(function (b) { return b.skill === s.id; }).map(function (b) { return b.id; });
+      var bugAt = ls.length ? ls[Math.min(1, ls.length - 1)] : null, clean = [];
+      if (bugs.length) [ls[0], bugAt].forEach(function (l, i, a) { // a few questions are set aside as the correct workings shown in find-the-mistake, and are never set as practice
+        if (i && a[0] === l) return;
+        clean = clean.concat(levels[l].splice(levels[l].length - Math.min(8, Math.floor(levels[l].length / 6))));
+      });
+      ls.forEach(function (l) {
         cards.push({ id: s.id + ':' + l, skill: s.id, level: l, kind: 'solve', c: 0, pool: levels[l] });
-        if (idx === Math.min(1, ls.length - 1)) {
-          var bugs = bank.bugs.filter(function (b) { return b.skill === s.id; }).map(function (b) { return b.id; });
-          if (bugs.length) cards.push({ id: s.id + ':bug', skill: s.id, level: Math.min(l + 1, 4), kind: 'bug', c: 0.3, pool: bugs, clean: levels[ls[0]].concat(levels[l]) });
-        }
+        if (l === bugAt && bugs.length) cards.push({ id: s.id + ':bug', skill: s.id, level: Math.min(l + 1, 4), kind: 'bug', c: 0.3, pool: bugs, clean: clean });
       });
       if (s.id === 'ident') cards.push({ id: 'ident:cls', skill: 'ident', level: 2, kind: 'classify', c: 1 / 3, pool: bank.classify.map(function (c) { return c.id; }) });
     });
@@ -115,8 +118,14 @@
     pool = pool || card.pool;
     var key = card.id + (pool === card.pool ? '' : '#clean');
     var i = state.ptr[key] || 0;
-    state.ptr[key] = (i + 1) % pool.length;
+    state.ptr[key] = i + 1; // counts every question served: no question comes back until the whole set has been used
     return pool[i % pool.length];
+  }
+  // practice questions of a skill: how many there are, and how many this learner has not met yet
+  function unseen(state, cards, id) {
+    var total = 0, left = 0;
+    cards.forEach(function (c) { if (c.skill === id && c.kind === 'solve') { total += c.pool.length; left += Math.max(0, c.pool.length - (state.ptr[c.id] || 0)); } });
+    return { total: total, left: left };
   }
   function dayKey(now) { var d = new Date(now); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function newToday(state, now) { return state.daily.day === dayKey(now) ? state.daily.n : 0; }
@@ -236,7 +245,7 @@
     DAY: DAY, W: W, FACTOR: FACTOR, recall: recall, interval: interval, review: review, cardRecall: cardRecall, dueAt: dueAt,
     B: B, pSuccess: pSuccess, K: K, grade: grade, CONF_P: CONF_P, fresh: fresh, sk: sk,
     buildCards: buildCards, proficient: proficient, isOpen: isOpen, durability: durability, abilityScore: abilityScore,
-    expertise: expertise, rank: rank, RANKS: RANKS, status: status, nextVariant: nextVariant,
+    expertise: expertise, rank: rank, RANKS: RANKS, status: status, nextVariant: nextVariant, unseen: unseen,
     startSession: startSession, nextItem: nextItem, record: record, summary: summary, predict: predict, newToday: newToday, DAILY_CAP: DAILY_CAP, MIN_ANSWERS: MIN_ANSWERS
   };
 });

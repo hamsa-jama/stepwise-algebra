@@ -1,6 +1,9 @@
 lean/.lake/
 node_modules/
-app/build/out/*.log
+# generated on every build and proved in the checks, never committed
+app/build/out/
+lean/Algebra/Cert/
+lean/Algebra/Fuzz/
 app/test/shots/
 dist/
 .DS_Store

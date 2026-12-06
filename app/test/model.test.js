@@ -73,6 +73,49 @@ ok(bank.skills.every(s => M.proficient(good.st, s.id)), 'a learner who is always
   s.recent = [1, 1, 1, 0, 0, 1]; ok(!M.proficient(st, 'sub'), 'six answers with four right do not');
   s.n = 0; s.recent = []; s.out = true; ok(M.proficient(st, 'sub') && M.MIN_ANSWERS === 6, 'testing out still counts');
 })();
+// no question twice: a card serves its whole set before any question comes back, and the sets are large
+(function () {
+  const A = require('../src/engine.js');
+  const st = M.fresh(0), solve = cards.filter(c => c.kind === 'solve'), byId = Object.fromEntries(bank.items.map(i => [i.id, i]));
+  const qkey = (text, vars, env) => A.shapeKey(A.parse(text, { vars })) + '|' + JSON.stringify(env || {});
+  ok(solve.every(c => c.pool.length >= 34 && new Set(c.pool).size === c.pool.length), 'every level of every skill has at least 34 distinct practice questions: smallest ' + Math.min(...solve.map(c => c.pool.length)));
+  const all = [].concat(...solve.map(c => c.pool)); ok(new Set(all).size === all.length, 'no practice question belongs to two sets');
+  // the same question written in another order counts as the same question
+  const keys = bank.items.map(i => i.skill + '|' + qkey(i.start, i.vars, i.env)); ok(new Set(keys).size === keys.length, 'no two practice questions are the same question, in any order of terms or factors');
+  ok(A.shapeKey(A.parse('x^3 * x^4')) === A.shapeKey(A.parse('x^4 * x^3')) && A.shapeKey(A.parse('3x + 4 + 5x + 3')) === A.shapeKey(A.parse('5x + 3 + 3x + 4')) && A.shapeKey(A.parse('5(x + 3) + 5(x + 5)')) === A.shapeKey(A.parse('5(x + 5) + 5(x + 3)')) && A.shapeKey(A.parse('(x + 2)(x + 9)')) === A.shapeKey(A.parse('(x + 9)(x + 2)')), 'reordered terms and factors give the same key');
+  ok(A.shapeKey(A.parse('x^3 * x^4')) !== A.shapeKey(A.parse('x^3 * x^5')) && A.shapeKey(A.parse('x - 2 = 6')) !== A.shapeKey(A.parse('x + 2 = 6')) && A.shapeKey(A.parse('2x = 6')) !== A.shapeKey(A.parse('6 = 2x')), 'different questions give different keys');
+  // nothing set as practice is shown with its answer elsewhere
+  const shown = new Set();
+  bank.bugs.forEach(b => shown.add(qkey(b.lines[0], b.vars, b.env))); bank.classify.forEach(c => shown.add(qkey(c.start, c.vars || ['x'])));
+  bank.extra.forEach(e => shown.add(qkey(e.start, e.vars, e.env))); bank.worked.forEach(w => shown.add(qkey(w.start, w.vars, w.env)));
+  const twins = bank.items.filter(i => shown.has(qkey(i.start, i.vars, i.env)));
+  ok(twins.length === 0, 'no practice question is also a worked example, a find-the-mistake task, an always/sometimes/never statement, an investigation line or the welcome demo: ' + twins.slice(0, 3).map(i => i.id + ' ' + i.start));
+  ok(bank.extra.filter(e => e.tag === 'demo').length === 1, 'the welcome demo has its own proved question');
+  // no two quadratic questions are the same quadratic
+  const quads = bank.items.filter(i => i.skill === 'quad').map(i => { const n = A.parse(i.start, { vars: i.vars }), d = A.pAdd(A.toPoly(n.a), A.toPoly(n.b), -1); return [A.toText(A.polyToAst(d)), A.toText(A.polyToAst(A.pScale(d, A.Q(-1))))].sort()[0]; });
+  ok(new Set(quads).size === quads.length && quads.length > 150, 'no two quadratic questions are the same quadratic rearranged');
+  // every shape of question in a level is met early, not after months
+  solve.forEach(c => {
+    const fams = new Set(c.pool.map(id => byId[id].fam)), first = new Set(c.pool.slice(0, 2 * fams.size).map(id => byId[id].fam));
+    ok(first.size === fams.size, c.id + ': all ' + fams.size + ' shapes of question appear in the first ' + 2 * fams.size);
+    const nums = id => (byId[id].start.match(/\d+/g) || []).map(Number).reduce((a, b) => Math.max(a, b), 0), third = Math.ceil(c.pool.length / 3);
+    const early = c.pool.slice(0, third).map(nums).reduce((a, b) => a + b, 0) / third, late = c.pool.slice(-third).map(nums).reduce((a, b) => a + b, 0) / third;
+    ok(early <= late, c.id + ': the first third of the set does not use larger numbers than the last third (' + early.toFixed(1) + ' against ' + late.toFixed(1) + ')');
+  });
+  solve.forEach(c => {
+    const seen = new Set(); for (let i = 0; i < c.pool.length; i++) seen.add(M.nextVariant(st, c));
+    ok(seen.size === c.pool.length, c.id + ': the whole set is served before anything repeats');
+    ok(M.nextVariant(st, c) === c.pool[0], c.id + ': after the whole set, the earliest question comes round first');
+  });
+  const u0 = M.unseen(M.fresh(0), cards, 'lineq'), u1 = M.unseen(st, cards, 'lineq');
+  ok(u0.left === u0.total && u0.total > 300 && u1.left === 0 && u1.total === u0.total, 'the count of questions not yet met starts full and reaches zero');
+  // the correct workings shown in find-the-mistake are kept apart from practice
+  cards.filter(c => c.kind === 'bug').forEach(c => {
+    ok(c.clean.length >= 8 && new Set(c.clean).size === c.clean.length && !c.clean.some(id => all.includes(id)), c.id + ': ' + c.clean.length + ' correct workings are set aside and none is a practice question');
+    ok(c.clean.every(id => byId[id] && byId[id].skill === c.skill), c.id + ': its correct workings belong to its skill');
+  });
+  ok(all.length + cards.filter(c => c.kind === 'bug').reduce((t, c) => t + c.clean.length, 0) === bank.items.length, 'every question in the bank is either practice or set aside');
+})();
 ok(Object.keys(good.st.cards).length === cards.length, 'every idea gets introduced: ' + Object.keys(good.st.cards).length + '/' + cards.length);
 ok(good.primers === bank.skills.length, 'one primer per skill after its cold read: ' + good.primers);
 ok(good.maxReviewShare <= 0.8, 'reviews leave room for new material: ' + good.maxReviewShare);

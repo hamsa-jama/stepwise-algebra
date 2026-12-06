@@ -25,7 +25,9 @@
     try { var raw = window.localStorage.getItem(KEY); if (raw) { var s = JSON.parse(raw); if (s && s.v === 2 && s.cards && s.skills) return s; } } catch (e) { /* storage may be missing */ }
     return Md.fresh(Date.now());
   }
-  var state = load();
+  // the place reached in each set of questions belongs to one release of the bank: a new bank starts every set from its beginning
+  function fitBank(s) { if (!s.ptr || s.bank !== B.version) { s.ptr = {}; s.bank = B.version; } return s; }
+  var state = fitBank(load());
   function save() { try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* keep going in memory */ } }
   function now() { return Date.now() + (state.clock || 0); }
   function invs() { return state.inv || (state.inv = {}); } // investigations finished: { skill: { at, clean, graded } }
@@ -110,7 +112,7 @@
     }
     view.innerHTML = h + invList() + skillsList();
     var demo = document.getElementById('demo');
-    var demoItem = B.items.filter(function (i) { return i.start === '(x + 3)^2'; })[0]; // a proved question from the bank
+    var demoItem = (B.extra || []).filter(function (i) { return i.tag === 'demo'; })[0]; // a proved question kept out of the practice sets
     if (demo && demoItem) R.Ladder(demo, demoItem, { conf: false, attempt: 'x^2 + 9', help: false });
   }
 
@@ -174,6 +176,7 @@
       (ses.flow ? '<p class="note flow">' + esc(ses.flow) + '</p>' : '') + '</div><div id="q"></div><div id="whybox"></div><div id="after" class="after" aria-live="polite"></div>';
     ses.flow = null;
     var v = variantFor(card), el = document.getElementById('q');
+    save(); // the question counts as met as soon as it is shown, so a reload does not bring it back
     var done = function (res) { answered(it, v, res); };
     if (v.type === 'solve') R.Ladder(el, R.ITEM[v.id], {}, done).focus();
     else if (v.type === 'classify') R.classify(el, R.ITEM[v.id], done);
@@ -251,6 +254,7 @@
       '<div class="chips lesson-acts"><button type="button" class="btn" data-act="focus" data-skill="' + id + '">Practise this skill (6 questions)</button>' +
       (Md.proficient(state, id) ? '' : '<button type="button" class="btn ghost" data-act="testout" data-skill="' + id + '">Test out (3 questions)</button>') + '</div>' +
       (st === 'locked' ? '<p class="note">This skill is locked in normal sessions until the skills before it are proficient. You can still practise it here or test out.</p>' : '') +
+      (function () { var u = Md.unseen(state, CARDS, id); return u.total ? '<p class="note" id="unseen">' + (u.left ? 'Practice questions for this skill that you have not met yet: ' + u.left + ' of ' + u.total + '. No question comes back until its whole set has been used.' : 'You have met all ' + u.total + ' practice questions for this skill, so the earliest ones are now coming round again.') + '</p>' : ''; })() +
       (INV[id] ? '<div class="section-head"><h2>Investigation</h2><p class="note">Untimed and ungraded.</p></div><div class="sheet panel"><h3 class="inv-title">' + esc(INV[id].title) + '</h3><p class="lead">' + I.rich(INV[id].hook) + '</p><div class="chips"><a class="btn' + (invs()[id] ? ' ghost' : '') + '" href="#investigate-' + id + '">' + (invs()[id] ? 'Work through it again' : 'Start the investigation') + '</a>' + (invs()[id] ? '<span class="tag good">Done</span>' : '') + '</div></div>' : '') +
       '<div class="section-head"><h2>Primer</h2></div><div id="primer" class="stack"></div>' +
       '<div class="section-head"><h2>Memory</h2><p class="note">Proficient means you perform well now. Durable also needs a median stability of 21 days.</p></div>' +
@@ -334,6 +338,8 @@
       '<div class="levels"><div class="sheet level"><span class="tag good">Proved in Lean</span><p>Everything the app shows you as fact: questions, answers, model solutions, hints, the mistakes in find-the-mistake questions, and what the pictures state.</p></div>' +
       '<div class="sheet level"><span class="tag warn">Exact, tested, not proved</span><p>The checking of lines you type. It uses exact fractions, never rounded decimals. It accepts a line only when two independent methods agree, and it says "can\'t check yet" when it is unsure. So a correct line can sometimes get "can\'t check yet".</p></div>' +
       '<div class="sheet level"><span class="tag">Reviewed by people</span><p>The wording of explanations, the shape of drawn curves, and which topics are covered.</p></div></div>' +
+      '<h2>No question twice</h2><p>Meeting the same question again lets you recall its answer when the point is to redo the steps. So each idea draws on a large set of questions with different numbers, between ' + (function () { var lo = 1e9, hi = 0; CARDS.forEach(function (c) { if (c.kind === 'solve') { lo = Math.min(lo, c.pool.length); hi = Math.max(hi, c.pool.length); } }); return lo + ' and ' + hi; })() + ' for each level of each skill, and a question does not come back until every other one in its set has been used. Every one of them was proved in Lean before release. The narrowest shapes, such as perfect squares and equations like <span class="m"><i>x</i><sup>2</sup> = 5<i>x</i></span>, have the smallest sets because there are only so many sensible numbers.</p>' +
+      '<p class="note">Find-the-mistake and always, sometimes or never questions test an idea, not a calculation. They come from smaller hand-designed sets and can repeat sooner. Investigations are done once. A few questions in each skill are kept back as the correct workings shown in find-the-mistake tasks and are never set as practice. When a new release changes the question bank, every set starts again from its beginning.</p>' +
       '<h2>One move per line</h2><p>Working is written one move at a time, and the app requires it. A line that is correct but does two things at once, such as multiplying out brackets and collecting terms together, is not marked wrong. It is handed back with a note on what to split, and you write the line in between. Nothing is marked against you for that.</p>' +
       '<p>Each checked line is labelled with the move it made, such as “Subtract 6 from both sides”, so the reason sits next to the step. Where a picture helps, one is drawn for the line you have just had checked: a balance scale for an equation, a multiplication grid for brackets, pieces for like terms. Unless you test out, a skill counts as proficient only after at least six answers, and the memory model then brings it back over days and weeks.</p>' +
       '<p class="note">The questions and model solutions are proved in Lean. Whether your own line is one move or several, the label on it, and the scale and pieces drawn from it are worked out in your browser by the exact checker. They are judgements about your line, not part of the proved bank.</p>' +
@@ -343,7 +349,7 @@
       '<p>Investigations are untimed and ungraded. Spaced practice on the same skill follows in your sessions, so the understanding comes first and the fluency is built on it. ' + (B.investigations || []).length + ' investigations are in this release.</p>' +
       '<div class="stats"><div class="sheet stat"><b>' + (st.theorems || 0).toLocaleString('en-GB') + '</b><span>Lean theorems proving the question bank</span></div>' +
       '<div class="sheet stat"><b>' + (st.fuzz || 0).toLocaleString('en-GB') + '</b><span>checker verdicts confirmed by Lean</span></div>' +
-      '<div class="sheet stat"><b>' + (st.items || 0) + '</b><span>questions across ' + SKILLS.length + ' skills</span></div></div>' +
+      '<div class="sheet stat"><b>' + (st.items || 0).toLocaleString('en-GB') + '</b><span>questions across ' + SKILLS.length + ' skills</span></div></div>' +
       '<p class="note">In the Lean comparison, ' + (st.fuzzUnknown || 0) + ' test lines got "can\'t check" and ' + (st.fuzzNoProof || 0) + ' correct verdicts had no Lean proof written for them. No verdict disagreed with Lean.</p>' +
       '<h2>What the research says, and what this app does about it</h2><div class="pic"><table class="tbl research"><tr><th>Finding</th><th>Source</th><th>In this app</th></tr>' +
       rows.map(function (r) { return '<tr><th>' + r[0] + '</th><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('') + '</table></div>' +
@@ -392,13 +398,13 @@
       try { navigator.clipboard.writeText(ta.value).then(function () { msg.textContent = 'Copied.'; }, fall); } catch (err) { fall(); }
     }
     else if (act === 'restore') {
-      try { var s = JSON.parse(document.getElementById('bk-in').value); if (!s || s.v !== 2 || !s.cards || !s.skills || !s.settings || (s.inv !== undefined && (typeof s.inv !== 'object' || s.inv === null))) throw new Error('bad'); state = s; save(); ledger(); updateDue(); }
+      try { var s = JSON.parse(document.getElementById('bk-in').value); if (!s || s.v !== 2 || !s.cards || !s.skills || !s.settings || (s.inv !== undefined && (typeof s.inv !== 'object' || s.inv === null))) throw new Error('bad'); state = fitBank(s); save(); ledger(); updateDue(); }
       catch (err) { document.getElementById('bk-in').value = ''; document.getElementById('bk-in').placeholder = 'That was not a backup code from this app.'; }
     }
     else if (act === 'jump') { var d = Number(b.dataset.d); state.clock = d ? (state.clock || 0) + d * DAY : 0; save(); ledger(); updateDue(); }
     else if (act === 'reset1') document.getElementById('reset').innerHTML = '<span>This cannot be undone.</span><button type="button" class="btn small" data-act="reset2">Yes, erase everything</button><button type="button" class="btn small quiet" data-act="reset0">Keep my progress</button>';
     else if (act === 'reset0') ledger();
-    else if (act === 'reset2') { state = Md.fresh(Date.now()); save(); ses = null; location.hash = '#bench'; route(); }
+    else if (act === 'reset2') { state = fitBank(Md.fresh(Date.now())); save(); ses = null; location.hash = '#bench'; route(); }
   });
   document.addEventListener('input', function (e) {
     var t = e.target;
