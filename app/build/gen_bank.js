@@ -56,7 +56,7 @@ function validate(it) {
 }
 let counter = {};
 function add(list, it) {
-  const key = it.skill + '|' + it.start + '|' + JSON.stringify(it.env || {});
+  const key = it.skill + '|' + it.start + '|' + JSON.stringify(it.env || {}) + '|' + (it.tag || '');
   if (seen.has(key)) return false;
   counter[it.skill] = (counter[it.skill] || 0) + 1;
   it.id = it.skill + '-' + (list === bank.worked ? 'w' : '') + counter[it.skill];
@@ -433,6 +433,114 @@ EXPLORE.ineq.forEach(([s, sol]) => {
   }
 })();
 console.log('picture facts:', Object.keys(bank.facts).length, 'values:', Object.keys(bank.values).length, 'pairs:', bank.pairs.length, 'sets:', bank.sets.length, 'balance moves:', Object.keys(bank.balance).length);
+
+/* ================= investigations: conjecture, test, explain, compare, vary ================= */
+bank.extra = []; bank.claims = {}; bank.investigations = [];
+function claim(id, kind, a, b, vars) { // every claim an investigation relies on is decided here and proved in Lean
+  if (bank.claims[id]) throw new Error('duplicate claim ' + id);
+  const x = P(a, vars), y = P(b, vars);
+  const r = kind === 'identity' ? A.identity(x, y) : A.compareStatements(x, y, vars[0]);
+  if (r.verdict === 'unknown') throw new Error('claim not decided: ' + a + ' / ' + b);
+  const c = { kind, a, b, vars, same: r.verdict === 'proved' };
+  if (!c.same) {
+    const w = r.witness;
+    c.witness = kind === 'identity' ? { env: Object.fromEntries(Object.entries(w.env).map(([k, q]) => [k, A.qstr(q)])), left: A.qstr(w.left), right: A.qstr(w.right) } : { x: A.qstr(w.x), first: w.first, second: w.second };
+  }
+  bank.claims[id] = c; return id;
+}
+function route(tag, kind, start, steps) { const it = item('inv', 1, kind, ['x'], start, steps); it.tag = tag; add(bank.extra, it); return it.id; }
+const yes = (id, kind, a, b, vars) => { claim(id, kind, a, b, vars || ['x']); if (!bank.claims[id].same) throw new Error('expected true: ' + id); return id; };
+const no = (id, kind, a, b, vars) => { claim(id, kind, a, b, vars || ['x']); if (bank.claims[id].same) throw new Error('expected false: ' + id); return id; };
+const arith = (id, a, b) => yes(id, 'identity', a, b, []); // a piece of arithmetic quoted in the text
+
+// 1. expanding: how much area does a border add?
+(function () {
+  const base = '(x + 3)^2 - x^2';
+  const rA = route('ex-a', 'expand', base, [{ to: '(x + 3)(x + 3) - x^2', why: 'twice' }, { to: 'x^2 + 3x + 3x + 9 - x^2', why: 'expand2' }, { to: '6x + 9', why: 'collect' }]);
+  const rB = route('ex-b', 'expand', base, [{ to: '((x + 3) - x)((x + 3) + x)', why: 'dots' }, { to: '3(2x + 3)', why: 'collect' }, { to: '6x + 9', why: 'expand' }]);
+  yes('ex-dots', 'identity', 'a^2 - b^2', '(a - b)(a + b)', ['a', 'b']);
+  arith('ex-val10', '(10 + 3)^2 - 10^2', '69');
+  bank.investigations.push({ skill: 'expand2', title: 'What does a border add?', found: ['ex-main', 'ex-gen'],
+    hook: 'A square plot has sides of `x` metres. You extend it by 3 metres in both directions, so it is still a square. How much area have you added?', stages: [
+    { phase: 'Conjecture', type: 'conjecture', vars: ['x'], prompt: 'The added area is the new square minus the old one. What do you think it simplifies to? Write your first idea. It will not be marked yet.', base },
+    { phase: 'Test', type: 'test', kind: 'identity', vars: ['x'], prompt: 'Test your conjecture against the plot itself. The old square is the darkest part. The border is two strips, each 3 by `x`, and one 3 by 3 corner.', base, n: 3, target: yes('ex-main', 'identity', base, '6x + 9'), tempt: no('ex-tempt', 'identity', base, '9') },
+    { phase: 'Explain', type: 'explain', prompt: 'A common first answer is 9. What does that answer leave out?', options: [
+      { t: 'The two strips along the sides, which grow as `x` grows', right: true, why: 'The corner is always 9. Each strip has area `3x`, so the border is `6x + 9`.' },
+      { t: 'Nothing. It is right once `x` is large', why: 'With `x = 10` the border is 13² − 10² = 69, a long way from 9.' },
+      { t: 'The old square, which should be counted again', why: 'The old square is taken away, so it is not part of what was added.' }] },
+    { phase: 'Compare', type: 'routes', prompt: 'Here are two valid routes to the same result. Route A multiplies out. Route B treats it as a difference of two squares.', a: rA, b: rB, labels: ['Route A: multiply out', 'Route B: difference of two squares'],
+      ask: { prompt: 'What does Route B make visible that Route A hides?', options: [
+        { t: 'The border is the same area as one strip, 3 wide and `2x + 3` long', right: true, why: 'The line `3(2x + 3)` is the border straightened out: 3 metres wide and `2x + 3` metres long.' },
+        { t: 'That the answer is only approximate', why: 'Every line in both routes is exact, and each one was proved.' },
+        { t: 'A different final answer', why: 'Both routes end on `6x + 9`.' }] } },
+    { phase: 'Compare', type: 'claim', kind: 'identity', vars: ['x'], prompt: 'Use whichever route you prefer on a border of 5 metres.', base: '(x + 5)^2 - x^2', target: yes('ex-5', 'identity', '(x + 5)^2 - x^2', '10x + 25') },
+    { phase: 'Vary', type: 'claim', kind: 'identity', vars: ['x'], prompt: 'Now the plot shrinks by 3 metres each way. Predict the change in area first, then work it out.', base: '(x - 3)^2 - x^2', target: yes('ex-neg', 'identity', '(x - 3)^2 - x^2', '-6x + 9') },
+    { phase: 'Vary', type: 'claim', kind: 'identity', vars: ['a', 'x'], prompt: 'Last one. A border of `a` metres, for any `a`. Write the general rule.', base: '(x + a)^2 - x^2', target: yes('ex-gen', 'identity', '(x + a)^2 - x^2', '2ax + a^2', ['a', 'x']) }
+  ] });
+})();
+// 2. linear equations: when do two price plans cost the same?
+(function () {
+  const base = '1200 + 5x = 2000 + x';
+  const rA = route('le-a', 'solve', base, [{ to: '1200 + 4x = 2000', why: { op: 'sub', k: 'x' } }, { to: '4x = 800', why: { op: 'sub', k: '1200' } }, { to: 'x = 200', why: { op: 'div', k: '4' } }]);
+  const rB = route('le-b', 'solve', base, [{ to: '5x = 800 + x', why: { op: 'sub', k: '1200' } }, { to: '4x = 800', why: { op: 'sub', k: 'x' } }, { to: 'x = 200', why: { op: 'div', k: '4' } }]);
+  const solveIt = route('le-solve', 'solve', '1200 + 5x = 2400 + x', linearSteps('1200 + 5x = 2400 + x'));
+  arith('le-costA', '1200 + 5 * 200', '2200'); arith('le-costB', '2000 + 200', '2200');
+  yes('le-below', 'statement', '1200 + 5x < 2000 + x', 'x < 200'); yes('le-above', 'statement', '1200 + 5x > 2000 + x', 'x > 200');
+  yes('le-24', 'statement', '1200 + 5x = 2400 + x', 'x = 300');
+  bank.investigations.push({ skill: 'lineq', title: 'Where do two price plans cross?', found: ['le-main', 'le-24', 'le-3p'],
+    hook: 'Plan A costs £12 a month plus 5p a minute. Plan B costs £20 a month plus 1p a minute. In pence, for `x` minutes, Plan A costs `1200 + 5x` and Plan B costs `2000 + x`.', stages: [
+    { phase: 'Conjecture', type: 'guess', v: 'x', prompt: 'For how many minutes do the two plans cost the same? Commit to a number, then test it. Try as many numbers as you like.', statement: base, labels: ['Plan A', 'Plan B'], unit: 'p' },
+    { phase: 'Test', type: 'solve', item: rA, prompt: 'Trial and error gets there slowly. Algebra goes straight to it, and shows there is no other answer. Solve the equation, one line at a time.', chart: { labels: ['Plan A', 'Plan B'], x: '200', y: '2200', xmax: 400, xlabel: 'minutes', ylabel: 'pence', both: 'both plans cost', note: 'Below that, Plan A is cheaper. Above it, Plan B is.' }, solution: yes('le-main', 'statement', base, 'x = 200') },
+    { phase: 'Explain', type: 'explain', prompt: 'Solving means rewriting the equation line by line. What must every line keep the same?', options: [
+      { t: 'The values of `x` that make it true', right: true, why: 'Each line looks different, but `x = 200` makes every one of them true and no other value does.' },
+      { t: 'The left-hand side', why: 'The left side changes on almost every line. What stays fixed is which `x` makes the line true.' },
+      { t: 'The number of terms', why: 'Terms come and go. What stays fixed is which `x` makes the line true.' }] },
+    { phase: 'Compare', type: 'routes', prompt: 'Here are two valid routes. They take terms away in a different order and meet at the same line.', a: rA, b: rB, labels: ['Route A: minutes first', 'Route B: monthly fee first'],
+      ask: { prompt: 'Why do both orders work?', options: [
+        { t: 'Each move does the same thing to both sides, so the solutions never change', right: true, why: 'Any order of such moves keeps the solutions. Order is a matter of convenience, not correctness.' },
+        { t: 'They do not always. Route A is the correct one', why: 'Every line of Route B was proved to have the same solution as the line before it.' },
+        { t: 'Because the numbers here happen to be positive', why: 'Sign plays no part. Doing the same to both sides keeps the solutions whatever the numbers are.' }] } },
+    { phase: 'Vary', type: 'explain', prompt: 'Plan B puts its monthly fee up to £24. Predict before you solve: does the crossing point move to more minutes, fewer minutes, or stay where it is?', options: [
+      { t: 'More minutes', right: true, why: 'Plan B now starts further ahead in cost, so Plan A takes longer to catch up.' },
+      { t: 'Fewer minutes', why: 'Plan B became dearer at the start, so Plan A needs longer to catch up, not less.' },
+      { t: 'It stays where it is', why: 'The prices per minute are unchanged, but the gap Plan A has to close got bigger.' }] },
+    { phase: 'Vary', type: 'solve', item: solveIt, prompt: 'Now find the new crossing point exactly.' },
+    { phase: 'Vary', type: 'claim', kind: 'statement', vars: ['x'], prompt: 'Back to the original fees, but Plan A drops to 3p a minute. Where do the plans cross now?', base: '1200 + 3x = 2000 + x', target: yes('le-3p', 'statement', '1200 + 3x = 2000 + x', 'x = 400') }
+  ] });
+})();
+// 3. quadratics: a garden with a known area
+(function () {
+  const base = 'x(x + 2) = 35';
+  const rA = route('qd-a', 'solve', base, quadSteps(base));
+  const rB = route('qd-b', 'solve', base, [{ to: 'x^2 + 2x = 35', why: 'expand' }, { to: 'x^2 + 2x + 1 = 36', why: { op: 'add', k: '1' } }, { to: '(x + 1)^2 = 36', why: 'square' }, { to: 'x + 1 = 6 or x + 1 = -6', why: 'roots' }, { to: 'x = 5 or x = -7', why: 'each' }]);
+  const solveIt = route('qd-solve', 'solve', 'x(x + 2) = 48', quadSteps('x(x + 2) = 48'));
+  arith('qd-57', '5 * 7', '35'); arith('qd-neg', '-7 * (-7 + 2)', '35'); arith('qd-7', '7 * (7 + 2)', '63');
+  yes('qd-34', 'identity', 'x^2 + 2x + 1', '(x + 1)^2'); arith('qd-35', '34 + 1', '35');
+  yes('qd-tempt2', 'statement', 'x = 35 or x + 2 = 35', 'x = 35 or x = 33');
+  yes('qd-48', 'statement', 'x(x + 2) = 48', 'x = 6 or x = -8');
+  bank.investigations.push({ skill: 'quad', title: 'A garden with a known area', found: ['qd-main', 'qd-sq', 'qd-45'],
+    hook: 'A rectangular garden is 2 metres longer than it is wide. Its area is 35 square metres. Call the width `x` metres, so the area is `x(x + 2)`.', stages: [
+    { phase: 'Conjecture', type: 'guess', v: 'x', prompt: 'How wide is the garden? Commit to a number, then test it. Try as many numbers as you like.', statement: base, labels: ['Area at that width', 'Area wanted'], unit: '' },
+    { phase: 'Test', type: 'judge', prompt: 'Someone reasons like this: the product is 35, so one of the factors must be 35. Does their second line say the same thing as the first?', a: base, b: 'x = 35 or x + 2 = 35', xs: ['4', '5', '6', '33', '35'], claim: no('qd-tempt', 'statement', base, 'x = 35 or x + 2 = 35') },
+    { phase: 'Explain', type: 'explain', prompt: 'That move works when the product is 0. Why does it fail for 35?', options: [
+      { t: 'A product is 0 only when a factor is 0, but 35 can be made in many ways', right: true, why: '5 × 7 is 35 with neither factor equal to 35. Zero is the only product that forces one of its factors.' },
+      { t: 'Because 35 is odd', why: 'It fails for even numbers as well. Only 0 forces one of the factors to be 0.' },
+      { t: 'Because `x` might be negative', why: 'Sign is not the issue. 5 × 7 makes 35 and neither factor is 35.' }] },
+    { phase: 'Compare', type: 'routes', prompt: 'Here are two valid routes. Route A makes one side 0 and factorises. Route B completes the square.', a: rA, b: rB, labels: ['Route A: factorise', 'Route B: complete the square'], solution: yes('qd-main', 'statement', base, 'x = 5 or x = -7'),
+      ask: { prompt: 'When is Route B the better choice?', options: [
+        { t: 'When the quadratic has no whole-number factors to spot', right: true, why: 'Factorising needs a pair of numbers you can find. Completing the square needs no search: add 1 to both sides and `x^2 + 2x = 34` becomes `(x + 1)^2 = 35`.' },
+        { t: 'Never. It is always the longer route', why: 'It is longer here. But when you cannot find factors, Route A has nowhere to go and Route B still works.' },
+        { t: 'Only when both solutions are positive', why: 'Sign plays no part. Route B found −7 here as easily as 5.' }] } },
+    { phase: 'Compare', type: 'claim', kind: 'statement', vars: ['x'], form: 'square', prompt: 'Try the key move of Route B yourself. Add the right number to both sides, then write the left side as a square.', base: 'x^2 + 6x = 16', target: yes('qd-sq', 'statement', 'x^2 + 6x = 16', '(x + 3)^2 = 25') },
+    { phase: 'Explain', type: 'explain', prompt: 'The algebra gives two solutions, 5 and −7. What does the garden make of that?', options: [
+      { t: 'Both solve the equation, but only 5 can be a width', right: true, why: '−7 does satisfy the equation: −7 × −5 is 35. The context rules it out, not the algebra.' },
+      { t: '−7 is a slip in the algebra', why: 'Check it: −7 × −5 is 35. It is a real solution of the equation.' },
+      { t: 'The garden could be 7 metres wide', why: 'A width of 7 gives 7 × 9 = 63. The solution is −7, and a width cannot be negative.' }] },
+    { phase: 'Vary', type: 'solve', item: solveIt, prompt: 'Same shape of garden, but the area is 48 square metres.' },
+    { phase: 'Vary', type: 'claim', kind: 'statement', vars: ['x'], prompt: 'Now the garden is 4 metres longer than it is wide, with area 45. Give every solution of the equation.', base: 'x(x + 4) = 45', target: yes('qd-45', 'statement', 'x(x + 4) = 45', 'x = 5 or x = -9') }
+  ] });
+})();
+console.log('investigations:', bank.investigations.length, 'claims:', Object.keys(bank.claims).length, 'routes and extra items:', bank.extra.length);
 
 bank.skills = [
   { id: 'sub', needs: [] }, { id: 'collect', needs: ['sub'] }, { id: 'expand1', needs: ['collect'] }, { id: 'factor1', needs: ['expand1'] },

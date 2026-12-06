@@ -7,32 +7,40 @@ one line at a time. Every line gets a verdict with evidence:
 - **Broken here**: it does not, and the app shows a number that proves it.
 - **Can't check yet**: the checker will not guess. Split the step into smaller ones.
 
-Practice is scheduled by the method used in ERG (https://erg.h-jama.workers.dev/#/t/js/method):
-FSRS-6 memory per idea, Elo ability per skill, grades inferred from behaviour, interleaved sessions,
-cold reads before primers, confidence ratings and calibration.
+Understanding comes first. Three skills open with an **investigation**: one real question worked in the five
+moves a mathematician uses, which are conjecture, test, explain, compare and vary. Investigations are untimed
+and ungraded.
 
-## Status (5 December 2026)
+Practice is scheduled by this method: FSRS-6 memory per idea, Elo ability per skill, grades inferred from
+behaviour, interleaved sessions, cold reads before primers, confidence ratings and calibration.
 
-First release. Everything below has been run and passes (`./app/build/check_all.sh`).
+## Status (6 December 2026)
+
+Second release: investigations added. Everything below has been run and passes (`./app/build/check_all.sh`).
 
 | Part | State |
 |---|---|
 | Checking engine (`app/src/engine.js`) | 18,068 test assertions pass. |
-| Question bank (`app/build/gen_bank.js`) | 332 practice questions, 37 find-the-mistake tasks, 24 always/sometimes/never questions, 11 worked examples, 11 skills. |
-| Lean proofs of the bank (`lean/Algebra/Cert`) | 1,304 theorems, zero errors, zero warnings, standard axioms only. |
+| Question bank (`app/build/gen_bank.js`) | 332 practice questions, 37 find-the-mistake tasks, 24 always/sometimes/never questions, 11 worked examples, 11 skills, 3 investigations (25 claims and 8 worked routes). |
+| Lean proofs of the bank (`lean/Algebra/Cert`) | 1,377 theorems, zero errors, zero warnings, standard axioms only. |
 | Engine checked against Lean (`lean/Algebra/Fuzz`) | 6,043 engine verdicts each confirmed by a Lean theorem. |
-| Learner model (`app/src/model.js`) | 5,314 test assertions pass. |
-| App (`app/src/app.js`, `runners.js`, `pictures.js`) | Walked through in headless Chrome on a desktop and a phone-sized screen: 424 checks, no console errors, no sideways scrolling. |
+| Learner model (`app/src/model.js`) | 5,341 test assertions pass. |
+| Investigations (`app/src/investigate.js`) | 265 test assertions pass: every stage points at proved data, proved answers are accepted, tempting ones are refuted with a witness. |
+| App (`app/src/app.js`, `runners.js`, `investigate.js`, `pictures.js`) | Walked through in headless Chrome on a desktop and a phone-sized screen, including every investigation from start to finish: 926 checks, no console errors, no sideways scrolling. |
 
 ## How it teaches
 
+- **Investigations** on expanding brackets, linear equations and quadratics. You commit to a conjecture
+  before any method is shown, test it against a picture, a table or a graph, explain why the result holds
+  and why the tempting answer fails, compare two proved routes side by side, then vary one condition at a
+  time up to the general rule.
 - **Sessions** of mixed questions. Due reviews come first, then new ideas aimed at about 85% predicted success.
-- **Cold read, then primer.** The first question of a new skill comes before its explanation.
-- **Confidence before every answer.** A miss you were certain about is flagged and comes back first.
+- **Cold read, then investigation or primer.** The first question of a new skill comes before its explanation.
+- **Confidence before every answer.** A wrong answer you were certain about is flagged and comes back first.
 - **Three kinds of question:** write the working line by line, find the mistake in someone else's working,
   and decide whether a statement is always, sometimes or never true.
 - **Why?** After a correct solution, pick the rule behind one step.
-- **Placement and test-outs** skip what you already know. No streaks, points or leaderboards.
+- **Placement and test-outs** skip what you already know. No streaks, points or leaderboards. Nothing is timed.
 - **Ledger:** calibration (confidence against accuracy, Brier score), memory, a forgetting-curve explorer,
   settings and a backup code.
 - **Method page:** the research, the algorithms and the limits, in the app.
@@ -40,7 +48,8 @@ First release. Everything below has been run and passes (`./app/build/check_all.
 ## What "no errors" covers
 
 1. **Proved in Lean before release:** every question, answer, worked step, named operation, stored
-   counterexample and every symbolic statement shown by the pictures.
+   counterexample, every symbolic statement shown by the pictures, and every result, route and piece of
+   arithmetic an investigation states.
 2. **Exact but not proved:** the live checking of lines a learner types. It uses exact fractions, accepts
    only when two independent methods agree, was tested against Lean on 6,043 cases, and refuses when unsure.
    Of the test cases, 60 came back "can't check" and 6 correct verdicts had no Lean proof template.
@@ -55,6 +64,7 @@ app/src/engine.js      parser, exact arithmetic, identity and solution-set check
 app/src/model.js       FSRS-6, Elo, grade inference, session composer, progress
 app/src/pictures.js    number line, tables, graph, balance scale, area model, explorers
 app/src/runners.js     question screens: ladder, find the mistake, always/sometimes/never, Why?, primer
+app/src/investigate.js investigations: conjecture, test, explain, compare, vary
 app/src/app.js         state, bench, sessions, skill pages, ledger, method
 app/build/gen_bank.js  generates the question bank (build/out/bank.json)
 app/build/gen_lean.js  emits one Lean theorem per claim in the bank
@@ -64,7 +74,7 @@ app/build/build_site.js assembles the static site in dist/
 app/build/lean.sh      bank -> Lean -> gate
 app/build/fuzz.sh      engine verdicts -> Lean -> gate
 app/build/check_all.sh runs every check in order
-app/test/              engine tests, model tests, browser walk-through
+app/test/              engine, model and investigation tests, browser walk-through
 lean/                  Lean project (Mathlib); Algebra/Cert and Algebra/Fuzz are generated
 lean/Algebra/Examples.lean  six hand-written examples from GCSE to A level
 plan/                  the two planning drafts and reviews
@@ -83,7 +93,7 @@ Progress is stored in the browser (localStorage). There is no server.
 
 ## Deploying
 
-Pushing to `main` runs `.github/workflows/pages.yml`. It runs the engine and model tests, regenerates the
+Pushing to `main` runs `.github/workflows/pages.yml`. It runs the engine, model and investigation tests, regenerates the
 bank and fails if it differs from the committed bank that Lean proved, checks that the committed Lean
 certificates match the bank, builds `dist/` and deploys it to GitHub Pages. In the repository settings,
 Pages must use "GitHub Actions" as its source. The workflow does not compile Lean; run `./app/build/lean.sh`

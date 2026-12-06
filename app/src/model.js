@@ -1,4 +1,4 @@
-/* Learner model, after the ERG method: FSRS-6 memory per idea, Elo ability per skill on a Rasch model,
+/* Learner model: FSRS-6 memory per idea, Elo ability per skill on a Rasch model,
    grades inferred from behaviour, and a session composer with a flow controller.
    Pure functions over a plain state object, so the same code runs in the page and in the tests. */
 (function (root, factory) {
@@ -40,11 +40,11 @@
   function sigma(x) { return 1 / (1 + Math.exp(-x)); }
   function pSuccess(theta, level, c) { return c + (1 - c) * sigma(theta - B[level]); }
   function K(n) { return Math.max(0.15, 0.8 / (1 + 0.06 * n)); }
-  // wrong -> Again; right + guessing or hint -> Hard; right + leaning or slow -> Good; right + certain + fast -> Easy
+  // wrong -> Again; right + guessing or hint -> Hard; right + leaning -> Good; right + certain -> Easy. Time taken is never used.
   function grade(r) {
     if (!r.right) return 1;
     if (r.conf === 'guess' || r.hint) return 2;
-    if (r.conf === 'lean' || r.slow) return 3;
+    if (r.conf === 'lean') return 3;
     return 4;
   }
   var CONF_P = { guess: 0.4, lean: 0.7, sure: 0.95 };
@@ -163,7 +163,8 @@
     if (i >= ses.size) return null;
     var fresh = function (c) { return !ses.seen[c.id]; };
     var due = dueCards(state, cards, now, ses.focus).filter(fresh);
-    var news = newToday(state, now) < DAILY_CAP ? newCandidates(state, cards, skills, ses.focus).filter(fresh) : [];
+    // the daily cap protects mixed sessions; focused practice is the learner's own choice, so it is not capped
+    var news = ses.focus || newToday(state, now) < DAILY_CAP ? newCandidates(state, cards, skills, ses.focus).filter(fresh) : [];
     var known = cards.filter(function (c) { return state.cards[c.id] && (!ses.focus || c.skill === ses.focus) && fresh(c); });
     var pick = null, why = '';
     var easiest = function (list) { return pickNear(state, list, 1, now, ses.last); };
@@ -190,7 +191,7 @@
     if (why === 'new') { var s = sk(state, pick.skill); if (!s.cold && !s.out && s.n === 0) cold = true; }
     return { type: 'item', card: pick, why: why, cold: cold, pred: predict(state, pick, now) };
   }
-  // res: {right, conf, hint, slow}
+  // res: {right, conf, hint}
   function record(state, ses, it, res, now) {
     var card = it.card, s = sk(state, card.skill), had = state.cards[card.id];
     var G = grade(res), p = pSuccess(s.theta, card.level, card.c);
@@ -216,11 +217,11 @@
     if (!res.right) {
       ses.missRun++; ses.sureRun = 0;
       if (it.why !== 'relearn') { ses.relearn.push({ card: card, at: ses.done.length + 2 }); }
-      if (ses.missRun >= 2) { ses.target = 0.93; ses.missRun = 0; ses.note = 'Two misses in a row, so the next new question will be an easier one.'; }
+      if (ses.missRun >= 2) { ses.target = 0.93; ses.missRun = 0; ses.note = 'Two wrong answers in a row, so the next new question will be an easier one.'; }
     } else {
       ses.missRun = 0;
       ses.sureRun = res.conf === 'sure' ? ses.sureRun + 1 : 0;
-      if (ses.sureRun >= 4) { ses.target = 0.7; ses.sureRun = 0; ses.note = 'Four confident hits in a row, so the next new question will be a stretch.'; }
+      if (ses.sureRun >= 4) { ses.target = 0.7; ses.sureRun = 0; ses.note = 'Four confident right answers in a row, so the next new question will be a stretch.'; }
     }
     return { grade: G, card: next, surprise: next.surprise, expected: expected };
   }

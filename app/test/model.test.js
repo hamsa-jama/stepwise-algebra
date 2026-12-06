@@ -8,7 +8,7 @@ const cards = M.buildCards(bank, bank.skills);
 // memory model
 ok(near(M.recall(10, 10), 0.9), 'recall is 90% when t = S');
 ok(near(M.interval(10, 0.9), 10), 'interval at 90% retention equals S');
-ok(Math.round(M.recall(7, 10) * 100) === 92, 'ERG worked example: S = 10, t = 7 gives 92%');
+ok(Math.round(M.recall(7, 10) * 100) === 92, 'worked example: S = 10, t = 7 gives 92%');
 ok(M.interval(10, 0.8) > 10 && M.interval(10, 0.95) < 10, 'lower retention means longer intervals');
 let c = M.review(undefined, 3, 0);
 ok(near(c.S, 2.3065) && near(c.D, 6.4133 - Math.exp(0.8334 * 2) + 1), 'first Good review');
@@ -27,7 +27,7 @@ ok(near(M.pSuccess(0, 1, 0), 1 / (1 + Math.exp(-1.4))), 'Rasch');
 ok(M.pSuccess(0, 2, 1 / 3) > M.pSuccess(0, 2, 0), 'guessing floor');
 ok(near(M.K(0), 0.8) && near(M.K(1000), 0.15), 'K schedule');
 ok(M.grade({ right: false, conf: 'sure' }) === 1 && M.grade({ right: true, conf: 'guess' }) === 2 && M.grade({ right: true, conf: 'sure', hint: true }) === 2 &&
-  M.grade({ right: true, conf: 'lean' }) === 3 && M.grade({ right: true, conf: 'sure', slow: true }) === 3 && M.grade({ right: true, conf: 'sure' }) === 4, 'grades from behaviour');
+  M.grade({ right: true, conf: 'lean' }) === 3 && M.grade({ right: true, conf: 'sure', slow: true }) === 4 && M.grade({ right: true, conf: 'sure' }) === 4, 'grades from behaviour, and time taken is ignored');
 
 // cards
 ok(cards.length >= 40 && cards.every(c => c.pool.length > 0), 'every idea has variants: ' + cards.length);
@@ -81,5 +81,14 @@ ok(sum.due > 0 && sum.known > 0, 'ideas come due after a month away');
 // durable needs time, not just performance
 ok(M.status(simulate(1, 2).st, cards, 'sub') !== 'durable', 'proficient after two days is not yet durable');
 ok(M.status(simulate(1, 120).st, cards, 'sub') === 'durable', 'durable after months of spaced success');
+// a session is never empty: mixed sessions after the daily cap, and focused practice on a skill not met yet
+(function () {
+  const st = M.fresh(0); let now = 5000;
+  const play = (opts, allRight) => { const ses = M.startSession(st, opts); let n = 0; for (;;) { const it = M.nextItem(st, ses, cards, bank.skills, now); if (!it) break; if (it.type === 'primer') continue; n++; M.record(st, ses, it, { right: allRight || n % 3 !== 0, conf: 'lean', hint: false, slow: false }, now); now += 20000; if (n > 60) break; } return n; };
+  for (let k = 0; k < 4; k++) ok(play({}, true) >= 1, 'mixed session ' + k + ' on the same day has questions');
+  ok(M.newToday(st, now) >= M.DAILY_CAP, 'the daily cap was reached');
+  bank.skills.forEach(s => ok(play({ focus: s.id, size: 6 }) >= 1, 'focused practice on ' + s.id + ' has questions even after the cap'));
+  bank.skills.forEach(s => ok(play({ focus: s.id, size: 3 }) >= 1, 'a second focused session on ' + s.id + ' has questions'));
+})();
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

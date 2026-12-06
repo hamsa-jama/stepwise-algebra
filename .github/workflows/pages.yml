@@ -34,6 +34,8 @@ jobs:
           diff -r "$RUNNER_TEMP/cert" lean/Algebra/Cert
       - name: Test the learner model
         run: node app/test/model.test.js
+      - name: Test the investigations
+        run: node app/test/investigate.test.js
       - name: Build the site
         run: node app/build/build_site.js
       - uses: actions/configure-pages@v5

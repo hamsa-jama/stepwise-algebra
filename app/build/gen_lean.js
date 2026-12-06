@@ -131,7 +131,7 @@ function opCert(file, prev, cur, why, note) { // the named operation really give
 
 function walkBank() {
 /* ----- walk the bank ----- */
-const FILE = { sub: 'Sub', collect: 'Collect', expand1: 'Expand1', factor1: 'Factor1', powers: 'Powers', lineq: 'Lineq', ineq: 'Ineq', expand2: 'Expand2', factor2: 'Factor2', quad: 'Quad', ident: 'Ident' };
+const FILE = { sub: 'Sub', collect: 'Collect', expand1: 'Expand1', factor1: 'Factor1', powers: 'Powers', lineq: 'Lineq', ineq: 'Ineq', expand2: 'Expand2', factor2: 'Factor2', quad: 'Quad', ident: 'Ident', inv: 'Investigate' };
 function chain(it) {
   const f = FILE[it.skill], vars = it.vars, v = vars[0];
   const start = P(it.start, vars);
@@ -153,6 +153,12 @@ function chain(it) {
 }
 bank.items.forEach(chain);
 bank.worked.forEach(chain);
+(bank.extra || []).forEach(chain);
+Object.keys(bank.claims || {}).forEach(id => {
+  const c = bank.claims[id], x = P(c.a, c.vars), y = P(c.b, c.vars), note = 'claim ' + id + ': ' + c.a + (c.same ? '  is  ' : '  is NOT  ') + c.b;
+  if (c.kind === 'identity') { if (c.same) identityCert('Investigate', x, y, note); else notIdentityCert('Investigate', x, y, c.witness.env, note); }
+  else if (c.same) iffCert('Investigate', x, y, c.vars[0], note); else notIffCert('Investigate', x, y, c.vars[0], c.witness.x, note);
+});
 bank.bugs.forEach(it => {
   const f = FILE[it.skill], vars = it.vars, v = vars[0], asts = it.lines.map(t => P(t, vars));
   for (let i = 1; i < asts.length; i++) {

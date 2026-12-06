@@ -519,54 +519,54 @@ theorem c844 (x : ℝ) : ((x + (4:ℝ)) * (x - (3:ℝ))) = (((x^2) + x) - (12:�
 #print axioms c844
 
 -- expand2-b1 line 2 is WRONG: (x + 3)^2  ->  x^2 + 9
-theorem c913 : ¬ ∀ x : ℝ, ((x + (3:ℝ))^2) = ((x^2) + (9:ℝ)) := by
+theorem c986 : ¬ ∀ x : ℝ, ((x + (3:ℝ))^2) = ((x^2) + (9:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c913
+#print axioms c986
 
 -- expand2-b1 correction: (x + 3)^2  ->  x^2 + 6x + 9
-theorem c914 (x : ℝ) : ((x + (3:ℝ))^2) = (((x^2) + ((6:ℝ) * x)) + (9:ℝ)) := by
+theorem c987 (x : ℝ) : ((x + (3:ℝ))^2) = (((x^2) + ((6:ℝ) * x)) + (9:ℝ)) := by
   ring
-#print axioms c914
+#print axioms c987
 
 -- expand2-b2 line 2 is WRONG: (x + 2)(x + 5)  ->  x^2 + 10
-theorem c915 : ¬ ∀ x : ℝ, ((x + (2:ℝ)) * (x + (5:ℝ))) = ((x^2) + (10:ℝ)) := by
+theorem c988 : ¬ ∀ x : ℝ, ((x + (2:ℝ)) * (x + (5:ℝ))) = ((x^2) + (10:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c915
+#print axioms c988
 
 -- expand2-b2 correction: (x + 2)(x + 5)  ->  x^2 + 7x + 10
-theorem c916 (x : ℝ) : ((x + (2:ℝ)) * (x + (5:ℝ))) = (((x^2) + ((7:ℝ) * x)) + (10:ℝ)) := by
+theorem c989 (x : ℝ) : ((x + (2:ℝ)) * (x + (5:ℝ))) = (((x^2) + ((7:ℝ) * x)) + (10:ℝ)) := by
   ring
-#print axioms c916
+#print axioms c989
 
 -- expand2-b3 line 2 is WRONG: (x - 3)(x + 2)  ->  x^2 + 2x - 3x + 6
-theorem c917 : ¬ ∀ x : ℝ, ((x - (3:ℝ)) * (x + (2:ℝ))) = ((((x^2) + ((2:ℝ) * x)) - ((3:ℝ) * x)) + (6:ℝ)) := by
+theorem c990 : ¬ ∀ x : ℝ, ((x - (3:ℝ)) * (x + (2:ℝ))) = ((((x^2) + ((2:ℝ) * x)) - ((3:ℝ) * x)) + (6:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c917
+#print axioms c990
 
 -- expand2-b3 line 3 follows: x^2 + 2x - 3x + 6  ->  x^2 - x + 6
-theorem c918 (x : ℝ) : ((((x^2) + ((2:ℝ) * x)) - ((3:ℝ) * x)) + (6:ℝ)) = (((x^2) - x) + (6:ℝ)) := by
+theorem c991 (x : ℝ) : ((((x^2) + ((2:ℝ) * x)) - ((3:ℝ) * x)) + (6:ℝ)) = (((x^2) - x) + (6:ℝ)) := by
   ring
-#print axioms c918
+#print axioms c991
 
 -- expand2-b3 correction: (x - 3)(x + 2)  ->  x^2 + 2x - 3x - 6
-theorem c919 (x : ℝ) : ((x - (3:ℝ)) * (x + (2:ℝ))) = ((((x^2) + ((2:ℝ) * x)) - ((3:ℝ) * x)) - (6:ℝ)) := by
+theorem c992 (x : ℝ) : ((x - (3:ℝ)) * (x + (2:ℝ))) = ((((x^2) + ((2:ℝ) * x)) - ((3:ℝ) * x)) - (6:ℝ)) := by
   ring
-#print axioms c919
+#print axioms c992
 
 -- expand2-b4 line 2 is WRONG: (x - 4)^2  ->  x^2 - 16
-theorem c920 : ¬ ∀ x : ℝ, ((x - (4:ℝ))^2) = ((x^2) - (16:ℝ)) := by
+theorem c993 : ¬ ∀ x : ℝ, ((x - (4:ℝ))^2) = ((x^2) - (16:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c920
+#print axioms c993
 
 -- expand2-b4 correction: (x - 4)^2  ->  x^2 - 8x + 16
-theorem c921 (x : ℝ) : ((x - (4:ℝ))^2) = (((x^2) - ((8:ℝ) * x)) + (16:ℝ)) := by
+theorem c994 (x : ℝ) : ((x - (4:ℝ))^2) = (((x^2) - ((8:ℝ) * x)) + (16:ℝ)) := by
   ring
-#print axioms c921
+#print axioms c994

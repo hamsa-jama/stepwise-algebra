@@ -314,54 +314,54 @@ theorem c827 (x : ℝ) : (((3:ℝ) * (x + (4:ℝ))) - ((2:ℝ) * (x - (5:ℝ))))
 #print axioms c827
 
 -- expand1-b1 line 2 is WRONG: 3(x + 4)  ->  3x + 4
-theorem c870 : ¬ ∀ x : ℝ, ((3:ℝ) * (x + (4:ℝ))) = (((3:ℝ) * x) + (4:ℝ)) := by
+theorem c943 : ¬ ∀ x : ℝ, ((3:ℝ) * (x + (4:ℝ))) = (((3:ℝ) * x) + (4:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c870
+#print axioms c943
 
 -- expand1-b1 correction: 3(x + 4)  ->  3x + 12
-theorem c871 (x : ℝ) : ((3:ℝ) * (x + (4:ℝ))) = (((3:ℝ) * x) + (12:ℝ)) := by
+theorem c944 (x : ℝ) : ((3:ℝ) * (x + (4:ℝ))) = (((3:ℝ) * x) + (12:ℝ)) := by
   ring
-#print axioms c871
+#print axioms c944
 
 -- expand1-b2 line 2 is WRONG: -2(x - 3)  ->  -2x - 6
-theorem c872 : ¬ ∀ x : ℝ, (-((2:ℝ) * (x - (3:ℝ)))) = ((-((2:ℝ) * x)) - (6:ℝ)) := by
+theorem c945 : ¬ ∀ x : ℝ, (-((2:ℝ) * (x - (3:ℝ)))) = ((-((2:ℝ) * x)) - (6:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c872
+#print axioms c945
 
 -- expand1-b2 correction: -2(x - 3)  ->  -2x + 6
-theorem c873 (x : ℝ) : (-((2:ℝ) * (x - (3:ℝ)))) = ((-((2:ℝ) * x)) + (6:ℝ)) := by
+theorem c946 (x : ℝ) : (-((2:ℝ) * (x - (3:ℝ)))) = ((-((2:ℝ) * x)) + (6:ℝ)) := by
   ring
-#print axioms c873
+#print axioms c946
 
 -- expand1-b3 line 2 is WRONG: 2(x + 3) + 4(x - 1)  ->  2x + 6 + 4x - 1
-theorem c874 : ¬ ∀ x : ℝ, (((2:ℝ) * (x + (3:ℝ))) + ((4:ℝ) * (x - (1:ℝ)))) = (((((2:ℝ) * x) + (6:ℝ)) + ((4:ℝ) * x)) - (1:ℝ)) := by
+theorem c947 : ¬ ∀ x : ℝ, (((2:ℝ) * (x + (3:ℝ))) + ((4:ℝ) * (x - (1:ℝ)))) = (((((2:ℝ) * x) + (6:ℝ)) + ((4:ℝ) * x)) - (1:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c874
+#print axioms c947
 
 -- expand1-b3 line 3 follows: 2x + 6 + 4x - 1  ->  6x + 5
-theorem c875 (x : ℝ) : (((((2:ℝ) * x) + (6:ℝ)) + ((4:ℝ) * x)) - (1:ℝ)) = (((6:ℝ) * x) + (5:ℝ)) := by
+theorem c948 (x : ℝ) : (((((2:ℝ) * x) + (6:ℝ)) + ((4:ℝ) * x)) - (1:ℝ)) = (((6:ℝ) * x) + (5:ℝ)) := by
   ring
-#print axioms c875
+#print axioms c948
 
 -- expand1-b3 correction: 2(x + 3) + 4(x - 1)  ->  2x + 6 + 4x - 4
-theorem c876 (x : ℝ) : (((2:ℝ) * (x + (3:ℝ))) + ((4:ℝ) * (x - (1:ℝ)))) = (((((2:ℝ) * x) + (6:ℝ)) + ((4:ℝ) * x)) - (4:ℝ)) := by
+theorem c949 (x : ℝ) : (((2:ℝ) * (x + (3:ℝ))) + ((4:ℝ) * (x - (1:ℝ)))) = (((((2:ℝ) * x) + (6:ℝ)) + ((4:ℝ) * x)) - (4:ℝ)) := by
   ring
-#print axioms c876
+#print axioms c949
 
 -- expand1-b4 line 2 is WRONG: 5(2x + 1)  ->  7x + 5
-theorem c877 : ¬ ∀ x : ℝ, ((5:ℝ) * (((2:ℝ) * x) + (1:ℝ))) = (((7:ℝ) * x) + (5:ℝ)) := by
+theorem c950 : ¬ ∀ x : ℝ, ((5:ℝ) * (((2:ℝ) * x) + (1:ℝ))) = (((7:ℝ) * x) + (5:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c877
+#print axioms c950
 
 -- expand1-b4 correction: 5(2x + 1)  ->  10x + 5
-theorem c878 (x : ℝ) : ((5:ℝ) * (((2:ℝ) * x) + (1:ℝ))) = (((10:ℝ) * x) + (5:ℝ)) := by
+theorem c951 (x : ℝ) : ((5:ℝ) * (((2:ℝ) * x) + (1:ℝ))) = (((10:ℝ) * x) + (5:ℝ)) := by
   ring
-#print axioms c878
+#print axioms c951

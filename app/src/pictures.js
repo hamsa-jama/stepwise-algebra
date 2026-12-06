@@ -415,5 +415,5 @@
     });
   };
 
-  window.Pics = { numberLine: numberLine, valueTable: valueTable, truthTable: truthTable, graph: graph, explore: E, M: M, esc: esc, num: num, qs: qs };
+  window.Pics = { numberLine: numberLine, valueTable: valueTable, truthTable: truthTable, graph: graph, areaSvg: areaSvg, explore: E, M: M, esc: esc, num: num, qs: qs };
 })();
