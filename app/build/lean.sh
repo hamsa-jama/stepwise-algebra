@@ -1,7 +1,7 @@
-#!/bin/sh
+#!/bin/bash
 # Regenerates the Lean certificates for the question bank, compiles them and runs the release gate.
 # Needs Lean (elan) and a built Mathlib in ../../lean (run `lake exe cache get` there once).
-set -e
+set -eo pipefail
 export PATH="$HOME/.elan/bin:$PATH"
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 APP=$ROOT/app; LEAN=$ROOT/lean; LOG=$APP/build/out/cert.log

@@ -644,47 +644,47 @@ theorem c841 (x : ℝ) : (((7:ℝ) - ((3:ℝ) * x)) < (1:ℝ)) ↔ (x > (2:ℝ))
 #print axioms c841
 
 -- ineq-b1 line 2 is WRONG: -2x < 6  ->  x < -3
-theorem c905 : ¬ ∀ x : ℝ, (((-((2:ℝ) * x)) < (6:ℝ)) ↔ (x < (-(3:ℝ)))) := by
+theorem c978 : ¬ ∀ x : ℝ, (((-((2:ℝ) * x)) < (6:ℝ)) ↔ (x < (-(3:ℝ)))) := by
   intro h
   have h2 := h (0:ℝ)
   norm_num at h2
-#print axioms c905
+#print axioms c978
 
 -- ineq-b1 correction: -2x < 6  ->  x > -3
-theorem c906 (x : ℝ) : ((-((2:ℝ) * x)) < (6:ℝ)) ↔ (x > (-(3:ℝ))) := by
+theorem c979 (x : ℝ) : ((-((2:ℝ) * x)) < (6:ℝ)) ↔ (x > (-(3:ℝ))) := by
   constructor <;> intro h <;> linarith
-#print axioms c906
+#print axioms c979
 
 -- ineq-b2 line 2 is WRONG: 3x + 2 > 11  ->  3x > 13
-theorem c907 : ¬ ∀ x : ℝ, (((((3:ℝ) * x) + (2:ℝ)) > (11:ℝ)) ↔ (((3:ℝ) * x) > (13:ℝ))) := by
+theorem c980 : ¬ ∀ x : ℝ, (((((3:ℝ) * x) + (2:ℝ)) > (11:ℝ)) ↔ (((3:ℝ) * x) > (13:ℝ))) := by
   intro h
   have h2 := h (4:ℝ)
   norm_num at h2
-#print axioms c907
+#print axioms c980
 
 -- ineq-b2 line 3 follows: 3x > 13  ->  x > 13/3
-theorem c908 (x : ℝ) : (((3:ℝ) * x) > (13:ℝ)) ↔ (x > ((13:ℝ) / (3:ℝ))) := by
+theorem c981 (x : ℝ) : (((3:ℝ) * x) > (13:ℝ)) ↔ (x > ((13:ℝ) / (3:ℝ))) := by
   constructor <;> intro h <;> linarith
-#print axioms c908
+#print axioms c981
 
 -- ineq-b2 correction: 3x + 2 > 11  ->  3x > 9
-theorem c909 (x : ℝ) : ((((3:ℝ) * x) + (2:ℝ)) > (11:ℝ)) ↔ (((3:ℝ) * x) > (9:ℝ)) := by
+theorem c982 (x : ℝ) : ((((3:ℝ) * x) + (2:ℝ)) > (11:ℝ)) ↔ (((3:ℝ) * x) > (9:ℝ)) := by
   constructor <;> intro h <;> linarith
-#print axioms c909
+#print axioms c982
 
 -- ineq-b3 line 2 follows: 10 - x >= 4  ->  -x >= -6
-theorem c910 (x : ℝ) : (((10:ℝ) - x) ≥ (4:ℝ)) ↔ ((-x) ≥ (-(6:ℝ))) := by
+theorem c983 (x : ℝ) : (((10:ℝ) - x) ≥ (4:ℝ)) ↔ ((-x) ≥ (-(6:ℝ))) := by
   constructor <;> intro h <;> linarith
-#print axioms c910
+#print axioms c983
 
 -- ineq-b3 line 3 is WRONG: -x >= -6  ->  x >= 6
-theorem c911 : ¬ ∀ x : ℝ, (((-x) ≥ (-(6:ℝ))) ↔ (x ≥ (6:ℝ))) := by
+theorem c984 : ¬ ∀ x : ℝ, (((-x) ≥ (-(6:ℝ))) ↔ (x ≥ (6:ℝ))) := by
   intro h
   have h2 := h (0:ℝ)
   norm_num at h2
-#print axioms c911
+#print axioms c984
 
 -- ineq-b3 correction: -x >= -6  ->  x <= 6
-theorem c912 (x : ℝ) : ((-x) ≥ (-(6:ℝ))) ↔ (x ≤ (6:ℝ)) := by
+theorem c985 (x : ℝ) : ((-x) ≥ (-(6:ℝ))) ↔ (x ≤ (6:ℝ)) := by
   constructor <;> intro h <;> linarith
-#print axioms c912
+#print axioms c985

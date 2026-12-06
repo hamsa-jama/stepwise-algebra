@@ -11,7 +11,7 @@ bank.stats = {
   items: bank.items.length + bank.bugs.length + bank.classify.length + bank.worked.length
 };
 fs.mkdirSync(DIST, { recursive: true });
-['index.html', 'app.css', 'engine.js', 'model.js', 'pictures.js', 'runners.js', 'app.js'].forEach(f => fs.copyFileSync(path.join(SRC, f), path.join(DIST, f)));
+['index.html', 'app.css', 'engine.js', 'model.js', 'pictures.js', 'runners.js', 'investigate.js', 'app.js'].forEach(f => fs.copyFileSync(path.join(SRC, f), path.join(DIST, f)));
 fs.writeFileSync(path.join(DIST, 'bank.js'), '/* Generated. Every item here has a Lean proof in lean/Algebra/Cert. */\nwindow.BANK = ' + JSON.stringify(bank).replace(/</g, '\\u003c') + ';\n');
 fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 console.log('site built in dist/:', fs.readdirSync(DIST).join(', '), '| stats', JSON.stringify(bank.stats));

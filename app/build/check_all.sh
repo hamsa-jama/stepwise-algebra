@@ -1,11 +1,12 @@
-#!/bin/sh
+#!/bin/bash
 # Runs every check in order. Stops at the first failure.
-set -e
+set -eo pipefail
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$ROOT"
 echo "1. engine tests";            node app/test/engine.test.js | tail -1
 echo "2. question bank";           node app/build/gen_bank.js | tail -2
 echo "3. learner model tests";     node app/test/model.test.js | tail -1
+echo "3b. investigation tests";    node app/test/investigate.test.js | tail -1
 echo "4. Lean proofs of the bank"; ./app/build/lean.sh
 echo "5. engine against Lean";     ./app/build/fuzz.sh
 echo "6. site build";              node app/build/build_site.js

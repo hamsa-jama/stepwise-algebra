@@ -44,13 +44,91 @@ def answer_item(page, miss=False):
         return 'bug'
     return None
 
+def walk_investigation(page, label, full=True):
+    """Work through the investigation on screen: wrong answers first, then the proved ones."""
+    page.wait_for_selector('.inv .phases')
+    ok(page.locator('.inv .phases li').count() == 5, f'{label}: five phases are shown')
+    ok(page.locator('.inv .phases li.on').count() == 1, f'{label}: one phase is current at the start')
+    seen = []
+    for _ in range(14):
+        if page.locator('.inv-done').count(): break
+        st = page.locator('.istage[data-i="%s"]' % page.locator('.istage:not(.done)').last.get_attribute('data-i'))
+        kind = st.get_attribute('data-type'); seen.append(kind)
+        ans = st.get_attribute('data-answer')
+        if kind == 'conjecture':
+            st.locator('.ientry button[type=submit]').click()  # empty: nothing happens
+            st.locator('.ientry input').fill('9'); st.locator('.ientry button[type=submit]').click()
+            ok('First say' in st.locator('.confwarn').inner_text(), f'{label}: a conjecture needs a confidence first')
+            st.locator('[data-conf=sure]').click(); st.locator('.ientry input').fill('x ='); st.locator('.ientry button[type=submit]').click()
+            ok(st.locator('.echo.err').count() >= 1, f'{label}: a malformed conjecture is refused')
+            st.locator('.ientry input').fill('9' if full else ans); st.locator('.ientry button[type=submit]').click()
+            ok('Recorded' in st.locator('.fb').inner_text(), f'{label}: the conjecture is recorded without a verdict')
+        elif kind == 'test':
+            ok(st.locator('.tout svg').count() == 1 and st.locator('.tout table.vals').count() == 1, f'{label}: the test shows the picture and the table')
+            r = st.locator('input[type=range]')
+            for v in ['1', '8', '5']: r.evaluate('(el, v) => { el.value = v; el.dispatchEvent(new Event("input", {bubbles: true})); }', v)
+            ok('64' in st.locator('.tout .result').inner_text() and '39' in st.locator('.tout .result').inner_text(), f'{label}: with x = 5 the picture gives 64 and 39')
+            if full:
+                ok(st.locator('.fb .evidence.bad').count() == 1 and 'certain' in st.locator('.fb').inner_text(), f'{label}: a confident wrong conjecture is refuted and the surprise is named')
+                for wrong in ['x + 9', '(x + 3)^2 - x^2']:
+                    st.locator('.revise input').fill(wrong); st.locator('.revise button[type=submit]').click()
+                ok(st.locator('.fb .evidence.warn').count() == 1, f'{label}: the unsimplified form is recognised as equal but unfinished')
+                ok(st.locator('[data-show]').count() == 1, f'{label}: after two misses the result can be shown')
+                st.locator('.revise input').fill(ans); st.locator('.revise button[type=submit]').click()
+            ok(st.locator('.fb .evidence.good').count() == 1, f'{label}: the right conjecture holds')
+        elif kind == 'guess':
+            for t, n in [('abc', 0), ('100', 1), ('1/2', 2), ('-7', 3)]:
+                st.locator('.ientry input').fill(t); st.locator('.ientry button[type=submit]').click()
+                ok(st.locator('table.tries tr').count() == n + 1 or n == 0, f'{label}: trial {t} adds a row')
+            ok(st.locator('.echo.err').count() == 0 and st.locator('table.tries tr').count() == 4, f'{label}: three trials are tabled')
+        elif kind == 'solve':
+            st.locator('.entry input[type=text]').fill('x = 1'); st.locator('form.entry button[type=submit]').click()
+            ok(st.locator('.evidence.bad').count() == 1, f'{label}: a wrong line in the embedded working gets evidence')
+            for _ in range(8):
+                if not st.locator('form.entry').is_visible(): break
+                st.locator('[data-hint]').click(); st.locator('[data-use]').click(); st.locator('form.entry button[type=submit]').click()
+            ok(st.locator('.evidence.good h3', has_text='Solved').count() == 1, f'{label}: the embedded working reaches Solved')
+            if 'plans' in label or st.locator('.chart svg').count(): ok(st.locator('.chart svg').count() == 1 and '200' in st.locator('.chart').inner_text(), f'{label}: the graph marks the crossing')
+        elif kind == 'judge':
+            st.locator('[data-judge=yes]').click()
+            ok('First say' in st.locator('.confwarn').inner_text(), f'{label}: a judgement needs a confidence first')
+            st.locator('[data-conf=lean]').click(); st.locator('[data-judge=' + ('yes' if full else 'no') + ']').click()
+            ok(st.locator('.fb table.vals').count() == 1 and 'x = 5' in st.locator('.fb').inner_text().replace('\u2009', ' '), f'{label}: the judgement shows the witness and a truth table')
+        elif kind in ('explain', 'routes'):
+            if kind == 'routes': ok(st.locator('.route').count() == 2 and st.locator('.route .why').count() >= 6, f'{label}: two routes with reasons')
+            for i in range(st.locator('.reason').count()):
+                b = st.locator('.reason').nth(i)
+                if b.is_enabled(): b.click()
+                if st.locator('.reason.right').count(): break
+            ok(st.locator('.reason.right').count() == 1 and st.locator('.ofb .tag.good').count() == 1, f'{label}: the reason can be found')
+        elif kind == 'claim':
+            if full:
+                st.locator('.ientry input').fill('x + 1' if '=' not in ans else 'x = 1'); st.locator('.ientry button[type=submit]').click()
+                ok(st.locator('.fb .evidence.bad').count() == 1, f'{label}: a wrong claim is refuted with evidence')
+            st.locator('.ientry input').fill(ans); st.locator('.ientry button[type=submit]').click()
+            ok(st.locator('.fb .evidence.good').count() == 1, f'{label}: the proved answer {ans} is accepted')
+        else: ok(False, f'{label}: unknown stage {kind}')
+        ok(st.locator('[data-go]').count() == 1, f'{label}: {kind} can be continued')
+        st.locator('[data-go]').click()
+    ok(page.locator('.inv-done').count() == 1, f'{label}: the investigation reaches its summary: {seen}')
+    ok(page.locator('.inv-done .found li').count() >= 2, f'{label}: the summary lists what was established')
+    ok(page.locator('.inv .phases li.past').count() == 5, f'{label}: all five phases are marked done')
+    return seen
+
 def run_session(page, label, max_steps=60):
     kinds, steps = [], 0
     page.wait_for_selector('.session-head, #summary')
     while steps < max_steps:
         steps += 1
         if page.locator('#summary').count(): break
-        if page.locator('.session-head .tag', has_text='Primer').count():
+        if page.locator('.session-head .tag', has_text='Investigation').count():
+            n_inv = LAST['inv'] = LAST.get('inv', 0) + 1
+            if n_inv % 3 == 1:
+                walk_investigation(page, label + ' investigation', full=False); kinds.append('investigation')
+            elif n_inv % 3 == 2:
+                page.click('[data-act=plain]'); page.wait_for_selector('#q .explore .out'); kinds.append('primer')
+            else: kinds.append('skipped')
+        elif page.locator('.session-head .tag', has_text='Primer').count():
             ok(page.locator('#q .explore .out').count() == 1, 'primer has an explorer'); kinds.append('primer')
         else:
             k = answer_item(page, miss=(steps % 4 == 2)); kinds.append(k)
@@ -78,6 +156,7 @@ def main(p):
         def overflow(tag):
             w = page.evaluate('[document.documentElement.scrollWidth, window.innerWidth]')
             ok(w[0] <= w[1] + 1, f'{name} {tag}: no sideways scroll ({w[0]} > {w[1]})')
+        LAST['inv'] = 0
         page.goto(URL); page.wait_for_selector('.hero h1')
         ok(page.locator('#demo .evidence.bad').count() == 1, 'welcome demo shows a broken line with evidence')
         ok('25' in page.locator('#demo .evidence.bad').inner_text() and '13' in page.locator('#demo .evidence.bad').inner_text(), 'demo evidence has the exact values 25 and 13')
@@ -117,6 +196,28 @@ def main(p):
                 btns.first.click()
             overflow('skill ' + sid)
             if sid in ('lineq', 'expand2'): page.screenshot(path=f'{SHOTS}/{name}-skill-{sid}.png', full_page=True)
+        # inside a session: the investigation takes the primer's place, and can be worked, swapped for the primer, or skipped
+        inside = []
+        for sid in ('lineq', 'expand2', 'quad'):
+            page.goto(URL + '#skill-' + sid); page.click('[data-act=focus]'); page.wait_for_selector('.session-head')
+            got = run_session(page, 'focused ' + sid); inside += [k for k in got if k in ('investigation', 'primer', 'skipped')]
+            if sid == 'lineq': page.screenshot(path=f'{SHOTS}/{name}-session-investigation.png', full_page=True)
+        ok(inside == ['investigation', 'primer', 'skipped'], f'{name}: in sessions the investigation was worked, swapped and skipped in turn: {inside}')
+        page.goto(URL + '#bench'); page.wait_for_selector('.invs')
+        ok(page.locator('.invs .tag.good', has_text='Done').count() == 1, 'only the investigation that was finished is marked done')
+        # the three investigations, start to finish
+        page.goto(URL + '#bench'); page.wait_for_selector('.invs')
+        ok(page.locator('.invs .invcard').count() == 3, 'the bench lists three investigations')
+        for sid in page.evaluate('BANK.investigations.map(v => v.skill)'):
+            page.goto(URL + '#skill-' + sid); page.wait_for_selector('a[href="#investigate-' + sid + '"]')
+            page.click('a.btn[href="#investigate-' + sid + '"]')
+            seen = walk_investigation(page, f'{name} {sid} investigation')
+            for k in ('explain', 'routes', 'claim'): ok(k in seen, f'{sid} investigation has a {k} step')
+            overflow('investigation ' + sid); page.screenshot(path=f'{SHOTS}/{name}-investigate-{sid}.png', full_page=True)
+            ok(page.locator('#after [data-act=focus]').count() == 1, 'a finished investigation offers practice')
+            page.goto(URL + '#bench'); page.wait_for_selector('.invs')
+        ok(page.locator('.invs .tag.good', has_text='Done').count() == 3, 'finished investigations are marked on the bench')
+        page.goto(URL + '#investigate-nothing'); page.wait_for_selector('.invs')
         # focused practice and test out
         page.goto(URL + '#skill-quad'); page.click('[data-act=focus]'); page.wait_for_selector('.session-head'); kinds += run_session(page, 'focused')
         page.goto(URL + '#skill-ident'); page.wait_for_selector('#primer')
@@ -140,7 +241,8 @@ def main(p):
         page.click('[data-act=reset1]'); page.click('[data-act=reset0]'); page.click('[data-act=reset1]'); page.click('[data-act=reset2]')
         page.wait_for_selector('.hero h1'); ok(page.locator('#demo').count() == 1, 'reset returns to the welcome screen')
         page.goto(URL + '#method'); page.wait_for_selector('table.research'); overflow('method')
-        ok('1,304' in page.locator('.stats').inner_text(), 'method page shows the proof count')
+        ok(f"{page.evaluate('BANK.stats.theorems'):,}" in page.locator('.stats').inner_text() and page.evaluate('BANK.stats.theorems') >= 1373, 'method page shows the proof count')
+        ok('Conjecture' in page.locator('.prose').inner_text(), 'method page explains investigations')
         page.screenshot(path=f'{SHOTS}/{name}-method.png', full_page=True)
         print(name, 'kinds seen:', {k: kinds.count(k) for k in set(kinds)})
         for k in ('solve', 'classify', 'why'): ok(k in kinds, f'{name}: saw a {k} screen')

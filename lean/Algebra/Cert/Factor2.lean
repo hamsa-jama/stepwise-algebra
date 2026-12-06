@@ -144,37 +144,37 @@ theorem c845 (x : ℝ) : (((x^2) + ((7:ℝ) * x)) + (12:ℝ)) = ((x + (3:ℝ)) *
 #print axioms c845
 
 -- factor2-b1 line 2 is WRONG: x^2 + 5x + 6  ->  (x + 1)(x + 6)
-theorem c922 : ¬ ∀ x : ℝ, (((x^2) + ((5:ℝ) * x)) + (6:ℝ)) = ((x + (1:ℝ)) * (x + (6:ℝ))) := by
+theorem c995 : ¬ ∀ x : ℝ, (((x^2) + ((5:ℝ) * x)) + (6:ℝ)) = ((x + (1:ℝ)) * (x + (6:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c922
+#print axioms c995
 
 -- factor2-b1 correction: x^2 + 5x + 6  ->  (x + 2)(x + 3)
-theorem c923 (x : ℝ) : (((x^2) + ((5:ℝ) * x)) + (6:ℝ)) = ((x + (2:ℝ)) * (x + (3:ℝ))) := by
+theorem c996 (x : ℝ) : (((x^2) + ((5:ℝ) * x)) + (6:ℝ)) = ((x + (2:ℝ)) * (x + (3:ℝ))) := by
   ring
-#print axioms c923
+#print axioms c996
 
 -- factor2-b2 line 2 is WRONG: x^2 - 5x + 6  ->  (x + 2)(x + 3)
-theorem c924 : ¬ ∀ x : ℝ, (((x^2) - ((5:ℝ) * x)) + (6:ℝ)) = ((x + (2:ℝ)) * (x + (3:ℝ))) := by
+theorem c997 : ¬ ∀ x : ℝ, (((x^2) - ((5:ℝ) * x)) + (6:ℝ)) = ((x + (2:ℝ)) * (x + (3:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c924
+#print axioms c997
 
 -- factor2-b2 correction: x^2 - 5x + 6  ->  (x - 2)(x - 3)
-theorem c925 (x : ℝ) : (((x^2) - ((5:ℝ) * x)) + (6:ℝ)) = ((x - (2:ℝ)) * (x - (3:ℝ))) := by
+theorem c998 (x : ℝ) : (((x^2) - ((5:ℝ) * x)) + (6:ℝ)) = ((x - (2:ℝ)) * (x - (3:ℝ))) := by
   ring
-#print axioms c925
+#print axioms c998
 
 -- factor2-b3 line 2 is WRONG: x^2 + x - 6  ->  (x + 2)(x - 3)
-theorem c926 : ¬ ∀ x : ℝ, (((x^2) + x) - (6:ℝ)) = ((x + (2:ℝ)) * (x - (3:ℝ))) := by
+theorem c999 : ¬ ∀ x : ℝ, (((x^2) + x) - (6:ℝ)) = ((x + (2:ℝ)) * (x - (3:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c926
+#print axioms c999
 
 -- factor2-b3 correction: x^2 + x - 6  ->  (x - 2)(x + 3)
-theorem c927 (x : ℝ) : (((x^2) + x) - (6:ℝ)) = ((x - (2:ℝ)) * (x + (3:ℝ))) := by
+theorem c1000 (x : ℝ) : (((x^2) + x) - (6:ℝ)) = ((x - (2:ℝ)) * (x + (3:ℝ))) := by
   ring
-#print axioms c927
+#print axioms c1000

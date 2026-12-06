@@ -1,6 +1,6 @@
-#!/bin/sh
+#!/bin/bash
 # Differential tests: turns thousands of engine verdicts into Lean theorems and compiles them.
-set -e
+set -eo pipefail
 export PATH="$HOME/.elan/bin:$PATH"
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 APP=$ROOT/app; LEAN=$ROOT/lean; LOG=$APP/build/out/fuzz.log

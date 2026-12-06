@@ -1,6 +1,6 @@
 /* Question runners: the line-by-line ladder, find the mistake, always/sometimes/never, the "Why?" follow-up
    and the primer. Each runner draws into a fresh element and reports one result:
-   { right, conf, hint, slow }. */
+   { right, conf, hint }. Nothing is timed. */
 (function () {
   'use strict';
   var A = window.Algebra, B = window.BANK, P = window.Pics, M = P.M, esc = P.esc, num = P.num;
@@ -13,7 +13,9 @@
     twice: 'Write the square as two brackets', factor: 'Take out the common factor', factor2: 'Factorise the quadratic',
     pair: 'Find two numbers that multiply to give the last number and add to give the middle number',
     powers: 'Multiply the numbers and add the powers', powpow: 'Multiply the powers',
-    zero: 'A product is 0 only when one of its factors is 0', each: 'Solve each small equation'
+    zero: 'A product is 0 only when one of its factors is 0', each: 'Solve each small equation',
+    dots: 'A difference of two squares factorises: <span class="m"><i>a</i><sup>2</sup> − <i>b</i><sup>2</sup> = (<i>a</i> − <i>b</i>)(<i>a</i> + <i>b</i>)</span>',
+    square: 'Write the left side as a square', roots: 'Two numbers have this square, one positive and one negative'
   };
   var POOL = { expr: ['collect', 'expand', 'factor', 'powers', 'powpow', 'expand2', 'pair'], solve: ['zero', 'each', 'factor2', 'expand', 'collect'], substitute: ['put', 'calc', 'collect'] };
   var uid = 0;
@@ -64,7 +66,7 @@
   function Ladder(root, it, opts, done) {
     opts = opts || {};
     var task = taskOf(it), start = A.parse(it.start, { vars: it.vars }), id = 'ln' + (++uid);
-    var st = { lines: 0, prev: start, broken: 0, hints: 0, lastHint: -1, gave: false, conf: opts.conf === false ? 'none' : null, t0: Date.now(), over: false };
+    var st = { lines: 0, prev: start, broken: 0, hints: 0, lastHint: -1, gave: false, conf: opts.conf === false ? 'none' : null, over: false };
     var keys = it.vars.slice();
     keys = keys.concat(['²', '^', '(', ')', '−', '/']);
     if (it.kind === 'solve') keys = keys.concat(isIneq(it) ? ['<', '>', '≤', '≥'] : ['=', 'or']);
@@ -111,7 +113,7 @@
       lines.appendChild(li);
       $('.lno').textContent = String(st.lines + 1);
     }
-    function result(right) { return { right: right, conf: st.conf === 'none' ? null : st.conf, hint: st.hints > 0, slow: Date.now() - st.t0 > (40 + 35 * it.steps.length) * 1000 }; }
+    function result(right) { return { right: right, conf: st.conf === 'none' ? null : st.conf, hint: st.hints > 0 }; }
     function finish(solved) {
       st.over = true; form.hidden = true;
       var hr = $('.helprow'); if (hr) hr.hidden = true; $('.hintslot').innerHTML = '';
@@ -195,7 +197,7 @@
   function bug(root, variant, done) { // variant: {type:'bug'|'clean', id}
     var it = ITEM[variant.id], clean = variant.type === 'clean';
     var texts = clean ? [it.start].concat(it.steps.map(function (s) { return s.to; })) : it.lines;
-    var task = taskOf(it), v = it.vars[0], st = { conf: null, over: false, t0: Date.now() };
+    var task = taskOf(it), v = it.vars[0], st = { conf: null, over: false };
     var asts = texts.map(function (t) { return A.parse(t, { vars: it.vars }); });
     var first = '<span class="m">' + A.toHTML(asts[0]) + '</span>' + (it.env ? ' <span class="when">when <span class="m"><i>x</i> = ' + num(it.env.x) + '</span></span>' : '');
     root.innerHTML = '<div class="sheet squared work"><div class="task"><div class="ask">Check this working: ' + ASK[it.kind].toLowerCase() + '</div><div class="given">' + first + '</div></div>' +
@@ -237,7 +239,7 @@
           out.innerHTML = !A.qeq(va, vb) ? '<span class="tag good">That shows it</span> The lines are worth ' + QH(va) + ' and ' + QH(vb) + '.' : '<span class="tag warn">Not yet</span> Both lines are worth ' + QH(va) + ' there, so that value hides the mistake. Try another.';
         }
       });
-      if (done) done({ right: right, conf: st.conf, hint: false, slow: Date.now() - st.t0 > 75000 });
+      if (done) done({ right: right, conf: st.conf, hint: false });
     }
     root.addEventListener('click', function (e) {
       var p = e.target.closest('.pick'); if (p) return picked(Number(p.dataset.i));
@@ -247,7 +249,7 @@
 
   /* ---------- always, sometimes or never ---------- */
   function classify(root, it, done) {
-    var s = A.parse(it.start, { vars: it.vars }), v = it.vars[0], st = { conf: null, over: false, t0: Date.now() };
+    var s = A.parse(it.start, { vars: it.vars }), v = it.vars[0], st = { conf: null, over: false };
     var names = { always: 'Always true', sometimes: 'Sometimes true', never: 'Never true' };
     root.innerHTML = '<div class="sheet panel"><div class="ask">Always, sometimes or never true?</div><p class="given big"><span class="m">' + A.toHTML(s) + '</span></p>' +
       '<div class="choose">' + confHTML() + '<div class="confwarn echo err"></div><div class="chips">' + ['always', 'sometimes', 'never'].map(function (k) { return '<button type="button" class="btn quiet" data-cls="' + k + '">' + names[k] + '</button>'; }).join('') + '</div></div><div class="fb" aria-live="polite"></div></div>';
@@ -262,7 +264,7 @@
       else why = 'It is true exactly when <strong>' + M(it.sol) + '</strong>, and false for every other value.';
       root.querySelector('.fb').innerHTML = '<div class="evidence ' + (right ? 'good' : 'bad') + '"><h3>' + (right ? 'Right: ' : 'It is ') + names[it.cls].toLowerCase() + '</h3><p>' + why + '</p>' +
         '<div class="pic">' + P.valueTable([{ label: 'Left side', ast: s.a }, { label: 'Right side', ast: s.b }], v, xs) + '</div><p class="note">Green columns are values where the sides match. The table tests a few values. The verdict was proved for every value.</p></div>';
-      if (done) done({ right: right, conf: st.conf, hint: false, slow: Date.now() - st.t0 > 60000 });
+      if (done) done({ right: right, conf: st.conf, hint: false });
     });
   }
 
@@ -278,5 +280,5 @@
     if (P.explore[skill]) P.explore[skill](root.querySelector('.explore'));
   }
 
-  window.Run = { ITEM: ITEM, ASK: ASK, Ladder: Ladder, why: why, bug: bug, classify: classify, primer: primer, taskOf: taskOf };
+  window.Run = { ITEM: ITEM, ASK: ASK, Ladder: Ladder, why: why, bug: bug, classify: classify, primer: primer, taskOf: taskOf, confHTML: confHTML, wireConf: wireConf, reasonLabel: reasonLabel };
 })();

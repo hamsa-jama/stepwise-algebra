@@ -1,7 +1,7 @@
 /* Stepwise Algebra: state, routing, the bench, sessions, skill pages, the ledger and the method page. */
 (function () {
   'use strict';
-  var A = window.Algebra, Md = window.Model, B = window.BANK, P = window.Pics, R = window.Run, M = P.M, esc = P.esc, num = P.num;
+  var A = window.Algebra, Md = window.Model, B = window.BANK, P = window.Pics, R = window.Run, I = window.Investigate, M = P.M, esc = P.esc, num = P.num;
   var META = {
     sub: { name: 'Substitution', eg: '3x + 5', idea: 'A letter stands for a number. To find the value of an expression, put the number in place of the letter and work it out.' },
     collect: { name: 'Collecting like terms', eg: '3x + 5 + 2x - 1', idea: 'Like terms have the same letter and the same power. You can add or subtract like terms. Different kinds of term stay separate.' },
@@ -17,6 +17,7 @@
   };
   var SKILLS = B.skills.map(function (s, i) { return { id: s.id, needs: s.needs, n: i + 1, name: META[s.id].name, eg: META[s.id].eg, idea: META[s.id].idea }; });
   var SK = {}; SKILLS.forEach(function (s) { SK[s.id] = s; });
+  var INV = {}; (B.investigations || []).forEach(function (v) { INV[v.skill] = v; });
   var CARDS = Md.buildCards(B, B.skills), CARD = {};
   CARDS.forEach(function (c) { CARD[c.id] = c; });
   var KEY = 'stepwise-algebra-v2', DAY = Md.DAY;
@@ -27,6 +28,7 @@
   var state = load();
   function save() { try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* keep going in memory */ } }
   function now() { return Date.now() + (state.clock || 0); }
+  function invs() { return state.inv || (state.inv = {}); } // investigations finished: { skill: { at, clean, graded } }
   var view = document.getElementById('view'), ses = null;
 
   /* ---------- small helpers ---------- */
@@ -49,6 +51,26 @@
   function cardName(c) { return c.kind === 'bug' ? 'Find the mistake' : c.kind === 'classify' ? 'Always, sometimes or never' : 'Level ' + c.level; }
   function newReady() {
     return SKILLS.filter(function (s) { return Md.isOpen(state, s) && CARDS.some(function (c) { return c.skill === s.id && !state.cards[c.id]; }); }).length;
+  }
+
+  /* ---------- investigations ---------- */
+  function invList() {
+    var list = B.investigations || [];
+    if (!list.length) return '';
+    return '<div class="section-head"><h2>Investigations</h2><p class="note">One real question each: conjecture, test, explain, compare, vary. Untimed and ungraded.</p></div><ul class="invs">' +
+      list.map(function (v) {
+        var d = invs()[v.skill];
+        return '<li><a class="sheet invcard" href="#investigate-' + v.skill + '"><span class="name">' + esc(v.title) + '</span><span class="status">' + (d ? '<span class="tag good">Done</span>' : '<span class="tag">' + v.stages.length + ' steps</span>') + '</span><span class="eg">' + esc(SK[v.skill].name) + '</span></a></li>';
+      }).join('') + '</ul>';
+  }
+  function invDone(id, res) { invs()[id] = { at: now(), clean: res.clean, graded: res.graded }; Md.sk(state, id).primer = true; save(); }
+  function investigatePage(id) {
+    var v = INV[id]; if (!v) return bench();
+    view.innerHTML = '<p class="crumbs"><a href="#bench">← Bench</a> &nbsp;·&nbsp; <a href="#skill-' + id + '">' + esc(SK[id].name) + '</a></p><div id="inv"></div><div id="after" class="after"></div>';
+    I.run(document.getElementById('inv'), v, {}, function (res) {
+      invDone(id, res);
+      document.getElementById('after').innerHTML = '<button type="button" class="btn" data-act="focus" data-skill="' + id + '">Practise this skill (6 questions)</button><a class="btn ghost" href="#bench">Back to the bench</a>';
+    });
   }
 
   /* ---------- bench ---------- */
@@ -86,7 +108,7 @@
         '<p>' + (rk.next ? rk.toGo.toFixed(2) + ' to go to ' + rk.next + '.' : 'Top rank.') + '</p>' +
         '<p class="note">Expertise index ' + ex.toFixed(2) + '. It is the mean over skills of 0.6 × ability + 0.4 × durability.</p></div></section>';
     }
-    view.innerHTML = h + skillsList();
+    view.innerHTML = h + invList() + skillsList();
     var demo = document.getElementById('demo');
     if (demo) R.Ladder(demo, { id: 'demo', kind: 'expand', vars: ['x'], start: '(x + 3)^2', steps: [{ to: 'x^2 + 6x + 9', why: 'collect' }] }, { conf: false, attempt: 'x^2 + 9', help: false });
   }
@@ -127,7 +149,18 @@
     var it = ses.cur;
     if (!it) return endSession();
     if (it.type === 'primer') {
-      var s = SK[it.skill];
+      var s = SK[it.skill], v = INV[it.skill];
+      if (v && !invs()[it.skill] && !ses.plain) {
+        view.innerHTML = '<div class="session-head"><p><span class="tag">Investigation</span></p><h1>' + s.name + '</h1><p class="note">You have just tried one cold. Here is a real question that needs this idea. Work through it now, or skip it and find it later on the skill page.</p></div><div id="q"></div>' +
+          '<div class="after" id="after"><button type="button" class="btn ghost" data-act="next">Skip and carry on</button><button type="button" class="btn small quiet" data-act="plain">Show the short primer instead</button></div>';
+        Md.sk(state, it.skill).primer = true; save();
+        I.run(document.getElementById('q'), v, { heading: 'h2' }, function (res) {
+          invDone(it.skill, res);
+          document.getElementById('after').innerHTML = '<button type="button" class="btn" data-act="next">Carry on with the session</button>';
+        });
+        return;
+      }
+      ses.plain = false;
       view.innerHTML = '<div class="session-head"><p><span class="tag">Primer</span></p><h1>' + s.name + '</h1><p class="note">You have just tried one cold. Here is the idea. Read it, play with it, or skip it.</p></div><div id="q" class="stack"></div>' +
         '<div class="after"><button type="button" class="btn" data-act="next">Carry on</button></div>';
       R.primer(document.getElementById('q'), it.skill, s);
@@ -152,21 +185,21 @@
       var clean = res.right && !res.hint;
       if (clean) { s.out = true; s.theta = Math.max(s.theta, 0.8); ses.missRun = 0; } else { s.theta = Math.min(s.theta, -0.2); ses.missRun++; }
       calibrate(res); state.answered++; ses.i++; ses.done.push({ card: card.id, right: clean, conf: res.conf });
-      msg = clean ? 'Right first time. This skill is marked as one you already have.' : res.right ? 'Right, but with a hint. This skill stays on your list to learn.' : 'Missed. This skill stays on your list to learn.';
-      res = { right: clean, conf: res.conf, hint: res.hint, slow: res.slow };
+      msg = clean ? 'Right first time. This skill is marked as one you already have.' : res.right ? 'Right, but with a hint. This skill stays on your list to learn.' : 'Not this time. This skill stays on your list to learn.';
+      res = { right: clean, conf: res.conf, hint: res.hint };
     } else {
       out = Md.record(state, ses.m, it, res, now());
       if (ses.mode === 'testout') { ses.i++; ses.clean = (ses.clean || 0) + (res.right && !res.hint ? 1 : 0); }
       ses.done = ses.m.done;
       var back = Md.interval(out.card.S, state.settings.retention);
-      msg = (res.right ? (res.hint ? 'Right, with a hint.' : 'Right first time.') : 'Missed this time.') + ' ';
+      msg = (res.right ? (res.hint ? 'Right, with a hint.' : 'Right first time.') : 'Not this time.') + ' ';
       if (out.surprise) msg += 'You were certain, and it was wrong. That is the most useful kind of mistake to catch, so this idea comes back first next time. ';
       else if (!res.right && it.why !== 'relearn' && ses.mode === 'normal') msg += 'A fresh version comes back in a few questions. ';
       msg += 'This idea is scheduled to return in ' + days(back) + '.';
       if (ses.m.note) ses.flow = ses.m.note;
     }
     save(); updateDue();
-    document.getElementById('after').innerHTML = '<p class="outcome"><span class="tag ' + (res.right ? 'good">Hit' : 'bad">Miss') + '</span> ' + esc(msg) + '</p><button type="button" class="btn" data-act="next">Next</button>';
+    document.getElementById('after').innerHTML = '<p class="outcome"><span class="tag ' + (res.right ? 'good">Right' : 'bad">Not yet') + '</span> ' + esc(msg) + '</p><button type="button" class="btn" data-act="next">Next</button>';
     if (out && v.type === 'solve' && res.right && ses.mode === 'normal' && out.card.reps <= 2) R.why(document.getElementById('whybox'), R.ITEM[v.id]);
   }
   function endSession() {
@@ -192,7 +225,7 @@
         state.sessions++;
         var sup = d.filter(function (x) { return x.surprise; }).length, sum = Md.summary(state, CARDS, now()), rk = Md.rank(Md.expertise(state, CARDS, B.skills));
         h = '<div class="sheet panel" id="summary"><div class="ask">Session finished</div><h1 class="today">' + right + ' of ' + d.length + ' right first time.</h1>' +
-          '<p>' + (sup ? sup + ' confident miss' + (sup > 1 ? 'es' : '') + ' flagged to come back first. ' : '') + 'You have met ' + sum.known + ' of ' + sum.total + ' ideas. ' +
+          '<p>' + (sup ? sup + ' confident wrong answer' + (sup > 1 ? 's' : '') + ' flagged to come back first. ' : '') + 'You have met ' + sum.known + ' of ' + sum.total + ' ideas. ' +
           (sum.due ? sum.due + ' are due now.' : sum.nextDue ? 'The next review is in ' + days((sum.nextDue - now()) / DAY) + '.' : '') + '</p>' +
           '<p>Rank: <strong>' + rk.name + '</strong>' + (rk.next ? ', ' + rk.toGo.toFixed(2) + ' to go to ' + rk.next + '.' : '.') + '</p>' +
           '<div class="chips"><button type="button" class="btn" data-act="' + (ses.focus ? 'focus" data-skill="' + ses.focus : 'start') + '">Another session</button><a class="btn ghost" href="#bench">Back to the bench</a></div></div>';
@@ -217,6 +250,7 @@
       '<div class="chips lesson-acts"><button type="button" class="btn" data-act="focus" data-skill="' + id + '">Practise this skill (6 questions)</button>' +
       (Md.proficient(state, id) ? '' : '<button type="button" class="btn ghost" data-act="testout" data-skill="' + id + '">Test out (3 questions)</button>') + '</div>' +
       (st === 'locked' ? '<p class="note">This skill is locked in normal sessions until the skills before it are proficient. You can still practise it here or test out.</p>' : '') +
+      (INV[id] ? '<div class="section-head"><h2>Investigation</h2><p class="note">Untimed and ungraded.</p></div><div class="sheet panel"><h3 class="inv-title">' + esc(INV[id].title) + '</h3><p class="lead">' + I.rich(INV[id].hook) + '</p><div class="chips"><a class="btn' + (invs()[id] ? ' ghost' : '') + '" href="#investigate-' + id + '">' + (invs()[id] ? 'Work through it again' : 'Start the investigation') + '</a>' + (invs()[id] ? '<span class="tag good">Done</span>' : '') + '</div></div>' : '') +
       '<div class="section-head"><h2>Primer</h2></div><div id="primer" class="stack"></div>' +
       '<div class="section-head"><h2>Memory</h2><p class="note">Proficient means you perform well now. Durable also needs a median stability of 21 days.</p></div>' +
       '<div class="pic"><table class="tbl"><tr><th>Idea</th><th>Stability</th><th>Recall now</th><th>Next review</th></tr>' + rows + '</table></div>';
@@ -274,28 +308,33 @@
     var rows = [
       ['Retrieval practice beats restudy', 'Roediger & Karpicke 2006; Agarwal et al. 2021', 'Every question is a retrieval: you write the working yourself. Primers are short and skippable.'],
       ['Spacing', 'Cepeda et al. 2006; Latimier et al. 2021', 'Each idea is a memory card scheduled by FSRS-6.'],
-      ['Successive relearning', 'Rawson & Dunlosky 2011', 'A miss returns in the same session with new numbers, then again across days.'],
+      ['Successive relearning', 'Rawson & Dunlosky 2011', 'A wrong answer returns in the same session with new numbers, then again across days.'],
       ['Variability of practice', 'Schmidt & Bjork 1992', 'Each idea has many proved variants. The numbers change on every review, so you learn the method, not the answer.'],
       ['Interleaving', 'Rohrer & Taylor 2007; Rohrer et al. 2020', 'Sessions mix skills and avoid two questions in a row from one skill when they can.'],
       ['Desirable difficulty, not too hard', 'Bjork & Bjork 2020; Wilson et al. 2019', 'New questions aim at about 85% predicted success. A flow controller eases or stretches as you go.'],
       ['Pretesting', 'Richland et al. 2009', 'Your first contact with a skill is a cold read: try first, then read the primer.'],
-      ['Productive failure', 'Kapur 2016; Sinha & Kapur 2021', 'The model solution appears only after an attempt. The evidence says this needs some prior knowledge, so skills stay locked until the ones before them are proficient.'],
+      ['Productive failure', 'Kapur 2016; Sinha & Kapur 2021', 'An investigation asks for your conjecture before any method is shown, and a model solution appears only after an attempt. The pooled gain is moderate (g = 0.36 over 53 studies) and it needs some prior knowledge, so skills stay locked until the ones before them are proficient.'],
+      ['Comparing solution methods', 'Rittle-Johnson & Star 2007, 2009', 'Each investigation puts two proved routes side by side and asks what one shows that the other hides.'],
+      ['Teaching with variation', 'Gu, Huang & Marton 2004', 'The Vary step changes one condition at a time. You predict what the change does, then work it out.'],
       ['Expertise reversal', 'Kalyuga et al. 2003', 'Placement, test-outs and skippable primers keep you out of material you already own.'],
-      ['Hypercorrection', 'Butterfield & Metcalfe 2001', 'A miss you were certain about is flagged as a surprise and comes back first.'],
+      ['Hypercorrection', 'Butterfield & Metcalfe 2001', 'A wrong answer you were certain about is flagged as a surprise and comes back first.'],
       ['Metacognitive calibration', 'Dunlosky & Rawson 2012', 'The Ledger sets your stated confidence against your accuracy and reports a Brier score.'],
-      ['Menu-based self-explanation', 'Chi et al. 1994; Rittle-Johnson et al. 2017', 'After a correct solution, Why? asks you to pick the rule behind one step.'],
+      ['Self-explanation', 'Chi et al. 1994; Rittle-Johnson et al. 2017; Bisra et al. 2018', 'After a correct solution, Why? asks you to pick the rule behind one step. Investigations ask why a result holds and why a tempting answer fails.'],
       ['Refutation and erroneous examples', 'Tippett 2010; Booth et al. 2013', 'A broken line is refuted with a number you can check. Find-the-mistake questions use real misconceptions.'],
       ['Concreteness fading', 'Fyfe et al. 2014', 'Primers start from a picture (balance, area, number line) and move to symbols.'],
       ['Learning is not performance', 'Soderstrom & Bjork 2015', 'Proficient means you perform well now. Durable also needs stable memory (21 days).'],
       ['Elo for adaptive learning', 'Pelánek 2016', 'Ability per skill updates after every answer.'],
       ['Peak-end rule', 'Kahneman et al. 1993', 'Sessions open with a warm-up and finish on a likely success.'],
-      ['Autonomy and competence', 'Ryan & Deci 2000', 'Test-outs, focused practice, visible ability. No streaks, points or leaderboards.']
+      ['Autonomy and competence', 'Ryan & Deci 2000', 'Test-outs, focused practice, visible ability. Investigations can be started or skipped at any point. No streaks, points or leaderboards, and nothing is timed.']
     ];
     view.innerHTML = '<div class="prose wide"><h1>Method</h1><p>What this app does, why, and the exact rules. Nothing here is hidden from you.</p>' +
       '<h2>The answer key is a proof</h2><p>Every question, answer, worked step, named rule and stored counterexample in this app was proved in Lean, a proof checker, before release. Your own lines are checked in your browser by a small exact checker.</p>' +
       '<div class="levels"><div class="sheet level"><span class="tag good">Proved in Lean</span><p>Everything the app shows you as fact: questions, answers, model solutions, hints, the mistakes in find-the-mistake questions, and what the pictures state.</p></div>' +
       '<div class="sheet level"><span class="tag warn">Exact, tested, not proved</span><p>The checking of lines you type. It uses exact fractions, never rounded decimals. It accepts a line only when two independent methods agree, and it says "can\'t check yet" when it is unsure. So a correct line can sometimes get "can\'t check yet".</p></div>' +
       '<div class="sheet level"><span class="tag">Reviewed by people</span><p>The wording of explanations, the shape of drawn curves, and which topics are covered.</p></div></div>' +
+      '<h2>Understanding first: investigations</h2><p>Practice alone can produce answers without understanding. So some skills open with an investigation: one real question, worked in the five moves a mathematician uses.</p>' +
+      '<ol><li><strong>Conjecture.</strong> You commit to an answer before any method is shown.</li><li><strong>Test.</strong> A picture, a table or a graph checks it. One value that disagrees rules a conjecture out.</li><li><strong>Explain.</strong> You say why the result holds, and why the tempting wrong answer fails.</li><li><strong>Compare.</strong> Two proved routes sit side by side, and you say what each one shows.</li><li><strong>Vary.</strong> One condition changes. You predict the effect, then work it out, up to the general rule.</li></ol>' +
+      '<p>Investigations are untimed and ungraded. Spaced practice on the same skill follows in your sessions, so the understanding comes first and the fluency is built on it. ' + (B.investigations || []).length + ' investigations are in this release.</p>' +
       '<div class="stats"><div class="sheet stat"><b>' + (st.theorems || 0).toLocaleString('en-GB') + '</b><span>Lean theorems proving the question bank</span></div>' +
       '<div class="sheet stat"><b>' + (st.fuzz || 0).toLocaleString('en-GB') + '</b><span>checker verdicts confirmed by Lean</span></div>' +
       '<div class="sheet stat"><b>' + (st.items || 0) + '</b><span>questions across ' + SKILLS.length + ' skills</span></div></div>' +
@@ -306,12 +345,12 @@
       '<h2>Memory: FSRS-6</h2><p>Each idea is a card with difficulty D (1 to 10) and stability S, the number of days until recall falls to 90%. The chance you remember it after t days is:</p>' +
       '<pre>R(t, S) = (1 + F·t/S) ^ (−w20),   F = 0.9^(−1/w20) − 1\nrecall:   S′ = S · (1 + e^w8 · (11 − D) · S^(−w9) · (e^(w10·(1 − R)) − 1) · hard · easy)\nlapse:    S′ = min(w11 · D^(−w12) · ((S+1)^w13 − 1) · e^(w14·(1 − R)),  S / e^(w17·w18))\nsame day: S′ = S · e^(w17·(G − 3 + w18)) · S^(−w19)\ninterval: I = S / F · (r^(−1/w20) − 1),  r = desired retention</pre>' +
       '<p>The weights are the published defaults. They were fitted to flashcard reviews, not to school algebra, so treat the intervals as a sensible starting point. Grades are inferred from what you do, not self-rated:</p>' +
-      '<pre>miss → Again                         hit + guessing or hint → Hard\nhit + leaning or slow → Good         hit + certain + fast → Easy</pre>' +
-      '<h2>Ability: Elo on a Rasch model</h2><pre>P(hit) = c + (1 − c) · σ(θ_skill − b_level)\nb by level: L1 −1.4, L2 −0.6, L3 +0.2, L4 +1.0\nθ ← θ + K(n) · (result − expected),   K(n) = max(0.15, 0.8 / (1 + 0.06·n))</pre>' +
+      '<pre>wrong → Again                        right + guessing or hint → Hard\nright + leaning → Good               right + certain → Easy</pre><p>How long you take is never measured.</p>' +
+      '<h2>Ability: Elo on a Rasch model</h2><pre>P(right) = c + (1 − c) · σ(θ_skill − b_level)\nb by level: L1 −1.4, L2 −0.6, L3 +0.2, L4 +1.0\nθ ← θ + K(n) · (result − expected),   K(n) = max(0.15, 0.8 / (1 + 0.06·n))</pre>' +
       '<p>The guessing floor c is 0 for written working, 0.3 for find-the-mistake and one third for always, sometimes or never. For a review, expected is the average of P and your predicted recall, so remembering a fresh card is not mistaken for skill. Cold reads count half.</p>' +
       '<h2>Session composer</h2><ul><li>Due reviews come first, surprises on top, then lowest recall. They fill up to 70% of a session.</li><li>New ideas come from open skills, picked so predicted success is near 85%. At most ' + Md.DAILY_CAP + ' new ideas a day.</li>' +
-      '<li>The first question of an unseen skill is a cold read, followed by its primer.</li><li>Order: warm-up, mixed middle, an easier finisher.</li><li>If nothing is due, the session practises the ideas closest to being forgotten.</li></ul>' +
-      '<h2>Flow controller</h2><p>Two misses in a row swap the next new question for an easier one (target 93%). Four confident hits in a row swap it for a stretch (target 70%). A note tells you when it happens. A miss also queues a fresh version of the same idea a few questions later.</p>' +
+      '<li>The first question of an unseen skill is a cold read, followed by its investigation if it has one, or its primer.</li><li>Order: warm-up, mixed middle, an easier finisher.</li><li>If nothing is due, the session practises the ideas closest to being forgotten.</li></ul>' +
+      '<h2>Flow controller</h2><p>Two wrong answers in a row swap the next new question for an easier one (target 93%). Four confident right answers in a row swap it for a stretch (target 70%). A note tells you when it happens. A wrong answer also queues a fresh version of the same idea a few questions later.</p>' +
       '<h2>Progress</h2><p>A skill is open when the skills before it are proficient. It is proficient when ability reaches 0.4 after three answers, or recent accuracy reaches 75%, or you test out. It is durable when most of its ideas are met and their median stability passes 21 days. The expertise index is the mean over skills of 0.6 × ability + 0.4 × durability.</p>' +
       '<h2>Live parameters</h2><p>Desired retention: ' + pct(state.settings.retention) + '. Change it in the Ledger.</p><p class="weights">' + w.map(function (x, i) { return '<span>w' + i + ' ' + x + '</span>'; }).join(' ') + '</p>' +
       '<h2>Not in this release</h2><p>Higher tier, the A-level bridge, A level and Further Maths. The checker does not yet handle dividing by a letter, surds, solutions that are not whole numbers or fractions, simultaneous equations, or rearranging formulae with several letters. It answers "can\'t check yet" for those.</p></div>';
@@ -323,12 +362,13 @@
     if (el) { el.hidden = !n; el.textContent = n ? String(n) : ''; }
   }
   function route() {
-    var h = location.hash.replace(/^#/, '') || 'bench', nav = h.indexOf('skill-') === 0 ? 'bench' : h;
+    var h = location.hash.replace(/^#/, '') || 'bench', nav = h.indexOf('skill-') === 0 || h.indexOf('investigate-') === 0 ? 'bench' : h;
     document.querySelectorAll('[data-nav]').forEach(function (a) { if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (h === 'session') { if (!ses) { location.hash = '#bench'; return; } if (ses.cur === null) ses.cur = nextIt(); drawSession(); }
     else if (h === 'ledger') ledger();
     else if (h === 'method') method();
     else if (h.indexOf('skill-') === 0) skillPage(h.slice(6));
+    else if (h.indexOf('investigate-') === 0) investigatePage(h.slice(12));
     else bench();
     updateDue();
   }
@@ -340,12 +380,13 @@
     else if (act === 'focus') begin('normal', b.dataset.skill);
     else if (act === 'testout') begin('testout', b.dataset.skill);
     else if (act === 'next') { if (ses) advance(); }
+    else if (act === 'plain') { if (ses) { ses.plain = true; drawSession(); } }
     else if (act === 'copy') {
       var ta = document.getElementById('bk-out'), msg = document.getElementById('bk-msg'), fall = function () { ta.focus(); ta.select(); msg.textContent = 'Selected. Press copy on your keyboard.'; };
       try { navigator.clipboard.writeText(ta.value).then(function () { msg.textContent = 'Copied.'; }, fall); } catch (err) { fall(); }
     }
     else if (act === 'restore') {
-      try { var s = JSON.parse(document.getElementById('bk-in').value); if (!s || s.v !== 2 || !s.cards || !s.skills || !s.settings) throw new Error('bad'); state = s; save(); ledger(); updateDue(); }
+      try { var s = JSON.parse(document.getElementById('bk-in').value); if (!s || s.v !== 2 || !s.cards || !s.skills || !s.settings || (s.inv !== undefined && (typeof s.inv !== 'object' || s.inv === null))) throw new Error('bad'); state = s; save(); ledger(); updateDue(); }
       catch (err) { document.getElementById('bk-in').value = ''; document.getElementById('bk-in').placeholder = 'That was not a backup code from this app.'; }
     }
     else if (act === 'jump') { var d = Number(b.dataset.d); state.clock = d ? (state.clock || 0) + d * DAY : 0; save(); ledger(); updateDue(); }

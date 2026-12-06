@@ -27,7 +27,7 @@ ok(near(M.pSuccess(0, 1, 0), 1 / (1 + Math.exp(-1.4))), 'Rasch');
 ok(M.pSuccess(0, 2, 1 / 3) > M.pSuccess(0, 2, 0), 'guessing floor');
 ok(near(M.K(0), 0.8) && near(M.K(1000), 0.15), 'K schedule');
 ok(M.grade({ right: false, conf: 'sure' }) === 1 && M.grade({ right: true, conf: 'guess' }) === 2 && M.grade({ right: true, conf: 'sure', hint: true }) === 2 &&
-  M.grade({ right: true, conf: 'lean' }) === 3 && M.grade({ right: true, conf: 'sure', slow: true }) === 3 && M.grade({ right: true, conf: 'sure' }) === 4, 'grades from behaviour');
+  M.grade({ right: true, conf: 'lean' }) === 3 && M.grade({ right: true, conf: 'sure', slow: true }) === 4 && M.grade({ right: true, conf: 'sure' }) === 4, 'grades from behaviour, and time taken is ignored');
 
 // cards
 ok(cards.length >= 40 && cards.every(c => c.pool.length > 0), 'every idea has variants: ' + cards.length);
