@@ -8,3236 +8,3313 @@ import Mathlib.Basic.Real.Basic
 
 /-! Generated. Do not edit. One theorem per claim. -/
 
--- slip on collect-1 step 1: 3x + 4 + 5x + 3  ->  9x + 7  [engine: differs at {"x":"1"}]
-theorem c396 : ¬ ∀ x : ℝ, (((((3:ℝ) * x) + (4:ℝ)) + ((5:ℝ) * x)) + (3:ℝ)) = (((9:ℝ) * x) + (7:ℝ)) := by
-  intro h
-  have h2 := h (1:ℝ)
-  norm_num at h2
-#print axioms c396
-
--- slip on collect-1 step 1: 3x + 4 + 5x + 3  ->  8x + 8  [engine: differs at {"x":"1"}]
-theorem c399 : ¬ ∀ x : ℝ, (((((3:ℝ) * x) + (4:ℝ)) + ((5:ℝ) * x)) + (3:ℝ)) = (((8:ℝ) * x) + (8:ℝ)) := by
-  intro h
-  have h2 := h (1:ℝ)
-  norm_num at h2
-#print axioms c399
-
--- slip on collect-2 step 1: 2x + 1 + 2x + 4  ->  5x + 5  [engine: differs at {"x":"1"}]
-theorem c402 : ¬ ∀ x : ℝ, (((((2:ℝ) * x) + (1:ℝ)) + ((2:ℝ) * x)) + (4:ℝ)) = (((5:ℝ) * x) + (5:ℝ)) := by
-  intro h
-  have h2 := h (1:ℝ)
-  norm_num at h2
-#print axioms c402
-
--- slip on collect-2 step 1: 2x + 1 + 2x + 4  ->  4x + 6  [engine: differs at {"x":"1"}]
-theorem c405 : ¬ ∀ x : ℝ, (((((2:ℝ) * x) + (1:ℝ)) + ((2:ℝ) * x)) + (4:ℝ)) = (((4:ℝ) * x) + (6:ℝ)) := by
-  intro h
-  have h2 := h (1:ℝ)
-  norm_num at h2
-#print axioms c405
-
 -- slip on collect-3 step 1: 4x + 3 + 2x + 3  ->  7x + 6  [engine: differs at {"x":"1"}]
-theorem c408 : ¬ ∀ x : ℝ, (((((4:ℝ) * x) + (3:ℝ)) + ((2:ℝ) * x)) + (3:ℝ)) = (((7:ℝ) * x) + (6:ℝ)) := by
+theorem c458 : ¬ ∀ x : ℝ, (((((4:ℝ) * x) + (3:ℝ)) + ((2:ℝ) * x)) + (3:ℝ)) = (((7:ℝ) * x) + (6:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c408
+#print axioms c458
 
 -- slip on collect-3 step 1: 4x + 3 + 2x + 3  ->  6x + 7  [engine: differs at {"x":"1"}]
-theorem c411 : ¬ ∀ x : ℝ, (((((4:ℝ) * x) + (3:ℝ)) + ((2:ℝ) * x)) + (3:ℝ)) = (((6:ℝ) * x) + (7:ℝ)) := by
+theorem c461 : ¬ ∀ x : ℝ, (((((4:ℝ) * x) + (3:ℝ)) + ((2:ℝ) * x)) + (3:ℝ)) = (((6:ℝ) * x) + (7:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c411
+#print axioms c461
 
--- slip on collect-4 step 1: 6x + 1 + 2x + 4  ->  9x + 5  [engine: differs at {"x":"1"}]
-theorem c414 : ¬ ∀ x : ℝ, (((((6:ℝ) * x) + (1:ℝ)) + ((2:ℝ) * x)) + (4:ℝ)) = (((9:ℝ) * x) + (5:ℝ)) := by
+-- slip on collect-11 step 1: 3x + 5 + 4x + 7  ->  8x + 12  [engine: differs at {"x":"1"}]
+theorem c464 : ¬ ∀ x : ℝ, (((((3:ℝ) * x) + (5:ℝ)) + ((4:ℝ) * x)) + (7:ℝ)) = (((8:ℝ) * x) + (12:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c414
+#print axioms c464
 
--- slip on collect-4 step 1: 6x + 1 + 2x + 4  ->  8x + 6  [engine: differs at {"x":"1"}]
-theorem c417 : ¬ ∀ x : ℝ, (((((6:ℝ) * x) + (1:ℝ)) + ((2:ℝ) * x)) + (4:ℝ)) = (((8:ℝ) * x) + (6:ℝ)) := by
+-- slip on collect-11 step 1: 3x + 5 + 4x + 7  ->  7x + 13  [engine: differs at {"x":"1"}]
+theorem c467 : ¬ ∀ x : ℝ, (((((3:ℝ) * x) + (5:ℝ)) + ((4:ℝ) * x)) + (7:ℝ)) = (((7:ℝ) * x) + (13:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c417
+#print axioms c467
 
--- slip on collect-5 step 1: 6x + 5 + 6x + 1  ->  13x + 6  [engine: differs at {"x":"1"}]
-theorem c420 : ¬ ∀ x : ℝ, (((((6:ℝ) * x) + (5:ℝ)) + ((6:ℝ) * x)) + (1:ℝ)) = (((13:ℝ) * x) + (6:ℝ)) := by
+-- slip on collect-19 step 1: 4x + 7 + 5x + 9  ->  10x + 16  [engine: differs at {"x":"1"}]
+theorem c470 : ¬ ∀ x : ℝ, (((((4:ℝ) * x) + (7:ℝ)) + ((5:ℝ) * x)) + (9:ℝ)) = (((10:ℝ) * x) + (16:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c420
+#print axioms c470
 
--- slip on collect-5 step 1: 6x + 5 + 6x + 1  ->  12x + 7  [engine: differs at {"x":"1"}]
-theorem c423 : ¬ ∀ x : ℝ, (((((6:ℝ) * x) + (5:ℝ)) + ((6:ℝ) * x)) + (1:ℝ)) = (((12:ℝ) * x) + (7:ℝ)) := by
+-- slip on collect-19 step 1: 4x + 7 + 5x + 9  ->  9x + 17  [engine: differs at {"x":"1"}]
+theorem c473 : ¬ ∀ x : ℝ, (((((4:ℝ) * x) + (7:ℝ)) + ((5:ℝ) * x)) + (9:ℝ)) = (((9:ℝ) * x) + (17:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c423
+#print axioms c473
 
--- slip on collect-6 step 1: 7x + 5 + 2x + 8  ->  10x + 13  [engine: differs at {"x":"1"}]
-theorem c426 : ¬ ∀ x : ℝ, (((((7:ℝ) * x) + (5:ℝ)) + ((2:ℝ) * x)) + (8:ℝ)) = (((10:ℝ) * x) + (13:ℝ)) := by
+-- slip on collect-27 step 1: 2x + 2 + 7x + 7  ->  10x + 9  [engine: differs at {"x":"1"}]
+theorem c476 : ¬ ∀ x : ℝ, (((((2:ℝ) * x) + (2:ℝ)) + ((7:ℝ) * x)) + (7:ℝ)) = (((10:ℝ) * x) + (9:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c426
+#print axioms c476
 
--- slip on collect-6 step 1: 7x + 5 + 2x + 8  ->  9x + 14  [engine: differs at {"x":"1"}]
-theorem c429 : ¬ ∀ x : ℝ, (((((7:ℝ) * x) + (5:ℝ)) + ((2:ℝ) * x)) + (8:ℝ)) = (((9:ℝ) * x) + (14:ℝ)) := by
+-- slip on collect-27 step 1: 2x + 2 + 7x + 7  ->  9x + 10  [engine: differs at {"x":"1"}]
+theorem c479 : ¬ ∀ x : ℝ, (((((2:ℝ) * x) + (2:ℝ)) + ((7:ℝ) * x)) + (7:ℝ)) = (((9:ℝ) * x) + (10:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c429
+#print axioms c479
 
--- slip on collect-7 step 1: 6x + 7 + 4x + 5  ->  11x + 12  [engine: differs at {"x":"1"}]
-theorem c432 : ¬ ∀ x : ℝ, (((((6:ℝ) * x) + (7:ℝ)) + ((4:ℝ) * x)) + (5:ℝ)) = (((11:ℝ) * x) + (12:ℝ)) := by
+-- slip on collect-35 step 1: 7x + 6 + 5x + 1  ->  13x + 7  [engine: differs at {"x":"1"}]
+theorem c482 : ¬ ∀ x : ℝ, (((((7:ℝ) * x) + (6:ℝ)) + ((5:ℝ) * x)) + (1:ℝ)) = (((13:ℝ) * x) + (7:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c432
+#print axioms c482
 
--- slip on collect-7 step 1: 6x + 7 + 4x + 5  ->  10x + 13  [engine: differs at {"x":"1"}]
-theorem c435 : ¬ ∀ x : ℝ, (((((6:ℝ) * x) + (7:ℝ)) + ((4:ℝ) * x)) + (5:ℝ)) = (((10:ℝ) * x) + (13:ℝ)) := by
+-- slip on collect-35 step 1: 7x + 6 + 5x + 1  ->  12x + 8  [engine: differs at {"x":"1"}]
+theorem c485 : ¬ ∀ x : ℝ, (((((7:ℝ) * x) + (6:ℝ)) + ((5:ℝ) * x)) + (1:ℝ)) = (((12:ℝ) * x) + (8:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c435
+#print axioms c485
 
--- slip on collect-8 step 1: 8x + 3 - x - 7  ->  8x - 4  [engine: differs at {"x":"1"}]
-theorem c438 : ¬ ∀ x : ℝ, (((((8:ℝ) * x) + (3:ℝ)) - x) - (7:ℝ)) = (((8:ℝ) * x) - (4:ℝ)) := by
+-- slip on collect-43 step 1: 2x + 2 + 5x + 9  ->  8x + 11  [engine: differs at {"x":"1"}]
+theorem c488 : ¬ ∀ x : ℝ, (((((2:ℝ) * x) + (2:ℝ)) + ((5:ℝ) * x)) + (9:ℝ)) = (((8:ℝ) * x) + (11:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c438
+#print axioms c488
 
--- slip on collect-8 step 1: 8x + 3 - x - 7  ->  7x - 5  [engine: differs at {"x":"1"}]
-theorem c441 : ¬ ∀ x : ℝ, (((((8:ℝ) * x) + (3:ℝ)) - x) - (7:ℝ)) = (((7:ℝ) * x) - (5:ℝ)) := by
+-- slip on collect-43 step 1: 2x + 2 + 5x + 9  ->  7x + 12  [engine: differs at {"x":"1"}]
+theorem c491 : ¬ ∀ x : ℝ, (((((2:ℝ) * x) + (2:ℝ)) + ((5:ℝ) * x)) + (9:ℝ)) = (((7:ℝ) * x) + (12:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c441
+#print axioms c491
 
--- slip on collect-9 step 1: 4x + 9 - 3x - 3  ->  x + 7  [engine: differs at {"x":"1"}]
-theorem c444 : ¬ ∀ x : ℝ, (((((4:ℝ) * x) + (9:ℝ)) - ((3:ℝ) * x)) - (3:ℝ)) = (x + (7:ℝ)) := by
+-- slip on collect-51 step 1: 2x + 1 + 5x + 4  ->  8x + 5  [engine: differs at {"x":"1"}]
+theorem c494 : ¬ ∀ x : ℝ, (((((2:ℝ) * x) + (1:ℝ)) + ((5:ℝ) * x)) + (4:ℝ)) = (((8:ℝ) * x) + (5:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c444
+#print axioms c494
 
--- slip on collect-9 step 1: 4x + 9 - 3x - 3  ->  x - 6  [engine: differs at {"x":"1"}]
-theorem c447 : ¬ ∀ x : ℝ, (((((4:ℝ) * x) + (9:ℝ)) - ((3:ℝ) * x)) - (3:ℝ)) = (x - (6:ℝ)) := by
+-- slip on collect-51 step 1: 2x + 1 + 5x + 4  ->  7x + 6  [engine: differs at {"x":"1"}]
+theorem c497 : ¬ ∀ x : ℝ, (((((2:ℝ) * x) + (1:ℝ)) + ((5:ℝ) * x)) + (4:ℝ)) = (((7:ℝ) * x) + (6:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c447
+#print axioms c497
 
--- slip on collect-10 step 1: 7x + 7 - 2x - 2  ->  10x + 5  [engine: differs at {"x":"1"}]
-theorem c450 : ¬ ∀ x : ℝ, (((((7:ℝ) * x) + (7:ℝ)) - ((2:ℝ) * x)) - (2:ℝ)) = (((10:ℝ) * x) + (5:ℝ)) := by
+-- slip on collect-59 step 1: 7x + 7 - 2x - 2  ->  6x + 5  [engine: differs at {"x":"1"}]
+theorem c500 : ¬ ∀ x : ℝ, (((((7:ℝ) * x) + (7:ℝ)) - ((2:ℝ) * x)) - (2:ℝ)) = (((6:ℝ) * x) + (5:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c450
+#print axioms c500
 
--- slip on collect-10 step 1: 7x + 7 - 2x - 2  ->  5x + 10  [engine: differs at {"x":"1"}]
-theorem c453 : ¬ ∀ x : ℝ, (((((7:ℝ) * x) + (7:ℝ)) - ((2:ℝ) * x)) - (2:ℝ)) = (((5:ℝ) * x) + (10:ℝ)) := by
+-- slip on collect-59 step 1: 7x + 7 - 2x - 2  ->  5x + 6  [engine: differs at {"x":"1"}]
+theorem c503 : ¬ ∀ x : ℝ, (((((7:ℝ) * x) + (7:ℝ)) - ((2:ℝ) * x)) - (2:ℝ)) = (((5:ℝ) * x) + (6:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c453
+#print axioms c503
 
--- slip on collect-11 step 1: 5x + 6 - 2x - 3  ->  6x + 3  [engine: differs at {"x":"1"}]
-theorem c456 : ¬ ∀ x : ℝ, (((((5:ℝ) * x) + (6:ℝ)) - ((2:ℝ) * x)) - (3:ℝ)) = (((6:ℝ) * x) + (3:ℝ)) := by
+-- slip on collect-67 step 1: 9x + 8 - x - 6  ->  9x + 2  [engine: differs at {"x":"1"}]
+theorem c506 : ¬ ∀ x : ℝ, (((((9:ℝ) * x) + (8:ℝ)) - x) - (6:ℝ)) = (((9:ℝ) * x) + (2:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c456
+#print axioms c506
 
--- slip on collect-11 step 1: 5x + 6 - 2x - 3  ->  3x + 6  [engine: differs at {"x":"1"}]
-theorem c459 : ¬ ∀ x : ℝ, (((((5:ℝ) * x) + (6:ℝ)) - ((2:ℝ) * x)) - (3:ℝ)) = (((3:ℝ) * x) + (6:ℝ)) := by
+-- slip on collect-67 step 1: 9x + 8 - x - 6  ->  8x + 3  [engine: differs at {"x":"1"}]
+theorem c509 : ¬ ∀ x : ℝ, (((((9:ℝ) * x) + (8:ℝ)) - x) - (6:ℝ)) = (((8:ℝ) * x) + (3:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c459
+#print axioms c509
 
--- slip on collect-12 step 1: 8x + 5 - 3x - 8  ->  10x - 3  [engine: differs at {"x":"1"}]
-theorem c462 : ¬ ∀ x : ℝ, (((((8:ℝ) * x) + (5:ℝ)) - ((3:ℝ) * x)) - (8:ℝ)) = (((10:ℝ) * x) - (3:ℝ)) := by
+-- slip on collect-75 step 1: 5x + 9 - 3x - 3  ->  3x + 6  [engine: differs at {"x":"1"}]
+theorem c512 : ¬ ∀ x : ℝ, (((((5:ℝ) * x) + (9:ℝ)) - ((3:ℝ) * x)) - (3:ℝ)) = (((3:ℝ) * x) + (6:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c462
+#print axioms c512
 
--- slip on collect-12 step 1: 8x + 5 - 3x - 8  ->  5x - 6  [engine: differs at {"x":"1"}]
-theorem c465 : ¬ ∀ x : ℝ, (((((8:ℝ) * x) + (5:ℝ)) - ((3:ℝ) * x)) - (8:ℝ)) = (((5:ℝ) * x) - (6:ℝ)) := by
+-- slip on collect-75 step 1: 5x + 9 - 3x - 3  ->  2x + 7  [engine: differs at {"x":"1"}]
+theorem c515 : ¬ ∀ x : ℝ, (((((5:ℝ) * x) + (9:ℝ)) - ((3:ℝ) * x)) - (3:ℝ)) = (((2:ℝ) * x) + (7:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c465
+#print axioms c515
 
--- slip on collect-13 step 1: 4x + 5 - 2x - 4  ->  4x + 1  [engine: differs at {"x":"1"}]
-theorem c468 : ¬ ∀ x : ℝ, (((((4:ℝ) * x) + (5:ℝ)) - ((2:ℝ) * x)) - (4:ℝ)) = (((4:ℝ) * x) + (1:ℝ)) := by
+-- slip on collect-83 step 1: 5x + 3 - 2x - 2  ->  4x + 1  [engine: differs at {"x":"1"}]
+theorem c518 : ¬ ∀ x : ℝ, (((((5:ℝ) * x) + (3:ℝ)) - ((2:ℝ) * x)) - (2:ℝ)) = (((4:ℝ) * x) + (1:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c468
+#print axioms c518
 
--- slip on collect-13 step 1: 4x + 5 - 2x - 4  ->  2x - 1  [engine: differs at {"x":"1"}]
-theorem c471 : ¬ ∀ x : ℝ, (((((4:ℝ) * x) + (5:ℝ)) - ((2:ℝ) * x)) - (4:ℝ)) = (((2:ℝ) * x) - (1:ℝ)) := by
+-- slip on collect-83 step 1: 5x + 3 - 2x - 2  ->  3x + 2  [engine: differs at {"x":"1"}]
+theorem c521 : ¬ ∀ x : ℝ, (((((5:ℝ) * x) + (3:ℝ)) - ((2:ℝ) * x)) - (2:ℝ)) = (((3:ℝ) * x) + (2:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c471
+#print axioms c521
 
--- slip on collect-14 step 1: 7x + 9 - x - 2  ->  12x + 7  [engine: differs at {"x":"1"}]
-theorem c474 : ¬ ∀ x : ℝ, (((((7:ℝ) * x) + (9:ℝ)) - x) - (2:ℝ)) = (((12:ℝ) * x) + (7:ℝ)) := by
+-- slip on collect-91 step 1: 8x + 8 - 3x - 6  ->  6x + 2  [engine: differs at {"x":"1"}]
+theorem c524 : ¬ ∀ x : ℝ, (((((8:ℝ) * x) + (8:ℝ)) - ((3:ℝ) * x)) - (6:ℝ)) = (((6:ℝ) * x) + (2:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c474
+#print axioms c524
 
--- slip on collect-14 step 1: 7x + 9 - x - 2  ->  6x + 14  [engine: differs at {"x":"1"}]
-theorem c477 : ¬ ∀ x : ℝ, (((((7:ℝ) * x) + (9:ℝ)) - x) - (2:ℝ)) = (((6:ℝ) * x) + (14:ℝ)) := by
+-- slip on collect-91 step 1: 8x + 8 - 3x - 6  ->  5x + 3  [engine: differs at {"x":"1"}]
+theorem c527 : ¬ ∀ x : ℝ, (((((8:ℝ) * x) + (8:ℝ)) - ((3:ℝ) * x)) - (6:ℝ)) = (((5:ℝ) * x) + (3:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c477
+#print axioms c527
 
--- slip on collect-15 step 1: 4a + 3b + 6a + 4b  ->  20a + 7b  [engine: differs at {"a":"1","b":"1"}]
-theorem c480 : ¬ ∀ a b : ℝ, (((((4:ℝ) * a) + ((3:ℝ) * b)) + ((6:ℝ) * a)) + ((4:ℝ) * b)) = (((20:ℝ) * a) + ((7:ℝ) * b)) := by
+-- slip on collect-99 step 1: 8x + 9 - 2x - 5  ->  7x + 4  [engine: differs at {"x":"1"}]
+theorem c530 : ¬ ∀ x : ℝ, (((((8:ℝ) * x) + (9:ℝ)) - ((2:ℝ) * x)) - (5:ℝ)) = (((7:ℝ) * x) + (4:ℝ)) := by
+  intro h
+  have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c530
+
+-- slip on collect-99 step 1: 8x + 9 - 2x - 5  ->  6x + 5  [engine: differs at {"x":"1"}]
+theorem c533 : ¬ ∀ x : ℝ, (((((8:ℝ) * x) + (9:ℝ)) - ((2:ℝ) * x)) - (5:ℝ)) = (((6:ℝ) * x) + (5:ℝ)) := by
+  intro h
+  have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c533
+
+-- slip on collect-107 step 1: 6x + 6 - 3x - 8  ->  4x - 2  [engine: differs at {"x":"1"}]
+theorem c536 : ¬ ∀ x : ℝ, (((((6:ℝ) * x) + (6:ℝ)) - ((3:ℝ) * x)) - (8:ℝ)) = (((4:ℝ) * x) - (2:ℝ)) := by
+  intro h
+  have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c536
+
+-- slip on collect-107 step 1: 6x + 6 - 3x - 8  ->  3x - 3  [engine: differs at {"x":"1"}]
+theorem c539 : ¬ ∀ x : ℝ, (((((6:ℝ) * x) + (6:ℝ)) - ((3:ℝ) * x)) - (8:ℝ)) = (((3:ℝ) * x) - (3:ℝ)) := by
+  intro h
+  have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c539
+
+-- slip on collect-115 step 1: 7a + 5b + 4a + 6b  ->  12a + 11b  [engine: differs at {"a":"1","b":"1"}]
+theorem c542 : ¬ ∀ a b : ℝ, (((((7:ℝ) * a) + ((5:ℝ) * b)) + ((4:ℝ) * a)) + ((6:ℝ) * b)) = (((12:ℝ) * a) + ((11:ℝ) * b)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c480
+#print axioms c542
 
--- slip on collect-15 step 1: 4a + 3b + 6a + 4b  ->  10a + 14b  [engine: differs at {"a":"1","b":"1"}]
-theorem c483 : ¬ ∀ a b : ℝ, (((((4:ℝ) * a) + ((3:ℝ) * b)) + ((6:ℝ) * a)) + ((4:ℝ) * b)) = (((10:ℝ) * a) + ((14:ℝ) * b)) := by
+-- slip on collect-115 step 1: 7a + 5b + 4a + 6b  ->  11a + 12b  [engine: differs at {"a":"1","b":"1"}]
+theorem c545 : ¬ ∀ a b : ℝ, (((((7:ℝ) * a) + ((5:ℝ) * b)) + ((4:ℝ) * a)) + ((6:ℝ) * b)) = (((11:ℝ) * a) + ((12:ℝ) * b)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c483
+#print axioms c545
 
--- slip on collect-16 step 1: 5a + 4b + 4a + 2b  ->  18a + 6b  [engine: differs at {"a":"1","b":"1"}]
-theorem c486 : ¬ ∀ a b : ℝ, (((((5:ℝ) * a) + ((4:ℝ) * b)) + ((4:ℝ) * a)) + ((2:ℝ) * b)) = (((18:ℝ) * a) + ((6:ℝ) * b)) := by
+-- slip on collect-123 step 1: 5a + 6b + 6a + 5b  ->  12a + 11b  [engine: differs at {"a":"1","b":"1"}]
+theorem c548 : ¬ ∀ a b : ℝ, (((((5:ℝ) * a) + ((6:ℝ) * b)) + ((6:ℝ) * a)) + ((5:ℝ) * b)) = (((12:ℝ) * a) + ((11:ℝ) * b)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c486
+#print axioms c548
 
--- slip on collect-16 step 1: 5a + 4b + 4a + 2b  ->  9a + 12b  [engine: differs at {"a":"1","b":"1"}]
-theorem c489 : ¬ ∀ a b : ℝ, (((((5:ℝ) * a) + ((4:ℝ) * b)) + ((4:ℝ) * a)) + ((2:ℝ) * b)) = (((9:ℝ) * a) + ((12:ℝ) * b)) := by
+-- slip on collect-123 step 1: 5a + 6b + 6a + 5b  ->  11a + 12b  [engine: differs at {"a":"1","b":"1"}]
+theorem c551 : ¬ ∀ a b : ℝ, (((((5:ℝ) * a) + ((6:ℝ) * b)) + ((6:ℝ) * a)) + ((5:ℝ) * b)) = (((11:ℝ) * a) + ((12:ℝ) * b)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c489
+#print axioms c551
 
--- slip on collect-17 step 1: 7a + 5b + 4a + 6b  ->  22a + 11b  [engine: differs at {"a":"1","b":"1"}]
-theorem c492 : ¬ ∀ a b : ℝ, (((((7:ℝ) * a) + ((5:ℝ) * b)) + ((4:ℝ) * a)) + ((6:ℝ) * b)) = (((22:ℝ) * a) + ((11:ℝ) * b)) := by
+-- slip on collect-131 step 1: 7a + 2b + a + 3b  ->  9a + 5b  [engine: differs at {"a":"1","b":"1"}]
+theorem c554 : ¬ ∀ a b : ℝ, (((((7:ℝ) * a) + ((2:ℝ) * b)) + a) + ((3:ℝ) * b)) = (((9:ℝ) * a) + ((5:ℝ) * b)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c492
+#print axioms c554
 
--- slip on collect-17 step 1: 7a + 5b + 4a + 6b  ->  11a + 22b  [engine: differs at {"a":"1","b":"1"}]
-theorem c495 : ¬ ∀ a b : ℝ, (((((7:ℝ) * a) + ((5:ℝ) * b)) + ((4:ℝ) * a)) + ((6:ℝ) * b)) = (((11:ℝ) * a) + ((22:ℝ) * b)) := by
+-- slip on collect-131 step 1: 7a + 2b + a + 3b  ->  8a + 6b  [engine: differs at {"a":"1","b":"1"}]
+theorem c557 : ¬ ∀ a b : ℝ, (((((7:ℝ) * a) + ((2:ℝ) * b)) + a) + ((3:ℝ) * b)) = (((8:ℝ) * a) + ((6:ℝ) * b)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c495
+#print axioms c557
 
--- slip on collect-18 step 1: 2a + b + 3a + 2b  ->  10a + 3b  [engine: differs at {"a":"1","b":"1"}]
-theorem c498 : ¬ ∀ a b : ℝ, (((((2:ℝ) * a) + b) + ((3:ℝ) * a)) + ((2:ℝ) * b)) = (((10:ℝ) * a) + ((3:ℝ) * b)) := by
+-- slip on collect-139 step 1: 3a + 4b + a + 4b  ->  5a + 8b  [engine: differs at {"a":"1","b":"1"}]
+theorem c560 : ¬ ∀ a b : ℝ, (((((3:ℝ) * a) + ((4:ℝ) * b)) + a) + ((4:ℝ) * b)) = (((5:ℝ) * a) + ((8:ℝ) * b)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c498
+#print axioms c560
 
--- slip on collect-18 step 1: 2a + b + 3a + 2b  ->  5a + 6b  [engine: differs at {"a":"1","b":"1"}]
-theorem c501 : ¬ ∀ a b : ℝ, (((((2:ℝ) * a) + b) + ((3:ℝ) * a)) + ((2:ℝ) * b)) = (((5:ℝ) * a) + ((6:ℝ) * b)) := by
+-- slip on collect-139 step 1: 3a + 4b + a + 4b  ->  4a + 9b  [engine: differs at {"a":"1","b":"1"}]
+theorem c563 : ¬ ∀ a b : ℝ, (((((3:ℝ) * a) + ((4:ℝ) * b)) + a) + ((4:ℝ) * b)) = (((4:ℝ) * a) + ((9:ℝ) * b)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c501
+#print axioms c563
 
--- slip on collect-19 step 1: 2a + 4b + 3a + 2b  ->  10a + 6b  [engine: differs at {"a":"1","b":"1"}]
-theorem c504 : ¬ ∀ a b : ℝ, (((((2:ℝ) * a) + ((4:ℝ) * b)) + ((3:ℝ) * a)) + ((2:ℝ) * b)) = (((10:ℝ) * a) + ((6:ℝ) * b)) := by
+-- slip on collect-147 step 1: 4a + 6b + 5a + 5b  ->  10a + 11b  [engine: differs at {"a":"1","b":"1"}]
+theorem c566 : ¬ ∀ a b : ℝ, (((((4:ℝ) * a) + ((6:ℝ) * b)) + ((5:ℝ) * a)) + ((5:ℝ) * b)) = (((10:ℝ) * a) + ((11:ℝ) * b)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c504
+#print axioms c566
 
--- slip on collect-19 step 1: 2a + 4b + 3a + 2b  ->  5a + 12b  [engine: differs at {"a":"1","b":"1"}]
-theorem c507 : ¬ ∀ a b : ℝ, (((((2:ℝ) * a) + ((4:ℝ) * b)) + ((3:ℝ) * a)) + ((2:ℝ) * b)) = (((5:ℝ) * a) + ((12:ℝ) * b)) := by
+-- slip on collect-147 step 1: 4a + 6b + 5a + 5b  ->  9a + 12b  [engine: differs at {"a":"1","b":"1"}]
+theorem c569 : ¬ ∀ a b : ℝ, (((((4:ℝ) * a) + ((6:ℝ) * b)) + ((5:ℝ) * a)) + ((5:ℝ) * b)) = (((9:ℝ) * a) + ((12:ℝ) * b)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c507
+#print axioms c569
 
--- slip on collect-20 step 1: 4a + 5b - 3a - 2b  ->  a + 6b  [engine: differs at {"a":"1","b":"1"}]
-theorem c510 : ¬ ∀ a b : ℝ, (((((4:ℝ) * a) + ((5:ℝ) * b)) - ((3:ℝ) * a)) - ((2:ℝ) * b)) = (a + ((6:ℝ) * b)) := by
+-- slip on collect-155 step 1: 2a + 6b + 5a + 2b  ->  8a + 8b  [engine: differs at {"a":"1","b":"1"}]
+theorem c572 : ¬ ∀ a b : ℝ, (((((2:ℝ) * a) + ((6:ℝ) * b)) + ((5:ℝ) * a)) + ((2:ℝ) * b)) = (((8:ℝ) * a) + ((8:ℝ) * b)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c510
+#print axioms c572
 
--- slip on collect-21 step 1: 5a + 4b - 2a + 5b  ->  2a + 9b  [engine: differs at {"a":"1","b":"1"}]
-theorem c513 : ¬ ∀ a b : ℝ, (((((5:ℝ) * a) + ((4:ℝ) * b)) - ((2:ℝ) * a)) + ((5:ℝ) * b)) = (((2:ℝ) * a) + ((9:ℝ) * b)) := by
+-- slip on collect-155 step 1: 2a + 6b + 5a + 2b  ->  7a + 9b  [engine: differs at {"a":"1","b":"1"}]
+theorem c575 : ¬ ∀ a b : ℝ, (((((2:ℝ) * a) + ((6:ℝ) * b)) + ((5:ℝ) * a)) + ((2:ℝ) * b)) = (((7:ℝ) * a) + ((9:ℝ) * b)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c513
+#print axioms c575
 
--- slip on collect-21 step 1: 5a + 4b - 2a + 5b  ->  3a + 8b  [engine: differs at {"a":"1","b":"1"}]
-theorem c516 : ¬ ∀ a b : ℝ, (((((5:ℝ) * a) + ((4:ℝ) * b)) - ((2:ℝ) * a)) + ((5:ℝ) * b)) = (((3:ℝ) * a) + ((8:ℝ) * b)) := by
+-- slip on collect-163 step 1: 4a + 5b - 3a - 2b  ->  a + 4b  [engine: differs at {"a":"1","b":"1"}]
+theorem c578 : ¬ ∀ a b : ℝ, (((((4:ℝ) * a) + ((5:ℝ) * b)) - ((3:ℝ) * a)) - ((2:ℝ) * b)) = (a + ((4:ℝ) * b)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c516
+#print axioms c578
 
--- slip on collect-22 step 1: 7a + 6b - a - b  ->  5a + 5b  [engine: differs at {"a":"1","b":"1"}]
-theorem c519 : ¬ ∀ a b : ℝ, (((((7:ℝ) * a) + ((6:ℝ) * b)) - a) - b) = (((5:ℝ) * a) + ((5:ℝ) * b)) := by
+-- slip on collect-163 step 1: 4a + 5b - 3a - 2b  ->  a - 3b  [engine: differs at {"a":"1","b":"1"}]
+theorem c581 : ¬ ∀ a b : ℝ, (((((4:ℝ) * a) + ((5:ℝ) * b)) - ((3:ℝ) * a)) - ((2:ℝ) * b)) = (a - ((3:ℝ) * b)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c519
+#print axioms c581
 
--- slip on collect-22 step 1: 7a + 6b - a - b  ->  6a + 4b  [engine: differs at {"a":"1","b":"1"}]
-theorem c522 : ¬ ∀ a b : ℝ, (((((7:ℝ) * a) + ((6:ℝ) * b)) - a) - b) = (((6:ℝ) * a) + ((4:ℝ) * b)) := by
+-- slip on collect-171 step 1: 6a + 2b - 3a + 3b  ->  6a + 5b  [engine: differs at {"a":"1","b":"1"}]
+theorem c584 : ¬ ∀ a b : ℝ, (((((6:ℝ) * a) + ((2:ℝ) * b)) - ((3:ℝ) * a)) + ((3:ℝ) * b)) = (((6:ℝ) * a) + ((5:ℝ) * b)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c522
+#print axioms c584
 
--- slip on collect-23 step 1: 6a + 3b - 3a + 4b  ->  2a + 7b  [engine: differs at {"a":"1","b":"1"}]
-theorem c525 : ¬ ∀ a b : ℝ, (((((6:ℝ) * a) + ((3:ℝ) * b)) - ((3:ℝ) * a)) + ((4:ℝ) * b)) = (((2:ℝ) * a) + ((7:ℝ) * b)) := by
+-- slip on collect-171 step 1: 6a + 2b - 3a + 3b  ->  3a + 10b  [engine: differs at {"a":"1","b":"1"}]
+theorem c587 : ¬ ∀ a b : ℝ, (((((6:ℝ) * a) + ((2:ℝ) * b)) - ((3:ℝ) * a)) + ((3:ℝ) * b)) = (((3:ℝ) * a) + ((10:ℝ) * b)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c525
+#print axioms c587
 
--- slip on collect-23 step 1: 6a + 3b - 3a + 4b  ->  3a + 6b  [engine: differs at {"a":"1","b":"1"}]
-theorem c528 : ¬ ∀ a b : ℝ, (((((6:ℝ) * a) + ((3:ℝ) * b)) - ((3:ℝ) * a)) + ((4:ℝ) * b)) = (((3:ℝ) * a) + ((6:ℝ) * b)) := by
+-- slip on collect-179 step 1: 5a + 3b - 3a + 6b  ->  4a + 9b  [engine: differs at {"a":"1","b":"1"}]
+theorem c590 : ¬ ∀ a b : ℝ, (((((5:ℝ) * a) + ((3:ℝ) * b)) - ((3:ℝ) * a)) + ((6:ℝ) * b)) = (((4:ℝ) * a) + ((9:ℝ) * b)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c528
+#print axioms c590
 
--- slip on collect-24 step 1: 7a + 3b - a + 6b  ->  5a + 9b  [engine: differs at {"a":"1","b":"1"}]
-theorem c531 : ¬ ∀ a b : ℝ, (((((7:ℝ) * a) + ((3:ℝ) * b)) - a) + ((6:ℝ) * b)) = (((5:ℝ) * a) + ((9:ℝ) * b)) := by
+-- slip on collect-179 step 1: 5a + 3b - 3a + 6b  ->  2a + 18b  [engine: differs at {"a":"1","b":"1"}]
+theorem c593 : ¬ ∀ a b : ℝ, (((((5:ℝ) * a) + ((3:ℝ) * b)) - ((3:ℝ) * a)) + ((6:ℝ) * b)) = (((2:ℝ) * a) + ((18:ℝ) * b)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c531
+#print axioms c593
 
--- slip on collect-24 step 1: 7a + 3b - a + 6b  ->  6a + 8b  [engine: differs at {"a":"1","b":"1"}]
-theorem c534 : ¬ ∀ a b : ℝ, (((((7:ℝ) * a) + ((3:ℝ) * b)) - a) + ((6:ℝ) * b)) = (((6:ℝ) * a) + ((8:ℝ) * b)) := by
+-- slip on collect-187 step 1: 5a + 4b - 3a - b  ->  4a + 3b  [engine: differs at {"a":"1","b":"1"}]
+theorem c596 : ¬ ∀ a b : ℝ, (((((5:ℝ) * a) + ((4:ℝ) * b)) - ((3:ℝ) * a)) - b) = (((4:ℝ) * a) + ((3:ℝ) * b)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c534
+#print axioms c596
 
--- slip on collect-25 step 1: 4a + b - 2a + 4b  ->  1a + 5b  [engine: differs at {"a":"1","b":"1"}]
-theorem c537 : ¬ ∀ a b : ℝ, (((((4:ℝ) * a) + b) - ((2:ℝ) * a)) + ((4:ℝ) * b)) = (((1:ℝ) * a) + ((5:ℝ) * b)) := by
+-- slip on collect-187 step 1: 5a + 4b - 3a - b  ->  2a + 6b  [engine: differs at {"a":"1","b":"1"}]
+theorem c599 : ¬ ∀ a b : ℝ, (((((5:ℝ) * a) + ((4:ℝ) * b)) - ((3:ℝ) * a)) - b) = (((2:ℝ) * a) + ((6:ℝ) * b)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c537
+#print axioms c599
 
--- slip on collect-25 step 1: 4a + b - 2a + 4b  ->  2a + 4b  [engine: differs at {"a":"1","b":"1"}]
-theorem c540 : ¬ ∀ a b : ℝ, (((((4:ℝ) * a) + b) - ((2:ℝ) * a)) + ((4:ℝ) * b)) = (((2:ℝ) * a) + ((4:ℝ) * b)) := by
+-- slip on collect-195 step 1: 7a + b - a + 2b  ->  12a + 3b  [engine: differs at {"a":"1","b":"1"}]
+theorem c602 : ¬ ∀ a b : ℝ, (((((7:ℝ) * a) + b) - a) + ((2:ℝ) * b)) = (((12:ℝ) * a) + ((3:ℝ) * b)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c540
+#print axioms c602
 
--- slip on collect-26 step 1: 4x^2 + 4x + x^2 - 5x  ->  4x^2 - x  [engine: differs at {"x":"2"}]
-theorem c543 : ¬ ∀ x : ℝ, (((((4:ℝ) * (x^2)) + ((4:ℝ) * x)) + (x^2)) - ((5:ℝ) * x)) = (((4:ℝ) * (x^2)) - x) := by
+-- slip on collect-195 step 1: 7a + b - a + 2b  ->  6a + 6b  [engine: differs at {"a":"1","b":"1"}]
+theorem c605 : ¬ ∀ a b : ℝ, (((((7:ℝ) * a) + b) - a) + ((2:ℝ) * b)) = (((6:ℝ) * a) + ((6:ℝ) * b)) := by
+  intro h
+  have h2 := h (1:ℝ) (1:ℝ)
+  norm_num at h2
+#print axioms c605
+
+-- slip on collect-203 step 1: 9a + b - a + 3b  ->  16a + 4b  [engine: differs at {"a":"1","b":"1"}]
+theorem c608 : ¬ ∀ a b : ℝ, (((((9:ℝ) * a) + b) - a) + ((3:ℝ) * b)) = (((16:ℝ) * a) + ((4:ℝ) * b)) := by
+  intro h
+  have h2 := h (1:ℝ) (1:ℝ)
+  norm_num at h2
+#print axioms c608
+
+-- slip on collect-203 step 1: 9a + b - a + 3b  ->  8a + 8b  [engine: differs at {"a":"1","b":"1"}]
+theorem c611 : ¬ ∀ a b : ℝ, (((((9:ℝ) * a) + b) - a) + ((3:ℝ) * b)) = (((8:ℝ) * a) + ((8:ℝ) * b)) := by
+  intro h
+  have h2 := h (1:ℝ) (1:ℝ)
+  norm_num at h2
+#print axioms c611
+
+-- slip on collect-211 step 1: 8a + 5b - 2a + 6b  ->  12a + 11b  [engine: differs at {"a":"1","b":"1"}]
+theorem c614 : ¬ ∀ a b : ℝ, (((((8:ℝ) * a) + ((5:ℝ) * b)) - ((2:ℝ) * a)) + ((6:ℝ) * b)) = (((12:ℝ) * a) + ((11:ℝ) * b)) := by
+  intro h
+  have h2 := h (1:ℝ) (1:ℝ)
+  norm_num at h2
+#print axioms c614
+
+-- slip on collect-211 step 1: 8a + 5b - 2a + 6b  ->  6a + 22b  [engine: differs at {"a":"1","b":"1"}]
+theorem c617 : ¬ ∀ a b : ℝ, (((((8:ℝ) * a) + ((5:ℝ) * b)) - ((2:ℝ) * a)) + ((6:ℝ) * b)) = (((6:ℝ) * a) + ((22:ℝ) * b)) := by
+  intro h
+  have h2 := h (1:ℝ) (1:ℝ)
+  norm_num at h2
+#print axioms c617
+
+-- slip on collect-219 step 1: 3x^2 + 3x + 3x^2 - 6x  ->  12x^2 - 3x  [engine: differs at {"x":"2"}]
+theorem c620 : ¬ ∀ x : ℝ, (((((3:ℝ) * (x^2)) + ((3:ℝ) * x)) + ((3:ℝ) * (x^2))) - ((6:ℝ) * x)) = (((12:ℝ) * (x^2)) - ((3:ℝ) * x)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c543
+#print axioms c620
 
--- slip on collect-26 step 1: 4x^2 + 4x + x^2 - 5x  ->  5x^1 - x  [engine: differs at {"x":"2"}]
-theorem c546 : ¬ ∀ x : ℝ, (((((4:ℝ) * (x^2)) + ((4:ℝ) * x)) + (x^2)) - ((5:ℝ) * x)) = (((5:ℝ) * (x^1)) - x) := by
+-- slip on collect-219 step 1: 3x^2 + 3x + 3x^2 - 6x  ->  6x^4 - 3x  [engine: differs at {"x":"2"}]
+theorem c623 : ¬ ∀ x : ℝ, (((((3:ℝ) * (x^2)) + ((3:ℝ) * x)) + ((3:ℝ) * (x^2))) - ((6:ℝ) * x)) = (((6:ℝ) * (x^4)) - ((3:ℝ) * x)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c546
+#print axioms c623
 
--- slip on collect-27 step 1: x^2 + 4x + x^2 - x  ->  1x^2 + 3x  [engine: differs at {"x":"2"}]
-theorem c549 : ¬ ∀ x : ℝ, ((((x^2) + ((4:ℝ) * x)) + (x^2)) - x) = (((1:ℝ) * (x^2)) + ((3:ℝ) * x)) := by
+-- slip on collect-227 step 1: 3x^2 + 2x + 5x^2 - 5x  ->  16x^2 - 3x  [engine: differs at {"x":"2"}]
+theorem c626 : ¬ ∀ x : ℝ, (((((3:ℝ) * (x^2)) + ((2:ℝ) * x)) + ((5:ℝ) * (x^2))) - ((5:ℝ) * x)) = (((16:ℝ) * (x^2)) - ((3:ℝ) * x)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c549
+#print axioms c626
 
--- slip on collect-27 step 1: x^2 + 4x + x^2 - x  ->  2x^1 + 3x  [engine: differs at {"x":"2"}]
-theorem c552 : ¬ ∀ x : ℝ, ((((x^2) + ((4:ℝ) * x)) + (x^2)) - x) = (((2:ℝ) * (x^1)) + ((3:ℝ) * x)) := by
+-- slip on collect-227 step 1: 3x^2 + 2x + 5x^2 - 5x  ->  8x^4 - 3x  [engine: differs at {"x":"2"}]
+theorem c629 : ¬ ∀ x : ℝ, (((((3:ℝ) * (x^2)) + ((2:ℝ) * x)) + ((5:ℝ) * (x^2))) - ((5:ℝ) * x)) = (((8:ℝ) * (x^4)) - ((3:ℝ) * x)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c552
+#print axioms c629
 
--- slip on collect-28 step 1: x^2 + 5x + x^2 - 3x  ->  1x^2 + 2x  [engine: differs at {"x":"2"}]
-theorem c555 : ¬ ∀ x : ℝ, ((((x^2) + ((5:ℝ) * x)) + (x^2)) - ((3:ℝ) * x)) = (((1:ℝ) * (x^2)) + ((2:ℝ) * x)) := by
+-- slip on collect-235 step 1: 2x^2 + 4x + x^2 - x  ->  6x^2 + 3x  [engine: differs at {"x":"2"}]
+theorem c632 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((4:ℝ) * x)) + (x^2)) - x) = (((6:ℝ) * (x^2)) + ((3:ℝ) * x)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c555
+#print axioms c632
 
--- slip on collect-28 step 1: x^2 + 5x + x^2 - 3x  ->  2x^1 + 2x  [engine: differs at {"x":"2"}]
-theorem c558 : ¬ ∀ x : ℝ, ((((x^2) + ((5:ℝ) * x)) + (x^2)) - ((3:ℝ) * x)) = (((2:ℝ) * (x^1)) + ((2:ℝ) * x)) := by
+-- slip on collect-235 step 1: 2x^2 + 4x + x^2 - x  ->  3x^4 + 3x  [engine: differs at {"x":"2"}]
+theorem c635 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((4:ℝ) * x)) + (x^2)) - x) = (((3:ℝ) * (x^4)) + ((3:ℝ) * x)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c558
+#print axioms c635
 
--- slip on collect-29 step 1: x^2 + 2x + 3x^2 - 3x  ->  3x^2 - x  [engine: differs at {"x":"2"}]
-theorem c561 : ¬ ∀ x : ℝ, ((((x^2) + ((2:ℝ) * x)) + ((3:ℝ) * (x^2))) - ((3:ℝ) * x)) = (((3:ℝ) * (x^2)) - x) := by
+-- slip on collect-243 step 1: 4x^2 + 4x + x^2 - 3x  ->  10x^2 + x  [engine: differs at {"x":"2"}]
+theorem c638 : ¬ ∀ x : ℝ, (((((4:ℝ) * (x^2)) + ((4:ℝ) * x)) + (x^2)) - ((3:ℝ) * x)) = (((10:ℝ) * (x^2)) + x) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c561
+#print axioms c638
 
--- slip on collect-29 step 1: x^2 + 2x + 3x^2 - 3x  ->  4x^1 - x  [engine: differs at {"x":"2"}]
-theorem c564 : ¬ ∀ x : ℝ, ((((x^2) + ((2:ℝ) * x)) + ((3:ℝ) * (x^2))) - ((3:ℝ) * x)) = (((4:ℝ) * (x^1)) - x) := by
+-- slip on collect-243 step 1: 4x^2 + 4x + x^2 - 3x  ->  5x^4 + x  [engine: differs at {"x":"2"}]
+theorem c641 : ¬ ∀ x : ℝ, (((((4:ℝ) * (x^2)) + ((4:ℝ) * x)) + (x^2)) - ((3:ℝ) * x)) = (((5:ℝ) * (x^4)) + x) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c564
+#print axioms c641
 
--- slip on collect-30 step 1: x^2 + 5x + x^2 - 2x  ->  1x^2 + 3x  [engine: differs at {"x":"2"}]
-theorem c567 : ¬ ∀ x : ℝ, ((((x^2) + ((5:ℝ) * x)) + (x^2)) - ((2:ℝ) * x)) = (((1:ℝ) * (x^2)) + ((3:ℝ) * x)) := by
+-- slip on collect-251 step 1: 2x^2 + 5x + 4x^2 - 6x  ->  12x^2 - x  [engine: differs at {"x":"2"}]
+theorem c644 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((5:ℝ) * x)) + ((4:ℝ) * (x^2))) - ((6:ℝ) * x)) = (((12:ℝ) * (x^2)) - x) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c567
+#print axioms c644
 
--- slip on collect-30 step 1: x^2 + 5x + x^2 - 2x  ->  2x^1 + 3x  [engine: differs at {"x":"2"}]
-theorem c570 : ¬ ∀ x : ℝ, ((((x^2) + ((5:ℝ) * x)) + (x^2)) - ((2:ℝ) * x)) = (((2:ℝ) * (x^1)) + ((3:ℝ) * x)) := by
+-- slip on collect-251 step 1: 2x^2 + 5x + 4x^2 - 6x  ->  6x^4 - x  [engine: differs at {"x":"2"}]
+theorem c647 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((5:ℝ) * x)) + ((4:ℝ) * (x^2))) - ((6:ℝ) * x)) = (((6:ℝ) * (x^4)) - x) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c570
+#print axioms c647
 
--- slip on collect-31 step 1: x^2 + 3x + x^2 - 4x  ->  1x^2 - x  [engine: differs at {"x":"2"}]
-theorem c573 : ¬ ∀ x : ℝ, ((((x^2) + ((3:ℝ) * x)) + (x^2)) - ((4:ℝ) * x)) = (((1:ℝ) * (x^2)) - x) := by
+-- slip on collect-259 step 1: x^2 + 6x + 4x^2 - x  ->  10x^2 + 5x  [engine: differs at {"x":"2"}]
+theorem c650 : ¬ ∀ x : ℝ, ((((x^2) + ((6:ℝ) * x)) + ((4:ℝ) * (x^2))) - x) = (((10:ℝ) * (x^2)) + ((5:ℝ) * x)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c573
+#print axioms c650
 
--- slip on collect-31 step 1: x^2 + 3x + x^2 - 4x  ->  2x^1 - x  [engine: differs at {"x":"2"}]
-theorem c576 : ¬ ∀ x : ℝ, ((((x^2) + ((3:ℝ) * x)) + (x^2)) - ((4:ℝ) * x)) = (((2:ℝ) * (x^1)) - x) := by
+-- slip on collect-259 step 1: x^2 + 6x + 4x^2 - x  ->  5x^4 + 5x  [engine: differs at {"x":"2"}]
+theorem c653 : ¬ ∀ x : ℝ, ((((x^2) + ((6:ℝ) * x)) + ((4:ℝ) * (x^2))) - x) = (((5:ℝ) * (x^4)) + ((5:ℝ) * x)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c576
+#print axioms c653
 
--- slip on collect-32 step 1: 6x + 5y + 8 + 2x + 5y  ->  7x + 10y + 8  [engine: differs at {"x":"1","y":"1"}]
-theorem c579 : ¬ ∀ x y : ℝ, ((((((6:ℝ) * x) + ((5:ℝ) * y)) + (8:ℝ)) + ((2:ℝ) * x)) + ((5:ℝ) * y)) = ((((7:ℝ) * x) + ((10:ℝ) * y)) + (8:ℝ)) := by
+-- slip on collect-267 step 1: 2x + y + 8 + x + 4y  ->  6x + 5y + 8  [engine: differs at {"x":"1","y":"1"}]
+theorem c656 : ¬ ∀ x y : ℝ, ((((((2:ℝ) * x) + y) + (8:ℝ)) + x) + ((4:ℝ) * y)) = ((((6:ℝ) * x) + ((5:ℝ) * y)) + (8:ℝ)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c579
+#print axioms c656
 
--- slip on collect-32 step 1: 6x + 5y + 8 + 2x + 5y  ->  8x + 9y + 8  [engine: differs at {"x":"1","y":"1"}]
-theorem c582 : ¬ ∀ x y : ℝ, ((((((6:ℝ) * x) + ((5:ℝ) * y)) + (8:ℝ)) + ((2:ℝ) * x)) + ((5:ℝ) * y)) = ((((8:ℝ) * x) + ((9:ℝ) * y)) + (8:ℝ)) := by
+-- slip on collect-267 step 1: 2x + y + 8 + x + 4y  ->  3x + 10y + 8  [engine: differs at {"x":"1","y":"1"}]
+theorem c659 : ¬ ∀ x y : ℝ, ((((((2:ℝ) * x) + y) + (8:ℝ)) + x) + ((4:ℝ) * y)) = ((((3:ℝ) * x) + ((10:ℝ) * y)) + (8:ℝ)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c582
+#print axioms c659
 
--- slip on collect-33 step 1: 6x + 2y + 5 + x + 3y  ->  6x + 5y + 5  [engine: differs at {"x":"1","y":"1"}]
-theorem c585 : ¬ ∀ x y : ℝ, ((((((6:ℝ) * x) + ((2:ℝ) * y)) + (5:ℝ)) + x) + ((3:ℝ) * y)) = ((((6:ℝ) * x) + ((5:ℝ) * y)) + (5:ℝ)) := by
+-- slip on collect-275 step 1: 5x + 3y + 2 + 3x + 4y  ->  16x + 7y + 2  [engine: differs at {"x":"1","y":"1"}]
+theorem c662 : ¬ ∀ x y : ℝ, ((((((5:ℝ) * x) + ((3:ℝ) * y)) + (2:ℝ)) + ((3:ℝ) * x)) + ((4:ℝ) * y)) = ((((16:ℝ) * x) + ((7:ℝ) * y)) + (2:ℝ)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c585
+#print axioms c662
 
--- slip on collect-33 step 1: 6x + 2y + 5 + x + 3y  ->  7x + 4y + 5  [engine: differs at {"x":"1","y":"1"}]
-theorem c588 : ¬ ∀ x y : ℝ, ((((((6:ℝ) * x) + ((2:ℝ) * y)) + (5:ℝ)) + x) + ((3:ℝ) * y)) = ((((7:ℝ) * x) + ((4:ℝ) * y)) + (5:ℝ)) := by
+-- slip on collect-275 step 1: 5x + 3y + 2 + 3x + 4y  ->  8x + 14y + 2  [engine: differs at {"x":"1","y":"1"}]
+theorem c665 : ¬ ∀ x y : ℝ, ((((((5:ℝ) * x) + ((3:ℝ) * y)) + (2:ℝ)) + ((3:ℝ) * x)) + ((4:ℝ) * y)) = ((((8:ℝ) * x) + ((14:ℝ) * y)) + (2:ℝ)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c588
+#print axioms c665
 
--- slip on collect-34 step 1: 3x + 3y + 7 + x + 5y  ->  3x + 8y + 7  [engine: differs at {"x":"1","y":"1"}]
-theorem c591 : ¬ ∀ x y : ℝ, ((((((3:ℝ) * x) + ((3:ℝ) * y)) + (7:ℝ)) + x) + ((5:ℝ) * y)) = ((((3:ℝ) * x) + ((8:ℝ) * y)) + (7:ℝ)) := by
+-- slip on collect-283 step 1: 6x + 4y + 1 + 4x + 5y  ->  20x + 9y + 1  [engine: differs at {"x":"1","y":"1"}]
+theorem c668 : ¬ ∀ x y : ℝ, ((((((6:ℝ) * x) + ((4:ℝ) * y)) + (1:ℝ)) + ((4:ℝ) * x)) + ((5:ℝ) * y)) = ((((20:ℝ) * x) + ((9:ℝ) * y)) + (1:ℝ)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c591
+#print axioms c668
 
--- slip on collect-34 step 1: 3x + 3y + 7 + x + 5y  ->  4x + 7y + 7  [engine: differs at {"x":"1","y":"1"}]
-theorem c594 : ¬ ∀ x y : ℝ, ((((((3:ℝ) * x) + ((3:ℝ) * y)) + (7:ℝ)) + x) + ((5:ℝ) * y)) = ((((4:ℝ) * x) + ((7:ℝ) * y)) + (7:ℝ)) := by
+-- slip on collect-283 step 1: 6x + 4y + 1 + 4x + 5y  ->  10x + 18y + 1  [engine: differs at {"x":"1","y":"1"}]
+theorem c671 : ¬ ∀ x y : ℝ, ((((((6:ℝ) * x) + ((4:ℝ) * y)) + (1:ℝ)) + ((4:ℝ) * x)) + ((5:ℝ) * y)) = ((((10:ℝ) * x) + ((18:ℝ) * y)) + (1:ℝ)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c594
+#print axioms c671
 
--- slip on collect-35 step 1: 6x + 3y + 4 + 2x + 5y  ->  7x + 8y + 4  [engine: differs at {"x":"1","y":"1"}]
-theorem c597 : ¬ ∀ x y : ℝ, ((((((6:ℝ) * x) + ((3:ℝ) * y)) + (4:ℝ)) + ((2:ℝ) * x)) + ((5:ℝ) * y)) = ((((7:ℝ) * x) + ((8:ℝ) * y)) + (4:ℝ)) := by
+-- slip on collect-291 step 1: 5x + 3y + 6 + x + 4y  ->  12x + 7y + 6  [engine: differs at {"x":"1","y":"1"}]
+theorem c674 : ¬ ∀ x y : ℝ, ((((((5:ℝ) * x) + ((3:ℝ) * y)) + (6:ℝ)) + x) + ((4:ℝ) * y)) = ((((12:ℝ) * x) + ((7:ℝ) * y)) + (6:ℝ)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c597
+#print axioms c674
 
--- slip on collect-35 step 1: 6x + 3y + 4 + 2x + 5y  ->  8x + 7y + 4  [engine: differs at {"x":"1","y":"1"}]
-theorem c600 : ¬ ∀ x y : ℝ, ((((((6:ℝ) * x) + ((3:ℝ) * y)) + (4:ℝ)) + ((2:ℝ) * x)) + ((5:ℝ) * y)) = ((((8:ℝ) * x) + ((7:ℝ) * y)) + (4:ℝ)) := by
+-- slip on collect-291 step 1: 5x + 3y + 6 + x + 4y  ->  6x + 14y + 6  [engine: differs at {"x":"1","y":"1"}]
+theorem c677 : ¬ ∀ x y : ℝ, ((((((5:ℝ) * x) + ((3:ℝ) * y)) + (6:ℝ)) + x) + ((4:ℝ) * y)) = ((((6:ℝ) * x) + ((14:ℝ) * y)) + (6:ℝ)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c600
+#print axioms c677
 
--- slip on collect-36 step 1: 2x + y + 8 + x + 4y  ->  2x + 5y + 8  [engine: differs at {"x":"1","y":"1"}]
-theorem c603 : ¬ ∀ x y : ℝ, ((((((2:ℝ) * x) + y) + (8:ℝ)) + x) + ((4:ℝ) * y)) = ((((2:ℝ) * x) + ((5:ℝ) * y)) + (8:ℝ)) := by
+-- slip on collect-299 step 1: 4x + 5y + 3 + 2x + 5y  ->  12x + 10y + 3  [engine: differs at {"x":"1","y":"1"}]
+theorem c680 : ¬ ∀ x y : ℝ, ((((((4:ℝ) * x) + ((5:ℝ) * y)) + (3:ℝ)) + ((2:ℝ) * x)) + ((5:ℝ) * y)) = ((((12:ℝ) * x) + ((10:ℝ) * y)) + (3:ℝ)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c603
+#print axioms c680
 
--- slip on collect-36 step 1: 2x + y + 8 + x + 4y  ->  3x + 4y + 8  [engine: differs at {"x":"1","y":"1"}]
-theorem c606 : ¬ ∀ x y : ℝ, ((((((2:ℝ) * x) + y) + (8:ℝ)) + x) + ((4:ℝ) * y)) = ((((3:ℝ) * x) + ((4:ℝ) * y)) + (8:ℝ)) := by
+-- slip on collect-299 step 1: 4x + 5y + 3 + 2x + 5y  ->  6x + 20y + 3  [engine: differs at {"x":"1","y":"1"}]
+theorem c683 : ¬ ∀ x y : ℝ, ((((((4:ℝ) * x) + ((5:ℝ) * y)) + (3:ℝ)) + ((2:ℝ) * x)) + ((5:ℝ) * y)) = ((((6:ℝ) * x) + ((20:ℝ) * y)) + (3:ℝ)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c606
+#print axioms c683
 
--- slip on expand1-1 step 1: 5(x + 6)  ->  4x + 30  [engine: differs at {"x":"1"}]
-theorem c609 : ¬ ∀ x : ℝ, ((5:ℝ) * (x + (6:ℝ))) = (((4:ℝ) * x) + (30:ℝ)) := by
+-- slip on collect-307 step 1: 4x + 4y + 8 + 5x + 5y  ->  18x + 9y + 8  [engine: differs at {"x":"1","y":"1"}]
+theorem c686 : ¬ ∀ x y : ℝ, ((((((4:ℝ) * x) + ((4:ℝ) * y)) + (8:ℝ)) + ((5:ℝ) * x)) + ((5:ℝ) * y)) = ((((18:ℝ) * x) + ((9:ℝ) * y)) + (8:ℝ)) := by
+  intro h
+  have h2 := h (1:ℝ) (1:ℝ)
+  norm_num at h2
+#print axioms c686
+
+-- slip on collect-307 step 1: 4x + 4y + 8 + 5x + 5y  ->  9x + 18y + 8  [engine: differs at {"x":"1","y":"1"}]
+theorem c689 : ¬ ∀ x y : ℝ, ((((((4:ℝ) * x) + ((4:ℝ) * y)) + (8:ℝ)) + ((5:ℝ) * x)) + ((5:ℝ) * y)) = ((((9:ℝ) * x) + ((18:ℝ) * y)) + (8:ℝ)) := by
+  intro h
+  have h2 := h (1:ℝ) (1:ℝ)
+  norm_num at h2
+#print axioms c689
+
+-- slip on expand1-3 step 1: 5(x + 7)  ->  10x + 35  [engine: differs at {"x":"1"}]
+theorem c692 : ¬ ∀ x : ℝ, ((5:ℝ) * (x + (7:ℝ))) = (((10:ℝ) * x) + (35:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c609
+#print axioms c692
 
--- slip on expand1-1 step 1: 5(x + 6)  ->  5x + 29  [engine: differs at {"x":"1"}]
-theorem c612 : ¬ ∀ x : ℝ, ((5:ℝ) * (x + (6:ℝ))) = (((5:ℝ) * x) + (29:ℝ)) := by
+-- slip on expand1-3 step 1: 5(x + 7)  ->  5x + 70  [engine: differs at {"x":"1"}]
+theorem c695 : ¬ ∀ x : ℝ, ((5:ℝ) * (x + (7:ℝ))) = (((5:ℝ) * x) + (70:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c612
+#print axioms c695
 
--- slip on expand1-2 step 1: 4(x + 1)  ->  3x + 4  [engine: differs at {"x":"1"}]
-theorem c615 : ¬ ∀ x : ℝ, ((4:ℝ) * (x + (1:ℝ))) = (((3:ℝ) * x) + (4:ℝ)) := by
+-- slip on expand1-11 step 1: 6(x + 1)  ->  12x + 6  [engine: differs at {"x":"1"}]
+theorem c698 : ¬ ∀ x : ℝ, ((6:ℝ) * (x + (1:ℝ))) = (((12:ℝ) * x) + (6:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c615
+#print axioms c698
 
--- slip on expand1-2 step 1: 4(x + 1)  ->  4x + 3  [engine: differs at {"x":"1"}]
-theorem c618 : ¬ ∀ x : ℝ, ((4:ℝ) * (x + (1:ℝ))) = (((4:ℝ) * x) + (3:ℝ)) := by
+-- slip on expand1-11 step 1: 6(x + 1)  ->  6x + 12  [engine: differs at {"x":"1"}]
+theorem c701 : ¬ ∀ x : ℝ, ((6:ℝ) * (x + (1:ℝ))) = (((6:ℝ) * x) + (12:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c618
+#print axioms c701
 
--- slip on expand1-3 step 1: 5(x + 7)  ->  4x + 35  [engine: differs at {"x":"1"}]
-theorem c621 : ¬ ∀ x : ℝ, ((5:ℝ) * (x + (7:ℝ))) = (((4:ℝ) * x) + (35:ℝ)) := by
+-- slip on expand1-19 step 1: 3(x + 4)  ->  6x + 12  [engine: differs at {"x":"1"}]
+theorem c704 : ¬ ∀ x : ℝ, ((3:ℝ) * (x + (4:ℝ))) = (((6:ℝ) * x) + (12:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c621
+#print axioms c704
 
--- slip on expand1-3 step 1: 5(x + 7)  ->  5x + 34  [engine: differs at {"x":"1"}]
-theorem c624 : ¬ ∀ x : ℝ, ((5:ℝ) * (x + (7:ℝ))) = (((5:ℝ) * x) + (34:ℝ)) := by
+-- slip on expand1-19 step 1: 3(x + 4)  ->  3x + 24  [engine: differs at {"x":"1"}]
+theorem c707 : ¬ ∀ x : ℝ, ((3:ℝ) * (x + (4:ℝ))) = (((3:ℝ) * x) + (24:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c624
+#print axioms c707
 
--- slip on expand1-4 step 1: 2(x + 6)  ->  1x + 12  [engine: differs at {"x":"1"}]
-theorem c627 : ¬ ∀ x : ℝ, ((2:ℝ) * (x + (6:ℝ))) = (((1:ℝ) * x) + (12:ℝ)) := by
+-- slip on expand1-27 step 1: 5(x + 5)  ->  10x + 25  [engine: differs at {"x":"1"}]
+theorem c710 : ¬ ∀ x : ℝ, ((5:ℝ) * (x + (5:ℝ))) = (((10:ℝ) * x) + (25:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c627
+#print axioms c710
 
--- slip on expand1-4 step 1: 2(x + 6)  ->  2x + 11  [engine: differs at {"x":"1"}]
-theorem c630 : ¬ ∀ x : ℝ, ((2:ℝ) * (x + (6:ℝ))) = (((2:ℝ) * x) + (11:ℝ)) := by
+-- slip on expand1-27 step 1: 5(x + 5)  ->  5x + 50  [engine: differs at {"x":"1"}]
+theorem c713 : ¬ ∀ x : ℝ, ((5:ℝ) * (x + (5:ℝ))) = (((5:ℝ) * x) + (50:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c630
+#print axioms c713
 
--- slip on expand1-5 step 1: 4(x + 2)  ->  3x + 8  [engine: differs at {"x":"1"}]
-theorem c633 : ¬ ∀ x : ℝ, ((4:ℝ) * (x + (2:ℝ))) = (((3:ℝ) * x) + (8:ℝ)) := by
+-- slip on expand1-35 step 1: 6(x + 3)  ->  12x + 18  [engine: differs at {"x":"1"}]
+theorem c716 : ¬ ∀ x : ℝ, ((6:ℝ) * (x + (3:ℝ))) = (((12:ℝ) * x) + (18:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c633
+#print axioms c716
 
--- slip on expand1-5 step 1: 4(x + 2)  ->  4x + 7  [engine: differs at {"x":"1"}]
-theorem c636 : ¬ ∀ x : ℝ, ((4:ℝ) * (x + (2:ℝ))) = (((4:ℝ) * x) + (7:ℝ)) := by
+-- slip on expand1-35 step 1: 6(x + 3)  ->  6x + 36  [engine: differs at {"x":"1"}]
+theorem c719 : ¬ ∀ x : ℝ, ((6:ℝ) * (x + (3:ℝ))) = (((6:ℝ) * x) + (36:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c636
+#print axioms c719
 
--- slip on expand1-6 step 1: 3(x + 1)  ->  2x + 3  [engine: differs at {"x":"1"}]
-theorem c639 : ¬ ∀ x : ℝ, ((3:ℝ) * (x + (1:ℝ))) = (((2:ℝ) * x) + (3:ℝ)) := by
+-- slip on expand1-43 step 1: 6(x + 6)  ->  12x + 36  [engine: differs at {"x":"1"}]
+theorem c722 : ¬ ∀ x : ℝ, ((6:ℝ) * (x + (6:ℝ))) = (((12:ℝ) * x) + (36:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c639
+#print axioms c722
 
--- slip on expand1-6 step 1: 3(x + 1)  ->  3x + 2  [engine: differs at {"x":"1"}]
-theorem c642 : ¬ ∀ x : ℝ, ((3:ℝ) * (x + (1:ℝ))) = (((3:ℝ) * x) + (2:ℝ)) := by
+-- slip on expand1-43 step 1: 6(x + 6)  ->  6x + 72  [engine: differs at {"x":"1"}]
+theorem c725 : ¬ ∀ x : ℝ, ((6:ℝ) * (x + (6:ℝ))) = (((6:ℝ) * x) + (72:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c642
+#print axioms c725
 
--- slip on expand1-7 step 1: 6(x - 6)  ->  5x - 36  [engine: differs at {"x":"1"}]
-theorem c645 : ¬ ∀ x : ℝ, ((6:ℝ) * (x - (6:ℝ))) = (((5:ℝ) * x) - (36:ℝ)) := by
+-- slip on expand1-51 step 1: 6(x - 6)  ->  12x - 36  [engine: differs at {"x":"1"}]
+theorem c728 : ¬ ∀ x : ℝ, ((6:ℝ) * (x - (6:ℝ))) = (((12:ℝ) * x) - (36:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c645
+#print axioms c728
 
--- slip on expand1-7 step 1: 6(x - 6)  ->  6x - 35  [engine: differs at {"x":"1"}]
-theorem c648 : ¬ ∀ x : ℝ, ((6:ℝ) * (x - (6:ℝ))) = (((6:ℝ) * x) - (35:ℝ)) := by
+-- slip on expand1-51 step 1: 6(x - 6)  ->  6x - 72  [engine: differs at {"x":"1"}]
+theorem c731 : ¬ ∀ x : ℝ, ((6:ℝ) * (x - (6:ℝ))) = (((6:ℝ) * x) - (72:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c648
+#print axioms c731
 
--- slip on expand1-8 step 1: 2(x - 4)  ->  1x - 8  [engine: differs at {"x":"1"}]
-theorem c651 : ¬ ∀ x : ℝ, ((2:ℝ) * (x - (4:ℝ))) = (((1:ℝ) * x) - (8:ℝ)) := by
+-- slip on expand1-59 step 1: 3(x - 8)  ->  6x - 24  [engine: differs at {"x":"1"}]
+theorem c734 : ¬ ∀ x : ℝ, ((3:ℝ) * (x - (8:ℝ))) = (((6:ℝ) * x) - (24:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c651
+#print axioms c734
 
--- slip on expand1-8 step 1: 2(x - 4)  ->  2x - 7  [engine: differs at {"x":"1"}]
-theorem c654 : ¬ ∀ x : ℝ, ((2:ℝ) * (x - (4:ℝ))) = (((2:ℝ) * x) - (7:ℝ)) := by
+-- slip on expand1-59 step 1: 3(x - 8)  ->  3x - 48  [engine: differs at {"x":"1"}]
+theorem c737 : ¬ ∀ x : ℝ, ((3:ℝ) * (x - (8:ℝ))) = (((3:ℝ) * x) - (48:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c654
+#print axioms c737
 
--- slip on expand1-9 step 1: 2(x - 6)  ->  1x - 12  [engine: differs at {"x":"1"}]
-theorem c657 : ¬ ∀ x : ℝ, ((2:ℝ) * (x - (6:ℝ))) = (((1:ℝ) * x) - (12:ℝ)) := by
+-- slip on expand1-67 step 1: 6(x - 1)  ->  12x - 6  [engine: differs at {"x":"1"}]
+theorem c740 : ¬ ∀ x : ℝ, ((6:ℝ) * (x - (1:ℝ))) = (((12:ℝ) * x) - (6:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c657
+#print axioms c740
 
--- slip on expand1-9 step 1: 2(x - 6)  ->  2x - 11  [engine: differs at {"x":"1"}]
-theorem c660 : ¬ ∀ x : ℝ, ((2:ℝ) * (x - (6:ℝ))) = (((2:ℝ) * x) - (11:ℝ)) := by
+-- slip on expand1-67 step 1: 6(x - 1)  ->  6x - 12  [engine: differs at {"x":"1"}]
+theorem c743 : ¬ ∀ x : ℝ, ((6:ℝ) * (x - (1:ℝ))) = (((6:ℝ) * x) - (12:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c660
+#print axioms c743
 
--- slip on expand1-10 step 1: 3(x - 2)  ->  2x - 6  [engine: differs at {"x":"1"}]
-theorem c663 : ¬ ∀ x : ℝ, ((3:ℝ) * (x - (2:ℝ))) = (((2:ℝ) * x) - (6:ℝ)) := by
+-- slip on expand1-75 step 1: 2(x - 8)  ->  4x - 16  [engine: differs at {"x":"1"}]
+theorem c746 : ¬ ∀ x : ℝ, ((2:ℝ) * (x - (8:ℝ))) = (((4:ℝ) * x) - (16:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c663
+#print axioms c746
 
--- slip on expand1-10 step 1: 3(x - 2)  ->  3x - 5  [engine: differs at {"x":"1"}]
-theorem c666 : ¬ ∀ x : ℝ, ((3:ℝ) * (x - (2:ℝ))) = (((3:ℝ) * x) - (5:ℝ)) := by
+-- slip on expand1-75 step 1: 2(x - 8)  ->  2x - 32  [engine: differs at {"x":"1"}]
+theorem c749 : ¬ ∀ x : ℝ, ((2:ℝ) * (x - (8:ℝ))) = (((2:ℝ) * x) - (32:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c666
+#print axioms c749
 
--- slip on expand1-11 step 1: 7(x - 1)  ->  6x - 7  [engine: differs at {"x":"1"}]
-theorem c669 : ¬ ∀ x : ℝ, ((7:ℝ) * (x - (1:ℝ))) = (((6:ℝ) * x) - (7:ℝ)) := by
+-- slip on expand1-83 step 1: 3(x - 1)  ->  6x - 3  [engine: differs at {"x":"1"}]
+theorem c752 : ¬ ∀ x : ℝ, ((3:ℝ) * (x - (1:ℝ))) = (((6:ℝ) * x) - (3:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c669
+#print axioms c752
 
--- slip on expand1-11 step 1: 7(x - 1)  ->  7x - 6  [engine: differs at {"x":"1"}]
-theorem c672 : ¬ ∀ x : ℝ, ((7:ℝ) * (x - (1:ℝ))) = (((7:ℝ) * x) - (6:ℝ)) := by
+-- slip on expand1-83 step 1: 3(x - 1)  ->  3x - 6  [engine: differs at {"x":"1"}]
+theorem c755 : ¬ ∀ x : ℝ, ((3:ℝ) * (x - (1:ℝ))) = (((3:ℝ) * x) - (6:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c672
+#print axioms c755
 
--- slip on expand1-12 step 1: 3(2x + 2)  ->  5x + 6  [engine: differs at {"x":"1"}]
-theorem c675 : ¬ ∀ x : ℝ, ((3:ℝ) * (((2:ℝ) * x) + (2:ℝ))) = (((5:ℝ) * x) + (6:ℝ)) := by
+-- slip on expand1-91 step 1: 7(x - 9)  ->  14x - 63  [engine: differs at {"x":"1"}]
+theorem c758 : ¬ ∀ x : ℝ, ((7:ℝ) * (x - (9:ℝ))) = (((14:ℝ) * x) - (63:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c675
+#print axioms c758
 
--- slip on expand1-12 step 1: 3(2x + 2)  ->  6x + 5  [engine: differs at {"x":"1"}]
-theorem c678 : ¬ ∀ x : ℝ, ((3:ℝ) * (((2:ℝ) * x) + (2:ℝ))) = (((6:ℝ) * x) + (5:ℝ)) := by
+-- slip on expand1-91 step 1: 7(x - 9)  ->  7x - 126  [engine: differs at {"x":"1"}]
+theorem c761 : ¬ ∀ x : ℝ, ((7:ℝ) * (x - (9:ℝ))) = (((7:ℝ) * x) - (126:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c678
+#print axioms c761
 
--- slip on expand1-13 step 1: 4(2x + 5)  ->  7x + 20  [engine: differs at {"x":"1"}]
-theorem c681 : ¬ ∀ x : ℝ, ((4:ℝ) * (((2:ℝ) * x) + (5:ℝ))) = (((7:ℝ) * x) + (20:ℝ)) := by
+-- slip on expand1-99 step 1: 6(x - 3)  ->  12x - 18  [engine: differs at {"x":"1"}]
+theorem c764 : ¬ ∀ x : ℝ, ((6:ℝ) * (x - (3:ℝ))) = (((12:ℝ) * x) - (18:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c681
+#print axioms c764
 
--- slip on expand1-13 step 1: 4(2x + 5)  ->  8x + 19  [engine: differs at {"x":"1"}]
-theorem c684 : ¬ ∀ x : ℝ, ((4:ℝ) * (((2:ℝ) * x) + (5:ℝ))) = (((8:ℝ) * x) + (19:ℝ)) := by
+-- slip on expand1-99 step 1: 6(x - 3)  ->  6x - 36  [engine: differs at {"x":"1"}]
+theorem c767 : ¬ ∀ x : ℝ, ((6:ℝ) * (x - (3:ℝ))) = (((6:ℝ) * x) - (36:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c684
+#print axioms c767
 
--- slip on expand1-14 step 1: 2(2x + 4)  ->  3x + 8  [engine: differs at {"x":"1"}]
-theorem c687 : ¬ ∀ x : ℝ, ((2:ℝ) * (((2:ℝ) * x) + (4:ℝ))) = (((3:ℝ) * x) + (8:ℝ)) := by
+-- slip on expand1-107 step 1: 2(5x + 6)  ->  20x + 12  [engine: differs at {"x":"1"}]
+theorem c770 : ¬ ∀ x : ℝ, ((2:ℝ) * (((5:ℝ) * x) + (6:ℝ))) = (((20:ℝ) * x) + (12:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c687
+#print axioms c770
 
--- slip on expand1-14 step 1: 2(2x + 4)  ->  4x + 7  [engine: differs at {"x":"1"}]
-theorem c690 : ¬ ∀ x : ℝ, ((2:ℝ) * (((2:ℝ) * x) + (4:ℝ))) = (((4:ℝ) * x) + (7:ℝ)) := by
+-- slip on expand1-107 step 1: 2(5x + 6)  ->  10x + 24  [engine: differs at {"x":"1"}]
+theorem c773 : ¬ ∀ x : ℝ, ((2:ℝ) * (((5:ℝ) * x) + (6:ℝ))) = (((10:ℝ) * x) + (24:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c690
+#print axioms c773
 
--- slip on expand1-15 step 1: 5(3x + 3)  ->  14x + 15  [engine: differs at {"x":"1"}]
-theorem c693 : ¬ ∀ x : ℝ, ((5:ℝ) * (((3:ℝ) * x) + (3:ℝ))) = (((14:ℝ) * x) + (15:ℝ)) := by
+-- slip on expand1-115 step 1: 3(4x + 4)  ->  24x + 12  [engine: differs at {"x":"1"}]
+theorem c776 : ¬ ∀ x : ℝ, ((3:ℝ) * (((4:ℝ) * x) + (4:ℝ))) = (((24:ℝ) * x) + (12:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c693
+#print axioms c776
 
--- slip on expand1-15 step 1: 5(3x + 3)  ->  15x + 14  [engine: differs at {"x":"1"}]
-theorem c696 : ¬ ∀ x : ℝ, ((5:ℝ) * (((3:ℝ) * x) + (3:ℝ))) = (((15:ℝ) * x) + (14:ℝ)) := by
+-- slip on expand1-115 step 1: 3(4x + 4)  ->  12x + 24  [engine: differs at {"x":"1"}]
+theorem c779 : ¬ ∀ x : ℝ, ((3:ℝ) * (((4:ℝ) * x) + (4:ℝ))) = (((12:ℝ) * x) + (24:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c696
+#print axioms c779
 
--- slip on expand1-16 step 1: 2(2x + 2)  ->  3x + 4  [engine: differs at {"x":"1"}]
-theorem c699 : ¬ ∀ x : ℝ, ((2:ℝ) * (((2:ℝ) * x) + (2:ℝ))) = (((3:ℝ) * x) + (4:ℝ)) := by
+-- slip on expand1-123 step 1: 5(2x + 5)  ->  20x + 25  [engine: differs at {"x":"1"}]
+theorem c782 : ¬ ∀ x : ℝ, ((5:ℝ) * (((2:ℝ) * x) + (5:ℝ))) = (((20:ℝ) * x) + (25:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c699
+#print axioms c782
 
--- slip on expand1-16 step 1: 2(2x + 2)  ->  4x + 3  [engine: differs at {"x":"1"}]
-theorem c702 : ¬ ∀ x : ℝ, ((2:ℝ) * (((2:ℝ) * x) + (2:ℝ))) = (((4:ℝ) * x) + (3:ℝ)) := by
+-- slip on expand1-123 step 1: 5(2x + 5)  ->  10x + 50  [engine: differs at {"x":"1"}]
+theorem c785 : ¬ ∀ x : ℝ, ((5:ℝ) * (((2:ℝ) * x) + (5:ℝ))) = (((10:ℝ) * x) + (50:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c702
+#print axioms c785
 
--- slip on expand1-17 step 1: -5(x - 5)  ->  -4x + 25  [engine: differs at {"x":"1"}]
-theorem c705 : ¬ ∀ x : ℝ, (-((5:ℝ) * (x - (5:ℝ)))) = ((-((4:ℝ) * x)) + (25:ℝ)) := by
+-- slip on expand1-131 step 1: 2(5x + 3)  ->  20x + 6  [engine: differs at {"x":"1"}]
+theorem c788 : ¬ ∀ x : ℝ, ((2:ℝ) * (((5:ℝ) * x) + (3:ℝ))) = (((20:ℝ) * x) + (6:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c705
+#print axioms c788
 
--- slip on expand1-17 step 1: -5(x - 5)  ->  -5x + 24  [engine: differs at {"x":"1"}]
-theorem c708 : ¬ ∀ x : ℝ, (-((5:ℝ) * (x - (5:ℝ)))) = ((-((5:ℝ) * x)) + (24:ℝ)) := by
+-- slip on expand1-131 step 1: 2(5x + 3)  ->  10x + 12  [engine: differs at {"x":"1"}]
+theorem c791 : ¬ ∀ x : ℝ, ((2:ℝ) * (((5:ℝ) * x) + (3:ℝ))) = (((10:ℝ) * x) + (12:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c708
+#print axioms c791
 
--- slip on expand1-18 step 1: -4(x - 1)  ->  -3x + 4  [engine: differs at {"x":"1"}]
-theorem c711 : ¬ ∀ x : ℝ, (-((4:ℝ) * (x - (1:ℝ)))) = ((-((3:ℝ) * x)) + (4:ℝ)) := by
+-- slip on expand1-139 step 1: 6(2x + 3)  ->  24x + 18  [engine: differs at {"x":"1"}]
+theorem c794 : ¬ ∀ x : ℝ, ((6:ℝ) * (((2:ℝ) * x) + (3:ℝ))) = (((24:ℝ) * x) + (18:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c711
+#print axioms c794
 
--- slip on expand1-18 step 1: -4(x - 1)  ->  -4x + 3  [engine: differs at {"x":"1"}]
-theorem c714 : ¬ ∀ x : ℝ, (-((4:ℝ) * (x - (1:ℝ)))) = ((-((4:ℝ) * x)) + (3:ℝ)) := by
+-- slip on expand1-139 step 1: 6(2x + 3)  ->  12x + 36  [engine: differs at {"x":"1"}]
+theorem c797 : ¬ ∀ x : ℝ, ((6:ℝ) * (((2:ℝ) * x) + (3:ℝ))) = (((12:ℝ) * x) + (36:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c714
+#print axioms c797
 
--- slip on expand1-19 step 1: -5(x - 2)  ->  -4x + 10  [engine: differs at {"x":"1"}]
-theorem c717 : ¬ ∀ x : ℝ, (-((5:ℝ) * (x - (2:ℝ)))) = ((-((4:ℝ) * x)) + (10:ℝ)) := by
+-- slip on expand1-147 step 1: 6(4x + 4)  ->  48x + 24  [engine: differs at {"x":"1"}]
+theorem c800 : ¬ ∀ x : ℝ, ((6:ℝ) * (((4:ℝ) * x) + (4:ℝ))) = (((48:ℝ) * x) + (24:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c717
+#print axioms c800
 
--- slip on expand1-19 step 1: -5(x - 2)  ->  -5x + 9  [engine: differs at {"x":"1"}]
-theorem c720 : ¬ ∀ x : ℝ, (-((5:ℝ) * (x - (2:ℝ)))) = ((-((5:ℝ) * x)) + (9:ℝ)) := by
+-- slip on expand1-147 step 1: 6(4x + 4)  ->  24x + 48  [engine: differs at {"x":"1"}]
+theorem c803 : ¬ ∀ x : ℝ, ((6:ℝ) * (((4:ℝ) * x) + (4:ℝ))) = (((24:ℝ) * x) + (48:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c720
+#print axioms c803
 
--- slip on expand1-20 step 1: -6(x + 7)  ->  -5x - 42  [engine: differs at {"x":"1"}]
-theorem c723 : ¬ ∀ x : ℝ, (-((6:ℝ) * (x + (7:ℝ)))) = ((-((5:ℝ) * x)) - (42:ℝ)) := by
+-- slip on expand1-155 step 1: -4(x - 5)  ->  -8x + 20  [engine: differs at {"x":"1"}]
+theorem c806 : ¬ ∀ x : ℝ, (-((4:ℝ) * (x - (5:ℝ)))) = ((-((8:ℝ) * x)) + (20:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c723
+#print axioms c806
 
--- slip on expand1-20 step 1: -6(x + 7)  ->  -6x - 41  [engine: differs at {"x":"1"}]
-theorem c726 : ¬ ∀ x : ℝ, (-((6:ℝ) * (x + (7:ℝ)))) = ((-((6:ℝ) * x)) - (41:ℝ)) := by
+-- slip on expand1-155 step 1: -4(x - 5)  ->  -4x + 40  [engine: differs at {"x":"1"}]
+theorem c809 : ¬ ∀ x : ℝ, (-((4:ℝ) * (x - (5:ℝ)))) = ((-((4:ℝ) * x)) + (40:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c726
+#print axioms c809
 
--- slip on expand1-21 step 1: -2(x + 4)  ->  -1x - 8  [engine: differs at {"x":"1"}]
-theorem c729 : ¬ ∀ x : ℝ, (-((2:ℝ) * (x + (4:ℝ)))) = ((-((1:ℝ) * x)) - (8:ℝ)) := by
+-- slip on expand1-163 step 1: -3(x - 7)  ->  -6x + 21  [engine: differs at {"x":"1"}]
+theorem c812 : ¬ ∀ x : ℝ, (-((3:ℝ) * (x - (7:ℝ)))) = ((-((6:ℝ) * x)) + (21:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c729
+#print axioms c812
 
--- slip on expand1-21 step 1: -2(x + 4)  ->  -2x - 7  [engine: differs at {"x":"1"}]
-theorem c732 : ¬ ∀ x : ℝ, (-((2:ℝ) * (x + (4:ℝ)))) = ((-((2:ℝ) * x)) - (7:ℝ)) := by
+-- slip on expand1-163 step 1: -3(x - 7)  ->  -3x + 42  [engine: differs at {"x":"1"}]
+theorem c815 : ¬ ∀ x : ℝ, (-((3:ℝ) * (x - (7:ℝ)))) = ((-((3:ℝ) * x)) + (42:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c732
+#print axioms c815
 
--- slip on expand1-22 step 1: -3(x + 7)  ->  -2x - 21  [engine: differs at {"x":"1"}]
-theorem c735 : ¬ ∀ x : ℝ, (-((3:ℝ) * (x + (7:ℝ)))) = ((-((2:ℝ) * x)) - (21:ℝ)) := by
+-- slip on expand1-171 step 1: -2(x - 2)  ->  -4x + 4  [engine: differs at {"x":"1"}]
+theorem c818 : ¬ ∀ x : ℝ, (-((2:ℝ) * (x - (2:ℝ)))) = ((-((4:ℝ) * x)) + (4:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c735
+#print axioms c818
 
--- slip on expand1-22 step 1: -3(x + 7)  ->  -3x - 20  [engine: differs at {"x":"1"}]
-theorem c738 : ¬ ∀ x : ℝ, (-((3:ℝ) * (x + (7:ℝ)))) = ((-((3:ℝ) * x)) - (20:ℝ)) := by
+-- slip on expand1-171 step 1: -2(x - 2)  ->  -2x + 8  [engine: differs at {"x":"1"}]
+theorem c821 : ¬ ∀ x : ℝ, (-((2:ℝ) * (x - (2:ℝ)))) = ((-((2:ℝ) * x)) + (8:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c738
+#print axioms c821
 
--- slip on expand1-23 step 1: x(x + 4)  ->  x^1 + 4x  [engine: differs at {"x":"2"}]
-theorem c741 : ¬ ∀ x : ℝ, (x * (x + (4:ℝ))) = ((x^1) + ((4:ℝ) * x)) := by
+-- slip on expand1-179 step 1: -3(x - 5)  ->  -6x + 15  [engine: differs at {"x":"1"}]
+theorem c824 : ¬ ∀ x : ℝ, (-((3:ℝ) * (x - (5:ℝ)))) = ((-((6:ℝ) * x)) + (15:ℝ)) := by
+  intro h
+  have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c824
+
+-- slip on expand1-179 step 1: -3(x - 5)  ->  -3x + 30  [engine: differs at {"x":"1"}]
+theorem c827 : ¬ ∀ x : ℝ, (-((3:ℝ) * (x - (5:ℝ)))) = ((-((3:ℝ) * x)) + (30:ℝ)) := by
+  intro h
+  have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c827
+
+-- slip on expand1-187 step 1: -2(x + 4)  ->  -4x - 8  [engine: differs at {"x":"1"}]
+theorem c830 : ¬ ∀ x : ℝ, (-((2:ℝ) * (x + (4:ℝ)))) = ((-((4:ℝ) * x)) - (8:ℝ)) := by
+  intro h
+  have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c830
+
+-- slip on expand1-187 step 1: -2(x + 4)  ->  -2x - 16  [engine: differs at {"x":"1"}]
+theorem c833 : ¬ ∀ x : ℝ, (-((2:ℝ) * (x + (4:ℝ)))) = ((-((2:ℝ) * x)) - (16:ℝ)) := by
+  intro h
+  have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c833
+
+-- slip on expand1-195 step 1: -3(x + 4)  ->  -6x - 12  [engine: differs at {"x":"1"}]
+theorem c836 : ¬ ∀ x : ℝ, (-((3:ℝ) * (x + (4:ℝ)))) = ((-((6:ℝ) * x)) - (12:ℝ)) := by
+  intro h
+  have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c836
+
+-- slip on expand1-195 step 1: -3(x + 4)  ->  -3x - 24  [engine: differs at {"x":"1"}]
+theorem c839 : ¬ ∀ x : ℝ, (-((3:ℝ) * (x + (4:ℝ)))) = ((-((3:ℝ) * x)) - (24:ℝ)) := by
+  intro h
+  have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c839
+
+-- slip on expand1-203 step 1: -5(x + 2)  ->  -10x - 10  [engine: differs at {"x":"1"}]
+theorem c842 : ¬ ∀ x : ℝ, (-((5:ℝ) * (x + (2:ℝ)))) = ((-((10:ℝ) * x)) - (10:ℝ)) := by
+  intro h
+  have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c842
+
+-- slip on expand1-203 step 1: -5(x + 2)  ->  -5x - 20  [engine: differs at {"x":"1"}]
+theorem c845 : ¬ ∀ x : ℝ, (-((5:ℝ) * (x + (2:ℝ)))) = ((-((5:ℝ) * x)) - (20:ℝ)) := by
+  intro h
+  have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c845
+
+-- slip on expand1-211 step 1: -6(x + 6)  ->  -12x - 36  [engine: differs at {"x":"1"}]
+theorem c848 : ¬ ∀ x : ℝ, (-((6:ℝ) * (x + (6:ℝ)))) = ((-((12:ℝ) * x)) - (36:ℝ)) := by
+  intro h
+  have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c848
+
+-- slip on expand1-211 step 1: -6(x + 6)  ->  -6x - 72  [engine: differs at {"x":"1"}]
+theorem c851 : ¬ ∀ x : ℝ, (-((6:ℝ) * (x + (6:ℝ)))) = ((-((6:ℝ) * x)) - (72:ℝ)) := by
+  intro h
+  have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c851
+
+-- slip on expand1-219 step 1: -6(x + 5)  ->  -12x - 30  [engine: differs at {"x":"1"}]
+theorem c854 : ¬ ∀ x : ℝ, (-((6:ℝ) * (x + (5:ℝ)))) = ((-((12:ℝ) * x)) - (30:ℝ)) := by
+  intro h
+  have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c854
+
+-- slip on expand1-219 step 1: -6(x + 5)  ->  -6x - 60  [engine: differs at {"x":"1"}]
+theorem c857 : ¬ ∀ x : ℝ, (-((6:ℝ) * (x + (5:ℝ)))) = ((-((6:ℝ) * x)) - (60:ℝ)) := by
+  intro h
+  have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c857
+
+-- slip on expand1-227 step 1: x(x + 3)  ->  x^4 + 3x  [engine: differs at {"x":"2"}]
+theorem c860 : ¬ ∀ x : ℝ, (x * (x + (3:ℝ))) = ((x^4) + ((3:ℝ) * x)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c741
+#print axioms c860
 
--- slip on expand1-23 step 1: x(x + 4)  ->  x^2 + 3x  [engine: differs at {"x":"2"}]
-theorem c744 : ¬ ∀ x : ℝ, (x * (x + (4:ℝ))) = ((x^2) + ((3:ℝ) * x)) := by
+-- slip on expand1-227 step 1: x(x + 3)  ->  x^2 + 6x  [engine: differs at {"x":"2"}]
+theorem c863 : ¬ ∀ x : ℝ, (x * (x + (3:ℝ))) = ((x^2) + ((6:ℝ) * x)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c744
+#print axioms c863
 
--- slip on expand1-24 step 1: x(x + 5)  ->  x^1 + 5x  [engine: differs at {"x":"2"}]
-theorem c747 : ¬ ∀ x : ℝ, (x * (x + (5:ℝ))) = ((x^1) + ((5:ℝ) * x)) := by
+-- slip on expand1-235 step 1: 3x(x - 1)  ->  6x^2 - 3x  [engine: differs at {"x":"2"}]
+theorem c866 : ¬ ∀ x : ℝ, (((3:ℝ) * x) * (x - (1:ℝ))) = (((6:ℝ) * (x^2)) - ((3:ℝ) * x)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c747
+#print axioms c866
 
--- slip on expand1-24 step 1: x(x + 5)  ->  x^2 + 4x  [engine: differs at {"x":"2"}]
-theorem c750 : ¬ ∀ x : ℝ, (x * (x + (5:ℝ))) = ((x^2) + ((4:ℝ) * x)) := by
+-- slip on expand1-235 step 1: 3x(x - 1)  ->  3x^4 - 3x  [engine: differs at {"x":"2"}]
+theorem c869 : ¬ ∀ x : ℝ, (((3:ℝ) * x) * (x - (1:ℝ))) = (((3:ℝ) * (x^4)) - ((3:ℝ) * x)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c750
+#print axioms c869
 
--- slip on expand1-25 step 1: x(x + 8)  ->  x^1 + 8x  [engine: differs at {"x":"2"}]
-theorem c753 : ¬ ∀ x : ℝ, (x * (x + (8:ℝ))) = ((x^1) + ((8:ℝ) * x)) := by
+-- slip on expand1-243 step 1: 3x(x - 2)  ->  6x^2 - 6x  [engine: differs at {"x":"2"}]
+theorem c872 : ¬ ∀ x : ℝ, (((3:ℝ) * x) * (x - (2:ℝ))) = (((6:ℝ) * (x^2)) - ((6:ℝ) * x)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c753
+#print axioms c872
 
--- slip on expand1-25 step 1: x(x + 8)  ->  x^2 + 7x  [engine: differs at {"x":"2"}]
-theorem c756 : ¬ ∀ x : ℝ, (x * (x + (8:ℝ))) = ((x^2) + ((7:ℝ) * x)) := by
+-- slip on expand1-243 step 1: 3x(x - 2)  ->  3x^4 - 6x  [engine: differs at {"x":"2"}]
+theorem c875 : ¬ ∀ x : ℝ, (((3:ℝ) * x) * (x - (2:ℝ))) = (((3:ℝ) * (x^4)) - ((6:ℝ) * x)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c756
+#print axioms c875
 
--- slip on expand1-26 step 1: 2x(x - 5)  ->  1x^2 - 10x  [engine: differs at {"x":"2"}]
-theorem c759 : ¬ ∀ x : ℝ, (((2:ℝ) * x) * (x - (5:ℝ))) = (((1:ℝ) * (x^2)) - ((10:ℝ) * x)) := by
+-- slip on expand1-251 step 1: 3x(x - 5)  ->  6x^2 - 15x  [engine: differs at {"x":"2"}]
+theorem c878 : ¬ ∀ x : ℝ, (((3:ℝ) * x) * (x - (5:ℝ))) = (((6:ℝ) * (x^2)) - ((15:ℝ) * x)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c759
+#print axioms c878
 
--- slip on expand1-26 step 1: 2x(x - 5)  ->  2x^1 - 10x  [engine: differs at {"x":"2"}]
-theorem c762 : ¬ ∀ x : ℝ, (((2:ℝ) * x) * (x - (5:ℝ))) = (((2:ℝ) * (x^1)) - ((10:ℝ) * x)) := by
+-- slip on expand1-251 step 1: 3x(x - 5)  ->  3x^4 - 15x  [engine: differs at {"x":"2"}]
+theorem c881 : ¬ ∀ x : ℝ, (((3:ℝ) * x) * (x - (5:ℝ))) = (((3:ℝ) * (x^4)) - ((15:ℝ) * x)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c762
+#print axioms c881
 
--- slip on expand1-27 step 1: 2x(x - 3)  ->  1x^2 - 6x  [engine: differs at {"x":"2"}]
-theorem c765 : ¬ ∀ x : ℝ, (((2:ℝ) * x) * (x - (3:ℝ))) = (((1:ℝ) * (x^2)) - ((6:ℝ) * x)) := by
-  intro h
-  have h2 := h (2:ℝ)
-  norm_num at h2
-#print axioms c765
-
--- slip on expand1-27 step 1: 2x(x - 3)  ->  2x^1 - 6x  [engine: differs at {"x":"2"}]
-theorem c768 : ¬ ∀ x : ℝ, (((2:ℝ) * x) * (x - (3:ℝ))) = (((2:ℝ) * (x^1)) - ((6:ℝ) * x)) := by
-  intro h
-  have h2 := h (2:ℝ)
-  norm_num at h2
-#print axioms c768
-
--- slip on expand1-28 step 1: 4x(x - 1)  ->  3x^2 - 4x  [engine: differs at {"x":"2"}]
-theorem c771 : ¬ ∀ x : ℝ, (((4:ℝ) * x) * (x - (1:ℝ))) = (((3:ℝ) * (x^2)) - ((4:ℝ) * x)) := by
-  intro h
-  have h2 := h (2:ℝ)
-  norm_num at h2
-#print axioms c771
-
--- slip on expand1-28 step 1: 4x(x - 1)  ->  4x^1 - 4x  [engine: differs at {"x":"2"}]
-theorem c774 : ¬ ∀ x : ℝ, (((4:ℝ) * x) * (x - (1:ℝ))) = (((4:ℝ) * (x^1)) - ((4:ℝ) * x)) := by
-  intro h
-  have h2 := h (2:ℝ)
-  norm_num at h2
-#print axioms c774
-
--- slip on expand1-29 step 1: 2(x + 5) + 2(x + 5)  ->  1x + 10 + 2x + 10  [engine: differs at {"x":"1"}]
-theorem c777 : ¬ ∀ x : ℝ, (((2:ℝ) * (x + (5:ℝ))) + ((2:ℝ) * (x + (5:ℝ)))) = (((((1:ℝ) * x) + (10:ℝ)) + ((2:ℝ) * x)) + (10:ℝ)) := by
+-- slip on expand1-259 step 1: 5(x + 5) + 5(x + 3)  ->  10x + 25 + 5x + 15  [engine: differs at {"x":"1"}]
+theorem c884 : ¬ ∀ x : ℝ, (((5:ℝ) * (x + (5:ℝ))) + ((5:ℝ) * (x + (3:ℝ)))) = (((((10:ℝ) * x) + (25:ℝ)) + ((5:ℝ) * x)) + (15:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c777
+#print axioms c884
 
--- slip on expand1-29 step 1: 2(x + 5) + 2(x + 5)  ->  2x + 9 + 2x + 10  [engine: differs at {"x":"1"}]
-theorem c780 : ¬ ∀ x : ℝ, (((2:ℝ) * (x + (5:ℝ))) + ((2:ℝ) * (x + (5:ℝ)))) = (((((2:ℝ) * x) + (9:ℝ)) + ((2:ℝ) * x)) + (10:ℝ)) := by
+-- slip on expand1-259 step 1: 5(x + 5) + 5(x + 3)  ->  5x + 50 + 5x + 15  [engine: differs at {"x":"1"}]
+theorem c887 : ¬ ∀ x : ℝ, (((5:ℝ) * (x + (5:ℝ))) + ((5:ℝ) * (x + (3:ℝ)))) = (((((5:ℝ) * x) + (50:ℝ)) + ((5:ℝ) * x)) + (15:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c780
+#print axioms c887
 
--- slip on expand1-29 step 2: 2x + 10 + 2x + 10  ->  3x + 20  [engine: differs at {"x":"1"}]
-theorem c783 : ¬ ∀ x : ℝ, (((((2:ℝ) * x) + (10:ℝ)) + ((2:ℝ) * x)) + (10:ℝ)) = (((3:ℝ) * x) + (20:ℝ)) := by
+-- slip on expand1-259 step 2: 5x + 25 + 5x + 15  ->  20x + 40  [engine: differs at {"x":"1"}]
+theorem c890 : ¬ ∀ x : ℝ, (((((5:ℝ) * x) + (25:ℝ)) + ((5:ℝ) * x)) + (15:ℝ)) = (((20:ℝ) * x) + (40:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c783
+#print axioms c890
 
--- slip on expand1-29 step 2: 2x + 10 + 2x + 10  ->  4x + 19  [engine: differs at {"x":"1"}]
-theorem c786 : ¬ ∀ x : ℝ, (((((2:ℝ) * x) + (10:ℝ)) + ((2:ℝ) * x)) + (10:ℝ)) = (((4:ℝ) * x) + (19:ℝ)) := by
+-- slip on expand1-259 step 2: 5x + 25 + 5x + 15  ->  10x + 80  [engine: differs at {"x":"1"}]
+theorem c893 : ¬ ∀ x : ℝ, (((((5:ℝ) * x) + (25:ℝ)) + ((5:ℝ) * x)) + (15:ℝ)) = (((10:ℝ) * x) + (80:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c786
+#print axioms c893
 
--- slip on expand1-30 step 1: 5(x + 5) + 2(x + 2)  ->  4x + 25 + 2x + 4  [engine: differs at {"x":"1"}]
-theorem c789 : ¬ ∀ x : ℝ, (((5:ℝ) * (x + (5:ℝ))) + ((2:ℝ) * (x + (2:ℝ)))) = (((((4:ℝ) * x) + (25:ℝ)) + ((2:ℝ) * x)) + (4:ℝ)) := by
+-- slip on expand1-267 step 1: 5(x + 3) + 2(x + 1)  ->  10x + 15 + 2x + 2  [engine: differs at {"x":"1"}]
+theorem c896 : ¬ ∀ x : ℝ, (((5:ℝ) * (x + (3:ℝ))) + ((2:ℝ) * (x + (1:ℝ)))) = (((((10:ℝ) * x) + (15:ℝ)) + ((2:ℝ) * x)) + (2:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c789
+#print axioms c896
 
--- slip on expand1-30 step 1: 5(x + 5) + 2(x + 2)  ->  5x + 24 + 2x + 4  [engine: differs at {"x":"1"}]
-theorem c792 : ¬ ∀ x : ℝ, (((5:ℝ) * (x + (5:ℝ))) + ((2:ℝ) * (x + (2:ℝ)))) = (((((5:ℝ) * x) + (24:ℝ)) + ((2:ℝ) * x)) + (4:ℝ)) := by
+-- slip on expand1-267 step 1: 5(x + 3) + 2(x + 1)  ->  5x + 30 + 2x + 2  [engine: differs at {"x":"1"}]
+theorem c899 : ¬ ∀ x : ℝ, (((5:ℝ) * (x + (3:ℝ))) + ((2:ℝ) * (x + (1:ℝ)))) = (((((5:ℝ) * x) + (30:ℝ)) + ((2:ℝ) * x)) + (2:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c792
+#print axioms c899
 
--- slip on expand1-30 step 2: 5x + 25 + 2x + 4  ->  6x + 29  [engine: differs at {"x":"1"}]
-theorem c795 : ¬ ∀ x : ℝ, (((((5:ℝ) * x) + (25:ℝ)) + ((2:ℝ) * x)) + (4:ℝ)) = (((6:ℝ) * x) + (29:ℝ)) := by
+-- slip on expand1-267 step 2: 5x + 15 + 2x + 2  ->  14x + 17  [engine: differs at {"x":"1"}]
+theorem c902 : ¬ ∀ x : ℝ, (((((5:ℝ) * x) + (15:ℝ)) + ((2:ℝ) * x)) + (2:ℝ)) = (((14:ℝ) * x) + (17:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c795
+#print axioms c902
 
--- slip on expand1-30 step 2: 5x + 25 + 2x + 4  ->  7x + 28  [engine: differs at {"x":"1"}]
-theorem c798 : ¬ ∀ x : ℝ, (((((5:ℝ) * x) + (25:ℝ)) + ((2:ℝ) * x)) + (4:ℝ)) = (((7:ℝ) * x) + (28:ℝ)) := by
+-- slip on expand1-267 step 2: 5x + 15 + 2x + 2  ->  7x + 34  [engine: differs at {"x":"1"}]
+theorem c905 : ¬ ∀ x : ℝ, (((((5:ℝ) * x) + (15:ℝ)) + ((2:ℝ) * x)) + (2:ℝ)) = (((7:ℝ) * x) + (34:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c798
+#print axioms c905
 
--- slip on expand1-31 step 1: 2(x + 2) + 5(x + 2)  ->  1x + 4 + 5x + 10  [engine: differs at {"x":"1"}]
-theorem c801 : ¬ ∀ x : ℝ, (((2:ℝ) * (x + (2:ℝ))) + ((5:ℝ) * (x + (2:ℝ)))) = (((((1:ℝ) * x) + (4:ℝ)) + ((5:ℝ) * x)) + (10:ℝ)) := by
+-- slip on expand1-275 step 1: 3(x + 6) + 4(x + 1)  ->  6x + 18 + 4x + 4  [engine: differs at {"x":"1"}]
+theorem c908 : ¬ ∀ x : ℝ, (((3:ℝ) * (x + (6:ℝ))) + ((4:ℝ) * (x + (1:ℝ)))) = (((((6:ℝ) * x) + (18:ℝ)) + ((4:ℝ) * x)) + (4:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c801
+#print axioms c908
 
--- slip on expand1-31 step 1: 2(x + 2) + 5(x + 2)  ->  2x + 3 + 5x + 10  [engine: differs at {"x":"1"}]
-theorem c804 : ¬ ∀ x : ℝ, (((2:ℝ) * (x + (2:ℝ))) + ((5:ℝ) * (x + (2:ℝ)))) = (((((2:ℝ) * x) + (3:ℝ)) + ((5:ℝ) * x)) + (10:ℝ)) := by
+-- slip on expand1-275 step 1: 3(x + 6) + 4(x + 1)  ->  3x + 36 + 4x + 4  [engine: differs at {"x":"1"}]
+theorem c911 : ¬ ∀ x : ℝ, (((3:ℝ) * (x + (6:ℝ))) + ((4:ℝ) * (x + (1:ℝ)))) = (((((3:ℝ) * x) + (36:ℝ)) + ((4:ℝ) * x)) + (4:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c804
+#print axioms c911
 
--- slip on expand1-31 step 2: 2x + 4 + 5x + 10  ->  6x + 14  [engine: differs at {"x":"1"}]
-theorem c807 : ¬ ∀ x : ℝ, (((((2:ℝ) * x) + (4:ℝ)) + ((5:ℝ) * x)) + (10:ℝ)) = (((6:ℝ) * x) + (14:ℝ)) := by
+-- slip on expand1-275 step 2: 3x + 18 + 4x + 4  ->  14x + 22  [engine: differs at {"x":"1"}]
+theorem c914 : ¬ ∀ x : ℝ, (((((3:ℝ) * x) + (18:ℝ)) + ((4:ℝ) * x)) + (4:ℝ)) = (((14:ℝ) * x) + (22:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c807
+#print axioms c914
 
--- slip on expand1-31 step 2: 2x + 4 + 5x + 10  ->  7x + 13  [engine: differs at {"x":"1"}]
-theorem c810 : ¬ ∀ x : ℝ, (((((2:ℝ) * x) + (4:ℝ)) + ((5:ℝ) * x)) + (10:ℝ)) = (((7:ℝ) * x) + (13:ℝ)) := by
+-- slip on expand1-275 step 2: 3x + 18 + 4x + 4  ->  7x + 44  [engine: differs at {"x":"1"}]
+theorem c917 : ¬ ∀ x : ℝ, (((((3:ℝ) * x) + (18:ℝ)) + ((4:ℝ) * x)) + (4:ℝ)) = (((7:ℝ) * x) + (44:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c810
+#print axioms c917
 
--- slip on expand1-32 step 1: 4(x + 6) + 2(x + 2)  ->  3x + 24 + 2x + 4  [engine: differs at {"x":"1"}]
-theorem c813 : ¬ ∀ x : ℝ, (((4:ℝ) * (x + (6:ℝ))) + ((2:ℝ) * (x + (2:ℝ)))) = (((((3:ℝ) * x) + (24:ℝ)) + ((2:ℝ) * x)) + (4:ℝ)) := by
+-- slip on expand1-283 step 1: 5(x + 5) + 4(x + 1)  ->  10x + 25 + 4x + 4  [engine: differs at {"x":"1"}]
+theorem c920 : ¬ ∀ x : ℝ, (((5:ℝ) * (x + (5:ℝ))) + ((4:ℝ) * (x + (1:ℝ)))) = (((((10:ℝ) * x) + (25:ℝ)) + ((4:ℝ) * x)) + (4:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c813
+#print axioms c920
 
--- slip on expand1-32 step 1: 4(x + 6) + 2(x + 2)  ->  4x + 23 + 2x + 4  [engine: differs at {"x":"1"}]
-theorem c816 : ¬ ∀ x : ℝ, (((4:ℝ) * (x + (6:ℝ))) + ((2:ℝ) * (x + (2:ℝ)))) = (((((4:ℝ) * x) + (23:ℝ)) + ((2:ℝ) * x)) + (4:ℝ)) := by
+-- slip on expand1-283 step 1: 5(x + 5) + 4(x + 1)  ->  5x + 50 + 4x + 4  [engine: differs at {"x":"1"}]
+theorem c923 : ¬ ∀ x : ℝ, (((5:ℝ) * (x + (5:ℝ))) + ((4:ℝ) * (x + (1:ℝ)))) = (((((5:ℝ) * x) + (50:ℝ)) + ((4:ℝ) * x)) + (4:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c816
+#print axioms c923
 
--- slip on expand1-32 step 2: 4x + 24 + 2x + 4  ->  5x + 28  [engine: differs at {"x":"1"}]
-theorem c819 : ¬ ∀ x : ℝ, (((((4:ℝ) * x) + (24:ℝ)) + ((2:ℝ) * x)) + (4:ℝ)) = (((5:ℝ) * x) + (28:ℝ)) := by
+-- slip on expand1-283 step 2: 5x + 25 + 4x + 4  ->  18x + 29  [engine: differs at {"x":"1"}]
+theorem c926 : ¬ ∀ x : ℝ, (((((5:ℝ) * x) + (25:ℝ)) + ((4:ℝ) * x)) + (4:ℝ)) = (((18:ℝ) * x) + (29:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c819
+#print axioms c926
 
--- slip on expand1-32 step 2: 4x + 24 + 2x + 4  ->  6x + 27  [engine: differs at {"x":"1"}]
-theorem c822 : ¬ ∀ x : ℝ, (((((4:ℝ) * x) + (24:ℝ)) + ((2:ℝ) * x)) + (4:ℝ)) = (((6:ℝ) * x) + (27:ℝ)) := by
+-- slip on expand1-283 step 2: 5x + 25 + 4x + 4  ->  9x + 58  [engine: differs at {"x":"1"}]
+theorem c929 : ¬ ∀ x : ℝ, (((((5:ℝ) * x) + (25:ℝ)) + ((4:ℝ) * x)) + (4:ℝ)) = (((9:ℝ) * x) + (58:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c822
+#print axioms c929
 
--- slip on expand1-33 step 1: 2(x + 2) + 2(x + 6)  ->  1x + 4 + 2x + 12  [engine: differs at {"x":"1"}]
-theorem c825 : ¬ ∀ x : ℝ, (((2:ℝ) * (x + (2:ℝ))) + ((2:ℝ) * (x + (6:ℝ)))) = (((((1:ℝ) * x) + (4:ℝ)) + ((2:ℝ) * x)) + (12:ℝ)) := by
+-- slip on expand1-291 step 1: 4(x + 3) + 4(x + 2)  ->  8x + 12 + 4x + 8  [engine: differs at {"x":"1"}]
+theorem c932 : ¬ ∀ x : ℝ, (((4:ℝ) * (x + (3:ℝ))) + ((4:ℝ) * (x + (2:ℝ)))) = (((((8:ℝ) * x) + (12:ℝ)) + ((4:ℝ) * x)) + (8:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c825
+#print axioms c932
 
--- slip on expand1-33 step 1: 2(x + 2) + 2(x + 6)  ->  2x + 3 + 2x + 12  [engine: differs at {"x":"1"}]
-theorem c828 : ¬ ∀ x : ℝ, (((2:ℝ) * (x + (2:ℝ))) + ((2:ℝ) * (x + (6:ℝ)))) = (((((2:ℝ) * x) + (3:ℝ)) + ((2:ℝ) * x)) + (12:ℝ)) := by
+-- slip on expand1-291 step 1: 4(x + 3) + 4(x + 2)  ->  4x + 24 + 4x + 8  [engine: differs at {"x":"1"}]
+theorem c935 : ¬ ∀ x : ℝ, (((4:ℝ) * (x + (3:ℝ))) + ((4:ℝ) * (x + (2:ℝ)))) = (((((4:ℝ) * x) + (24:ℝ)) + ((4:ℝ) * x)) + (8:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c828
+#print axioms c935
 
--- slip on expand1-33 step 2: 2x + 4 + 2x + 12  ->  3x + 16  [engine: differs at {"x":"1"}]
-theorem c831 : ¬ ∀ x : ℝ, (((((2:ℝ) * x) + (4:ℝ)) + ((2:ℝ) * x)) + (12:ℝ)) = (((3:ℝ) * x) + (16:ℝ)) := by
+-- slip on expand1-291 step 2: 4x + 12 + 4x + 8  ->  16x + 20  [engine: differs at {"x":"1"}]
+theorem c938 : ¬ ∀ x : ℝ, (((((4:ℝ) * x) + (12:ℝ)) + ((4:ℝ) * x)) + (8:ℝ)) = (((16:ℝ) * x) + (20:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c831
+#print axioms c938
 
--- slip on expand1-33 step 2: 2x + 4 + 2x + 12  ->  4x + 15  [engine: differs at {"x":"1"}]
-theorem c834 : ¬ ∀ x : ℝ, (((((2:ℝ) * x) + (4:ℝ)) + ((2:ℝ) * x)) + (12:ℝ)) = (((4:ℝ) * x) + (15:ℝ)) := by
+-- slip on expand1-291 step 2: 4x + 12 + 4x + 8  ->  8x + 40  [engine: differs at {"x":"1"}]
+theorem c941 : ¬ ∀ x : ℝ, (((((4:ℝ) * x) + (12:ℝ)) + ((4:ℝ) * x)) + (8:ℝ)) = (((8:ℝ) * x) + (40:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c834
+#print axioms c941
 
--- slip on expand1-34 step 1: 5(x + 4) - 2(x - 3)  ->  4x + 20 - 2x + 6  [engine: differs at {"x":"1"}]
-theorem c837 : ¬ ∀ x : ℝ, (((5:ℝ) * (x + (4:ℝ))) - ((2:ℝ) * (x - (3:ℝ)))) = (((((4:ℝ) * x) + (20:ℝ)) - ((2:ℝ) * x)) + (6:ℝ)) := by
+-- slip on expand1-299 step 1: 2(x + 4) + 5(x + 3)  ->  4x + 8 + 5x + 15  [engine: differs at {"x":"1"}]
+theorem c944 : ¬ ∀ x : ℝ, (((2:ℝ) * (x + (4:ℝ))) + ((5:ℝ) * (x + (3:ℝ)))) = (((((4:ℝ) * x) + (8:ℝ)) + ((5:ℝ) * x)) + (15:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c837
+#print axioms c944
 
--- slip on expand1-34 step 1: 5(x + 4) - 2(x - 3)  ->  5x + 19 - 2x + 6  [engine: differs at {"x":"1"}]
-theorem c840 : ¬ ∀ x : ℝ, (((5:ℝ) * (x + (4:ℝ))) - ((2:ℝ) * (x - (3:ℝ)))) = (((((5:ℝ) * x) + (19:ℝ)) - ((2:ℝ) * x)) + (6:ℝ)) := by
+-- slip on expand1-299 step 1: 2(x + 4) + 5(x + 3)  ->  2x + 16 + 5x + 15  [engine: differs at {"x":"1"}]
+theorem c947 : ¬ ∀ x : ℝ, (((2:ℝ) * (x + (4:ℝ))) + ((5:ℝ) * (x + (3:ℝ)))) = (((((2:ℝ) * x) + (16:ℝ)) + ((5:ℝ) * x)) + (15:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c840
+#print axioms c947
 
--- slip on expand1-34 step 2: 5x + 20 - 2x + 6  ->  2x + 26  [engine: differs at {"x":"1"}]
-theorem c843 : ¬ ∀ x : ℝ, (((((5:ℝ) * x) + (20:ℝ)) - ((2:ℝ) * x)) + (6:ℝ)) = (((2:ℝ) * x) + (26:ℝ)) := by
+-- slip on expand1-299 step 2: 2x + 8 + 5x + 15  ->  14x + 23  [engine: differs at {"x":"1"}]
+theorem c950 : ¬ ∀ x : ℝ, (((((2:ℝ) * x) + (8:ℝ)) + ((5:ℝ) * x)) + (15:ℝ)) = (((14:ℝ) * x) + (23:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c843
+#print axioms c950
 
--- slip on expand1-34 step 2: 5x + 20 - 2x + 6  ->  3x + 25  [engine: differs at {"x":"1"}]
-theorem c846 : ¬ ∀ x : ℝ, (((((5:ℝ) * x) + (20:ℝ)) - ((2:ℝ) * x)) + (6:ℝ)) = (((3:ℝ) * x) + (25:ℝ)) := by
+-- slip on expand1-299 step 2: 2x + 8 + 5x + 15  ->  7x + 46  [engine: differs at {"x":"1"}]
+theorem c953 : ¬ ∀ x : ℝ, (((((2:ℝ) * x) + (8:ℝ)) + ((5:ℝ) * x)) + (15:ℝ)) = (((7:ℝ) * x) + (46:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c846
+#print axioms c953
 
--- slip on expand1-35 step 1: 6(x + 5) - 2(x - 5)  ->  5x + 30 - 2x + 10  [engine: differs at {"x":"1"}]
-theorem c849 : ¬ ∀ x : ℝ, (((6:ℝ) * (x + (5:ℝ))) - ((2:ℝ) * (x - (5:ℝ)))) = (((((5:ℝ) * x) + (30:ℝ)) - ((2:ℝ) * x)) + (10:ℝ)) := by
+-- slip on expand1-307 step 1: 4(x + 1) - 3(x - 2)  ->  8x + 4 - 3x + 6  [engine: differs at {"x":"1"}]
+theorem c956 : ¬ ∀ x : ℝ, (((4:ℝ) * (x + (1:ℝ))) - ((3:ℝ) * (x - (2:ℝ)))) = (((((8:ℝ) * x) + (4:ℝ)) - ((3:ℝ) * x)) + (6:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c849
+#print axioms c956
 
--- slip on expand1-35 step 1: 6(x + 5) - 2(x - 5)  ->  6x + 29 - 2x + 10  [engine: differs at {"x":"1"}]
-theorem c852 : ¬ ∀ x : ℝ, (((6:ℝ) * (x + (5:ℝ))) - ((2:ℝ) * (x - (5:ℝ)))) = (((((6:ℝ) * x) + (29:ℝ)) - ((2:ℝ) * x)) + (10:ℝ)) := by
+-- slip on expand1-307 step 1: 4(x + 1) - 3(x - 2)  ->  4x + 8 - 3x + 6  [engine: differs at {"x":"1"}]
+theorem c959 : ¬ ∀ x : ℝ, (((4:ℝ) * (x + (1:ℝ))) - ((3:ℝ) * (x - (2:ℝ)))) = (((((4:ℝ) * x) + (8:ℝ)) - ((3:ℝ) * x)) + (6:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c852
+#print axioms c959
 
--- slip on expand1-35 step 2: 6x + 30 - 2x + 10  ->  3x + 40  [engine: differs at {"x":"1"}]
-theorem c855 : ¬ ∀ x : ℝ, (((((6:ℝ) * x) + (30:ℝ)) - ((2:ℝ) * x)) + (10:ℝ)) = (((3:ℝ) * x) + (40:ℝ)) := by
+-- slip on expand1-307 step 2: 4x + 4 - 3x + 6  ->  x + 20  [engine: differs at {"x":"1"}]
+theorem c962 : ¬ ∀ x : ℝ, (((((4:ℝ) * x) + (4:ℝ)) - ((3:ℝ) * x)) + (6:ℝ)) = (x + (20:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c855
+#print axioms c962
 
--- slip on expand1-35 step 2: 6x + 30 - 2x + 10  ->  4x + 39  [engine: differs at {"x":"1"}]
-theorem c858 : ¬ ∀ x : ℝ, (((((6:ℝ) * x) + (30:ℝ)) - ((2:ℝ) * x)) + (10:ℝ)) = (((4:ℝ) * x) + (39:ℝ)) := by
+-- slip on expand1-315 step 1: 6(x + 4) - 2(x - 2)  ->  5x + 24 - 2x + 4  [engine: differs at {"x":"1"}]
+theorem c965 : ¬ ∀ x : ℝ, (((6:ℝ) * (x + (4:ℝ))) - ((2:ℝ) * (x - (2:ℝ)))) = (((((5:ℝ) * x) + (24:ℝ)) - ((2:ℝ) * x)) + (4:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c858
+#print axioms c965
 
--- slip on expand1-36 step 1: 7(x + 2) - 2(x - 5)  ->  6x + 14 - 2x + 10  [engine: differs at {"x":"1"}]
-theorem c861 : ¬ ∀ x : ℝ, (((7:ℝ) * (x + (2:ℝ))) - ((2:ℝ) * (x - (5:ℝ)))) = (((((6:ℝ) * x) + (14:ℝ)) - ((2:ℝ) * x)) + (10:ℝ)) := by
+-- slip on expand1-315 step 1: 6(x + 4) - 2(x - 2)  ->  6x + 23 - 2x + 4  [engine: differs at {"x":"1"}]
+theorem c968 : ¬ ∀ x : ℝ, (((6:ℝ) * (x + (4:ℝ))) - ((2:ℝ) * (x - (2:ℝ)))) = (((((6:ℝ) * x) + (23:ℝ)) - ((2:ℝ) * x)) + (4:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c861
+#print axioms c968
 
--- slip on expand1-36 step 1: 7(x + 2) - 2(x - 5)  ->  7x + 13 - 2x + 10  [engine: differs at {"x":"1"}]
-theorem c864 : ¬ ∀ x : ℝ, (((7:ℝ) * (x + (2:ℝ))) - ((2:ℝ) * (x - (5:ℝ)))) = (((((7:ℝ) * x) + (13:ℝ)) - ((2:ℝ) * x)) + (10:ℝ)) := by
+-- slip on expand1-315 step 2: 6x + 24 - 2x + 4  ->  3x + 28  [engine: differs at {"x":"1"}]
+theorem c971 : ¬ ∀ x : ℝ, (((((6:ℝ) * x) + (24:ℝ)) - ((2:ℝ) * x)) + (4:ℝ)) = (((3:ℝ) * x) + (28:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c864
+#print axioms c971
 
--- slip on expand1-36 step 2: 7x + 14 - 2x + 10  ->  4x + 24  [engine: differs at {"x":"1"}]
-theorem c867 : ¬ ∀ x : ℝ, (((((7:ℝ) * x) + (14:ℝ)) - ((2:ℝ) * x)) + (10:ℝ)) = (((4:ℝ) * x) + (24:ℝ)) := by
+-- slip on expand1-315 step 2: 6x + 24 - 2x + 4  ->  4x + 27  [engine: differs at {"x":"1"}]
+theorem c974 : ¬ ∀ x : ℝ, (((((6:ℝ) * x) + (24:ℝ)) - ((2:ℝ) * x)) + (4:ℝ)) = (((4:ℝ) * x) + (27:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c867
+#print axioms c974
 
--- slip on expand1-36 step 2: 7x + 14 - 2x + 10  ->  5x + 23  [engine: differs at {"x":"1"}]
-theorem c870 : ¬ ∀ x : ℝ, (((((7:ℝ) * x) + (14:ℝ)) - ((2:ℝ) * x)) + (10:ℝ)) = (((5:ℝ) * x) + (23:ℝ)) := by
+-- slip on expand1-323 step 1: 6(x + 5) - 3(x - 5)  ->  5x + 30 - 3x + 15  [engine: differs at {"x":"1"}]
+theorem c977 : ¬ ∀ x : ℝ, (((6:ℝ) * (x + (5:ℝ))) - ((3:ℝ) * (x - (5:ℝ)))) = (((((5:ℝ) * x) + (30:ℝ)) - ((3:ℝ) * x)) + (15:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c870
+#print axioms c977
 
--- slip on expand1-37 step 1: 6(x + 1) - 3(x - 3)  ->  5x + 6 - 3x + 9  [engine: differs at {"x":"1"}]
-theorem c873 : ¬ ∀ x : ℝ, (((6:ℝ) * (x + (1:ℝ))) - ((3:ℝ) * (x - (3:ℝ)))) = (((((5:ℝ) * x) + (6:ℝ)) - ((3:ℝ) * x)) + (9:ℝ)) := by
+-- slip on expand1-323 step 1: 6(x + 5) - 3(x - 5)  ->  6x + 29 - 3x + 15  [engine: differs at {"x":"1"}]
+theorem c980 : ¬ ∀ x : ℝ, (((6:ℝ) * (x + (5:ℝ))) - ((3:ℝ) * (x - (5:ℝ)))) = (((((6:ℝ) * x) + (29:ℝ)) - ((3:ℝ) * x)) + (15:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c873
+#print axioms c980
 
--- slip on expand1-37 step 1: 6(x + 1) - 3(x - 3)  ->  6x + 5 - 3x + 9  [engine: differs at {"x":"1"}]
-theorem c876 : ¬ ∀ x : ℝ, (((6:ℝ) * (x + (1:ℝ))) - ((3:ℝ) * (x - (3:ℝ)))) = (((((6:ℝ) * x) + (5:ℝ)) - ((3:ℝ) * x)) + (9:ℝ)) := by
+-- slip on expand1-323 step 2: 6x + 30 - 3x + 15  ->  2x + 45  [engine: differs at {"x":"1"}]
+theorem c983 : ¬ ∀ x : ℝ, (((((6:ℝ) * x) + (30:ℝ)) - ((3:ℝ) * x)) + (15:ℝ)) = (((2:ℝ) * x) + (45:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c876
+#print axioms c983
 
--- slip on expand1-37 step 2: 6x + 6 - 3x + 9  ->  2x + 15  [engine: differs at {"x":"1"}]
-theorem c879 : ¬ ∀ x : ℝ, (((((6:ℝ) * x) + (6:ℝ)) - ((3:ℝ) * x)) + (9:ℝ)) = (((2:ℝ) * x) + (15:ℝ)) := by
+-- slip on expand1-323 step 2: 6x + 30 - 3x + 15  ->  3x + 44  [engine: differs at {"x":"1"}]
+theorem c986 : ¬ ∀ x : ℝ, (((((6:ℝ) * x) + (30:ℝ)) - ((3:ℝ) * x)) + (15:ℝ)) = (((3:ℝ) * x) + (44:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c879
+#print axioms c986
 
--- slip on expand1-37 step 2: 6x + 6 - 3x + 9  ->  3x + 14  [engine: differs at {"x":"1"}]
-theorem c882 : ¬ ∀ x : ℝ, (((((6:ℝ) * x) + (6:ℝ)) - ((3:ℝ) * x)) + (9:ℝ)) = (((3:ℝ) * x) + (14:ℝ)) := by
+-- slip on expand1-331 step 1: 4(x + 1) - 3(x - 6)  ->  3x + 4 - 3x + 18  [engine: differs at {"x":"1"}]
+theorem c989 : ¬ ∀ x : ℝ, (((4:ℝ) * (x + (1:ℝ))) - ((3:ℝ) * (x - (6:ℝ)))) = (((((3:ℝ) * x) + (4:ℝ)) - ((3:ℝ) * x)) + (18:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c882
+#print axioms c989
 
--- slip on expand1-38 step 1: 4(x + 1) - 3(x - 2)  ->  3x + 4 - 3x + 6  [engine: differs at {"x":"1"}]
-theorem c885 : ¬ ∀ x : ℝ, (((4:ℝ) * (x + (1:ℝ))) - ((3:ℝ) * (x - (2:ℝ)))) = (((((3:ℝ) * x) + (4:ℝ)) - ((3:ℝ) * x)) + (6:ℝ)) := by
+-- slip on expand1-331 step 1: 4(x + 1) - 3(x - 6)  ->  4x + 3 - 3x + 18  [engine: differs at {"x":"1"}]
+theorem c992 : ¬ ∀ x : ℝ, (((4:ℝ) * (x + (1:ℝ))) - ((3:ℝ) * (x - (6:ℝ)))) = (((((4:ℝ) * x) + (3:ℝ)) - ((3:ℝ) * x)) + (18:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c885
+#print axioms c992
 
--- slip on expand1-38 step 1: 4(x + 1) - 3(x - 2)  ->  4x + 3 - 3x + 6  [engine: differs at {"x":"1"}]
-theorem c888 : ¬ ∀ x : ℝ, (((4:ℝ) * (x + (1:ℝ))) - ((3:ℝ) * (x - (2:ℝ)))) = (((((4:ℝ) * x) + (3:ℝ)) - ((3:ℝ) * x)) + (6:ℝ)) := by
+-- slip on expand1-331 step 2: 4x + 4 - 3x + 18  ->  x + 21  [engine: differs at {"x":"1"}]
+theorem c995 : ¬ ∀ x : ℝ, (((((4:ℝ) * x) + (4:ℝ)) - ((3:ℝ) * x)) + (18:ℝ)) = (x + (21:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c888
+#print axioms c995
 
--- slip on expand1-38 step 2: 4x + 4 - 3x + 6  ->  x + 9  [engine: differs at {"x":"1"}]
-theorem c891 : ¬ ∀ x : ℝ, (((((4:ℝ) * x) + (4:ℝ)) - ((3:ℝ) * x)) + (6:ℝ)) = (x + (9:ℝ)) := by
+-- slip on expand1-339 step 1: 5(x + 5) - 2(x - 2)  ->  6x + 25 - 2x + 4  [engine: differs at {"x":"1"}]
+theorem c998 : ¬ ∀ x : ℝ, (((5:ℝ) * (x + (5:ℝ))) - ((2:ℝ) * (x - (2:ℝ)))) = (((((6:ℝ) * x) + (25:ℝ)) - ((2:ℝ) * x)) + (4:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c891
+#print axioms c998
 
--- slip on factor1-1 step 1: 10x + 2  ->  3(5x + 1)  [engine: differs at {"x":"1"}]
-theorem c894 : ¬ ∀ x : ℝ, (((10:ℝ) * x) + (2:ℝ)) = ((3:ℝ) * (((5:ℝ) * x) + (1:ℝ))) := by
+-- slip on expand1-339 step 1: 5(x + 5) - 2(x - 2)  ->  5x + 26 - 2x + 4  [engine: differs at {"x":"1"}]
+theorem c1001 : ¬ ∀ x : ℝ, (((5:ℝ) * (x + (5:ℝ))) - ((2:ℝ) * (x - (2:ℝ)))) = (((((5:ℝ) * x) + (26:ℝ)) - ((2:ℝ) * x)) + (4:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c894
+#print axioms c1001
 
--- slip on factor1-1 step 1: 10x + 2  ->  2(6x + 1)  [engine: differs at {"x":"1"}]
-theorem c897 : ¬ ∀ x : ℝ, (((10:ℝ) * x) + (2:ℝ)) = ((2:ℝ) * (((6:ℝ) * x) + (1:ℝ))) := by
+-- slip on expand1-339 step 2: 5x + 25 - 2x + 4  ->  4x + 29  [engine: differs at {"x":"1"}]
+theorem c1004 : ¬ ∀ x : ℝ, (((((5:ℝ) * x) + (25:ℝ)) - ((2:ℝ) * x)) + (4:ℝ)) = (((4:ℝ) * x) + (29:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c897
+#print axioms c1004
 
--- slip on factor1-2 step 1: 21x + 7  ->  8(3x + 1)  [engine: differs at {"x":"1"}]
-theorem c900 : ¬ ∀ x : ℝ, (((21:ℝ) * x) + (7:ℝ)) = ((8:ℝ) * (((3:ℝ) * x) + (1:ℝ))) := by
+-- slip on expand1-339 step 2: 5x + 25 - 2x + 4  ->  3x + 30  [engine: differs at {"x":"1"}]
+theorem c1007 : ¬ ∀ x : ℝ, (((((5:ℝ) * x) + (25:ℝ)) - ((2:ℝ) * x)) + (4:ℝ)) = (((3:ℝ) * x) + (30:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c900
+#print axioms c1007
 
--- slip on factor1-2 step 1: 21x + 7  ->  7(4x + 1)  [engine: differs at {"x":"1"}]
-theorem c903 : ¬ ∀ x : ℝ, (((21:ℝ) * x) + (7:ℝ)) = ((7:ℝ) * (((4:ℝ) * x) + (1:ℝ))) := by
+-- slip on expand1-347 step 1: 5(x + 6) - 3(x - 4)  ->  6x + 30 - 3x + 12  [engine: differs at {"x":"1"}]
+theorem c1010 : ¬ ∀ x : ℝ, (((5:ℝ) * (x + (6:ℝ))) - ((3:ℝ) * (x - (4:ℝ)))) = (((((6:ℝ) * x) + (30:ℝ)) - ((3:ℝ) * x)) + (12:ℝ)) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c903
+#print axioms c1010
+
+-- slip on expand1-347 step 1: 5(x + 6) - 3(x - 4)  ->  5x + 31 - 3x + 12  [engine: differs at {"x":"1"}]
+theorem c1013 : ¬ ∀ x : ℝ, (((5:ℝ) * (x + (6:ℝ))) - ((3:ℝ) * (x - (4:ℝ)))) = (((((5:ℝ) * x) + (31:ℝ)) - ((3:ℝ) * x)) + (12:ℝ)) := by
+  intro h
+  have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c1013
+
+-- slip on expand1-347 step 2: 5x + 30 - 3x + 12  ->  3x + 42  [engine: differs at {"x":"1"}]
+theorem c1016 : ¬ ∀ x : ℝ, (((((5:ℝ) * x) + (30:ℝ)) - ((3:ℝ) * x)) + (12:ℝ)) = (((3:ℝ) * x) + (42:ℝ)) := by
+  intro h
+  have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c1016
+
+-- slip on expand1-347 step 2: 5x + 30 - 3x + 12  ->  2x + 43  [engine: differs at {"x":"1"}]
+theorem c1019 : ¬ ∀ x : ℝ, (((((5:ℝ) * x) + (30:ℝ)) - ((3:ℝ) * x)) + (12:ℝ)) = (((2:ℝ) * x) + (43:ℝ)) := by
+  intro h
+  have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c1019
 
 -- slip on factor1-3 step 1: 3x + 9  ->  4(x + 3)  [engine: differs at {"x":"1"}]
-theorem c906 : ¬ ∀ x : ℝ, (((3:ℝ) * x) + (9:ℝ)) = ((4:ℝ) * (x + (3:ℝ))) := by
+theorem c1022 : ¬ ∀ x : ℝ, (((3:ℝ) * x) + (9:ℝ)) = ((4:ℝ) * (x + (3:ℝ))) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c906
+#print axioms c1022
 
 -- slip on factor1-3 step 1: 3x + 9  ->  3(x + 4)  [engine: differs at {"x":"1"}]
-theorem c909 : ¬ ∀ x : ℝ, (((3:ℝ) * x) + (9:ℝ)) = ((3:ℝ) * (x + (4:ℝ))) := by
+theorem c1025 : ¬ ∀ x : ℝ, (((3:ℝ) * x) + (9:ℝ)) = ((3:ℝ) * (x + (4:ℝ))) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c909
+#print axioms c1025
 
--- slip on factor1-4 step 1: 2x + 16  ->  3(x + 8)  [engine: differs at {"x":"1"}]
-theorem c912 : ¬ ∀ x : ℝ, (((2:ℝ) * x) + (16:ℝ)) = ((3:ℝ) * (x + (8:ℝ))) := by
+-- slip on factor1-11 step 1: 5x + 40  ->  6(x + 8)  [engine: differs at {"x":"1"}]
+theorem c1028 : ¬ ∀ x : ℝ, (((5:ℝ) * x) + (40:ℝ)) = ((6:ℝ) * (x + (8:ℝ))) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c912
+#print axioms c1028
 
--- slip on factor1-4 step 1: 2x + 16  ->  2(x + 9)  [engine: differs at {"x":"1"}]
-theorem c915 : ¬ ∀ x : ℝ, (((2:ℝ) * x) + (16:ℝ)) = ((2:ℝ) * (x + (9:ℝ))) := by
+-- slip on factor1-11 step 1: 5x + 40  ->  5(x + 9)  [engine: differs at {"x":"1"}]
+theorem c1031 : ¬ ∀ x : ℝ, (((5:ℝ) * x) + (40:ℝ)) = ((5:ℝ) * (x + (9:ℝ))) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c915
+#print axioms c1031
 
--- slip on factor1-5 step 1: 10x + 8  ->  3(5x + 4)  [engine: differs at {"x":"1"}]
-theorem c918 : ¬ ∀ x : ℝ, (((10:ℝ) * x) + (8:ℝ)) = ((3:ℝ) * (((5:ℝ) * x) + (4:ℝ))) := by
+-- slip on factor1-19 step 1: 30x + 12  ->  7(5x + 2)  [engine: differs at {"x":"1"}]
+theorem c1034 : ¬ ∀ x : ℝ, (((30:ℝ) * x) + (12:ℝ)) = ((7:ℝ) * (((5:ℝ) * x) + (2:ℝ))) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c918
+#print axioms c1034
 
--- slip on factor1-5 step 1: 10x + 8  ->  2(6x + 4)  [engine: differs at {"x":"1"}]
-theorem c921 : ¬ ∀ x : ℝ, (((10:ℝ) * x) + (8:ℝ)) = ((2:ℝ) * (((6:ℝ) * x) + (4:ℝ))) := by
+-- slip on factor1-19 step 1: 30x + 12  ->  6(6x + 2)  [engine: differs at {"x":"1"}]
+theorem c1037 : ¬ ∀ x : ℝ, (((30:ℝ) * x) + (12:ℝ)) = ((6:ℝ) * (((6:ℝ) * x) + (2:ℝ))) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c921
+#print axioms c1037
 
--- slip on factor1-6 step 1: 4x + 12  ->  5(x + 3)  [engine: differs at {"x":"1"}]
-theorem c924 : ¬ ∀ x : ℝ, (((4:ℝ) * x) + (12:ℝ)) = ((5:ℝ) * (x + (3:ℝ))) := by
+-- slip on factor1-27 step 1: 10x + 16  ->  3(5x + 8)  [engine: differs at {"x":"1"}]
+theorem c1040 : ¬ ∀ x : ℝ, (((10:ℝ) * x) + (16:ℝ)) = ((3:ℝ) * (((5:ℝ) * x) + (8:ℝ))) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c924
+#print axioms c1040
 
--- slip on factor1-6 step 1: 4x + 12  ->  4(x + 4)  [engine: differs at {"x":"1"}]
-theorem c927 : ¬ ∀ x : ℝ, (((4:ℝ) * x) + (12:ℝ)) = ((4:ℝ) * (x + (4:ℝ))) := by
+-- slip on factor1-27 step 1: 10x + 16  ->  2(6x + 8)  [engine: differs at {"x":"1"}]
+theorem c1043 : ¬ ∀ x : ℝ, (((10:ℝ) * x) + (16:ℝ)) = ((2:ℝ) * (((6:ℝ) * x) + (8:ℝ))) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c927
+#print axioms c1043
 
--- slip on factor1-7 step 1: 12x - 32  ->  5(3x - 8)  [engine: differs at {"x":"1"}]
-theorem c930 : ¬ ∀ x : ℝ, (((12:ℝ) * x) - (32:ℝ)) = ((5:ℝ) * (((3:ℝ) * x) - (8:ℝ))) := by
+-- slip on factor1-35 step 1: 25x + 45  ->  6(5x + 9)  [engine: differs at {"x":"1"}]
+theorem c1046 : ¬ ∀ x : ℝ, (((25:ℝ) * x) + (45:ℝ)) = ((6:ℝ) * (((5:ℝ) * x) + (9:ℝ))) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c930
+#print axioms c1046
 
--- slip on factor1-7 step 1: 12x - 32  ->  4(4x - 8)  [engine: differs at {"x":"1"}]
-theorem c933 : ¬ ∀ x : ℝ, (((12:ℝ) * x) - (32:ℝ)) = ((4:ℝ) * (((4:ℝ) * x) - (8:ℝ))) := by
+-- slip on factor1-35 step 1: 25x + 45  ->  5(6x + 9)  [engine: differs at {"x":"1"}]
+theorem c1049 : ¬ ∀ x : ℝ, (((25:ℝ) * x) + (45:ℝ)) = ((5:ℝ) * (((6:ℝ) * x) + (9:ℝ))) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c933
+#print axioms c1049
 
--- slip on factor1-8 step 1: 5x - 25  ->  6(x - 5)  [engine: differs at {"x":"1"}]
-theorem c936 : ¬ ∀ x : ℝ, (((5:ℝ) * x) - (25:ℝ)) = ((6:ℝ) * (x - (5:ℝ))) := by
+-- slip on factor1-43 step 1: 7x + 63  ->  8(x + 9)  [engine: differs at {"x":"1"}]
+theorem c1052 : ¬ ∀ x : ℝ, (((7:ℝ) * x) + (63:ℝ)) = ((8:ℝ) * (x + (9:ℝ))) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c936
+#print axioms c1052
 
--- slip on factor1-8 step 1: 5x - 25  ->  5(x - 6)  [engine: differs at {"x":"1"}]
-theorem c939 : ¬ ∀ x : ℝ, (((5:ℝ) * x) - (25:ℝ)) = ((5:ℝ) * (x - (6:ℝ))) := by
+-- slip on factor1-43 step 1: 7x + 63  ->  7(x + 10)  [engine: differs at {"x":"1"}]
+theorem c1055 : ¬ ∀ x : ℝ, (((7:ℝ) * x) + (63:ℝ)) = ((7:ℝ) * (x + (10:ℝ))) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c939
+#print axioms c1055
 
--- slip on factor1-9 step 1: 4x - 18  ->  3(2x - 9)  [engine: differs at {"x":"1"}]
-theorem c942 : ¬ ∀ x : ℝ, (((4:ℝ) * x) - (18:ℝ)) = ((3:ℝ) * (((2:ℝ) * x) - (9:ℝ))) := by
+-- slip on factor1-51 step 1: 12x - 32  ->  5(3x - 8)  [engine: differs at {"x":"1"}]
+theorem c1058 : ¬ ∀ x : ℝ, (((12:ℝ) * x) - (32:ℝ)) = ((5:ℝ) * (((3:ℝ) * x) - (8:ℝ))) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c942
+#print axioms c1058
 
--- slip on factor1-9 step 1: 4x - 18  ->  2(3x - 9)  [engine: differs at {"x":"1"}]
-theorem c945 : ¬ ∀ x : ℝ, (((4:ℝ) * x) - (18:ℝ)) = ((2:ℝ) * (((3:ℝ) * x) - (9:ℝ))) := by
+-- slip on factor1-51 step 1: 12x - 32  ->  4(4x - 8)  [engine: differs at {"x":"1"}]
+theorem c1061 : ¬ ∀ x : ℝ, (((12:ℝ) * x) - (32:ℝ)) = ((4:ℝ) * (((4:ℝ) * x) - (8:ℝ))) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c945
+#print axioms c1061
 
--- slip on factor1-10 step 1: 12x - 27  ->  4(4x - 9)  [engine: differs at {"x":"1"}]
-theorem c948 : ¬ ∀ x : ℝ, (((12:ℝ) * x) - (27:ℝ)) = ((4:ℝ) * (((4:ℝ) * x) - (9:ℝ))) := by
+-- slip on factor1-59 step 1: 6x - 27  ->  4(2x - 9)  [engine: differs at {"x":"1"}]
+theorem c1064 : ¬ ∀ x : ℝ, (((6:ℝ) * x) - (27:ℝ)) = ((4:ℝ) * (((2:ℝ) * x) - (9:ℝ))) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c948
+#print axioms c1064
 
--- slip on factor1-10 step 1: 12x - 27  ->  3(5x - 9)  [engine: differs at {"x":"1"}]
-theorem c951 : ¬ ∀ x : ℝ, (((12:ℝ) * x) - (27:ℝ)) = ((3:ℝ) * (((5:ℝ) * x) - (9:ℝ))) := by
+-- slip on factor1-59 step 1: 6x - 27  ->  3(3x - 9)  [engine: differs at {"x":"1"}]
+theorem c1067 : ¬ ∀ x : ℝ, (((6:ℝ) * x) - (27:ℝ)) = ((3:ℝ) * (((3:ℝ) * x) - (9:ℝ))) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c951
+#print axioms c1067
 
--- slip on factor1-11 step 1: 18x - 42  ->  7(3x - 7)  [engine: differs at {"x":"1"}]
-theorem c954 : ¬ ∀ x : ℝ, (((18:ℝ) * x) - (42:ℝ)) = ((7:ℝ) * (((3:ℝ) * x) - (7:ℝ))) := by
+-- slip on factor1-67 step 1: 4x - 8  ->  5(x - 2)  [engine: differs at {"x":"1"}]
+theorem c1070 : ¬ ∀ x : ℝ, (((4:ℝ) * x) - (8:ℝ)) = ((5:ℝ) * (x - (2:ℝ))) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c954
+#print axioms c1070
 
--- slip on factor1-11 step 1: 18x - 42  ->  6(4x - 7)  [engine: differs at {"x":"1"}]
-theorem c957 : ¬ ∀ x : ℝ, (((18:ℝ) * x) - (42:ℝ)) = ((6:ℝ) * (((4:ℝ) * x) - (7:ℝ))) := by
+-- slip on factor1-67 step 1: 4x - 8  ->  4(x - 3)  [engine: differs at {"x":"1"}]
+theorem c1073 : ¬ ∀ x : ℝ, (((4:ℝ) * x) - (8:ℝ)) = ((4:ℝ) * (x - (3:ℝ))) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c957
+#print axioms c1073
 
--- slip on factor1-12 step 1: x^2 + 8x  ->  x(x + 9)  [engine: differs at {"x":"2"}]
-theorem c960 : ¬ ∀ x : ℝ, ((x^2) + ((8:ℝ) * x)) = (x * (x + (9:ℝ))) := by
+-- slip on factor1-75 step 1: 14x - 7  ->  8(2x - 1)  [engine: differs at {"x":"1"}]
+theorem c1076 : ¬ ∀ x : ℝ, (((14:ℝ) * x) - (7:ℝ)) = ((8:ℝ) * (((2:ℝ) * x) - (1:ℝ))) := by
+  intro h
+  have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c1076
+
+-- slip on factor1-75 step 1: 14x - 7  ->  7(3x - 1)  [engine: differs at {"x":"1"}]
+theorem c1079 : ¬ ∀ x : ℝ, (((14:ℝ) * x) - (7:ℝ)) = ((7:ℝ) * (((3:ℝ) * x) - (1:ℝ))) := by
+  intro h
+  have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c1079
+
+-- slip on factor1-83 step 1: 12x - 28  ->  5(3x - 7)  [engine: differs at {"x":"1"}]
+theorem c1082 : ¬ ∀ x : ℝ, (((12:ℝ) * x) - (28:ℝ)) = ((5:ℝ) * (((3:ℝ) * x) - (7:ℝ))) := by
+  intro h
+  have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c1082
+
+-- slip on factor1-83 step 1: 12x - 28  ->  4(4x - 7)  [engine: differs at {"x":"1"}]
+theorem c1085 : ¬ ∀ x : ℝ, (((12:ℝ) * x) - (28:ℝ)) = ((4:ℝ) * (((4:ℝ) * x) - (7:ℝ))) := by
+  intro h
+  have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c1085
+
+-- slip on factor1-91 step 1: 15x - 27  ->  4(5x - 9)  [engine: differs at {"x":"1"}]
+theorem c1088 : ¬ ∀ x : ℝ, (((15:ℝ) * x) - (27:ℝ)) = ((4:ℝ) * (((5:ℝ) * x) - (9:ℝ))) := by
+  intro h
+  have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c1088
+
+-- slip on factor1-91 step 1: 15x - 27  ->  3(6x - 9)  [engine: differs at {"x":"1"}]
+theorem c1091 : ¬ ∀ x : ℝ, (((15:ℝ) * x) - (27:ℝ)) = ((3:ℝ) * (((6:ℝ) * x) - (9:ℝ))) := by
+  intro h
+  have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c1091
+
+-- slip on factor1-99 step 1: 6x - 54  ->  7(x - 9)  [engine: differs at {"x":"1"}]
+theorem c1094 : ¬ ∀ x : ℝ, (((6:ℝ) * x) - (54:ℝ)) = ((7:ℝ) * (x - (9:ℝ))) := by
+  intro h
+  have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c1094
+
+-- slip on factor1-99 step 1: 6x - 54  ->  6(x - 10)  [engine: differs at {"x":"1"}]
+theorem c1097 : ¬ ∀ x : ℝ, (((6:ℝ) * x) - (54:ℝ)) = ((6:ℝ) * (x - (10:ℝ))) := by
+  intro h
+  have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c1097
+
+-- slip on factor1-107 step 1: x^2 + 3x  ->  x(x + 4)  [engine: differs at {"x":"2"}]
+theorem c1100 : ¬ ∀ x : ℝ, ((x^2) + ((3:ℝ) * x)) = (x * (x + (4:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c960
+#print axioms c1100
 
--- slip on factor1-12 step 1: x^2 + 8x  ->  x(x - 8)  [engine: differs at {"x":"2"}]
-theorem c963 : ¬ ∀ x : ℝ, ((x^2) + ((8:ℝ) * x)) = (x * (x - (8:ℝ))) := by
+-- slip on factor1-107 step 1: x^2 + 3x  ->  x(x - 3)  [engine: differs at {"x":"2"}]
+theorem c1103 : ¬ ∀ x : ℝ, ((x^2) + ((3:ℝ) * x)) = (x * (x - (3:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c963
+#print axioms c1103
 
--- slip on factor1-13 step 1: x^2 + 7x  ->  x(x + 14)  [engine: differs at {"x":"2"}]
-theorem c966 : ¬ ∀ x : ℝ, ((x^2) + ((7:ℝ) * x)) = (x * (x + (14:ℝ))) := by
+-- slip on factor1-115 step 1: x^2 - 3x  ->  x(x - 6)  [engine: differs at {"x":"2"}]
+theorem c1106 : ¬ ∀ x : ℝ, ((x^2) - ((3:ℝ) * x)) = (x * (x - (6:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c966
+#print axioms c1106
 
--- slip on factor1-14 step 1: x^2 + 5x  ->  x(x + 4)  [engine: differs at {"x":"2"}]
-theorem c969 : ¬ ∀ x : ℝ, ((x^2) + ((5:ℝ) * x)) = (x * (x + (4:ℝ))) := by
-  intro h
-  have h2 := h (2:ℝ)
-  norm_num at h2
-#print axioms c969
-
--- slip on factor1-15 step 1: x^2 - 4x  ->  x(x - 5)  [engine: differs at {"x":"2"}]
-theorem c972 : ¬ ∀ x : ℝ, ((x^2) - ((4:ℝ) * x)) = (x * (x - (5:ℝ))) := by
-  intro h
-  have h2 := h (2:ℝ)
-  norm_num at h2
-#print axioms c972
-
--- slip on factor1-15 step 1: x^2 - 4x  ->  x(x + 4)  [engine: differs at {"x":"2"}]
-theorem c975 : ¬ ∀ x : ℝ, ((x^2) - ((4:ℝ) * x)) = (x * (x + (4:ℝ))) := by
-  intro h
-  have h2 := h (2:ℝ)
-  norm_num at h2
-#print axioms c975
-
--- slip on factor1-16 step 1: x^2 - 7x  ->  x(x - 14)  [engine: differs at {"x":"2"}]
-theorem c978 : ¬ ∀ x : ℝ, ((x^2) - ((7:ℝ) * x)) = (x * (x - (14:ℝ))) := by
-  intro h
-  have h2 := h (2:ℝ)
-  norm_num at h2
-#print axioms c978
-
--- slip on factor1-17 step 1: 2a + 6b  ->  1(a + 3b)  [engine: differs at {"a":"1","b":"1"}]
-theorem c981 : ¬ ∀ a b : ℝ, (((2:ℝ) * a) + ((6:ℝ) * b)) = ((1:ℝ) * (a + ((3:ℝ) * b))) := by
+-- slip on factor1-123 step 1: 9a + 3b  ->  2(3a + b)  [engine: differs at {"a":"1","b":"1"}]
+theorem c1109 : ¬ ∀ a b : ℝ, (((9:ℝ) * a) + ((3:ℝ) * b)) = ((2:ℝ) * (((3:ℝ) * a) + b)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c981
+#print axioms c1109
 
--- slip on factor1-17 step 1: 2a + 6b  ->  2(a + 2b)  [engine: differs at {"a":"1","b":"1"}]
-theorem c984 : ¬ ∀ a b : ℝ, (((2:ℝ) * a) + ((6:ℝ) * b)) = ((2:ℝ) * (a + ((2:ℝ) * b))) := by
+-- slip on factor1-123 step 1: 9a + 3b  ->  3(2a + b)  [engine: differs at {"a":"1","b":"1"}]
+theorem c1112 : ¬ ∀ a b : ℝ, (((9:ℝ) * a) + ((3:ℝ) * b)) = ((3:ℝ) * (((2:ℝ) * a) + b)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c984
+#print axioms c1112
 
--- slip on factor1-18 step 1: 2a + 10b  ->  1(a + 5b)  [engine: differs at {"a":"1","b":"1"}]
-theorem c987 : ¬ ∀ a b : ℝ, (((2:ℝ) * a) + ((10:ℝ) * b)) = ((1:ℝ) * (a + ((5:ℝ) * b))) := by
+-- slip on factor1-131 step 1: 10a + 8b  ->  1(5a + 4b)  [engine: differs at {"a":"1","b":"1"}]
+theorem c1115 : ¬ ∀ a b : ℝ, (((10:ℝ) * a) + ((8:ℝ) * b)) = ((1:ℝ) * (((5:ℝ) * a) + ((4:ℝ) * b))) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c987
+#print axioms c1115
 
--- slip on factor1-18 step 1: 2a + 10b  ->  2(a + 4b)  [engine: differs at {"a":"1","b":"1"}]
-theorem c990 : ¬ ∀ a b : ℝ, (((2:ℝ) * a) + ((10:ℝ) * b)) = ((2:ℝ) * (a + ((4:ℝ) * b))) := by
+-- slip on factor1-131 step 1: 10a + 8b  ->  2(4a + 4b)  [engine: differs at {"a":"1","b":"1"}]
+theorem c1118 : ¬ ∀ a b : ℝ, (((10:ℝ) * a) + ((8:ℝ) * b)) = ((2:ℝ) * (((4:ℝ) * a) + ((4:ℝ) * b))) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c990
+#print axioms c1118
 
--- slip on factor1-19 step 1: 9a + 15b  ->  2(3a + 5b)  [engine: differs at {"a":"1","b":"1"}]
-theorem c993 : ¬ ∀ a b : ℝ, (((9:ℝ) * a) + ((15:ℝ) * b)) = ((2:ℝ) * (((3:ℝ) * a) + ((5:ℝ) * b))) := by
+-- slip on factor1-139 step 1: 12a + 16b  ->  3(3a + 4b)  [engine: differs at {"a":"1","b":"1"}]
+theorem c1121 : ¬ ∀ a b : ℝ, (((12:ℝ) * a) + ((16:ℝ) * b)) = ((3:ℝ) * (((3:ℝ) * a) + ((4:ℝ) * b))) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c993
+#print axioms c1121
 
--- slip on factor1-19 step 1: 9a + 15b  ->  3(2a + 5b)  [engine: differs at {"a":"1","b":"1"}]
-theorem c996 : ¬ ∀ a b : ℝ, (((9:ℝ) * a) + ((15:ℝ) * b)) = ((3:ℝ) * (((2:ℝ) * a) + ((5:ℝ) * b))) := by
+-- slip on factor1-139 step 1: 12a + 16b  ->  4(2a + 4b)  [engine: differs at {"a":"1","b":"1"}]
+theorem c1124 : ¬ ∀ a b : ℝ, (((12:ℝ) * a) + ((16:ℝ) * b)) = ((4:ℝ) * (((2:ℝ) * a) + ((4:ℝ) * b))) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c996
+#print axioms c1124
 
--- slip on factor1-20 step 1: 6a + 9b  ->  2(2a + 3b)  [engine: differs at {"a":"1","b":"1"}]
-theorem c999 : ¬ ∀ a b : ℝ, (((6:ℝ) * a) + ((9:ℝ) * b)) = ((2:ℝ) * (((2:ℝ) * a) + ((3:ℝ) * b))) := by
+-- slip on factor1-147 step 1: 8a + 4b  ->  3(2a + b)  [engine: differs at {"a":"1","b":"1"}]
+theorem c1127 : ¬ ∀ a b : ℝ, (((8:ℝ) * a) + ((4:ℝ) * b)) = ((3:ℝ) * (((2:ℝ) * a) + b)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c999
+#print axioms c1127
 
--- slip on factor1-20 step 1: 6a + 9b  ->  3(1a + 3b)  [engine: differs at {"a":"1","b":"1"}]
-theorem c1002 : ¬ ∀ a b : ℝ, (((6:ℝ) * a) + ((9:ℝ) * b)) = ((3:ℝ) * (((1:ℝ) * a) + ((3:ℝ) * b))) := by
+-- slip on factor1-147 step 1: 8a + 4b  ->  4(1a + b)  [engine: differs at {"a":"1","b":"1"}]
+theorem c1130 : ¬ ∀ a b : ℝ, (((8:ℝ) * a) + ((4:ℝ) * b)) = ((4:ℝ) * (((1:ℝ) * a) + b)) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c1002
+#print axioms c1130
 
--- slip on factor1-21 step 1: 10a + 5b  ->  4(2a + b)  [engine: differs at {"a":"1","b":"1"}]
-theorem c1005 : ¬ ∀ a b : ℝ, (((10:ℝ) * a) + ((5:ℝ) * b)) = ((4:ℝ) * (((2:ℝ) * a) + b)) := by
+-- slip on factor1-155 step 1: 4a + 20b  ->  3(a + 5b)  [engine: differs at {"a":"1","b":"1"}]
+theorem c1133 : ¬ ∀ a b : ℝ, (((4:ℝ) * a) + ((20:ℝ) * b)) = ((3:ℝ) * (a + ((5:ℝ) * b))) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c1005
+#print axioms c1133
 
--- slip on factor1-21 step 1: 10a + 5b  ->  5(1a + b)  [engine: differs at {"a":"1","b":"1"}]
-theorem c1008 : ¬ ∀ a b : ℝ, (((10:ℝ) * a) + ((5:ℝ) * b)) = ((5:ℝ) * (((1:ℝ) * a) + b)) := by
+-- slip on factor1-155 step 1: 4a + 20b  ->  4(a + 4b)  [engine: differs at {"a":"1","b":"1"}]
+theorem c1136 : ¬ ∀ a b : ℝ, (((4:ℝ) * a) + ((20:ℝ) * b)) = ((4:ℝ) * (a + ((4:ℝ) * b))) := by
   intro h
   have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c1008
+#print axioms c1136
 
--- slip on factor1-22 step 1: 8x^2 + 4x  ->  3x(2x + 1)  [engine: differs at {"x":"2"}]
-theorem c1011 : ¬ ∀ x : ℝ, (((8:ℝ) * (x^2)) + ((4:ℝ) * x)) = (((3:ℝ) * x) * (((2:ℝ) * x) + (1:ℝ))) := by
+-- slip on factor1-163 step 1: 5a + 10b  ->  4(a + 2b)  [engine: differs at {"a":"1","b":"1"}]
+theorem c1139 : ¬ ∀ a b : ℝ, (((5:ℝ) * a) + ((10:ℝ) * b)) = ((4:ℝ) * (a + ((2:ℝ) * b))) := by
   intro h
-  have h2 := h (2:ℝ)
-  norm_num at h2
-#print axioms c1011
-
--- slip on factor1-22 step 1: 8x^2 + 4x  ->  4x(1x + 1)  [engine: differs at {"x":"2"}]
-theorem c1014 : ¬ ∀ x : ℝ, (((8:ℝ) * (x^2)) + ((4:ℝ) * x)) = (((4:ℝ) * x) * (((1:ℝ) * x) + (1:ℝ))) := by
-  intro h
-  have h2 := h (2:ℝ)
-  norm_num at h2
-#print axioms c1014
-
--- slip on factor1-23 step 1: 12x^2 + 8x  ->  3x(3x + 2)  [engine: differs at {"x":"2"}]
-theorem c1017 : ¬ ∀ x : ℝ, (((12:ℝ) * (x^2)) + ((8:ℝ) * x)) = (((3:ℝ) * x) * (((3:ℝ) * x) + (2:ℝ))) := by
-  intro h
-  have h2 := h (2:ℝ)
+  have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c1017
+#print axioms c1139
 
--- slip on factor1-23 step 1: 12x^2 + 8x  ->  4x(2x + 2)  [engine: differs at {"x":"2"}]
-theorem c1020 : ¬ ∀ x : ℝ, (((12:ℝ) * (x^2)) + ((8:ℝ) * x)) = (((4:ℝ) * x) * (((2:ℝ) * x) + (2:ℝ))) := by
+-- slip on factor1-163 step 1: 5a + 10b  ->  5(a + 1b)  [engine: differs at {"a":"1","b":"1"}]
+theorem c1142 : ¬ ∀ a b : ℝ, (((5:ℝ) * a) + ((10:ℝ) * b)) = ((5:ℝ) * (a + ((1:ℝ) * b))) := by
   intro h
-  have h2 := h (2:ℝ)
-  norm_num at h2
-#print axioms c1020
-
--- slip on factor1-24 step 1: 6x^2 + 3x  ->  2x(2x + 1)  [engine: differs at {"x":"2"}]
-theorem c1023 : ¬ ∀ x : ℝ, (((6:ℝ) * (x^2)) + ((3:ℝ) * x)) = (((2:ℝ) * x) * (((2:ℝ) * x) + (1:ℝ))) := by
-  intro h
-  have h2 := h (2:ℝ)
-  norm_num at h2
-#print axioms c1023
-
--- slip on factor1-24 step 1: 6x^2 + 3x  ->  3x(1x + 1)  [engine: differs at {"x":"2"}]
-theorem c1026 : ¬ ∀ x : ℝ, (((6:ℝ) * (x^2)) + ((3:ℝ) * x)) = (((3:ℝ) * x) * (((1:ℝ) * x) + (1:ℝ))) := by
-  intro h
-  have h2 := h (2:ℝ)
+  have h2 := h (1:ℝ) (1:ℝ)
   norm_num at h2
-#print axioms c1026
+#print axioms c1142
 
--- slip on factor1-25 step 1: 12x^2 + 3x  ->  2x(4x + 1)  [engine: differs at {"x":"2"}]
-theorem c1029 : ¬ ∀ x : ℝ, (((12:ℝ) * (x^2)) + ((3:ℝ) * x)) = (((2:ℝ) * x) * (((4:ℝ) * x) + (1:ℝ))) := by
+-- slip on factor1-171 step 1: 3x^2 + 15x  ->  2x(x + 5)  [engine: differs at {"x":"2"}]
+theorem c1145 : ¬ ∀ x : ℝ, (((3:ℝ) * (x^2)) + ((15:ℝ) * x)) = (((2:ℝ) * x) * (x + (5:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1029
+#print axioms c1145
 
--- slip on factor1-25 step 1: 12x^2 + 3x  ->  3x(3x + 1)  [engine: differs at {"x":"2"}]
-theorem c1032 : ¬ ∀ x : ℝ, (((12:ℝ) * (x^2)) + ((3:ℝ) * x)) = (((3:ℝ) * x) * (((3:ℝ) * x) + (1:ℝ))) := by
+-- slip on factor1-171 step 1: 3x^2 + 15x  ->  3x(x + 4)  [engine: differs at {"x":"2"}]
+theorem c1148 : ¬ ∀ x : ℝ, (((3:ℝ) * (x^2)) + ((15:ℝ) * x)) = (((3:ℝ) * x) * (x + (4:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1032
+#print axioms c1148
 
--- slip on factor1-26 step 1: 3x^2 + 15x  ->  2x(x + 5)  [engine: differs at {"x":"2"}]
-theorem c1035 : ¬ ∀ x : ℝ, (((3:ℝ) * (x^2)) + ((15:ℝ) * x)) = (((2:ℝ) * x) * (x + (5:ℝ))) := by
+-- slip on factor1-179 step 1: 8x^2 + 6x  ->  1x(4x + 3)  [engine: differs at {"x":"2"}]
+theorem c1151 : ¬ ∀ x : ℝ, (((8:ℝ) * (x^2)) + ((6:ℝ) * x)) = (((1:ℝ) * x) * (((4:ℝ) * x) + (3:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1035
+#print axioms c1151
 
--- slip on factor1-26 step 1: 3x^2 + 15x  ->  3x(x + 4)  [engine: differs at {"x":"2"}]
-theorem c1038 : ¬ ∀ x : ℝ, (((3:ℝ) * (x^2)) + ((15:ℝ) * x)) = (((3:ℝ) * x) * (x + (4:ℝ))) := by
+-- slip on factor1-179 step 1: 8x^2 + 6x  ->  2x(3x + 3)  [engine: differs at {"x":"2"}]
+theorem c1154 : ¬ ∀ x : ℝ, (((8:ℝ) * (x^2)) + ((6:ℝ) * x)) = (((2:ℝ) * x) * (((3:ℝ) * x) + (3:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1038
+#print axioms c1154
 
--- slip on factor1-27 step 1: 2x^2 + 6x  ->  1x(x + 3)  [engine: differs at {"x":"2"}]
-theorem c1041 : ¬ ∀ x : ℝ, (((2:ℝ) * (x^2)) + ((6:ℝ) * x)) = (((1:ℝ) * x) * (x + (3:ℝ))) := by
+-- slip on factor1-187 step 1: 4x^2 + 16x  ->  3x(x + 4)  [engine: differs at {"x":"2"}]
+theorem c1157 : ¬ ∀ x : ℝ, (((4:ℝ) * (x^2)) + ((16:ℝ) * x)) = (((3:ℝ) * x) * (x + (4:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1041
+#print axioms c1157
 
--- slip on factor1-27 step 1: 2x^2 + 6x  ->  2x(x + 2)  [engine: differs at {"x":"2"}]
-theorem c1044 : ¬ ∀ x : ℝ, (((2:ℝ) * (x^2)) + ((6:ℝ) * x)) = (((2:ℝ) * x) * (x + (2:ℝ))) := by
+-- slip on factor1-187 step 1: 4x^2 + 16x  ->  4x(x + 3)  [engine: differs at {"x":"2"}]
+theorem c1160 : ¬ ∀ x : ℝ, (((4:ℝ) * (x^2)) + ((16:ℝ) * x)) = (((4:ℝ) * x) * (x + (3:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1044
+#print axioms c1160
 
--- slip on factor1-28 step 1: 12x^2 + 9x  ->  2x(4x + 3)  [engine: differs at {"x":"2"}]
-theorem c1047 : ¬ ∀ x : ℝ, (((12:ℝ) * (x^2)) + ((9:ℝ) * x)) = (((2:ℝ) * x) * (((4:ℝ) * x) + (3:ℝ))) := by
+-- slip on factor1-195 step 1: 6x^2 + 21x  ->  2x(2x + 7)  [engine: differs at {"x":"2"}]
+theorem c1163 : ¬ ∀ x : ℝ, (((6:ℝ) * (x^2)) + ((21:ℝ) * x)) = (((2:ℝ) * x) * (((2:ℝ) * x) + (7:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1047
+#print axioms c1163
 
--- slip on factor1-28 step 1: 12x^2 + 9x  ->  3x(3x + 3)  [engine: differs at {"x":"2"}]
-theorem c1050 : ¬ ∀ x : ℝ, (((12:ℝ) * (x^2)) + ((9:ℝ) * x)) = (((3:ℝ) * x) * (((3:ℝ) * x) + (3:ℝ))) := by
+-- slip on factor1-195 step 1: 6x^2 + 21x  ->  3x(1x + 7)  [engine: differs at {"x":"2"}]
+theorem c1166 : ¬ ∀ x : ℝ, (((6:ℝ) * (x^2)) + ((21:ℝ) * x)) = (((3:ℝ) * x) * (((1:ℝ) * x) + (7:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1050
+#print axioms c1166
 
--- slip on powers-1 step 1: x^3*x^6  ->  x^8  [engine: differs at {"x":"2"}]
-theorem c1053 : ¬ ∀ x : ℝ, ((x^3) * (x^6)) = (x^8) := by
+-- slip on factor1-203 step 1: 10x^2 + 25x  ->  4x(2x + 5)  [engine: differs at {"x":"2"}]
+theorem c1169 : ¬ ∀ x : ℝ, (((10:ℝ) * (x^2)) + ((25:ℝ) * x)) = (((4:ℝ) * x) * (((2:ℝ) * x) + (5:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1053
+#print axioms c1169
 
--- slip on powers-3 step 1: x^2*x^3  ->  x^6  [engine: differs at {"x":"2"}]
-theorem c1056 : ¬ ∀ x : ℝ, ((x^2) * (x^3)) = (x^6) := by
+-- slip on factor1-203 step 1: 10x^2 + 25x  ->  5x(1x + 5)  [engine: differs at {"x":"2"}]
+theorem c1172 : ¬ ∀ x : ℝ, (((10:ℝ) * (x^2)) + ((25:ℝ) * x)) = (((5:ℝ) * x) * (((1:ℝ) * x) + (5:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1056
+#print axioms c1172
 
--- slip on powers-4 step 1: x^4*x^3  ->  x^8  [engine: differs at {"x":"2"}]
-theorem c1059 : ¬ ∀ x : ℝ, ((x^4) * (x^3)) = (x^8) := by
+-- slip on factor1-211 step 1: 4x^2 + 28x  ->  3x(x + 7)  [engine: differs at {"x":"2"}]
+theorem c1175 : ¬ ∀ x : ℝ, (((4:ℝ) * (x^2)) + ((28:ℝ) * x)) = (((3:ℝ) * x) * (x + (7:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1059
+#print axioms c1175
 
--- slip on powers-5 step 1: x^4*x^5  ->  x^8  [engine: differs at {"x":"2"}]
-theorem c1062 : ¬ ∀ x : ℝ, ((x^4) * (x^5)) = (x^8) := by
+-- slip on factor1-211 step 1: 4x^2 + 28x  ->  4x(x + 6)  [engine: differs at {"x":"2"}]
+theorem c1178 : ¬ ∀ x : ℝ, (((4:ℝ) * (x^2)) + ((28:ℝ) * x)) = (((4:ℝ) * x) * (x + (6:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1062
+#print axioms c1178
 
--- slip on powers-7 step 1: x*x^3  ->  x^5  [engine: differs at {"x":"2"}]
-theorem c1065 : ¬ ∀ x : ℝ, (x * (x^3)) = (x^5) := by
+-- slip on factor1-219 step 1: 2x^2 + 8x  ->  1x(x + 4)  [engine: differs at {"x":"2"}]
+theorem c1181 : ¬ ∀ x : ℝ, (((2:ℝ) * (x^2)) + ((8:ℝ) * x)) = (((1:ℝ) * x) * (x + (4:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1065
+#print axioms c1181
 
--- slip on powers-8 step 1: x*x^4  ->  x^6  [engine: differs at {"x":"2"}]
-theorem c1068 : ¬ ∀ x : ℝ, (x * (x^4)) = (x^6) := by
+-- slip on factor1-219 step 1: 2x^2 + 8x  ->  2x(x + 3)  [engine: differs at {"x":"2"}]
+theorem c1184 : ¬ ∀ x : ℝ, (((2:ℝ) * (x^2)) + ((8:ℝ) * x)) = (((2:ℝ) * x) * (x + (3:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1068
+#print axioms c1184
 
--- slip on powers-9 step 1: 6x^5*4x^2  ->  25x^7  [engine: differs at {"x":"2"}]
-theorem c1071 : ¬ ∀ x : ℝ, ((((6:ℝ) * (x^5)) * (4:ℝ)) * (x^2)) = ((25:ℝ) * (x^7)) := by
+-- slip on powers-5 step 1: x^5*x^4  ->  x^8  [engine: differs at {"x":"2"}]
+theorem c1187 : ¬ ∀ x : ℝ, ((x^5) * (x^4)) = (x^8) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1071
+#print axioms c1187
 
--- slip on powers-9 step 1: 6x^5*4x^2  ->  24x^8  [engine: differs at {"x":"2"}]
-theorem c1074 : ¬ ∀ x : ℝ, ((((6:ℝ) * (x^5)) * (4:ℝ)) * (x^2)) = ((24:ℝ) * (x^8)) := by
+-- slip on powers-21 step 1: x^4*x^5  ->  x^10  [engine: differs at {"x":"2"}]
+theorem c1190 : ¬ ∀ x : ℝ, ((x^4) * (x^5)) = (x^10) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1074
+#print axioms c1190
 
--- slip on powers-10 step 1: 2x^2*4x^5  ->  7x^7  [engine: differs at {"x":"2"}]
-theorem c1077 : ¬ ∀ x : ℝ, ((((2:ℝ) * (x^2)) * (4:ℝ)) * (x^5)) = ((7:ℝ) * (x^7)) := by
+-- slip on powers-29 step 1: x^7*x^2  ->  x^8  [engine: differs at {"x":"2"}]
+theorem c1193 : ¬ ∀ x : ℝ, ((x^7) * (x^2)) = (x^8) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1077
+#print axioms c1193
 
--- slip on powers-10 step 1: 2x^2*4x^5  ->  8x^6  [engine: differs at {"x":"2"}]
-theorem c1080 : ¬ ∀ x : ℝ, ((((2:ℝ) * (x^2)) * (4:ℝ)) * (x^5)) = ((8:ℝ) * (x^6)) := by
+-- slip on powers-45 step 1: x*x^6  ->  x^6  [engine: differs at {"x":"2"}]
+theorem c1196 : ¬ ∀ x : ℝ, (x * (x^6)) = (x^6) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1080
+#print axioms c1196
 
--- slip on powers-11 step 1: 2x^2*5x^3  ->  20x^5  [engine: differs at {"x":"2"}]
-theorem c1083 : ¬ ∀ x : ℝ, ((((2:ℝ) * (x^2)) * (5:ℝ)) * (x^3)) = ((20:ℝ) * (x^5)) := by
+-- slip on powers-61 step 1: 4x^4*5x^5  ->  21x^9  [engine: differs at {"x":"2"}]
+theorem c1199 : ¬ ∀ x : ℝ, ((((4:ℝ) * (x^4)) * (5:ℝ)) * (x^5)) = ((21:ℝ) * (x^9)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1083
+#print axioms c1199
 
--- slip on powers-11 step 1: 2x^2*5x^3  ->  10x^10  [engine: differs at {"x":"2"}]
-theorem c1086 : ¬ ∀ x : ℝ, ((((2:ℝ) * (x^2)) * (5:ℝ)) * (x^3)) = ((10:ℝ) * (x^10)) := by
+-- slip on powers-61 step 1: 4x^4*5x^5  ->  20x^10  [engine: differs at {"x":"2"}]
+theorem c1202 : ¬ ∀ x : ℝ, ((((4:ℝ) * (x^4)) * (5:ℝ)) * (x^5)) = ((20:ℝ) * (x^10)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1086
+#print axioms c1202
 
--- slip on powers-12 step 1: 4x^4*2x^4  ->  16x^8  [engine: differs at {"x":"2"}]
-theorem c1089 : ¬ ∀ x : ℝ, ((((4:ℝ) * (x^4)) * (2:ℝ)) * (x^4)) = ((16:ℝ) * (x^8)) := by
+-- slip on powers-69 step 1: 6x^4*3x^2  ->  17x^6  [engine: differs at {"x":"2"}]
+theorem c1205 : ¬ ∀ x : ℝ, ((((6:ℝ) * (x^4)) * (3:ℝ)) * (x^2)) = ((17:ℝ) * (x^6)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1089
+#print axioms c1205
 
--- slip on powers-13 step 1: 3x^5*6x^3  ->  19x^8  [engine: differs at {"x":"2"}]
-theorem c1092 : ¬ ∀ x : ℝ, ((((3:ℝ) * (x^5)) * (6:ℝ)) * (x^3)) = ((19:ℝ) * (x^8)) := by
+-- slip on powers-69 step 1: 6x^4*3x^2  ->  18x^5  [engine: differs at {"x":"2"}]
+theorem c1208 : ¬ ∀ x : ℝ, ((((6:ℝ) * (x^4)) * (3:ℝ)) * (x^2)) = ((18:ℝ) * (x^5)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1092
+#print axioms c1208
 
--- slip on powers-13 step 1: 3x^5*6x^3  ->  18x^9  [engine: differs at {"x":"2"}]
-theorem c1095 : ¬ ∀ x : ℝ, ((((3:ℝ) * (x^5)) * (6:ℝ)) * (x^3)) = ((18:ℝ) * (x^9)) := by
+-- slip on powers-77 step 1: 6x^2*4x^3  ->  23x^5  [engine: differs at {"x":"2"}]
+theorem c1211 : ¬ ∀ x : ℝ, ((((6:ℝ) * (x^2)) * (4:ℝ)) * (x^3)) = ((23:ℝ) * (x^5)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1095
+#print axioms c1211
 
--- slip on powers-14 step 1: 5x^4*4x^5  ->  19x^9  [engine: differs at {"x":"2"}]
-theorem c1098 : ¬ ∀ x : ℝ, ((((5:ℝ) * (x^4)) * (4:ℝ)) * (x^5)) = ((19:ℝ) * (x^9)) := by
+-- slip on powers-77 step 1: 6x^2*4x^3  ->  24x^4  [engine: differs at {"x":"2"}]
+theorem c1214 : ¬ ∀ x : ℝ, ((((6:ℝ) * (x^2)) * (4:ℝ)) * (x^3)) = ((24:ℝ) * (x^4)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1098
+#print axioms c1214
 
--- slip on powers-14 step 1: 5x^4*4x^5  ->  20x^8  [engine: differs at {"x":"2"}]
-theorem c1101 : ¬ ∀ x : ℝ, ((((5:ℝ) * (x^4)) * (4:ℝ)) * (x^5)) = ((20:ℝ) * (x^8)) := by
+-- slip on powers-85 step 1: 2x^4*3x^5  ->  5x^9  [engine: differs at {"x":"2"}]
+theorem c1217 : ¬ ∀ x : ℝ, ((((2:ℝ) * (x^4)) * (3:ℝ)) * (x^5)) = ((5:ℝ) * (x^9)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1101
+#print axioms c1217
 
--- slip on powers-15 step 1: 4x^5*6x^3  ->  48x^8  [engine: differs at {"x":"2"}]
-theorem c1104 : ¬ ∀ x : ℝ, ((((4:ℝ) * (x^5)) * (6:ℝ)) * (x^3)) = ((48:ℝ) * (x^8)) := by
+-- slip on powers-85 step 1: 2x^4*3x^5  ->  6x^8  [engine: differs at {"x":"2"}]
+theorem c1220 : ¬ ∀ x : ℝ, ((((2:ℝ) * (x^4)) * (3:ℝ)) * (x^5)) = ((6:ℝ) * (x^8)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1104
+#print axioms c1220
 
--- slip on powers-16 step 1: 6x^3*4x^5  ->  25x^8  [engine: differs at {"x":"2"}]
-theorem c1107 : ¬ ∀ x : ℝ, ((((6:ℝ) * (x^3)) * (4:ℝ)) * (x^5)) = ((25:ℝ) * (x^8)) := by
+-- slip on powers-93 step 1: 5x^3*4x^2  ->  40x^5  [engine: differs at {"x":"2"}]
+theorem c1223 : ¬ ∀ x : ℝ, ((((5:ℝ) * (x^3)) * (4:ℝ)) * (x^2)) = ((40:ℝ) * (x^5)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1107
+#print axioms c1223
 
--- slip on powers-16 step 1: 6x^3*4x^5  ->  24x^9  [engine: differs at {"x":"2"}]
-theorem c1110 : ¬ ∀ x : ℝ, ((((6:ℝ) * (x^3)) * (4:ℝ)) * (x^5)) = ((24:ℝ) * (x^9)) := by
+-- slip on powers-93 step 1: 5x^3*4x^2  ->  20x^10  [engine: differs at {"x":"2"}]
+theorem c1226 : ¬ ∀ x : ℝ, ((((5:ℝ) * (x^3)) * (4:ℝ)) * (x^2)) = ((20:ℝ) * (x^10)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1110
+#print axioms c1226
 
--- slip on powers-17 step 1: 3x*x^6  ->  2x^7  [engine: differs at {"x":"2"}]
-theorem c1113 : ¬ ∀ x : ℝ, (((3:ℝ) * x) * (x^6)) = ((2:ℝ) * (x^7)) := by
+-- slip on powers-101 step 1: 6x^2*3x^2  ->  36x^4  [engine: differs at {"x":"2"}]
+theorem c1229 : ¬ ∀ x : ℝ, ((((6:ℝ) * (x^2)) * (3:ℝ)) * (x^2)) = ((36:ℝ) * (x^4)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1113
+#print axioms c1229
 
--- slip on powers-17 step 1: 3x*x^6  ->  3x^6  [engine: differs at {"x":"2"}]
-theorem c1116 : ¬ ∀ x : ℝ, (((3:ℝ) * x) * (x^6)) = ((3:ℝ) * (x^6)) := by
+-- slip on powers-101 step 1: 6x^2*3x^2  ->  18x^8  [engine: differs at {"x":"2"}]
+theorem c1232 : ¬ ∀ x : ℝ, ((((6:ℝ) * (x^2)) * (3:ℝ)) * (x^2)) = ((18:ℝ) * (x^8)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1116
+#print axioms c1232
 
--- slip on powers-18 step 1: 5x*x^5  ->  10x^6  [engine: differs at {"x":"2"}]
-theorem c1119 : ¬ ∀ x : ℝ, (((5:ℝ) * x) * (x^5)) = ((10:ℝ) * (x^6)) := by
+-- slip on powers-109 step 1: 3x^3*2x^2  ->  12x^5  [engine: differs at {"x":"2"}]
+theorem c1235 : ¬ ∀ x : ℝ, ((((3:ℝ) * (x^3)) * (2:ℝ)) * (x^2)) = ((12:ℝ) * (x^5)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1119
+#print axioms c1235
 
--- slip on powers-18 step 1: 5x*x^5  ->  5x^12  [engine: differs at {"x":"2"}]
-theorem c1122 : ¬ ∀ x : ℝ, (((5:ℝ) * x) * (x^5)) = ((5:ℝ) * (x^12)) := by
+-- slip on powers-109 step 1: 3x^3*2x^2  ->  6x^10  [engine: differs at {"x":"2"}]
+theorem c1238 : ¬ ∀ x : ℝ, ((((3:ℝ) * (x^3)) * (2:ℝ)) * (x^2)) = ((6:ℝ) * (x^10)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1122
+#print axioms c1238
 
--- slip on powers-19 step 1: 3x*x^3  ->  6x^4  [engine: differs at {"x":"2"}]
-theorem c1125 : ¬ ∀ x : ℝ, (((3:ℝ) * x) * (x^3)) = ((6:ℝ) * (x^4)) := by
+-- slip on powers-117 step 1: 6x^2*3x^3  ->  36x^5  [engine: differs at {"x":"2"}]
+theorem c1241 : ¬ ∀ x : ℝ, ((((6:ℝ) * (x^2)) * (3:ℝ)) * (x^3)) = ((36:ℝ) * (x^5)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1125
+#print axioms c1241
 
--- slip on powers-19 step 1: 3x*x^3  ->  3x^8  [engine: differs at {"x":"2"}]
-theorem c1128 : ¬ ∀ x : ℝ, (((3:ℝ) * x) * (x^3)) = ((3:ℝ) * (x^8)) := by
+-- slip on powers-117 step 1: 6x^2*3x^3  ->  18x^10  [engine: differs at {"x":"2"}]
+theorem c1244 : ¬ ∀ x : ℝ, ((((6:ℝ) * (x^2)) * (3:ℝ)) * (x^3)) = ((18:ℝ) * (x^10)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1128
+#print axioms c1244
 
--- slip on powers-21 step 1: (x^3)^2  ->  x^7  [engine: differs at {"x":"2"}]
-theorem c1131 : ¬ ∀ x : ℝ, ((x^3)^2) = (x^7) := by
+-- slip on powers-125 step 1: 5x*x^2  ->  10x^3  [engine: differs at {"x":"2"}]
+theorem c1247 : ¬ ∀ x : ℝ, (((5:ℝ) * x) * (x^2)) = ((10:ℝ) * (x^3)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1131
+#print axioms c1247
 
--- slip on powers-22 step 1: (x^2)^3  ->  x^7  [engine: differs at {"x":"2"}]
-theorem c1134 : ¬ ∀ x : ℝ, ((x^2)^3) = (x^7) := by
+-- slip on powers-125 step 1: 5x*x^2  ->  5x^6  [engine: differs at {"x":"2"}]
+theorem c1250 : ¬ ∀ x : ℝ, (((5:ℝ) * x) * (x^2)) = ((5:ℝ) * (x^6)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1134
+#print axioms c1250
 
--- slip on powers-23 step 1: (x^4)^2  ->  x^9  [engine: differs at {"x":"2"}]
-theorem c1137 : ¬ ∀ x : ℝ, ((x^4)^2) = (x^9) := by
+-- slip on powers-133 step 1: 2x*x^2  ->  4x^3  [engine: differs at {"x":"2"}]
+theorem c1253 : ¬ ∀ x : ℝ, (((2:ℝ) * x) * (x^2)) = ((4:ℝ) * (x^3)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1137
+#print axioms c1253
 
--- slip on powers-24 step 1: (4x^2)^2  ->  15x^4  [engine: differs at {"x":"2"}]
-theorem c1140 : ¬ ∀ x : ℝ, (((4:ℝ) * (x^2))^2) = ((15:ℝ) * (x^4)) := by
+-- slip on powers-133 step 1: 2x*x^2  ->  2x^6  [engine: differs at {"x":"2"}]
+theorem c1256 : ¬ ∀ x : ℝ, (((2:ℝ) * x) * (x^2)) = ((2:ℝ) * (x^6)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1140
+#print axioms c1256
 
--- slip on powers-24 step 1: (4x^2)^2  ->  16x^3  [engine: differs at {"x":"2"}]
-theorem c1143 : ¬ ∀ x : ℝ, (((4:ℝ) * (x^2))^2) = ((16:ℝ) * (x^3)) := by
+-- slip on powers-149 step 1: (x^4)^2  ->  x^7  [engine: differs at {"x":"2"}]
+theorem c1259 : ¬ ∀ x : ℝ, ((x^4)^2) = (x^7) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1143
+#print axioms c1259
 
--- slip on powers-25 step 1: (2x^5)^2  ->  3x^10  [engine: differs at {"x":"2"}]
-theorem c1146 : ¬ ∀ x : ℝ, (((2:ℝ) * (x^5))^2) = ((3:ℝ) * (x^10)) := by
+-- slip on powers-157 step 1: (6x^6)^2  ->  72x^12  [engine: differs at {"x":"2"}]
+theorem c1262 : ¬ ∀ x : ℝ, (((6:ℝ) * (x^6))^2) = ((72:ℝ) * (x^12)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1146
+#print axioms c1262
 
--- slip on powers-25 step 1: (2x^5)^2  ->  4x^9  [engine: differs at {"x":"2"}]
-theorem c1149 : ¬ ∀ x : ℝ, (((2:ℝ) * (x^5))^2) = ((4:ℝ) * (x^9)) := by
+-- slip on powers-165 step 1: (5x^6)^2  ->  24x^12  [engine: differs at {"x":"2"}]
+theorem c1265 : ¬ ∀ x : ℝ, (((5:ℝ) * (x^6))^2) = ((24:ℝ) * (x^12)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1149
+#print axioms c1265
 
--- slip on powers-26 step 1: (4x^5)^2  ->  32x^10  [engine: differs at {"x":"2"}]
-theorem c1152 : ¬ ∀ x : ℝ, (((4:ℝ) * (x^5))^2) = ((32:ℝ) * (x^10)) := by
+-- slip on powers-173 step 1: (9x^5)^2  ->  82x^10  [engine: differs at {"x":"2"}]
+theorem c1268 : ¬ ∀ x : ℝ, (((9:ℝ) * (x^5))^2) = ((82:ℝ) * (x^10)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1152
+#print axioms c1268
 
--- slip on powers-27 step 1: (5x^2)^2  ->  26x^4  [engine: differs at {"x":"2"}]
-theorem c1155 : ¬ ∀ x : ℝ, (((5:ℝ) * (x^2))^2) = ((26:ℝ) * (x^4)) := by
+-- slip on powers-173 step 1: (9x^5)^2  ->  81x^11  [engine: differs at {"x":"2"}]
+theorem c1271 : ¬ ∀ x : ℝ, (((9:ℝ) * (x^5))^2) = ((81:ℝ) * (x^11)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1155
+#print axioms c1271
 
--- slip on powers-27 step 1: (5x^2)^2  ->  25x^5  [engine: differs at {"x":"2"}]
-theorem c1158 : ¬ ∀ x : ℝ, (((5:ℝ) * (x^2))^2) = ((25:ℝ) * (x^5)) := by
+-- slip on powers-181 step 1: (8x^4)^2  ->  63x^8  [engine: differs at {"x":"2"}]
+theorem c1274 : ¬ ∀ x : ℝ, (((8:ℝ) * (x^4))^2) = ((63:ℝ) * (x^8)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1158
+#print axioms c1274
 
--- slip on powers-28 step 1: (3x)^3  ->  28x^3  [engine: differs at {"x":"2"}]
-theorem c1161 : ¬ ∀ x : ℝ, (((3:ℝ) * x)^3) = ((28:ℝ) * (x^3)) := by
+-- slip on powers-181 step 1: (8x^4)^2  ->  64x^7  [engine: differs at {"x":"2"}]
+theorem c1277 : ¬ ∀ x : ℝ, (((8:ℝ) * (x^4))^2) = ((64:ℝ) * (x^7)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1161
+#print axioms c1277
 
--- slip on powers-28 step 1: (3x)^3  ->  27x^4  [engine: differs at {"x":"2"}]
-theorem c1164 : ¬ ∀ x : ℝ, (((3:ℝ) * x)^3) = ((27:ℝ) * (x^4)) := by
+-- slip on powers-189 step 1: (3x^5)^2  ->  18x^10  [engine: differs at {"x":"2"}]
+theorem c1280 : ¬ ∀ x : ℝ, (((3:ℝ) * (x^5))^2) = ((18:ℝ) * (x^10)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1164
+#print axioms c1280
 
--- slip on powers-29 step 1: (2x)^3  ->  9x^3  [engine: differs at {"x":"2"}]
-theorem c1167 : ¬ ∀ x : ℝ, (((2:ℝ) * x)^3) = ((9:ℝ) * (x^3)) := by
+-- slip on expand2-1 step 1: (x + 2)(x + 10)  ->  x^3 + 10x + 2x + 20  [engine: differs at {"x":"2"}]
+theorem c2309 : ¬ ∀ x : ℝ, ((x + (2:ℝ)) * (x + (10:ℝ))) = ((((x^3) + ((10:ℝ) * x)) + ((2:ℝ) * x)) + (20:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1167
+#print axioms c2309
 
--- slip on powers-29 step 1: (2x)^3  ->  8x^4  [engine: differs at {"x":"2"}]
-theorem c1170 : ¬ ∀ x : ℝ, (((2:ℝ) * x)^3) = ((8:ℝ) * (x^4)) := by
+-- slip on expand2-1 step 1: (x + 2)(x + 10)  ->  x^2 + 11x + 2x + 20  [engine: differs at {"x":"2"}]
+theorem c2312 : ¬ ∀ x : ℝ, ((x + (2:ℝ)) * (x + (10:ℝ))) = ((((x^2) + ((11:ℝ) * x)) + ((2:ℝ) * x)) + (20:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1170
+#print axioms c2312
 
--- slip on expand2-1 step 1: (x + 2)(x + 9)  ->  x^3 + 9x + 2x + 18  [engine: differs at {"x":"2"}]
-theorem c1839 : ¬ ∀ x : ℝ, ((x + (2:ℝ)) * (x + (9:ℝ))) = ((((x^3) + ((9:ℝ) * x)) + ((2:ℝ) * x)) + (18:ℝ)) := by
+-- slip on expand2-1 step 2: x^2 + 10x + 2x + 20  ->  x^3 + 12x + 20  [engine: differs at {"x":"2"}]
+theorem c2315 : ¬ ∀ x : ℝ, ((((x^2) + ((10:ℝ) * x)) + ((2:ℝ) * x)) + (20:ℝ)) = (((x^3) + ((12:ℝ) * x)) + (20:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1839
+#print axioms c2315
 
--- slip on expand2-1 step 1: (x + 2)(x + 9)  ->  x^2 + 10x + 2x + 18  [engine: differs at {"x":"2"}]
-theorem c1842 : ¬ ∀ x : ℝ, ((x + (2:ℝ)) * (x + (9:ℝ))) = ((((x^2) + ((10:ℝ) * x)) + ((2:ℝ) * x)) + (18:ℝ)) := by
+-- slip on expand2-1 step 2: x^2 + 10x + 2x + 20  ->  x^2 + 13x + 20  [engine: differs at {"x":"2"}]
+theorem c2318 : ¬ ∀ x : ℝ, ((((x^2) + ((10:ℝ) * x)) + ((2:ℝ) * x)) + (20:ℝ)) = (((x^2) + ((13:ℝ) * x)) + (20:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1842
+#print axioms c2318
 
--- slip on expand2-1 step 2: x^2 + 9x + 2x + 18  ->  x^3 + 11x + 18  [engine: differs at {"x":"2"}]
-theorem c1845 : ¬ ∀ x : ℝ, ((((x^2) + ((9:ℝ) * x)) + ((2:ℝ) * x)) + (18:ℝ)) = (((x^3) + ((11:ℝ) * x)) + (18:ℝ)) := by
+-- slip on expand2-9 step 1: (x + 2)(x + 5)  ->  x^3 + 5x + 2x + 10  [engine: differs at {"x":"2"}]
+theorem c2321 : ¬ ∀ x : ℝ, ((x + (2:ℝ)) * (x + (5:ℝ))) = ((((x^3) + ((5:ℝ) * x)) + ((2:ℝ) * x)) + (10:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1845
+#print axioms c2321
 
--- slip on expand2-1 step 2: x^2 + 9x + 2x + 18  ->  x^2 + 12x + 18  [engine: differs at {"x":"2"}]
-theorem c1848 : ¬ ∀ x : ℝ, ((((x^2) + ((9:ℝ) * x)) + ((2:ℝ) * x)) + (18:ℝ)) = (((x^2) + ((12:ℝ) * x)) + (18:ℝ)) := by
+-- slip on expand2-9 step 1: (x + 2)(x + 5)  ->  x^2 + 6x + 2x + 10  [engine: differs at {"x":"2"}]
+theorem c2324 : ¬ ∀ x : ℝ, ((x + (2:ℝ)) * (x + (5:ℝ))) = ((((x^2) + ((6:ℝ) * x)) + ((2:ℝ) * x)) + (10:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1848
+#print axioms c2324
 
--- slip on expand2-2 step 1: (x + 5)(x + 6)  ->  x^3 + 6x + 5x + 30  [engine: differs at {"x":"2"}]
-theorem c1851 : ¬ ∀ x : ℝ, ((x + (5:ℝ)) * (x + (6:ℝ))) = ((((x^3) + ((6:ℝ) * x)) + ((5:ℝ) * x)) + (30:ℝ)) := by
+-- slip on expand2-9 step 2: x^2 + 5x + 2x + 10  ->  x^3 + 7x + 10  [engine: differs at {"x":"2"}]
+theorem c2327 : ¬ ∀ x : ℝ, ((((x^2) + ((5:ℝ) * x)) + ((2:ℝ) * x)) + (10:ℝ)) = (((x^3) + ((7:ℝ) * x)) + (10:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1851
+#print axioms c2327
 
--- slip on expand2-2 step 1: (x + 5)(x + 6)  ->  x^2 + 7x + 5x + 30  [engine: differs at {"x":"2"}]
-theorem c1854 : ¬ ∀ x : ℝ, ((x + (5:ℝ)) * (x + (6:ℝ))) = ((((x^2) + ((7:ℝ) * x)) + ((5:ℝ) * x)) + (30:ℝ)) := by
+-- slip on expand2-9 step 2: x^2 + 5x + 2x + 10  ->  x^2 + 8x + 10  [engine: differs at {"x":"2"}]
+theorem c2330 : ¬ ∀ x : ℝ, ((((x^2) + ((5:ℝ) * x)) + ((2:ℝ) * x)) + (10:ℝ)) = (((x^2) + ((8:ℝ) * x)) + (10:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1854
+#print axioms c2330
 
--- slip on expand2-2 step 2: x^2 + 6x + 5x + 30  ->  x^3 + 11x + 30  [engine: differs at {"x":"2"}]
-theorem c1857 : ¬ ∀ x : ℝ, ((((x^2) + ((6:ℝ) * x)) + ((5:ℝ) * x)) + (30:ℝ)) = (((x^3) + ((11:ℝ) * x)) + (30:ℝ)) := by
+-- slip on expand2-17 step 1: (x + 7)(x + 9)  ->  x^3 + 9x + 7x + 63  [engine: differs at {"x":"2"}]
+theorem c2333 : ¬ ∀ x : ℝ, ((x + (7:ℝ)) * (x + (9:ℝ))) = ((((x^3) + ((9:ℝ) * x)) + ((7:ℝ) * x)) + (63:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1857
+#print axioms c2333
 
--- slip on expand2-2 step 2: x^2 + 6x + 5x + 30  ->  x^2 + 12x + 30  [engine: differs at {"x":"2"}]
-theorem c1860 : ¬ ∀ x : ℝ, ((((x^2) + ((6:ℝ) * x)) + ((5:ℝ) * x)) + (30:ℝ)) = (((x^2) + ((12:ℝ) * x)) + (30:ℝ)) := by
+-- slip on expand2-17 step 1: (x + 7)(x + 9)  ->  x^2 + 10x + 7x + 63  [engine: differs at {"x":"2"}]
+theorem c2336 : ¬ ∀ x : ℝ, ((x + (7:ℝ)) * (x + (9:ℝ))) = ((((x^2) + ((10:ℝ) * x)) + ((7:ℝ) * x)) + (63:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1860
+#print axioms c2336
 
--- slip on expand2-3 step 1: (x + 5)(x + 9)  ->  x^3 + 9x + 5x + 45  [engine: differs at {"x":"2"}]
-theorem c1863 : ¬ ∀ x : ℝ, ((x + (5:ℝ)) * (x + (9:ℝ))) = ((((x^3) + ((9:ℝ) * x)) + ((5:ℝ) * x)) + (45:ℝ)) := by
+-- slip on expand2-17 step 2: x^2 + 9x + 7x + 63  ->  x^3 + 16x + 63  [engine: differs at {"x":"2"}]
+theorem c2339 : ¬ ∀ x : ℝ, ((((x^2) + ((9:ℝ) * x)) + ((7:ℝ) * x)) + (63:ℝ)) = (((x^3) + ((16:ℝ) * x)) + (63:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1863
+#print axioms c2339
 
--- slip on expand2-3 step 1: (x + 5)(x + 9)  ->  x^2 + 10x + 5x + 45  [engine: differs at {"x":"2"}]
-theorem c1866 : ¬ ∀ x : ℝ, ((x + (5:ℝ)) * (x + (9:ℝ))) = ((((x^2) + ((10:ℝ) * x)) + ((5:ℝ) * x)) + (45:ℝ)) := by
+-- slip on expand2-17 step 2: x^2 + 9x + 7x + 63  ->  x^2 + 17x + 63  [engine: differs at {"x":"2"}]
+theorem c2342 : ¬ ∀ x : ℝ, ((((x^2) + ((9:ℝ) * x)) + ((7:ℝ) * x)) + (63:ℝ)) = (((x^2) + ((17:ℝ) * x)) + (63:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1866
+#print axioms c2342
 
--- slip on expand2-3 step 2: x^2 + 9x + 5x + 45  ->  x^3 + 14x + 45  [engine: differs at {"x":"2"}]
-theorem c1869 : ¬ ∀ x : ℝ, ((((x^2) + ((9:ℝ) * x)) + ((5:ℝ) * x)) + (45:ℝ)) = (((x^3) + ((14:ℝ) * x)) + (45:ℝ)) := by
+-- slip on expand2-25 step 1: (x + 10)(x + 12)  ->  x^3 + 12x + 10x + 120  [engine: differs at {"x":"2"}]
+theorem c2345 : ¬ ∀ x : ℝ, ((x + (10:ℝ)) * (x + (12:ℝ))) = ((((x^3) + ((12:ℝ) * x)) + ((10:ℝ) * x)) + (120:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1869
+#print axioms c2345
 
--- slip on expand2-3 step 2: x^2 + 9x + 5x + 45  ->  x^2 + 15x + 45  [engine: differs at {"x":"2"}]
-theorem c1872 : ¬ ∀ x : ℝ, ((((x^2) + ((9:ℝ) * x)) + ((5:ℝ) * x)) + (45:ℝ)) = (((x^2) + ((15:ℝ) * x)) + (45:ℝ)) := by
+-- slip on expand2-25 step 1: (x + 10)(x + 12)  ->  x^2 + 13x + 10x + 120  [engine: differs at {"x":"2"}]
+theorem c2348 : ¬ ∀ x : ℝ, ((x + (10:ℝ)) * (x + (12:ℝ))) = ((((x^2) + ((13:ℝ) * x)) + ((10:ℝ) * x)) + (120:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1872
+#print axioms c2348
 
--- slip on expand2-4 step 1: (x + 1)(x + 7)  ->  x^3 + 7x + x + 7  [engine: differs at {"x":"2"}]
-theorem c1875 : ¬ ∀ x : ℝ, ((x + (1:ℝ)) * (x + (7:ℝ))) = ((((x^3) + ((7:ℝ) * x)) + x) + (7:ℝ)) := by
+-- slip on expand2-25 step 2: x^2 + 12x + 10x + 120  ->  x^3 + 22x + 120  [engine: differs at {"x":"2"}]
+theorem c2351 : ¬ ∀ x : ℝ, ((((x^2) + ((12:ℝ) * x)) + ((10:ℝ) * x)) + (120:ℝ)) = (((x^3) + ((22:ℝ) * x)) + (120:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1875
+#print axioms c2351
 
--- slip on expand2-4 step 1: (x + 1)(x + 7)  ->  x^2 + 8x + x + 7  [engine: differs at {"x":"2"}]
-theorem c1878 : ¬ ∀ x : ℝ, ((x + (1:ℝ)) * (x + (7:ℝ))) = ((((x^2) + ((8:ℝ) * x)) + x) + (7:ℝ)) := by
+-- slip on expand2-25 step 2: x^2 + 12x + 10x + 120  ->  x^2 + 23x + 120  [engine: differs at {"x":"2"}]
+theorem c2354 : ¬ ∀ x : ℝ, ((((x^2) + ((12:ℝ) * x)) + ((10:ℝ) * x)) + (120:ℝ)) = (((x^2) + ((23:ℝ) * x)) + (120:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1878
+#print axioms c2354
 
--- slip on expand2-4 step 2: x^2 + 7x + x + 7  ->  x^3 + 8x + 7  [engine: differs at {"x":"2"}]
-theorem c1881 : ¬ ∀ x : ℝ, ((((x^2) + ((7:ℝ) * x)) + x) + (7:ℝ)) = (((x^3) + ((8:ℝ) * x)) + (7:ℝ)) := by
+-- slip on expand2-33 step 1: (x + 3)(x + 4)  ->  x^3 + 4x + 3x + 12  [engine: differs at {"x":"2"}]
+theorem c2357 : ¬ ∀ x : ℝ, ((x + (3:ℝ)) * (x + (4:ℝ))) = ((((x^3) + ((4:ℝ) * x)) + ((3:ℝ) * x)) + (12:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1881
+#print axioms c2357
 
--- slip on expand2-4 step 2: x^2 + 7x + x + 7  ->  x^2 + 9x + 7  [engine: differs at {"x":"2"}]
-theorem c1884 : ¬ ∀ x : ℝ, ((((x^2) + ((7:ℝ) * x)) + x) + (7:ℝ)) = (((x^2) + ((9:ℝ) * x)) + (7:ℝ)) := by
+-- slip on expand2-33 step 1: (x + 3)(x + 4)  ->  x^2 + 5x + 3x + 12  [engine: differs at {"x":"2"}]
+theorem c2360 : ¬ ∀ x : ℝ, ((x + (3:ℝ)) * (x + (4:ℝ))) = ((((x^2) + ((5:ℝ) * x)) + ((3:ℝ) * x)) + (12:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1884
+#print axioms c2360
 
--- slip on expand2-5 step 1: (x + 1)(x + 4)  ->  x^3 + 4x + x + 4  [engine: differs at {"x":"2"}]
-theorem c1887 : ¬ ∀ x : ℝ, ((x + (1:ℝ)) * (x + (4:ℝ))) = ((((x^3) + ((4:ℝ) * x)) + x) + (4:ℝ)) := by
+-- slip on expand2-33 step 2: x^2 + 4x + 3x + 12  ->  x^3 + 7x + 12  [engine: differs at {"x":"2"}]
+theorem c2363 : ¬ ∀ x : ℝ, ((((x^2) + ((4:ℝ) * x)) + ((3:ℝ) * x)) + (12:ℝ)) = (((x^3) + ((7:ℝ) * x)) + (12:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1887
+#print axioms c2363
 
--- slip on expand2-5 step 1: (x + 1)(x + 4)  ->  x^2 + 5x + x + 4  [engine: differs at {"x":"2"}]
-theorem c1890 : ¬ ∀ x : ℝ, ((x + (1:ℝ)) * (x + (4:ℝ))) = ((((x^2) + ((5:ℝ) * x)) + x) + (4:ℝ)) := by
+-- slip on expand2-33 step 2: x^2 + 4x + 3x + 12  ->  x^2 + 8x + 12  [engine: differs at {"x":"2"}]
+theorem c2366 : ¬ ∀ x : ℝ, ((((x^2) + ((4:ℝ) * x)) + ((3:ℝ) * x)) + (12:ℝ)) = (((x^2) + ((8:ℝ) * x)) + (12:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1890
+#print axioms c2366
 
--- slip on expand2-5 step 2: x^2 + 4x + x + 4  ->  x^3 + 5x + 4  [engine: differs at {"x":"2"}]
-theorem c1893 : ¬ ∀ x : ℝ, ((((x^2) + ((4:ℝ) * x)) + x) + (4:ℝ)) = (((x^3) + ((5:ℝ) * x)) + (4:ℝ)) := by
+-- slip on expand2-41 step 1: (x + 5)(x + 9)  ->  x^3 + 9x + 5x + 45  [engine: differs at {"x":"2"}]
+theorem c2369 : ¬ ∀ x : ℝ, ((x + (5:ℝ)) * (x + (9:ℝ))) = ((((x^3) + ((9:ℝ) * x)) + ((5:ℝ) * x)) + (45:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1893
+#print axioms c2369
 
--- slip on expand2-5 step 2: x^2 + 4x + x + 4  ->  x^2 + 6x + 4  [engine: differs at {"x":"2"}]
-theorem c1896 : ¬ ∀ x : ℝ, ((((x^2) + ((4:ℝ) * x)) + x) + (4:ℝ)) = (((x^2) + ((6:ℝ) * x)) + (4:ℝ)) := by
+-- slip on expand2-41 step 1: (x + 5)(x + 9)  ->  x^2 + 10x + 5x + 45  [engine: differs at {"x":"2"}]
+theorem c2372 : ¬ ∀ x : ℝ, ((x + (5:ℝ)) * (x + (9:ℝ))) = ((((x^2) + ((10:ℝ) * x)) + ((5:ℝ) * x)) + (45:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1896
+#print axioms c2372
 
--- slip on expand2-6 step 1: (x + 2)(x + 4)  ->  x^3 + 4x + 2x + 8  [engine: differs at {"x":"2"}]
-theorem c1899 : ¬ ∀ x : ℝ, ((x + (2:ℝ)) * (x + (4:ℝ))) = ((((x^3) + ((4:ℝ) * x)) + ((2:ℝ) * x)) + (8:ℝ)) := by
+-- slip on expand2-41 step 2: x^2 + 9x + 5x + 45  ->  x^3 + 14x + 45  [engine: differs at {"x":"2"}]
+theorem c2375 : ¬ ∀ x : ℝ, ((((x^2) + ((9:ℝ) * x)) + ((5:ℝ) * x)) + (45:ℝ)) = (((x^3) + ((14:ℝ) * x)) + (45:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1899
+#print axioms c2375
 
--- slip on expand2-6 step 1: (x + 2)(x + 4)  ->  x^2 + 5x + 2x + 8  [engine: differs at {"x":"2"}]
-theorem c1902 : ¬ ∀ x : ℝ, ((x + (2:ℝ)) * (x + (4:ℝ))) = ((((x^2) + ((5:ℝ) * x)) + ((2:ℝ) * x)) + (8:ℝ)) := by
+-- slip on expand2-41 step 2: x^2 + 9x + 5x + 45  ->  x^2 + 15x + 45  [engine: differs at {"x":"2"}]
+theorem c2378 : ¬ ∀ x : ℝ, ((((x^2) + ((9:ℝ) * x)) + ((5:ℝ) * x)) + (45:ℝ)) = (((x^2) + ((15:ℝ) * x)) + (45:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1902
+#print axioms c2378
 
--- slip on expand2-6 step 2: x^2 + 4x + 2x + 8  ->  x^3 + 6x + 8  [engine: differs at {"x":"2"}]
-theorem c1905 : ¬ ∀ x : ℝ, ((((x^2) + ((4:ℝ) * x)) + ((2:ℝ) * x)) + (8:ℝ)) = (((x^3) + ((6:ℝ) * x)) + (8:ℝ)) := by
+-- slip on expand2-49 step 1: (x + 4)(x + 5)  ->  x^3 + 5x + 4x + 20  [engine: differs at {"x":"2"}]
+theorem c2381 : ¬ ∀ x : ℝ, ((x + (4:ℝ)) * (x + (5:ℝ))) = ((((x^3) + ((5:ℝ) * x)) + ((4:ℝ) * x)) + (20:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1905
+#print axioms c2381
 
--- slip on expand2-6 step 2: x^2 + 4x + 2x + 8  ->  x^2 + 7x + 8  [engine: differs at {"x":"2"}]
-theorem c1908 : ¬ ∀ x : ℝ, ((((x^2) + ((4:ℝ) * x)) + ((2:ℝ) * x)) + (8:ℝ)) = (((x^2) + ((7:ℝ) * x)) + (8:ℝ)) := by
+-- slip on expand2-49 step 1: (x + 4)(x + 5)  ->  x^2 + 6x + 4x + 20  [engine: differs at {"x":"2"}]
+theorem c2384 : ¬ ∀ x : ℝ, ((x + (4:ℝ)) * (x + (5:ℝ))) = ((((x^2) + ((6:ℝ) * x)) + ((4:ℝ) * x)) + (20:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1908
+#print axioms c2384
 
--- slip on expand2-7 step 1: (x + 1)(x + 9)  ->  x^3 + 9x + x + 9  [engine: differs at {"x":"2"}]
-theorem c1911 : ¬ ∀ x : ℝ, ((x + (1:ℝ)) * (x + (9:ℝ))) = ((((x^3) + ((9:ℝ) * x)) + x) + (9:ℝ)) := by
+-- slip on expand2-49 step 2: x^2 + 5x + 4x + 20  ->  x^3 + 9x + 20  [engine: differs at {"x":"2"}]
+theorem c2387 : ¬ ∀ x : ℝ, ((((x^2) + ((5:ℝ) * x)) + ((4:ℝ) * x)) + (20:ℝ)) = (((x^3) + ((9:ℝ) * x)) + (20:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1911
+#print axioms c2387
 
--- slip on expand2-7 step 1: (x + 1)(x + 9)  ->  x^2 + 10x + x + 9  [engine: differs at {"x":"2"}]
-theorem c1914 : ¬ ∀ x : ℝ, ((x + (1:ℝ)) * (x + (9:ℝ))) = ((((x^2) + ((10:ℝ) * x)) + x) + (9:ℝ)) := by
+-- slip on expand2-49 step 2: x^2 + 5x + 4x + 20  ->  x^2 + 10x + 20  [engine: differs at {"x":"2"}]
+theorem c2390 : ¬ ∀ x : ℝ, ((((x^2) + ((5:ℝ) * x)) + ((4:ℝ) * x)) + (20:ℝ)) = (((x^2) + ((10:ℝ) * x)) + (20:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1914
+#print axioms c2390
 
--- slip on expand2-7 step 2: x^2 + 9x + x + 9  ->  x^3 + 10x + 9  [engine: differs at {"x":"2"}]
-theorem c1917 : ¬ ∀ x : ℝ, ((((x^2) + ((9:ℝ) * x)) + x) + (9:ℝ)) = (((x^3) + ((10:ℝ) * x)) + (9:ℝ)) := by
+-- slip on expand2-57 step 1: (x + 3)(x - 8)  ->  x^3 - 8x + 3x - 24  [engine: differs at {"x":"2"}]
+theorem c2393 : ¬ ∀ x : ℝ, ((x + (3:ℝ)) * (x - (8:ℝ))) = ((((x^3) - ((8:ℝ) * x)) + ((3:ℝ) * x)) - (24:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1917
+#print axioms c2393
 
--- slip on expand2-7 step 2: x^2 + 9x + x + 9  ->  x^2 + 11x + 9  [engine: differs at {"x":"2"}]
-theorem c1920 : ¬ ∀ x : ℝ, ((((x^2) + ((9:ℝ) * x)) + x) + (9:ℝ)) = (((x^2) + ((11:ℝ) * x)) + (9:ℝ)) := by
+-- slip on expand2-57 step 1: (x + 3)(x - 8)  ->  x^2 - 9x + 3x - 24  [engine: differs at {"x":"2"}]
+theorem c2396 : ¬ ∀ x : ℝ, ((x + (3:ℝ)) * (x - (8:ℝ))) = ((((x^2) - ((9:ℝ) * x)) + ((3:ℝ) * x)) - (24:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1920
+#print axioms c2396
 
--- slip on expand2-8 step 1: (x + 2)(x - 7)  ->  x^3 - 7x + 2x - 14  [engine: differs at {"x":"2"}]
-theorem c1923 : ¬ ∀ x : ℝ, ((x + (2:ℝ)) * (x - (7:ℝ))) = ((((x^3) - ((7:ℝ) * x)) + ((2:ℝ) * x)) - (14:ℝ)) := by
+-- slip on expand2-57 step 2: x^2 - 8x + 3x - 24  ->  x^3 - 5x - 24  [engine: differs at {"x":"2"}]
+theorem c2399 : ¬ ∀ x : ℝ, ((((x^2) - ((8:ℝ) * x)) + ((3:ℝ) * x)) - (24:ℝ)) = (((x^3) - ((5:ℝ) * x)) - (24:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1923
+#print axioms c2399
 
--- slip on expand2-8 step 1: (x + 2)(x - 7)  ->  x^2 - 8x + 2x - 14  [engine: differs at {"x":"2"}]
-theorem c1926 : ¬ ∀ x : ℝ, ((x + (2:ℝ)) * (x - (7:ℝ))) = ((((x^2) - ((8:ℝ) * x)) + ((2:ℝ) * x)) - (14:ℝ)) := by
+-- slip on expand2-57 step 2: x^2 - 8x + 3x - 24  ->  x^2 - 6x - 24  [engine: differs at {"x":"2"}]
+theorem c2402 : ¬ ∀ x : ℝ, ((((x^2) - ((8:ℝ) * x)) + ((3:ℝ) * x)) - (24:ℝ)) = (((x^2) - ((6:ℝ) * x)) - (24:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1926
+#print axioms c2402
 
--- slip on expand2-8 step 2: x^2 - 7x + 2x - 14  ->  x^3 - 5x - 14  [engine: differs at {"x":"2"}]
-theorem c1929 : ¬ ∀ x : ℝ, ((((x^2) - ((7:ℝ) * x)) + ((2:ℝ) * x)) - (14:ℝ)) = (((x^3) - ((5:ℝ) * x)) - (14:ℝ)) := by
+-- slip on expand2-65 step 1: (x + 5)(x - 3)  ->  x^3 - 3x + 5x - 15  [engine: differs at {"x":"2"}]
+theorem c2405 : ¬ ∀ x : ℝ, ((x + (5:ℝ)) * (x - (3:ℝ))) = ((((x^3) - ((3:ℝ) * x)) + ((5:ℝ) * x)) - (15:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1929
+#print axioms c2405
 
--- slip on expand2-8 step 2: x^2 - 7x + 2x - 14  ->  x^2 - 6x - 14  [engine: differs at {"x":"2"}]
-theorem c1932 : ¬ ∀ x : ℝ, ((((x^2) - ((7:ℝ) * x)) + ((2:ℝ) * x)) - (14:ℝ)) = (((x^2) - ((6:ℝ) * x)) - (14:ℝ)) := by
+-- slip on expand2-65 step 1: (x + 5)(x - 3)  ->  x^2 - 4x + 5x - 15  [engine: differs at {"x":"2"}]
+theorem c2408 : ¬ ∀ x : ℝ, ((x + (5:ℝ)) * (x - (3:ℝ))) = ((((x^2) - ((4:ℝ) * x)) + ((5:ℝ) * x)) - (15:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1932
+#print axioms c2408
 
--- slip on expand2-9 step 1: (x + 1)(x - 5)  ->  x^3 - 5x + x - 5  [engine: differs at {"x":"2"}]
-theorem c1935 : ¬ ∀ x : ℝ, ((x + (1:ℝ)) * (x - (5:ℝ))) = ((((x^3) - ((5:ℝ) * x)) + x) - (5:ℝ)) := by
+-- slip on expand2-65 step 2: x^2 - 3x + 5x - 15  ->  x^3 + 2x - 15  [engine: differs at {"x":"2"}]
+theorem c2411 : ¬ ∀ x : ℝ, ((((x^2) - ((3:ℝ) * x)) + ((5:ℝ) * x)) - (15:ℝ)) = (((x^3) + ((2:ℝ) * x)) - (15:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1935
+#print axioms c2411
 
--- slip on expand2-9 step 1: (x + 1)(x - 5)  ->  x^2 - 6x + x - 5  [engine: differs at {"x":"2"}]
-theorem c1938 : ¬ ∀ x : ℝ, ((x + (1:ℝ)) * (x - (5:ℝ))) = ((((x^2) - ((6:ℝ) * x)) + x) - (5:ℝ)) := by
+-- slip on expand2-65 step 2: x^2 - 3x + 5x - 15  ->  x^2 + 3x - 15  [engine: differs at {"x":"2"}]
+theorem c2414 : ¬ ∀ x : ℝ, ((((x^2) - ((3:ℝ) * x)) + ((5:ℝ) * x)) - (15:ℝ)) = (((x^2) + ((3:ℝ) * x)) - (15:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1938
+#print axioms c2414
 
--- slip on expand2-9 step 2: x^2 - 5x + x - 5  ->  x^3 - 4x - 5  [engine: differs at {"x":"2"}]
-theorem c1941 : ¬ ∀ x : ℝ, ((((x^2) - ((5:ℝ) * x)) + x) - (5:ℝ)) = (((x^3) - ((4:ℝ) * x)) - (5:ℝ)) := by
+-- slip on expand2-74 step 1: (x + 6)(x - 1)  ->  x^3 - x + 6x - 6  [engine: differs at {"x":"2"}]
+theorem c2417 : ¬ ∀ x : ℝ, ((x + (6:ℝ)) * (x - (1:ℝ))) = ((((x^3) - x) + ((6:ℝ) * x)) - (6:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1941
+#print axioms c2417
 
--- slip on expand2-9 step 2: x^2 - 5x + x - 5  ->  x^2 - 5x - 5  [engine: differs at {"x":"2"}]
-theorem c1944 : ¬ ∀ x : ℝ, ((((x^2) - ((5:ℝ) * x)) + x) - (5:ℝ)) = (((x^2) - ((5:ℝ) * x)) - (5:ℝ)) := by
+-- slip on expand2-74 step 1: (x + 6)(x - 1)  ->  x^2 - x + 7x - 6  [engine: differs at {"x":"2"}]
+theorem c2420 : ¬ ∀ x : ℝ, ((x + (6:ℝ)) * (x - (1:ℝ))) = ((((x^2) - x) + ((7:ℝ) * x)) - (6:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1944
+#print axioms c2420
 
--- slip on expand2-10 step 1: (x + 1)(x - 3)  ->  x^3 - 3x + x - 3  [engine: differs at {"x":"2"}]
-theorem c1947 : ¬ ∀ x : ℝ, ((x + (1:ℝ)) * (x - (3:ℝ))) = ((((x^3) - ((3:ℝ) * x)) + x) - (3:ℝ)) := by
+-- slip on expand2-74 step 2: x^2 - x + 6x - 6  ->  x^3 + 5x - 6  [engine: differs at {"x":"2"}]
+theorem c2423 : ¬ ∀ x : ℝ, ((((x^2) - x) + ((6:ℝ) * x)) - (6:ℝ)) = (((x^3) + ((5:ℝ) * x)) - (6:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1947
+#print axioms c2423
 
--- slip on expand2-10 step 1: (x + 1)(x - 3)  ->  x^2 - 4x + x - 3  [engine: differs at {"x":"2"}]
-theorem c1950 : ¬ ∀ x : ℝ, ((x + (1:ℝ)) * (x - (3:ℝ))) = ((((x^2) - ((4:ℝ) * x)) + x) - (3:ℝ)) := by
+-- slip on expand2-74 step 2: x^2 - x + 6x - 6  ->  x^2 + 6x - 6  [engine: differs at {"x":"2"}]
+theorem c2426 : ¬ ∀ x : ℝ, ((((x^2) - x) + ((6:ℝ) * x)) - (6:ℝ)) = (((x^2) + ((6:ℝ) * x)) - (6:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1950
+#print axioms c2426
 
--- slip on expand2-10 step 2: x^2 - 3x + x - 3  ->  x^3 - 2x - 3  [engine: differs at {"x":"2"}]
-theorem c1953 : ¬ ∀ x : ℝ, ((((x^2) - ((3:ℝ) * x)) + x) - (3:ℝ)) = (((x^3) - ((2:ℝ) * x)) - (3:ℝ)) := by
+-- slip on expand2-82 step 1: (x + 3)(x - 1)  ->  x^3 - x + 3x - 3  [engine: differs at {"x":"2"}]
+theorem c2429 : ¬ ∀ x : ℝ, ((x + (3:ℝ)) * (x - (1:ℝ))) = ((((x^3) - x) + ((3:ℝ) * x)) - (3:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1953
+#print axioms c2429
 
--- slip on expand2-10 step 2: x^2 - 3x + x - 3  ->  x^2 - 3x - 3  [engine: differs at {"x":"2"}]
-theorem c1956 : ¬ ∀ x : ℝ, ((((x^2) - ((3:ℝ) * x)) + x) - (3:ℝ)) = (((x^2) - ((3:ℝ) * x)) - (3:ℝ)) := by
+-- slip on expand2-82 step 1: (x + 3)(x - 1)  ->  x^2 - x + 4x - 3  [engine: differs at {"x":"2"}]
+theorem c2432 : ¬ ∀ x : ℝ, ((x + (3:ℝ)) * (x - (1:ℝ))) = ((((x^2) - x) + ((4:ℝ) * x)) - (3:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1956
+#print axioms c2432
 
--- slip on expand2-11 step 1: (x + 4)(x - 6)  ->  x^3 - 6x + 4x - 24  [engine: differs at {"x":"2"}]
-theorem c1959 : ¬ ∀ x : ℝ, ((x + (4:ℝ)) * (x - (6:ℝ))) = ((((x^3) - ((6:ℝ) * x)) + ((4:ℝ) * x)) - (24:ℝ)) := by
+-- slip on expand2-82 step 2: x^2 - x + 3x - 3  ->  x^3 + 2x - 3  [engine: differs at {"x":"2"}]
+theorem c2435 : ¬ ∀ x : ℝ, ((((x^2) - x) + ((3:ℝ) * x)) - (3:ℝ)) = (((x^3) + ((2:ℝ) * x)) - (3:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1959
+#print axioms c2435
 
--- slip on expand2-11 step 1: (x + 4)(x - 6)  ->  x^2 - 7x + 4x - 24  [engine: differs at {"x":"2"}]
-theorem c1962 : ¬ ∀ x : ℝ, ((x + (4:ℝ)) * (x - (6:ℝ))) = ((((x^2) - ((7:ℝ) * x)) + ((4:ℝ) * x)) - (24:ℝ)) := by
+-- slip on expand2-82 step 2: x^2 - x + 3x - 3  ->  x^2 + 3x - 3  [engine: differs at {"x":"2"}]
+theorem c2438 : ¬ ∀ x : ℝ, ((((x^2) - x) + ((3:ℝ) * x)) - (3:ℝ)) = (((x^2) + ((3:ℝ) * x)) - (3:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1962
+#print axioms c2438
 
--- slip on expand2-11 step 2: x^2 - 6x + 4x - 24  ->  x^3 - 2x - 24  [engine: differs at {"x":"2"}]
-theorem c1965 : ¬ ∀ x : ℝ, ((((x^2) - ((6:ℝ) * x)) + ((4:ℝ) * x)) - (24:ℝ)) = (((x^3) - ((2:ℝ) * x)) - (24:ℝ)) := by
+-- slip on expand2-90 step 1: (x + 7)(x - 1)  ->  x^3 - x + 7x - 7  [engine: differs at {"x":"2"}]
+theorem c2441 : ¬ ∀ x : ℝ, ((x + (7:ℝ)) * (x - (1:ℝ))) = ((((x^3) - x) + ((7:ℝ) * x)) - (7:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1965
+#print axioms c2441
 
--- slip on expand2-11 step 2: x^2 - 6x + 4x - 24  ->  x^2 - 3x - 24  [engine: differs at {"x":"2"}]
-theorem c1968 : ¬ ∀ x : ℝ, ((((x^2) - ((6:ℝ) * x)) + ((4:ℝ) * x)) - (24:ℝ)) = (((x^2) - ((3:ℝ) * x)) - (24:ℝ)) := by
+-- slip on expand2-90 step 1: (x + 7)(x - 1)  ->  x^2 - x + 8x - 7  [engine: differs at {"x":"2"}]
+theorem c2444 : ¬ ∀ x : ℝ, ((x + (7:ℝ)) * (x - (1:ℝ))) = ((((x^2) - x) + ((8:ℝ) * x)) - (7:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1968
+#print axioms c2444
 
--- slip on expand2-12 step 1: (x + 3)(x - 1)  ->  x^3 - x + 3x - 3  [engine: differs at {"x":"2"}]
-theorem c1971 : ¬ ∀ x : ℝ, ((x + (3:ℝ)) * (x - (1:ℝ))) = ((((x^3) - x) + ((3:ℝ) * x)) - (3:ℝ)) := by
+-- slip on expand2-90 step 2: x^2 - x + 7x - 7  ->  x^3 + 6x - 7  [engine: differs at {"x":"2"}]
+theorem c2447 : ¬ ∀ x : ℝ, ((((x^2) - x) + ((7:ℝ) * x)) - (7:ℝ)) = (((x^3) + ((6:ℝ) * x)) - (7:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1971
+#print axioms c2447
 
--- slip on expand2-12 step 1: (x + 3)(x - 1)  ->  x^2 - x + 4x - 3  [engine: differs at {"x":"2"}]
-theorem c1974 : ¬ ∀ x : ℝ, ((x + (3:ℝ)) * (x - (1:ℝ))) = ((((x^2) - x) + ((4:ℝ) * x)) - (3:ℝ)) := by
+-- slip on expand2-90 step 2: x^2 - x + 7x - 7  ->  x^2 + 7x - 7  [engine: differs at {"x":"2"}]
+theorem c2450 : ¬ ∀ x : ℝ, ((((x^2) - x) + ((7:ℝ) * x)) - (7:ℝ)) = (((x^2) + ((7:ℝ) * x)) - (7:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1974
+#print axioms c2450
 
--- slip on expand2-12 step 2: x^2 - x + 3x - 3  ->  x^3 + 2x - 3  [engine: differs at {"x":"2"}]
-theorem c1977 : ¬ ∀ x : ℝ, ((((x^2) - x) + ((3:ℝ) * x)) - (3:ℝ)) = (((x^3) + ((2:ℝ) * x)) - (3:ℝ)) := by
+-- slip on expand2-98 step 1: (x + 7)(x - 6)  ->  x^3 - 6x + 7x - 42  [engine: differs at {"x":"2"}]
+theorem c2453 : ¬ ∀ x : ℝ, ((x + (7:ℝ)) * (x - (6:ℝ))) = ((((x^3) - ((6:ℝ) * x)) + ((7:ℝ) * x)) - (42:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1977
+#print axioms c2453
 
--- slip on expand2-12 step 2: x^2 - x + 3x - 3  ->  x^2 + 3x - 3  [engine: differs at {"x":"2"}]
-theorem c1980 : ¬ ∀ x : ℝ, ((((x^2) - x) + ((3:ℝ) * x)) - (3:ℝ)) = (((x^2) + ((3:ℝ) * x)) - (3:ℝ)) := by
+-- slip on expand2-98 step 1: (x + 7)(x - 6)  ->  x^2 - 7x + 7x - 42  [engine: differs at {"x":"2"}]
+theorem c2456 : ¬ ∀ x : ℝ, ((x + (7:ℝ)) * (x - (6:ℝ))) = ((((x^2) - ((7:ℝ) * x)) + ((7:ℝ) * x)) - (42:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1980
+#print axioms c2456
 
--- slip on expand2-13 step 1: (x - 4)(x - 5)  ->  x^3 - 5x - 4x + 20  [engine: differs at {"x":"2"}]
-theorem c1983 : ¬ ∀ x : ℝ, ((x - (4:ℝ)) * (x - (5:ℝ))) = ((((x^3) - ((5:ℝ) * x)) - ((4:ℝ) * x)) + (20:ℝ)) := by
+-- slip on expand2-98 step 2: x^2 - 6x + 7x - 42  ->  x^3 + x - 42  [engine: differs at {"x":"2"}]
+theorem c2459 : ¬ ∀ x : ℝ, ((((x^2) - ((6:ℝ) * x)) + ((7:ℝ) * x)) - (42:ℝ)) = (((x^3) + x) - (42:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1983
+#print axioms c2459
 
--- slip on expand2-13 step 1: (x - 4)(x - 5)  ->  x^2 - 6x - 4x + 20  [engine: differs at {"x":"2"}]
-theorem c1986 : ¬ ∀ x : ℝ, ((x - (4:ℝ)) * (x - (5:ℝ))) = ((((x^2) - ((6:ℝ) * x)) - ((4:ℝ) * x)) + (20:ℝ)) := by
+-- slip on expand2-98 step 2: x^2 - 6x + 7x - 42  ->  x^2 + x - 43  [engine: differs at {"x":"2"}]
+theorem c2462 : ¬ ∀ x : ℝ, ((((x^2) - ((6:ℝ) * x)) + ((7:ℝ) * x)) - (42:ℝ)) = (((x^2) + x) - (43:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1986
+#print axioms c2462
 
--- slip on expand2-13 step 2: x^2 - 5x - 4x + 20  ->  x^3 - 9x + 20  [engine: differs at {"x":"2"}]
-theorem c1989 : ¬ ∀ x : ℝ, ((((x^2) - ((5:ℝ) * x)) - ((4:ℝ) * x)) + (20:ℝ)) = (((x^3) - ((9:ℝ) * x)) + (20:ℝ)) := by
+-- slip on expand2-106 step 1: (x + 5)(x - 1)  ->  x^3 - x + 5x - 5  [engine: differs at {"x":"2"}]
+theorem c2465 : ¬ ∀ x : ℝ, ((x + (5:ℝ)) * (x - (1:ℝ))) = ((((x^3) - x) + ((5:ℝ) * x)) - (5:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1989
+#print axioms c2465
 
--- slip on expand2-13 step 2: x^2 - 5x - 4x + 20  ->  x^2 - 10x + 20  [engine: differs at {"x":"2"}]
-theorem c1992 : ¬ ∀ x : ℝ, ((((x^2) - ((5:ℝ) * x)) - ((4:ℝ) * x)) + (20:ℝ)) = (((x^2) - ((10:ℝ) * x)) + (20:ℝ)) := by
+-- slip on expand2-106 step 1: (x + 5)(x - 1)  ->  x^2 - x + 6x - 5  [engine: differs at {"x":"2"}]
+theorem c2468 : ¬ ∀ x : ℝ, ((x + (5:ℝ)) * (x - (1:ℝ))) = ((((x^2) - x) + ((6:ℝ) * x)) - (5:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1992
+#print axioms c2468
 
--- slip on expand2-14 step 1: (x - 3)(x - 7)  ->  x^3 - 7x - 3x + 21  [engine: differs at {"x":"2"}]
-theorem c1995 : ¬ ∀ x : ℝ, ((x - (3:ℝ)) * (x - (7:ℝ))) = ((((x^3) - ((7:ℝ) * x)) - ((3:ℝ) * x)) + (21:ℝ)) := by
+-- slip on expand2-106 step 2: x^2 - x + 5x - 5  ->  x^3 + 4x - 5  [engine: differs at {"x":"2"}]
+theorem c2471 : ¬ ∀ x : ℝ, ((((x^2) - x) + ((5:ℝ) * x)) - (5:ℝ)) = (((x^3) + ((4:ℝ) * x)) - (5:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1995
+#print axioms c2471
 
--- slip on expand2-14 step 1: (x - 3)(x - 7)  ->  x^2 - 8x - 3x + 21  [engine: differs at {"x":"2"}]
-theorem c1998 : ¬ ∀ x : ℝ, ((x - (3:ℝ)) * (x - (7:ℝ))) = ((((x^2) - ((8:ℝ) * x)) - ((3:ℝ) * x)) + (21:ℝ)) := by
+-- slip on expand2-106 step 2: x^2 - x + 5x - 5  ->  x^2 + 5x - 5  [engine: differs at {"x":"2"}]
+theorem c2474 : ¬ ∀ x : ℝ, ((((x^2) - x) + ((5:ℝ) * x)) - (5:ℝ)) = (((x^2) + ((5:ℝ) * x)) - (5:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1998
+#print axioms c2474
 
--- slip on expand2-14 step 2: x^2 - 7x - 3x + 21  ->  x^3 - 10x + 21  [engine: differs at {"x":"2"}]
-theorem c2001 : ¬ ∀ x : ℝ, ((((x^2) - ((7:ℝ) * x)) - ((3:ℝ) * x)) + (21:ℝ)) = (((x^3) - ((10:ℝ) * x)) + (21:ℝ)) := by
+-- slip on expand2-114 step 1: (x - 2)(x - 7)  ->  x^3 - 7x - 2x + 14  [engine: differs at {"x":"2"}]
+theorem c2477 : ¬ ∀ x : ℝ, ((x - (2:ℝ)) * (x - (7:ℝ))) = ((((x^3) - ((7:ℝ) * x)) - ((2:ℝ) * x)) + (14:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2001
+#print axioms c2477
 
--- slip on expand2-14 step 2: x^2 - 7x - 3x + 21  ->  x^2 - 11x + 21  [engine: differs at {"x":"2"}]
-theorem c2004 : ¬ ∀ x : ℝ, ((((x^2) - ((7:ℝ) * x)) - ((3:ℝ) * x)) + (21:ℝ)) = (((x^2) - ((11:ℝ) * x)) + (21:ℝ)) := by
+-- slip on expand2-114 step 1: (x - 2)(x - 7)  ->  x^2 - 8x - 2x + 14  [engine: differs at {"x":"2"}]
+theorem c2480 : ¬ ∀ x : ℝ, ((x - (2:ℝ)) * (x - (7:ℝ))) = ((((x^2) - ((8:ℝ) * x)) - ((2:ℝ) * x)) + (14:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2004
+#print axioms c2480
 
--- slip on expand2-15 step 1: (x - 2)(x - 7)  ->  x^3 - 7x - 2x + 14  [engine: differs at {"x":"2"}]
-theorem c2007 : ¬ ∀ x : ℝ, ((x - (2:ℝ)) * (x - (7:ℝ))) = ((((x^3) - ((7:ℝ) * x)) - ((2:ℝ) * x)) + (14:ℝ)) := by
+-- slip on expand2-114 step 2: x^2 - 7x - 2x + 14  ->  x^3 - 9x + 14  [engine: differs at {"x":"2"}]
+theorem c2483 : ¬ ∀ x : ℝ, ((((x^2) - ((7:ℝ) * x)) - ((2:ℝ) * x)) + (14:ℝ)) = (((x^3) - ((9:ℝ) * x)) + (14:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2007
+#print axioms c2483
 
--- slip on expand2-15 step 1: (x - 2)(x - 7)  ->  x^2 - 8x - 2x + 14  [engine: differs at {"x":"2"}]
-theorem c2010 : ¬ ∀ x : ℝ, ((x - (2:ℝ)) * (x - (7:ℝ))) = ((((x^2) - ((8:ℝ) * x)) - ((2:ℝ) * x)) + (14:ℝ)) := by
+-- slip on expand2-114 step 2: x^2 - 7x - 2x + 14  ->  x^2 - 10x + 14  [engine: differs at {"x":"2"}]
+theorem c2486 : ¬ ∀ x : ℝ, ((((x^2) - ((7:ℝ) * x)) - ((2:ℝ) * x)) + (14:ℝ)) = (((x^2) - ((10:ℝ) * x)) + (14:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2010
+#print axioms c2486
 
--- slip on expand2-15 step 2: x^2 - 7x - 2x + 14  ->  x^3 - 9x + 14  [engine: differs at {"x":"2"}]
-theorem c2013 : ¬ ∀ x : ℝ, ((((x^2) - ((7:ℝ) * x)) - ((2:ℝ) * x)) + (14:ℝ)) = (((x^3) - ((9:ℝ) * x)) + (14:ℝ)) := by
+-- slip on expand2-122 step 1: (x - 6)(x - 7)  ->  x^3 - 7x - 6x + 42  [engine: differs at {"x":"2"}]
+theorem c2489 : ¬ ∀ x : ℝ, ((x - (6:ℝ)) * (x - (7:ℝ))) = ((((x^3) - ((7:ℝ) * x)) - ((6:ℝ) * x)) + (42:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2013
+#print axioms c2489
 
--- slip on expand2-15 step 2: x^2 - 7x - 2x + 14  ->  x^2 - 10x + 14  [engine: differs at {"x":"2"}]
-theorem c2016 : ¬ ∀ x : ℝ, ((((x^2) - ((7:ℝ) * x)) - ((2:ℝ) * x)) + (14:ℝ)) = (((x^2) - ((10:ℝ) * x)) + (14:ℝ)) := by
+-- slip on expand2-122 step 1: (x - 6)(x - 7)  ->  x^2 - 8x - 6x + 42  [engine: differs at {"x":"2"}]
+theorem c2492 : ¬ ∀ x : ℝ, ((x - (6:ℝ)) * (x - (7:ℝ))) = ((((x^2) - ((8:ℝ) * x)) - ((6:ℝ) * x)) + (42:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2016
+#print axioms c2492
 
--- slip on expand2-16 step 1: (x - 3)(x - 8)  ->  x^3 - 8x - 3x + 24  [engine: differs at {"x":"2"}]
-theorem c2019 : ¬ ∀ x : ℝ, ((x - (3:ℝ)) * (x - (8:ℝ))) = ((((x^3) - ((8:ℝ) * x)) - ((3:ℝ) * x)) + (24:ℝ)) := by
+-- slip on expand2-122 step 2: x^2 - 7x - 6x + 42  ->  x^3 - 13x + 42  [engine: differs at {"x":"2"}]
+theorem c2495 : ¬ ∀ x : ℝ, ((((x^2) - ((7:ℝ) * x)) - ((6:ℝ) * x)) + (42:ℝ)) = (((x^3) - ((13:ℝ) * x)) + (42:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2019
+#print axioms c2495
 
--- slip on expand2-16 step 1: (x - 3)(x - 8)  ->  x^2 - 9x - 3x + 24  [engine: differs at {"x":"2"}]
-theorem c2022 : ¬ ∀ x : ℝ, ((x - (3:ℝ)) * (x - (8:ℝ))) = ((((x^2) - ((9:ℝ) * x)) - ((3:ℝ) * x)) + (24:ℝ)) := by
+-- slip on expand2-122 step 2: x^2 - 7x - 6x + 42  ->  x^2 - 14x + 42  [engine: differs at {"x":"2"}]
+theorem c2498 : ¬ ∀ x : ℝ, ((((x^2) - ((7:ℝ) * x)) - ((6:ℝ) * x)) + (42:ℝ)) = (((x^2) - ((14:ℝ) * x)) + (42:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2022
+#print axioms c2498
 
--- slip on expand2-16 step 2: x^2 - 8x - 3x + 24  ->  x^3 - 11x + 24  [engine: differs at {"x":"2"}]
-theorem c2025 : ¬ ∀ x : ℝ, ((((x^2) - ((8:ℝ) * x)) - ((3:ℝ) * x)) + (24:ℝ)) = (((x^3) - ((11:ℝ) * x)) + (24:ℝ)) := by
+-- slip on expand2-130 step 1: (x - 7)(x - 8)  ->  x^3 - 8x - 7x + 56  [engine: differs at {"x":"2"}]
+theorem c2501 : ¬ ∀ x : ℝ, ((x - (7:ℝ)) * (x - (8:ℝ))) = ((((x^3) - ((8:ℝ) * x)) - ((7:ℝ) * x)) + (56:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2025
+#print axioms c2501
 
--- slip on expand2-16 step 2: x^2 - 8x - 3x + 24  ->  x^2 - 12x + 24  [engine: differs at {"x":"2"}]
-theorem c2028 : ¬ ∀ x : ℝ, ((((x^2) - ((8:ℝ) * x)) - ((3:ℝ) * x)) + (24:ℝ)) = (((x^2) - ((12:ℝ) * x)) + (24:ℝ)) := by
+-- slip on expand2-130 step 1: (x - 7)(x - 8)  ->  x^2 - 9x - 7x + 56  [engine: differs at {"x":"2"}]
+theorem c2504 : ¬ ∀ x : ℝ, ((x - (7:ℝ)) * (x - (8:ℝ))) = ((((x^2) - ((9:ℝ) * x)) - ((7:ℝ) * x)) + (56:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2028
+#print axioms c2504
 
--- slip on expand2-17 step 1: (x + 7)^2  ->  (x + 8)(x + 7)  [engine: differs at {"x":"2"}]
-theorem c2031 : ¬ ∀ x : ℝ, ((x + (7:ℝ))^2) = ((x + (8:ℝ)) * (x + (7:ℝ))) := by
+-- slip on expand2-130 step 2: x^2 - 8x - 7x + 56  ->  x^3 - 15x + 56  [engine: differs at {"x":"2"}]
+theorem c2507 : ¬ ∀ x : ℝ, ((((x^2) - ((8:ℝ) * x)) - ((7:ℝ) * x)) + (56:ℝ)) = (((x^3) - ((15:ℝ) * x)) + (56:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2031
+#print axioms c2507
 
--- slip on expand2-17 step 1: (x + 7)^2  ->  (x + 7)(x + 8)  [engine: differs at {"x":"2"}]
-theorem c2034 : ¬ ∀ x : ℝ, ((x + (7:ℝ))^2) = ((x + (7:ℝ)) * (x + (8:ℝ))) := by
+-- slip on expand2-130 step 2: x^2 - 8x - 7x + 56  ->  x^2 - 16x + 56  [engine: differs at {"x":"2"}]
+theorem c2510 : ¬ ∀ x : ℝ, ((((x^2) - ((8:ℝ) * x)) - ((7:ℝ) * x)) + (56:ℝ)) = (((x^2) - ((16:ℝ) * x)) + (56:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2034
+#print axioms c2510
 
--- slip on expand2-17 step 2: (x + 7)(x + 7)  ->  x^3 + 7x + 7x + 49  [engine: differs at {"x":"2"}]
-theorem c2037 : ¬ ∀ x : ℝ, ((x + (7:ℝ)) * (x + (7:ℝ))) = ((((x^3) + ((7:ℝ) * x)) + ((7:ℝ) * x)) + (49:ℝ)) := by
+-- slip on expand2-138 step 1: (x + 7)^2  ->  (x + 8)(x + 7)  [engine: differs at {"x":"2"}]
+theorem c2513 : ¬ ∀ x : ℝ, ((x + (7:ℝ))^2) = ((x + (8:ℝ)) * (x + (7:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2037
+#print axioms c2513
 
--- slip on expand2-17 step 2: (x + 7)(x + 7)  ->  x^2 + 8x + 7x + 49  [engine: differs at {"x":"2"}]
-theorem c2040 : ¬ ∀ x : ℝ, ((x + (7:ℝ)) * (x + (7:ℝ))) = ((((x^2) + ((8:ℝ) * x)) + ((7:ℝ) * x)) + (49:ℝ)) := by
+-- slip on expand2-138 step 1: (x + 7)^2  ->  (x + 7)(x + 8)  [engine: differs at {"x":"2"}]
+theorem c2516 : ¬ ∀ x : ℝ, ((x + (7:ℝ))^2) = ((x + (7:ℝ)) * (x + (8:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2040
+#print axioms c2516
 
--- slip on expand2-17 step 3: x^2 + 7x + 7x + 49  ->  x^3 + 14x + 49  [engine: differs at {"x":"2"}]
-theorem c2043 : ¬ ∀ x : ℝ, ((((x^2) + ((7:ℝ) * x)) + ((7:ℝ) * x)) + (49:ℝ)) = (((x^3) + ((14:ℝ) * x)) + (49:ℝ)) := by
+-- slip on expand2-138 step 2: (x + 7)(x + 7)  ->  x^3 + 7x + 7x + 49  [engine: differs at {"x":"2"}]
+theorem c2519 : ¬ ∀ x : ℝ, ((x + (7:ℝ)) * (x + (7:ℝ))) = ((((x^3) + ((7:ℝ) * x)) + ((7:ℝ) * x)) + (49:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2043
+#print axioms c2519
 
--- slip on expand2-17 step 3: x^2 + 7x + 7x + 49  ->  x^2 + 15x + 49  [engine: differs at {"x":"2"}]
-theorem c2046 : ¬ ∀ x : ℝ, ((((x^2) + ((7:ℝ) * x)) + ((7:ℝ) * x)) + (49:ℝ)) = (((x^2) + ((15:ℝ) * x)) + (49:ℝ)) := by
+-- slip on expand2-138 step 2: (x + 7)(x + 7)  ->  x^2 + 8x + 7x + 49  [engine: differs at {"x":"2"}]
+theorem c2522 : ¬ ∀ x : ℝ, ((x + (7:ℝ)) * (x + (7:ℝ))) = ((((x^2) + ((8:ℝ) * x)) + ((7:ℝ) * x)) + (49:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2046
+#print axioms c2522
 
--- slip on expand2-18 step 1: (x + 6)^2  ->  (x + 7)(x + 6)  [engine: differs at {"x":"2"}]
-theorem c2049 : ¬ ∀ x : ℝ, ((x + (6:ℝ))^2) = ((x + (7:ℝ)) * (x + (6:ℝ))) := by
+-- slip on expand2-138 step 3: x^2 + 7x + 7x + 49  ->  x^3 + 14x + 49  [engine: differs at {"x":"2"}]
+theorem c2525 : ¬ ∀ x : ℝ, ((((x^2) + ((7:ℝ) * x)) + ((7:ℝ) * x)) + (49:ℝ)) = (((x^3) + ((14:ℝ) * x)) + (49:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2049
+#print axioms c2525
 
--- slip on expand2-18 step 1: (x + 6)^2  ->  (x + 6)(x + 7)  [engine: differs at {"x":"2"}]
-theorem c2052 : ¬ ∀ x : ℝ, ((x + (6:ℝ))^2) = ((x + (6:ℝ)) * (x + (7:ℝ))) := by
+-- slip on expand2-138 step 3: x^2 + 7x + 7x + 49  ->  x^2 + 15x + 49  [engine: differs at {"x":"2"}]
+theorem c2528 : ¬ ∀ x : ℝ, ((((x^2) + ((7:ℝ) * x)) + ((7:ℝ) * x)) + (49:ℝ)) = (((x^2) + ((15:ℝ) * x)) + (49:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2052
+#print axioms c2528
 
--- slip on expand2-18 step 2: (x + 6)(x + 6)  ->  x^3 + 6x + 6x + 36  [engine: differs at {"x":"2"}]
-theorem c2055 : ¬ ∀ x : ℝ, ((x + (6:ℝ)) * (x + (6:ℝ))) = ((((x^3) + ((6:ℝ) * x)) + ((6:ℝ) * x)) + (36:ℝ)) := by
+-- slip on expand2-146 step 1: (x + 6)^2  ->  (x + 7)(x + 6)  [engine: differs at {"x":"2"}]
+theorem c2531 : ¬ ∀ x : ℝ, ((x + (6:ℝ))^2) = ((x + (7:ℝ)) * (x + (6:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2055
+#print axioms c2531
 
--- slip on expand2-18 step 2: (x + 6)(x + 6)  ->  x^2 + 7x + 6x + 36  [engine: differs at {"x":"2"}]
-theorem c2058 : ¬ ∀ x : ℝ, ((x + (6:ℝ)) * (x + (6:ℝ))) = ((((x^2) + ((7:ℝ) * x)) + ((6:ℝ) * x)) + (36:ℝ)) := by
+-- slip on expand2-146 step 1: (x + 6)^2  ->  (x + 6)(x + 7)  [engine: differs at {"x":"2"}]
+theorem c2534 : ¬ ∀ x : ℝ, ((x + (6:ℝ))^2) = ((x + (6:ℝ)) * (x + (7:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2058
+#print axioms c2534
 
--- slip on expand2-18 step 3: x^2 + 6x + 6x + 36  ->  x^3 + 12x + 36  [engine: differs at {"x":"2"}]
-theorem c2061 : ¬ ∀ x : ℝ, ((((x^2) + ((6:ℝ) * x)) + ((6:ℝ) * x)) + (36:ℝ)) = (((x^3) + ((12:ℝ) * x)) + (36:ℝ)) := by
+-- slip on expand2-146 step 2: (x + 6)(x + 6)  ->  x^3 + 6x + 6x + 36  [engine: differs at {"x":"2"}]
+theorem c2537 : ¬ ∀ x : ℝ, ((x + (6:ℝ)) * (x + (6:ℝ))) = ((((x^3) + ((6:ℝ) * x)) + ((6:ℝ) * x)) + (36:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2061
+#print axioms c2537
 
--- slip on expand2-18 step 3: x^2 + 6x + 6x + 36  ->  x^2 + 13x + 36  [engine: differs at {"x":"2"}]
-theorem c2064 : ¬ ∀ x : ℝ, ((((x^2) + ((6:ℝ) * x)) + ((6:ℝ) * x)) + (36:ℝ)) = (((x^2) + ((13:ℝ) * x)) + (36:ℝ)) := by
+-- slip on expand2-146 step 2: (x + 6)(x + 6)  ->  x^2 + 7x + 6x + 36  [engine: differs at {"x":"2"}]
+theorem c2540 : ¬ ∀ x : ℝ, ((x + (6:ℝ)) * (x + (6:ℝ))) = ((((x^2) + ((7:ℝ) * x)) + ((6:ℝ) * x)) + (36:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2064
+#print axioms c2540
 
--- slip on expand2-19 step 1: (x + 3)^2  ->  (x + 4)(x + 3)  [engine: differs at {"x":"2"}]
-theorem c2067 : ¬ ∀ x : ℝ, ((x + (3:ℝ))^2) = ((x + (4:ℝ)) * (x + (3:ℝ))) := by
+-- slip on expand2-146 step 3: x^2 + 6x + 6x + 36  ->  x^3 + 12x + 36  [engine: differs at {"x":"2"}]
+theorem c2543 : ¬ ∀ x : ℝ, ((((x^2) + ((6:ℝ) * x)) + ((6:ℝ) * x)) + (36:ℝ)) = (((x^3) + ((12:ℝ) * x)) + (36:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2067
+#print axioms c2543
 
--- slip on expand2-19 step 1: (x + 3)^2  ->  (x + 3)(x + 4)  [engine: differs at {"x":"2"}]
-theorem c2070 : ¬ ∀ x : ℝ, ((x + (3:ℝ))^2) = ((x + (3:ℝ)) * (x + (4:ℝ))) := by
+-- slip on expand2-146 step 3: x^2 + 6x + 6x + 36  ->  x^2 + 13x + 36  [engine: differs at {"x":"2"}]
+theorem c2546 : ¬ ∀ x : ℝ, ((((x^2) + ((6:ℝ) * x)) + ((6:ℝ) * x)) + (36:ℝ)) = (((x^2) + ((13:ℝ) * x)) + (36:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2070
+#print axioms c2546
 
--- slip on expand2-19 step 2: (x + 3)(x + 3)  ->  x^3 + 3x + 3x + 9  [engine: differs at {"x":"2"}]
-theorem c2073 : ¬ ∀ x : ℝ, ((x + (3:ℝ)) * (x + (3:ℝ))) = ((((x^3) + ((3:ℝ) * x)) + ((3:ℝ) * x)) + (9:ℝ)) := by
+-- slip on expand2-154 step 1: (x - 11)^2  ->  (x - 12)(x - 11)  [engine: differs at {"x":"2"}]
+theorem c2549 : ¬ ∀ x : ℝ, ((x - (11:ℝ))^2) = ((x - (12:ℝ)) * (x - (11:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2073
+#print axioms c2549
 
--- slip on expand2-19 step 2: (x + 3)(x + 3)  ->  x^2 + 4x + 3x + 9  [engine: differs at {"x":"2"}]
-theorem c2076 : ¬ ∀ x : ℝ, ((x + (3:ℝ)) * (x + (3:ℝ))) = ((((x^2) + ((4:ℝ) * x)) + ((3:ℝ) * x)) + (9:ℝ)) := by
+-- slip on expand2-154 step 1: (x - 11)^2  ->  (x - 11)(x - 12)  [engine: differs at {"x":"2"}]
+theorem c2552 : ¬ ∀ x : ℝ, ((x - (11:ℝ))^2) = ((x - (11:ℝ)) * (x - (12:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2076
+#print axioms c2552
 
--- slip on expand2-19 step 3: x^2 + 3x + 3x + 9  ->  x^3 + 6x + 9  [engine: differs at {"x":"2"}]
-theorem c2079 : ¬ ∀ x : ℝ, ((((x^2) + ((3:ℝ) * x)) + ((3:ℝ) * x)) + (9:ℝ)) = (((x^3) + ((6:ℝ) * x)) + (9:ℝ)) := by
+-- slip on expand2-154 step 2: (x - 11)(x - 11)  ->  x^3 - 11x - 11x + 121  [engine: differs at {"x":"2"}]
+theorem c2555 : ¬ ∀ x : ℝ, ((x - (11:ℝ)) * (x - (11:ℝ))) = ((((x^3) - ((11:ℝ) * x)) - ((11:ℝ) * x)) + (121:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2079
+#print axioms c2555
 
--- slip on expand2-19 step 3: x^2 + 3x + 3x + 9  ->  x^2 + 7x + 9  [engine: differs at {"x":"2"}]
-theorem c2082 : ¬ ∀ x : ℝ, ((((x^2) + ((3:ℝ) * x)) + ((3:ℝ) * x)) + (9:ℝ)) = (((x^2) + ((7:ℝ) * x)) + (9:ℝ)) := by
+-- slip on expand2-154 step 2: (x - 11)(x - 11)  ->  x^2 - 12x - 11x + 121  [engine: differs at {"x":"2"}]
+theorem c2558 : ¬ ∀ x : ℝ, ((x - (11:ℝ)) * (x - (11:ℝ))) = ((((x^2) - ((12:ℝ) * x)) - ((11:ℝ) * x)) + (121:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2082
+#print axioms c2558
 
--- slip on expand2-20 step 1: (x - 3)^2  ->  (x - 4)(x - 3)  [engine: differs at {"x":"2"}]
-theorem c2085 : ¬ ∀ x : ℝ, ((x - (3:ℝ))^2) = ((x - (4:ℝ)) * (x - (3:ℝ))) := by
+-- slip on expand2-154 step 3: x^2 - 11x - 11x + 121  ->  x^3 - 22x + 121  [engine: differs at {"x":"2"}]
+theorem c2561 : ¬ ∀ x : ℝ, ((((x^2) - ((11:ℝ) * x)) - ((11:ℝ) * x)) + (121:ℝ)) = (((x^3) - ((22:ℝ) * x)) + (121:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2085
+#print axioms c2561
 
--- slip on expand2-20 step 1: (x - 3)^2  ->  (x - 3)(x - 4)  [engine: differs at {"x":"2"}]
-theorem c2088 : ¬ ∀ x : ℝ, ((x - (3:ℝ))^2) = ((x - (3:ℝ)) * (x - (4:ℝ))) := by
+-- slip on expand2-154 step 3: x^2 - 11x - 11x + 121  ->  x^2 - 23x + 121  [engine: differs at {"x":"2"}]
+theorem c2564 : ¬ ∀ x : ℝ, ((((x^2) - ((11:ℝ) * x)) - ((11:ℝ) * x)) + (121:ℝ)) = (((x^2) - ((23:ℝ) * x)) + (121:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2088
+#print axioms c2564
 
--- slip on expand2-20 step 2: (x - 3)(x - 3)  ->  x^3 - 3x - 3x + 9  [engine: differs at {"x":"2"}]
-theorem c2091 : ¬ ∀ x : ℝ, ((x - (3:ℝ)) * (x - (3:ℝ))) = ((((x^3) - ((3:ℝ) * x)) - ((3:ℝ) * x)) + (9:ℝ)) := by
+-- slip on expand2-162 step 1: (x - 4)^2  ->  (x - 5)(x - 4)  [engine: differs at {"x":"2"}]
+theorem c2567 : ¬ ∀ x : ℝ, ((x - (4:ℝ))^2) = ((x - (5:ℝ)) * (x - (4:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2091
+#print axioms c2567
 
--- slip on expand2-20 step 2: (x - 3)(x - 3)  ->  x^2 - 4x - 3x + 9  [engine: differs at {"x":"2"}]
-theorem c2094 : ¬ ∀ x : ℝ, ((x - (3:ℝ)) * (x - (3:ℝ))) = ((((x^2) - ((4:ℝ) * x)) - ((3:ℝ) * x)) + (9:ℝ)) := by
+-- slip on expand2-162 step 1: (x - 4)^2  ->  (x - 4)(x - 5)  [engine: differs at {"x":"2"}]
+theorem c2570 : ¬ ∀ x : ℝ, ((x - (4:ℝ))^2) = ((x - (4:ℝ)) * (x - (5:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2094
+#print axioms c2570
 
--- slip on expand2-20 step 3: x^2 - 3x - 3x + 9  ->  x^3 - 6x + 9  [engine: differs at {"x":"2"}]
-theorem c2097 : ¬ ∀ x : ℝ, ((((x^2) - ((3:ℝ) * x)) - ((3:ℝ) * x)) + (9:ℝ)) = (((x^3) - ((6:ℝ) * x)) + (9:ℝ)) := by
+-- slip on expand2-162 step 2: (x - 4)(x - 4)  ->  x^3 - 4x - 4x + 16  [engine: differs at {"x":"2"}]
+theorem c2573 : ¬ ∀ x : ℝ, ((x - (4:ℝ)) * (x - (4:ℝ))) = ((((x^3) - ((4:ℝ) * x)) - ((4:ℝ) * x)) + (16:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2097
+#print axioms c2573
 
--- slip on expand2-20 step 3: x^2 - 3x - 3x + 9  ->  x^2 - 7x + 9  [engine: differs at {"x":"2"}]
-theorem c2100 : ¬ ∀ x : ℝ, ((((x^2) - ((3:ℝ) * x)) - ((3:ℝ) * x)) + (9:ℝ)) = (((x^2) - ((7:ℝ) * x)) + (9:ℝ)) := by
+-- slip on expand2-162 step 2: (x - 4)(x - 4)  ->  x^2 - 5x - 4x + 16  [engine: differs at {"x":"2"}]
+theorem c2576 : ¬ ∀ x : ℝ, ((x - (4:ℝ)) * (x - (4:ℝ))) = ((((x^2) - ((5:ℝ) * x)) - ((4:ℝ) * x)) + (16:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2100
+#print axioms c2576
 
--- slip on expand2-21 step 1: (x - 5)^2  ->  (x - 6)(x - 5)  [engine: differs at {"x":"2"}]
-theorem c2103 : ¬ ∀ x : ℝ, ((x - (5:ℝ))^2) = ((x - (6:ℝ)) * (x - (5:ℝ))) := by
+-- slip on expand2-162 step 3: x^2 - 4x - 4x + 16  ->  x^3 - 8x + 16  [engine: differs at {"x":"2"}]
+theorem c2579 : ¬ ∀ x : ℝ, ((((x^2) - ((4:ℝ) * x)) - ((4:ℝ) * x)) + (16:ℝ)) = (((x^3) - ((8:ℝ) * x)) + (16:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2103
+#print axioms c2579
 
--- slip on expand2-21 step 1: (x - 5)^2  ->  (x - 5)(x - 6)  [engine: differs at {"x":"2"}]
-theorem c2106 : ¬ ∀ x : ℝ, ((x - (5:ℝ))^2) = ((x - (5:ℝ)) * (x - (6:ℝ))) := by
+-- slip on expand2-162 step 3: x^2 - 4x - 4x + 16  ->  x^2 - 9x + 16  [engine: differs at {"x":"2"}]
+theorem c2582 : ¬ ∀ x : ℝ, ((((x^2) - ((4:ℝ) * x)) - ((4:ℝ) * x)) + (16:ℝ)) = (((x^2) - ((9:ℝ) * x)) + (16:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2106
+#print axioms c2582
 
--- slip on expand2-21 step 2: (x - 5)(x - 5)  ->  x^3 - 5x - 5x + 25  [engine: differs at {"x":"2"}]
-theorem c2109 : ¬ ∀ x : ℝ, ((x - (5:ℝ)) * (x - (5:ℝ))) = ((((x^3) - ((5:ℝ) * x)) - ((5:ℝ) * x)) + (25:ℝ)) := by
+-- slip on expand2-170 step 1: (x + 14)(x - 14)  ->  x^3 - 14x + 14x - 196  [engine: differs at {"x":"2"}]
+theorem c2585 : ¬ ∀ x : ℝ, ((x + (14:ℝ)) * (x - (14:ℝ))) = ((((x^3) - ((14:ℝ) * x)) + ((14:ℝ) * x)) - (196:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2109
+#print axioms c2585
 
--- slip on expand2-21 step 2: (x - 5)(x - 5)  ->  x^2 - 6x - 5x + 25  [engine: differs at {"x":"2"}]
-theorem c2112 : ¬ ∀ x : ℝ, ((x - (5:ℝ)) * (x - (5:ℝ))) = ((((x^2) - ((6:ℝ) * x)) - ((5:ℝ) * x)) + (25:ℝ)) := by
+-- slip on expand2-170 step 1: (x + 14)(x - 14)  ->  x^2 - 15x + 14x - 196  [engine: differs at {"x":"2"}]
+theorem c2588 : ¬ ∀ x : ℝ, ((x + (14:ℝ)) * (x - (14:ℝ))) = ((((x^2) - ((15:ℝ) * x)) + ((14:ℝ) * x)) - (196:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2112
+#print axioms c2588
 
--- slip on expand2-21 step 3: x^2 - 5x - 5x + 25  ->  x^3 - 10x + 25  [engine: differs at {"x":"2"}]
-theorem c2115 : ¬ ∀ x : ℝ, ((((x^2) - ((5:ℝ) * x)) - ((5:ℝ) * x)) + (25:ℝ)) = (((x^3) - ((10:ℝ) * x)) + (25:ℝ)) := by
+-- slip on expand2-170 step 2: x^2 - 14x + 14x - 196  ->  x^3 - 196  [engine: differs at {"x":"2"}]
+theorem c2591 : ¬ ∀ x : ℝ, ((((x^2) - ((14:ℝ) * x)) + ((14:ℝ) * x)) - (196:ℝ)) = ((x^3) - (196:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2115
+#print axioms c2591
 
--- slip on expand2-21 step 3: x^2 - 5x - 5x + 25  ->  x^2 - 11x + 25  [engine: differs at {"x":"2"}]
-theorem c2118 : ¬ ∀ x : ℝ, ((((x^2) - ((5:ℝ) * x)) - ((5:ℝ) * x)) + (25:ℝ)) = (((x^2) - ((11:ℝ) * x)) + (25:ℝ)) := by
+-- slip on expand2-170 step 2: x^2 - 14x + 14x - 196  ->  x^2 - 197  [engine: differs at {"x":"2"}]
+theorem c2594 : ¬ ∀ x : ℝ, ((((x^2) - ((14:ℝ) * x)) + ((14:ℝ) * x)) - (196:ℝ)) = ((x^2) - (197:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2118
+#print axioms c2594
 
--- slip on expand2-22 step 1: (x - 6)^2  ->  (x - 7)(x - 6)  [engine: differs at {"x":"2"}]
-theorem c2121 : ¬ ∀ x : ℝ, ((x - (6:ℝ))^2) = ((x - (7:ℝ)) * (x - (6:ℝ))) := by
+-- slip on expand2-178 step 1: (2x + 4)(x + 6)  ->  3x^2 + 12x + 4x + 24  [engine: differs at {"x":"2"}]
+theorem c2597 : ¬ ∀ x : ℝ, ((((2:ℝ) * x) + (4:ℝ)) * (x + (6:ℝ))) = (((((3:ℝ) * (x^2)) + ((12:ℝ) * x)) + ((4:ℝ) * x)) + (24:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2121
+#print axioms c2597
 
--- slip on expand2-22 step 1: (x - 6)^2  ->  (x - 6)(x - 7)  [engine: differs at {"x":"2"}]
-theorem c2124 : ¬ ∀ x : ℝ, ((x - (6:ℝ))^2) = ((x - (6:ℝ)) * (x - (7:ℝ))) := by
+-- slip on expand2-178 step 1: (2x + 4)(x + 6)  ->  2x^3 + 12x + 4x + 24  [engine: differs at {"x":"2"}]
+theorem c2600 : ¬ ∀ x : ℝ, ((((2:ℝ) * x) + (4:ℝ)) * (x + (6:ℝ))) = (((((2:ℝ) * (x^3)) + ((12:ℝ) * x)) + ((4:ℝ) * x)) + (24:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2124
+#print axioms c2600
 
--- slip on expand2-22 step 2: (x - 6)(x - 6)  ->  x^3 - 6x - 6x + 36  [engine: differs at {"x":"2"}]
-theorem c2127 : ¬ ∀ x : ℝ, ((x - (6:ℝ)) * (x - (6:ℝ))) = ((((x^3) - ((6:ℝ) * x)) - ((6:ℝ) * x)) + (36:ℝ)) := by
+-- slip on expand2-178 step 2: 2x^2 + 12x + 4x + 24  ->  3x^2 + 16x + 24  [engine: differs at {"x":"2"}]
+theorem c2603 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((12:ℝ) * x)) + ((4:ℝ) * x)) + (24:ℝ)) = ((((3:ℝ) * (x^2)) + ((16:ℝ) * x)) + (24:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2127
+#print axioms c2603
 
--- slip on expand2-22 step 2: (x - 6)(x - 6)  ->  x^2 - 7x - 6x + 36  [engine: differs at {"x":"2"}]
-theorem c2130 : ¬ ∀ x : ℝ, ((x - (6:ℝ)) * (x - (6:ℝ))) = ((((x^2) - ((7:ℝ) * x)) - ((6:ℝ) * x)) + (36:ℝ)) := by
+-- slip on expand2-178 step 2: 2x^2 + 12x + 4x + 24  ->  2x^3 + 16x + 24  [engine: differs at {"x":"2"}]
+theorem c2606 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((12:ℝ) * x)) + ((4:ℝ) * x)) + (24:ℝ)) = ((((2:ℝ) * (x^3)) + ((16:ℝ) * x)) + (24:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2130
+#print axioms c2606
 
--- slip on expand2-22 step 3: x^2 - 6x - 6x + 36  ->  x^3 - 12x + 36  [engine: differs at {"x":"2"}]
-theorem c2133 : ¬ ∀ x : ℝ, ((((x^2) - ((6:ℝ) * x)) - ((6:ℝ) * x)) + (36:ℝ)) = (((x^3) - ((12:ℝ) * x)) + (36:ℝ)) := by
+-- slip on expand2-186 step 1: (3x + 1)(x + 4)  ->  4x^2 + 12x + x + 4  [engine: differs at {"x":"2"}]
+theorem c2609 : ¬ ∀ x : ℝ, ((((3:ℝ) * x) + (1:ℝ)) * (x + (4:ℝ))) = (((((4:ℝ) * (x^2)) + ((12:ℝ) * x)) + x) + (4:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2133
+#print axioms c2609
 
--- slip on expand2-22 step 3: x^2 - 6x - 6x + 36  ->  x^2 - 13x + 36  [engine: differs at {"x":"2"}]
-theorem c2136 : ¬ ∀ x : ℝ, ((((x^2) - ((6:ℝ) * x)) - ((6:ℝ) * x)) + (36:ℝ)) = (((x^2) - ((13:ℝ) * x)) + (36:ℝ)) := by
+-- slip on expand2-186 step 1: (3x + 1)(x + 4)  ->  3x^3 + 12x + x + 4  [engine: differs at {"x":"2"}]
+theorem c2612 : ¬ ∀ x : ℝ, ((((3:ℝ) * x) + (1:ℝ)) * (x + (4:ℝ))) = (((((3:ℝ) * (x^3)) + ((12:ℝ) * x)) + x) + (4:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2136
+#print axioms c2612
 
--- slip on expand2-23 step 1: (x + 8)(x - 8)  ->  x^3 - 8x + 8x - 64  [engine: differs at {"x":"2"}]
-theorem c2139 : ¬ ∀ x : ℝ, ((x + (8:ℝ)) * (x - (8:ℝ))) = ((((x^3) - ((8:ℝ) * x)) + ((8:ℝ) * x)) - (64:ℝ)) := by
+-- slip on expand2-186 step 2: 3x^2 + 12x + x + 4  ->  4x^2 + 13x + 4  [engine: differs at {"x":"2"}]
+theorem c2615 : ¬ ∀ x : ℝ, (((((3:ℝ) * (x^2)) + ((12:ℝ) * x)) + x) + (4:ℝ)) = ((((4:ℝ) * (x^2)) + ((13:ℝ) * x)) + (4:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2139
+#print axioms c2615
 
--- slip on expand2-23 step 1: (x + 8)(x - 8)  ->  x^2 - 9x + 8x - 64  [engine: differs at {"x":"2"}]
-theorem c2142 : ¬ ∀ x : ℝ, ((x + (8:ℝ)) * (x - (8:ℝ))) = ((((x^2) - ((9:ℝ) * x)) + ((8:ℝ) * x)) - (64:ℝ)) := by
+-- slip on expand2-186 step 2: 3x^2 + 12x + x + 4  ->  3x^3 + 13x + 4  [engine: differs at {"x":"2"}]
+theorem c2618 : ¬ ∀ x : ℝ, (((((3:ℝ) * (x^2)) + ((12:ℝ) * x)) + x) + (4:ℝ)) = ((((3:ℝ) * (x^3)) + ((13:ℝ) * x)) + (4:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2142
+#print axioms c2618
 
--- slip on expand2-23 step 2: x^2 - 8x + 8x - 64  ->  x^3 - 64  [engine: differs at {"x":"2"}]
-theorem c2145 : ¬ ∀ x : ℝ, ((((x^2) - ((8:ℝ) * x)) + ((8:ℝ) * x)) - (64:ℝ)) = ((x^3) - (64:ℝ)) := by
+-- slip on expand2-194 step 1: (2x + 6)(x + 1)  ->  3x^2 + 2x + 6x + 6  [engine: differs at {"x":"2"}]
+theorem c2621 : ¬ ∀ x : ℝ, ((((2:ℝ) * x) + (6:ℝ)) * (x + (1:ℝ))) = (((((3:ℝ) * (x^2)) + ((2:ℝ) * x)) + ((6:ℝ) * x)) + (6:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2145
+#print axioms c2621
 
--- slip on expand2-23 step 2: x^2 - 8x + 8x - 64  ->  x^2 - 65  [engine: differs at {"x":"2"}]
-theorem c2148 : ¬ ∀ x : ℝ, ((((x^2) - ((8:ℝ) * x)) + ((8:ℝ) * x)) - (64:ℝ)) = ((x^2) - (65:ℝ)) := by
+-- slip on expand2-194 step 1: (2x + 6)(x + 1)  ->  2x^3 + 2x + 6x + 6  [engine: differs at {"x":"2"}]
+theorem c2624 : ¬ ∀ x : ℝ, ((((2:ℝ) * x) + (6:ℝ)) * (x + (1:ℝ))) = (((((2:ℝ) * (x^3)) + ((2:ℝ) * x)) + ((6:ℝ) * x)) + (6:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2148
+#print axioms c2624
 
--- slip on expand2-24 step 1: (x + 6)(x - 6)  ->  x^3 - 6x + 6x - 36  [engine: differs at {"x":"2"}]
-theorem c2151 : ¬ ∀ x : ℝ, ((x + (6:ℝ)) * (x - (6:ℝ))) = ((((x^3) - ((6:ℝ) * x)) + ((6:ℝ) * x)) - (36:ℝ)) := by
+-- slip on expand2-194 step 2: 2x^2 + 2x + 6x + 6  ->  3x^2 + 8x + 6  [engine: differs at {"x":"2"}]
+theorem c2627 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((2:ℝ) * x)) + ((6:ℝ) * x)) + (6:ℝ)) = ((((3:ℝ) * (x^2)) + ((8:ℝ) * x)) + (6:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2151
+#print axioms c2627
 
--- slip on expand2-24 step 1: (x + 6)(x - 6)  ->  x^2 - 7x + 6x - 36  [engine: differs at {"x":"2"}]
-theorem c2154 : ¬ ∀ x : ℝ, ((x + (6:ℝ)) * (x - (6:ℝ))) = ((((x^2) - ((7:ℝ) * x)) + ((6:ℝ) * x)) - (36:ℝ)) := by
+-- slip on expand2-194 step 2: 2x^2 + 2x + 6x + 6  ->  2x^3 + 8x + 6  [engine: differs at {"x":"2"}]
+theorem c2630 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((2:ℝ) * x)) + ((6:ℝ) * x)) + (6:ℝ)) = ((((2:ℝ) * (x^3)) + ((8:ℝ) * x)) + (6:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2154
+#print axioms c2630
 
--- slip on expand2-24 step 2: x^2 - 6x + 6x - 36  ->  x^3 - 36  [engine: differs at {"x":"2"}]
-theorem c2157 : ¬ ∀ x : ℝ, ((((x^2) - ((6:ℝ) * x)) + ((6:ℝ) * x)) - (36:ℝ)) = ((x^3) - (36:ℝ)) := by
+-- slip on expand2-202 step 1: (2x + 5)(x + 6)  ->  3x^2 + 12x + 5x + 30  [engine: differs at {"x":"2"}]
+theorem c2633 : ¬ ∀ x : ℝ, ((((2:ℝ) * x) + (5:ℝ)) * (x + (6:ℝ))) = (((((3:ℝ) * (x^2)) + ((12:ℝ) * x)) + ((5:ℝ) * x)) + (30:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2157
+#print axioms c2633
 
--- slip on expand2-24 step 2: x^2 - 6x + 6x - 36  ->  x^2 - 37  [engine: differs at {"x":"2"}]
-theorem c2160 : ¬ ∀ x : ℝ, ((((x^2) - ((6:ℝ) * x)) + ((6:ℝ) * x)) - (36:ℝ)) = ((x^2) - (37:ℝ)) := by
+-- slip on expand2-202 step 1: (2x + 5)(x + 6)  ->  2x^3 + 12x + 5x + 30  [engine: differs at {"x":"2"}]
+theorem c2636 : ¬ ∀ x : ℝ, ((((2:ℝ) * x) + (5:ℝ)) * (x + (6:ℝ))) = (((((2:ℝ) * (x^3)) + ((12:ℝ) * x)) + ((5:ℝ) * x)) + (30:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2160
+#print axioms c2636
 
--- slip on expand2-25 step 1: (x + 3)(x - 3)  ->  x^3 - 3x + 3x - 9  [engine: differs at {"x":"2"}]
-theorem c2163 : ¬ ∀ x : ℝ, ((x + (3:ℝ)) * (x - (3:ℝ))) = ((((x^3) - ((3:ℝ) * x)) + ((3:ℝ) * x)) - (9:ℝ)) := by
+-- slip on expand2-202 step 2: 2x^2 + 12x + 5x + 30  ->  3x^2 + 17x + 30  [engine: differs at {"x":"2"}]
+theorem c2639 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((12:ℝ) * x)) + ((5:ℝ) * x)) + (30:ℝ)) = ((((3:ℝ) * (x^2)) + ((17:ℝ) * x)) + (30:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2163
+#print axioms c2639
 
--- slip on expand2-25 step 1: (x + 3)(x - 3)  ->  x^2 - 4x + 3x - 9  [engine: differs at {"x":"2"}]
-theorem c2166 : ¬ ∀ x : ℝ, ((x + (3:ℝ)) * (x - (3:ℝ))) = ((((x^2) - ((4:ℝ) * x)) + ((3:ℝ) * x)) - (9:ℝ)) := by
+-- slip on expand2-202 step 2: 2x^2 + 12x + 5x + 30  ->  2x^3 + 17x + 30  [engine: differs at {"x":"2"}]
+theorem c2642 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((12:ℝ) * x)) + ((5:ℝ) * x)) + (30:ℝ)) = ((((2:ℝ) * (x^3)) + ((17:ℝ) * x)) + (30:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2166
+#print axioms c2642
 
--- slip on expand2-25 step 2: x^2 - 3x + 3x - 9  ->  x^3 - 9  [engine: differs at {"x":"2"}]
-theorem c2169 : ¬ ∀ x : ℝ, ((((x^2) - ((3:ℝ) * x)) + ((3:ℝ) * x)) - (9:ℝ)) = ((x^3) - (9:ℝ)) := by
+-- slip on expand2-210 step 1: (2x + 2)(x + 1)  ->  3x^2 + 2x + 2x + 2  [engine: differs at {"x":"2"}]
+theorem c2645 : ¬ ∀ x : ℝ, ((((2:ℝ) * x) + (2:ℝ)) * (x + (1:ℝ))) = (((((3:ℝ) * (x^2)) + ((2:ℝ) * x)) + ((2:ℝ) * x)) + (2:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2169
+#print axioms c2645
 
--- slip on expand2-25 step 2: x^2 - 3x + 3x - 9  ->  x^2 - 10  [engine: differs at {"x":"2"}]
-theorem c2172 : ¬ ∀ x : ℝ, ((((x^2) - ((3:ℝ) * x)) + ((3:ℝ) * x)) - (9:ℝ)) = ((x^2) - (10:ℝ)) := by
+-- slip on expand2-210 step 1: (2x + 2)(x + 1)  ->  2x^3 + 2x + 2x + 2  [engine: differs at {"x":"2"}]
+theorem c2648 : ¬ ∀ x : ℝ, ((((2:ℝ) * x) + (2:ℝ)) * (x + (1:ℝ))) = (((((2:ℝ) * (x^3)) + ((2:ℝ) * x)) + ((2:ℝ) * x)) + (2:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2172
+#print axioms c2648
 
--- slip on expand2-26 step 1: (2x + 4)(x + 5)  ->  3x^2 + 10x + 4x + 20  [engine: differs at {"x":"2"}]
-theorem c2175 : ¬ ∀ x : ℝ, ((((2:ℝ) * x) + (4:ℝ)) * (x + (5:ℝ))) = (((((3:ℝ) * (x^2)) + ((10:ℝ) * x)) + ((4:ℝ) * x)) + (20:ℝ)) := by
+-- slip on expand2-210 step 2: 2x^2 + 2x + 2x + 2  ->  3x^2 + 4x + 2  [engine: differs at {"x":"2"}]
+theorem c2651 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((2:ℝ) * x)) + ((2:ℝ) * x)) + (2:ℝ)) = ((((3:ℝ) * (x^2)) + ((4:ℝ) * x)) + (2:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2175
+#print axioms c2651
 
--- slip on expand2-26 step 1: (2x + 4)(x + 5)  ->  2x^3 + 10x + 4x + 20  [engine: differs at {"x":"2"}]
-theorem c2178 : ¬ ∀ x : ℝ, ((((2:ℝ) * x) + (4:ℝ)) * (x + (5:ℝ))) = (((((2:ℝ) * (x^3)) + ((10:ℝ) * x)) + ((4:ℝ) * x)) + (20:ℝ)) := by
+-- slip on expand2-210 step 2: 2x^2 + 2x + 2x + 2  ->  2x^3 + 4x + 2  [engine: differs at {"x":"2"}]
+theorem c2654 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((2:ℝ) * x)) + ((2:ℝ) * x)) + (2:ℝ)) = ((((2:ℝ) * (x^3)) + ((4:ℝ) * x)) + (2:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2178
+#print axioms c2654
 
--- slip on expand2-26 step 2: 2x^2 + 10x + 4x + 20  ->  3x^2 + 14x + 20  [engine: differs at {"x":"2"}]
-theorem c2181 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((10:ℝ) * x)) + ((4:ℝ) * x)) + (20:ℝ)) = ((((3:ℝ) * (x^2)) + ((14:ℝ) * x)) + (20:ℝ)) := by
+-- slip on expand2-218 step 1: (3x + 6)(x + 4)  ->  4x^2 + 12x + 6x + 24  [engine: differs at {"x":"2"}]
+theorem c2657 : ¬ ∀ x : ℝ, ((((3:ℝ) * x) + (6:ℝ)) * (x + (4:ℝ))) = (((((4:ℝ) * (x^2)) + ((12:ℝ) * x)) + ((6:ℝ) * x)) + (24:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2181
+#print axioms c2657
 
--- slip on expand2-26 step 2: 2x^2 + 10x + 4x + 20  ->  2x^3 + 14x + 20  [engine: differs at {"x":"2"}]
-theorem c2184 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((10:ℝ) * x)) + ((4:ℝ) * x)) + (20:ℝ)) = ((((2:ℝ) * (x^3)) + ((14:ℝ) * x)) + (20:ℝ)) := by
+-- slip on expand2-218 step 1: (3x + 6)(x + 4)  ->  3x^3 + 12x + 6x + 24  [engine: differs at {"x":"2"}]
+theorem c2660 : ¬ ∀ x : ℝ, ((((3:ℝ) * x) + (6:ℝ)) * (x + (4:ℝ))) = (((((3:ℝ) * (x^3)) + ((12:ℝ) * x)) + ((6:ℝ) * x)) + (24:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2184
+#print axioms c2660
 
--- slip on expand2-27 step 1: (2x + 2)(x + 4)  ->  3x^2 + 8x + 2x + 8  [engine: differs at {"x":"2"}]
-theorem c2187 : ¬ ∀ x : ℝ, ((((2:ℝ) * x) + (2:ℝ)) * (x + (4:ℝ))) = (((((3:ℝ) * (x^2)) + ((8:ℝ) * x)) + ((2:ℝ) * x)) + (8:ℝ)) := by
+-- slip on expand2-218 step 2: 3x^2 + 12x + 6x + 24  ->  4x^2 + 18x + 24  [engine: differs at {"x":"2"}]
+theorem c2663 : ¬ ∀ x : ℝ, (((((3:ℝ) * (x^2)) + ((12:ℝ) * x)) + ((6:ℝ) * x)) + (24:ℝ)) = ((((4:ℝ) * (x^2)) + ((18:ℝ) * x)) + (24:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2187
+#print axioms c2663
 
--- slip on expand2-27 step 1: (2x + 2)(x + 4)  ->  2x^3 + 8x + 2x + 8  [engine: differs at {"x":"2"}]
-theorem c2190 : ¬ ∀ x : ℝ, ((((2:ℝ) * x) + (2:ℝ)) * (x + (4:ℝ))) = (((((2:ℝ) * (x^3)) + ((8:ℝ) * x)) + ((2:ℝ) * x)) + (8:ℝ)) := by
+-- slip on expand2-218 step 2: 3x^2 + 12x + 6x + 24  ->  3x^3 + 18x + 24  [engine: differs at {"x":"2"}]
+theorem c2666 : ¬ ∀ x : ℝ, (((((3:ℝ) * (x^2)) + ((12:ℝ) * x)) + ((6:ℝ) * x)) + (24:ℝ)) = ((((3:ℝ) * (x^3)) + ((18:ℝ) * x)) + (24:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2190
+#print axioms c2666
 
--- slip on expand2-27 step 2: 2x^2 + 8x + 2x + 8  ->  3x^2 + 10x + 8  [engine: differs at {"x":"2"}]
-theorem c2193 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((8:ℝ) * x)) + ((2:ℝ) * x)) + (8:ℝ)) = ((((3:ℝ) * (x^2)) + ((10:ℝ) * x)) + (8:ℝ)) := by
+-- slip on expand2-226 step 1: (2x + 1)(x + 3)  ->  3x^2 + 6x + x + 3  [engine: differs at {"x":"2"}]
+theorem c2669 : ¬ ∀ x : ℝ, ((((2:ℝ) * x) + (1:ℝ)) * (x + (3:ℝ))) = (((((3:ℝ) * (x^2)) + ((6:ℝ) * x)) + x) + (3:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2193
+#print axioms c2669
 
--- slip on expand2-27 step 2: 2x^2 + 8x + 2x + 8  ->  2x^3 + 10x + 8  [engine: differs at {"x":"2"}]
-theorem c2196 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((8:ℝ) * x)) + ((2:ℝ) * x)) + (8:ℝ)) = ((((2:ℝ) * (x^3)) + ((10:ℝ) * x)) + (8:ℝ)) := by
+-- slip on expand2-226 step 1: (2x + 1)(x + 3)  ->  2x^3 + 6x + x + 3  [engine: differs at {"x":"2"}]
+theorem c2672 : ¬ ∀ x : ℝ, ((((2:ℝ) * x) + (1:ℝ)) * (x + (3:ℝ))) = (((((2:ℝ) * (x^3)) + ((6:ℝ) * x)) + x) + (3:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2196
+#print axioms c2672
 
--- slip on expand2-28 step 1: (2x + 1)(x + 6)  ->  3x^2 + 12x + x + 6  [engine: differs at {"x":"2"}]
-theorem c2199 : ¬ ∀ x : ℝ, ((((2:ℝ) * x) + (1:ℝ)) * (x + (6:ℝ))) = (((((3:ℝ) * (x^2)) + ((12:ℝ) * x)) + x) + (6:ℝ)) := by
+-- slip on expand2-226 step 2: 2x^2 + 6x + x + 3  ->  3x^2 + 7x + 3  [engine: differs at {"x":"2"}]
+theorem c2675 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((6:ℝ) * x)) + x) + (3:ℝ)) = ((((3:ℝ) * (x^2)) + ((7:ℝ) * x)) + (3:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2199
+#print axioms c2675
 
--- slip on expand2-28 step 1: (2x + 1)(x + 6)  ->  2x^3 + 12x + x + 6  [engine: differs at {"x":"2"}]
-theorem c2202 : ¬ ∀ x : ℝ, ((((2:ℝ) * x) + (1:ℝ)) * (x + (6:ℝ))) = (((((2:ℝ) * (x^3)) + ((12:ℝ) * x)) + x) + (6:ℝ)) := by
+-- slip on expand2-226 step 2: 2x^2 + 6x + x + 3  ->  2x^3 + 7x + 3  [engine: differs at {"x":"2"}]
+theorem c2678 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((6:ℝ) * x)) + x) + (3:ℝ)) = ((((2:ℝ) * (x^3)) + ((7:ℝ) * x)) + (3:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2202
+#print axioms c2678
 
--- slip on expand2-28 step 2: 2x^2 + 12x + x + 6  ->  3x^2 + 13x + 6  [engine: differs at {"x":"2"}]
-theorem c2205 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((12:ℝ) * x)) + x) + (6:ℝ)) = ((((3:ℝ) * (x^2)) + ((13:ℝ) * x)) + (6:ℝ)) := by
+-- slip on expand2-234 step 1: (2x - 3)(x + 4)  ->  3x^2 + 8x - 3x - 12  [engine: differs at {"x":"2"}]
+theorem c2681 : ¬ ∀ x : ℝ, ((((2:ℝ) * x) - (3:ℝ)) * (x + (4:ℝ))) = (((((3:ℝ) * (x^2)) + ((8:ℝ) * x)) - ((3:ℝ) * x)) - (12:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2205
+#print axioms c2681
 
--- slip on expand2-28 step 2: 2x^2 + 12x + x + 6  ->  2x^3 + 13x + 6  [engine: differs at {"x":"2"}]
-theorem c2208 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((12:ℝ) * x)) + x) + (6:ℝ)) = ((((2:ℝ) * (x^3)) + ((13:ℝ) * x)) + (6:ℝ)) := by
+-- slip on expand2-234 step 1: (2x - 3)(x + 4)  ->  2x^3 + 8x - 3x - 12  [engine: differs at {"x":"2"}]
+theorem c2684 : ¬ ∀ x : ℝ, ((((2:ℝ) * x) - (3:ℝ)) * (x + (4:ℝ))) = (((((2:ℝ) * (x^3)) + ((8:ℝ) * x)) - ((3:ℝ) * x)) - (12:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2208
+#print axioms c2684
 
--- slip on expand2-29 step 1: (2x - 1)(x + 2)  ->  3x^2 + 4x - x - 2  [engine: differs at {"x":"2"}]
-theorem c2211 : ¬ ∀ x : ℝ, ((((2:ℝ) * x) - (1:ℝ)) * (x + (2:ℝ))) = (((((3:ℝ) * (x^2)) + ((4:ℝ) * x)) - x) - (2:ℝ)) := by
+-- slip on expand2-234 step 2: 2x^2 + 8x - 3x - 12  ->  3x^2 + 5x - 12  [engine: differs at {"x":"2"}]
+theorem c2687 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((8:ℝ) * x)) - ((3:ℝ) * x)) - (12:ℝ)) = ((((3:ℝ) * (x^2)) + ((5:ℝ) * x)) - (12:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2211
+#print axioms c2687
 
--- slip on expand2-29 step 1: (2x - 1)(x + 2)  ->  2x^3 + 4x - x - 2  [engine: differs at {"x":"2"}]
-theorem c2214 : ¬ ∀ x : ℝ, ((((2:ℝ) * x) - (1:ℝ)) * (x + (2:ℝ))) = (((((2:ℝ) * (x^3)) + ((4:ℝ) * x)) - x) - (2:ℝ)) := by
+-- slip on expand2-234 step 2: 2x^2 + 8x - 3x - 12  ->  2x^3 + 5x - 12  [engine: differs at {"x":"2"}]
+theorem c2690 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((8:ℝ) * x)) - ((3:ℝ) * x)) - (12:ℝ)) = ((((2:ℝ) * (x^3)) + ((5:ℝ) * x)) - (12:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2214
+#print axioms c2690
 
--- slip on expand2-29 step 2: 2x^2 + 4x - x - 2  ->  3x^2 + 3x - 2  [engine: differs at {"x":"2"}]
-theorem c2217 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((4:ℝ) * x)) - x) - (2:ℝ)) = ((((3:ℝ) * (x^2)) + ((3:ℝ) * x)) - (2:ℝ)) := by
+-- slip on expand2-242 step 1: (3x - 4)(x + 1)  ->  4x^2 + 3x - 4x - 4  [engine: differs at {"x":"2"}]
+theorem c2693 : ¬ ∀ x : ℝ, ((((3:ℝ) * x) - (4:ℝ)) * (x + (1:ℝ))) = (((((4:ℝ) * (x^2)) + ((3:ℝ) * x)) - ((4:ℝ) * x)) - (4:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2217
+#print axioms c2693
 
--- slip on expand2-29 step 2: 2x^2 + 4x - x - 2  ->  2x^3 + 3x - 2  [engine: differs at {"x":"2"}]
-theorem c2220 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((4:ℝ) * x)) - x) - (2:ℝ)) = ((((2:ℝ) * (x^3)) + ((3:ℝ) * x)) - (2:ℝ)) := by
+-- slip on expand2-242 step 1: (3x - 4)(x + 1)  ->  3x^3 + 3x - 4x - 4  [engine: differs at {"x":"2"}]
+theorem c2696 : ¬ ∀ x : ℝ, ((((3:ℝ) * x) - (4:ℝ)) * (x + (1:ℝ))) = (((((3:ℝ) * (x^3)) + ((3:ℝ) * x)) - ((4:ℝ) * x)) - (4:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2220
+#print axioms c2696
 
--- slip on expand2-30 step 1: (2x - 6)(x + 4)  ->  3x^2 + 8x - 6x - 24  [engine: differs at {"x":"2"}]
-theorem c2223 : ¬ ∀ x : ℝ, ((((2:ℝ) * x) - (6:ℝ)) * (x + (4:ℝ))) = (((((3:ℝ) * (x^2)) + ((8:ℝ) * x)) - ((6:ℝ) * x)) - (24:ℝ)) := by
+-- slip on expand2-242 step 2: 3x^2 + 3x - 4x - 4  ->  4x^2 - x - 4  [engine: differs at {"x":"2"}]
+theorem c2699 : ¬ ∀ x : ℝ, (((((3:ℝ) * (x^2)) + ((3:ℝ) * x)) - ((4:ℝ) * x)) - (4:ℝ)) = ((((4:ℝ) * (x^2)) - x) - (4:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2223
+#print axioms c2699
 
--- slip on expand2-30 step 1: (2x - 6)(x + 4)  ->  2x^3 + 8x - 6x - 24  [engine: differs at {"x":"2"}]
-theorem c2226 : ¬ ∀ x : ℝ, ((((2:ℝ) * x) - (6:ℝ)) * (x + (4:ℝ))) = (((((2:ℝ) * (x^3)) + ((8:ℝ) * x)) - ((6:ℝ) * x)) - (24:ℝ)) := by
+-- slip on expand2-242 step 2: 3x^2 + 3x - 4x - 4  ->  3x^3 - x - 4  [engine: differs at {"x":"2"}]
+theorem c2702 : ¬ ∀ x : ℝ, (((((3:ℝ) * (x^2)) + ((3:ℝ) * x)) - ((4:ℝ) * x)) - (4:ℝ)) = ((((3:ℝ) * (x^3)) - x) - (4:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2226
+#print axioms c2702
 
--- slip on expand2-30 step 2: 2x^2 + 8x - 6x - 24  ->  3x^2 + 2x - 24  [engine: differs at {"x":"2"}]
-theorem c2229 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((8:ℝ) * x)) - ((6:ℝ) * x)) - (24:ℝ)) = ((((3:ℝ) * (x^2)) + ((2:ℝ) * x)) - (24:ℝ)) := by
+-- slip on expand2-250 step 1: (2x - 6)(x + 6)  ->  3x^2 + 12x - 6x - 36  [engine: differs at {"x":"2"}]
+theorem c2705 : ¬ ∀ x : ℝ, ((((2:ℝ) * x) - (6:ℝ)) * (x + (6:ℝ))) = (((((3:ℝ) * (x^2)) + ((12:ℝ) * x)) - ((6:ℝ) * x)) - (36:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2229
+#print axioms c2705
 
--- slip on expand2-30 step 2: 2x^2 + 8x - 6x - 24  ->  2x^3 + 2x - 24  [engine: differs at {"x":"2"}]
-theorem c2232 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((8:ℝ) * x)) - ((6:ℝ) * x)) - (24:ℝ)) = ((((2:ℝ) * (x^3)) + ((2:ℝ) * x)) - (24:ℝ)) := by
+-- slip on expand2-250 step 1: (2x - 6)(x + 6)  ->  2x^3 + 12x - 6x - 36  [engine: differs at {"x":"2"}]
+theorem c2708 : ¬ ∀ x : ℝ, ((((2:ℝ) * x) - (6:ℝ)) * (x + (6:ℝ))) = (((((2:ℝ) * (x^3)) + ((12:ℝ) * x)) - ((6:ℝ) * x)) - (36:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2232
+#print axioms c2708
 
--- slip on expand2-31 step 1: (3x - 6)(x + 6)  ->  4x^2 + 18x - 6x - 36  [engine: differs at {"x":"2"}]
-theorem c2235 : ¬ ∀ x : ℝ, ((((3:ℝ) * x) - (6:ℝ)) * (x + (6:ℝ))) = (((((4:ℝ) * (x^2)) + ((18:ℝ) * x)) - ((6:ℝ) * x)) - (36:ℝ)) := by
+-- slip on expand2-250 step 2: 2x^2 + 12x - 6x - 36  ->  3x^2 + 6x - 36  [engine: differs at {"x":"2"}]
+theorem c2711 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((12:ℝ) * x)) - ((6:ℝ) * x)) - (36:ℝ)) = ((((3:ℝ) * (x^2)) + ((6:ℝ) * x)) - (36:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2235
+#print axioms c2711
 
--- slip on expand2-31 step 1: (3x - 6)(x + 6)  ->  3x^3 + 18x - 6x - 36  [engine: differs at {"x":"2"}]
-theorem c2238 : ¬ ∀ x : ℝ, ((((3:ℝ) * x) - (6:ℝ)) * (x + (6:ℝ))) = (((((3:ℝ) * (x^3)) + ((18:ℝ) * x)) - ((6:ℝ) * x)) - (36:ℝ)) := by
+-- slip on expand2-250 step 2: 2x^2 + 12x - 6x - 36  ->  2x^3 + 6x - 36  [engine: differs at {"x":"2"}]
+theorem c2714 : ¬ ∀ x : ℝ, (((((2:ℝ) * (x^2)) + ((12:ℝ) * x)) - ((6:ℝ) * x)) - (36:ℝ)) = ((((2:ℝ) * (x^3)) + ((6:ℝ) * x)) - (36:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2238
+#print axioms c2714
 
--- slip on expand2-31 step 2: 3x^2 + 18x - 6x - 36  ->  4x^2 + 12x - 36  [engine: differs at {"x":"2"}]
-theorem c2241 : ¬ ∀ x : ℝ, (((((3:ℝ) * (x^2)) + ((18:ℝ) * x)) - ((6:ℝ) * x)) - (36:ℝ)) = ((((4:ℝ) * (x^2)) + ((12:ℝ) * x)) - (36:ℝ)) := by
+-- slip on expand2-258 step 1: (3x - 3)(x + 3)  ->  4x^2 + 9x - 3x - 9  [engine: differs at {"x":"2"}]
+theorem c2717 : ¬ ∀ x : ℝ, ((((3:ℝ) * x) - (3:ℝ)) * (x + (3:ℝ))) = (((((4:ℝ) * (x^2)) + ((9:ℝ) * x)) - ((3:ℝ) * x)) - (9:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2241
+#print axioms c2717
 
--- slip on expand2-31 step 2: 3x^2 + 18x - 6x - 36  ->  3x^3 + 12x - 36  [engine: differs at {"x":"2"}]
-theorem c2244 : ¬ ∀ x : ℝ, (((((3:ℝ) * (x^2)) + ((18:ℝ) * x)) - ((6:ℝ) * x)) - (36:ℝ)) = ((((3:ℝ) * (x^3)) + ((12:ℝ) * x)) - (36:ℝ)) := by
+-- slip on expand2-258 step 1: (3x - 3)(x + 3)  ->  3x^3 + 9x - 3x - 9  [engine: differs at {"x":"2"}]
+theorem c2720 : ¬ ∀ x : ℝ, ((((3:ℝ) * x) - (3:ℝ)) * (x + (3:ℝ))) = (((((3:ℝ) * (x^3)) + ((9:ℝ) * x)) - ((3:ℝ) * x)) - (9:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2244
+#print axioms c2720
 
--- slip on factor2-1 step 1: x^2 + 4x + 3  ->  (x + 2)(x + 3)  [engine: differs at {"x":"2"}]
-theorem c2247 : ¬ ∀ x : ℝ, (((x^2) + ((4:ℝ) * x)) + (3:ℝ)) = ((x + (2:ℝ)) * (x + (3:ℝ))) := by
+-- slip on expand2-258 step 2: 3x^2 + 9x - 3x - 9  ->  4x^2 + 6x - 9  [engine: differs at {"x":"2"}]
+theorem c2723 : ¬ ∀ x : ℝ, (((((3:ℝ) * (x^2)) + ((9:ℝ) * x)) - ((3:ℝ) * x)) - (9:ℝ)) = ((((4:ℝ) * (x^2)) + ((6:ℝ) * x)) - (9:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2247
+#print axioms c2723
 
--- slip on factor2-1 step 1: x^2 + 4x + 3  ->  (x + 1)(x + 2)  [engine: differs at {"x":"2"}]
-theorem c2250 : ¬ ∀ x : ℝ, (((x^2) + ((4:ℝ) * x)) + (3:ℝ)) = ((x + (1:ℝ)) * (x + (2:ℝ))) := by
+-- slip on expand2-258 step 2: 3x^2 + 9x - 3x - 9  ->  3x^3 + 6x - 9  [engine: differs at {"x":"2"}]
+theorem c2726 : ¬ ∀ x : ℝ, (((((3:ℝ) * (x^2)) + ((9:ℝ) * x)) - ((3:ℝ) * x)) - (9:ℝ)) = ((((3:ℝ) * (x^3)) + ((6:ℝ) * x)) - (9:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2250
+#print axioms c2726
 
--- slip on factor2-2 step 1: x^2 + 13x + 40  ->  (x + 6)(x + 8)  [engine: differs at {"x":"2"}]
-theorem c2253 : ¬ ∀ x : ℝ, (((x^2) + ((13:ℝ) * x)) + (40:ℝ)) = ((x + (6:ℝ)) * (x + (8:ℝ))) := by
+-- slip on expand2-266 step 1: (3x - 6)(x + 1)  ->  4x^2 + 3x - 6x - 6  [engine: differs at {"x":"2"}]
+theorem c2729 : ¬ ∀ x : ℝ, ((((3:ℝ) * x) - (6:ℝ)) * (x + (1:ℝ))) = (((((4:ℝ) * (x^2)) + ((3:ℝ) * x)) - ((6:ℝ) * x)) - (6:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2253
+#print axioms c2729
 
--- slip on factor2-2 step 1: x^2 + 13x + 40  ->  (x + 5)(x + 9)  [engine: differs at {"x":"2"}]
-theorem c2256 : ¬ ∀ x : ℝ, (((x^2) + ((13:ℝ) * x)) + (40:ℝ)) = ((x + (5:ℝ)) * (x + (9:ℝ))) := by
+-- slip on expand2-266 step 1: (3x - 6)(x + 1)  ->  3x^3 + 3x - 6x - 6  [engine: differs at {"x":"2"}]
+theorem c2732 : ¬ ∀ x : ℝ, ((((3:ℝ) * x) - (6:ℝ)) * (x + (1:ℝ))) = (((((3:ℝ) * (x^3)) + ((3:ℝ) * x)) - ((6:ℝ) * x)) - (6:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2256
+#print axioms c2732
 
--- slip on factor2-3 step 1: x^2 + 11x + 30  ->  (x + 6)(x + 6)  [engine: differs at {"x":"2"}]
-theorem c2259 : ¬ ∀ x : ℝ, (((x^2) + ((11:ℝ) * x)) + (30:ℝ)) = ((x + (6:ℝ)) * (x + (6:ℝ))) := by
+-- slip on expand2-266 step 2: 3x^2 + 3x - 6x - 6  ->  4x^2 - 3x - 6  [engine: differs at {"x":"2"}]
+theorem c2735 : ¬ ∀ x : ℝ, (((((3:ℝ) * (x^2)) + ((3:ℝ) * x)) - ((6:ℝ) * x)) - (6:ℝ)) = ((((4:ℝ) * (x^2)) - ((3:ℝ) * x)) - (6:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2259
+#print axioms c2735
 
--- slip on factor2-3 step 1: x^2 + 11x + 30  ->  (x + 5)(x + 7)  [engine: differs at {"x":"2"}]
-theorem c2262 : ¬ ∀ x : ℝ, (((x^2) + ((11:ℝ) * x)) + (30:ℝ)) = ((x + (5:ℝ)) * (x + (7:ℝ))) := by
+-- slip on expand2-266 step 2: 3x^2 + 3x - 6x - 6  ->  3x^3 - 3x - 6  [engine: differs at {"x":"2"}]
+theorem c2738 : ¬ ∀ x : ℝ, (((((3:ℝ) * (x^2)) + ((3:ℝ) * x)) - ((6:ℝ) * x)) - (6:ℝ)) = ((((3:ℝ) * (x^3)) - ((3:ℝ) * x)) - (6:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2262
+#print axioms c2738
 
--- slip on factor2-4 step 1: x^2 + 8x + 7  ->  (x + 2)(x + 7)  [engine: differs at {"x":"2"}]
-theorem c2265 : ¬ ∀ x : ℝ, (((x^2) + ((8:ℝ) * x)) + (7:ℝ)) = ((x + (2:ℝ)) * (x + (7:ℝ))) := by
+-- slip on expand2-274 step 1: (3x - 5)(x + 4)  ->  4x^2 + 12x - 5x - 20  [engine: differs at {"x":"2"}]
+theorem c2741 : ¬ ∀ x : ℝ, ((((3:ℝ) * x) - (5:ℝ)) * (x + (4:ℝ))) = (((((4:ℝ) * (x^2)) + ((12:ℝ) * x)) - ((5:ℝ) * x)) - (20:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2265
+#print axioms c2741
 
--- slip on factor2-4 step 1: x^2 + 8x + 7  ->  (x + 1)(x + 6)  [engine: differs at {"x":"2"}]
-theorem c2268 : ¬ ∀ x : ℝ, (((x^2) + ((8:ℝ) * x)) + (7:ℝ)) = ((x + (1:ℝ)) * (x + (6:ℝ))) := by
+-- slip on expand2-274 step 1: (3x - 5)(x + 4)  ->  3x^3 + 12x - 5x - 20  [engine: differs at {"x":"2"}]
+theorem c2744 : ¬ ∀ x : ℝ, ((((3:ℝ) * x) - (5:ℝ)) * (x + (4:ℝ))) = (((((3:ℝ) * (x^3)) + ((12:ℝ) * x)) - ((5:ℝ) * x)) - (20:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2268
+#print axioms c2744
 
--- slip on factor2-5 step 1: x^2 + 6x + 8  ->  (x + 3)(x + 4)  [engine: differs at {"x":"2"}]
-theorem c2271 : ¬ ∀ x : ℝ, (((x^2) + ((6:ℝ) * x)) + (8:ℝ)) = ((x + (3:ℝ)) * (x + (4:ℝ))) := by
+-- slip on expand2-274 step 2: 3x^2 + 12x - 5x - 20  ->  4x^2 + 7x - 20  [engine: differs at {"x":"2"}]
+theorem c2747 : ¬ ∀ x : ℝ, (((((3:ℝ) * (x^2)) + ((12:ℝ) * x)) - ((5:ℝ) * x)) - (20:ℝ)) = ((((4:ℝ) * (x^2)) + ((7:ℝ) * x)) - (20:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2271
+#print axioms c2747
 
--- slip on factor2-5 step 1: x^2 + 6x + 8  ->  (x + 2)(x + 5)  [engine: differs at {"x":"2"}]
-theorem c2274 : ¬ ∀ x : ℝ, (((x^2) + ((6:ℝ) * x)) + (8:ℝ)) = ((x + (2:ℝ)) * (x + (5:ℝ))) := by
+-- slip on expand2-274 step 2: 3x^2 + 12x - 5x - 20  ->  3x^3 + 7x - 20  [engine: differs at {"x":"2"}]
+theorem c2750 : ¬ ∀ x : ℝ, (((((3:ℝ) * (x^2)) + ((12:ℝ) * x)) - ((5:ℝ) * x)) - (20:ℝ)) = ((((3:ℝ) * (x^3)) + ((7:ℝ) * x)) - (20:ℝ)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2274
+#print axioms c2750
 
--- slip on factor2-6 step 1: x^2 + 10x + 9  ->  (x + 2)(x + 9)  [engine: differs at {"x":"2"}]
-theorem c2277 : ¬ ∀ x : ℝ, (((x^2) + ((10:ℝ) * x)) + (9:ℝ)) = ((x + (2:ℝ)) * (x + (9:ℝ))) := by
+-- slip on factor2-6 step 1: x^2 + 14x + 40  ->  (x + 5)(x + 10)  [engine: differs at {"x":"2"}]
+theorem c2753 : ¬ ∀ x : ℝ, (((x^2) + ((14:ℝ) * x)) + (40:ℝ)) = ((x + (5:ℝ)) * (x + (10:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2277
+#print axioms c2753
 
--- slip on factor2-6 step 1: x^2 + 10x + 9  ->  (x + 1)(x + 8)  [engine: differs at {"x":"2"}]
-theorem c2280 : ¬ ∀ x : ℝ, (((x^2) + ((10:ℝ) * x)) + (9:ℝ)) = ((x + (1:ℝ)) * (x + (8:ℝ))) := by
+-- slip on factor2-6 step 1: x^2 + 14x + 40  ->  (x + 4)(x + 11)  [engine: differs at {"x":"2"}]
+theorem c2756 : ¬ ∀ x : ℝ, (((x^2) + ((14:ℝ) * x)) + (40:ℝ)) = ((x + (4:ℝ)) * (x + (11:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2280
+#print axioms c2756
 
--- slip on factor2-7 step 1: x^2 + 10x + 24  ->  (x + 5)(x + 6)  [engine: differs at {"x":"2"}]
-theorem c2283 : ¬ ∀ x : ℝ, (((x^2) + ((10:ℝ) * x)) + (24:ℝ)) = ((x + (5:ℝ)) * (x + (6:ℝ))) := by
+-- slip on factor2-14 step 1: x^2 + 9x + 8  ->  (x + 2)(x + 8)  [engine: differs at {"x":"2"}]
+theorem c2759 : ¬ ∀ x : ℝ, (((x^2) + ((9:ℝ) * x)) + (8:ℝ)) = ((x + (2:ℝ)) * (x + (8:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2283
+#print axioms c2759
 
--- slip on factor2-7 step 1: x^2 + 10x + 24  ->  (x + 4)(x + 7)  [engine: differs at {"x":"2"}]
-theorem c2286 : ¬ ∀ x : ℝ, (((x^2) + ((10:ℝ) * x)) + (24:ℝ)) = ((x + (4:ℝ)) * (x + (7:ℝ))) := by
+-- slip on factor2-14 step 1: x^2 + 9x + 8  ->  (x + 1)(x + 7)  [engine: differs at {"x":"2"}]
+theorem c2762 : ¬ ∀ x : ℝ, (((x^2) + ((9:ℝ) * x)) + (8:ℝ)) = ((x + (1:ℝ)) * (x + (7:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2286
+#print axioms c2762
 
--- slip on factor2-8 step 1: x^2 + x - 12  ->  (x + 5)(x - 3)  [engine: differs at {"x":"2"}]
-theorem c2289 : ¬ ∀ x : ℝ, (((x^2) + x) - (12:ℝ)) = ((x + (5:ℝ)) * (x - (3:ℝ))) := by
+-- slip on factor2-22 step 1: x^2 + 18x + 80  ->  (x + 9)(x + 10)  [engine: differs at {"x":"2"}]
+theorem c2765 : ¬ ∀ x : ℝ, (((x^2) + ((18:ℝ) * x)) + (80:ℝ)) = ((x + (9:ℝ)) * (x + (10:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2289
+#print axioms c2765
 
--- slip on factor2-8 step 1: x^2 + x - 12  ->  (x + 4)(x - 4)  [engine: differs at {"x":"2"}]
-theorem c2292 : ¬ ∀ x : ℝ, (((x^2) + x) - (12:ℝ)) = ((x + (4:ℝ)) * (x - (4:ℝ))) := by
+-- slip on factor2-22 step 1: x^2 + 18x + 80  ->  (x + 8)(x + 11)  [engine: differs at {"x":"2"}]
+theorem c2768 : ¬ ∀ x : ℝ, (((x^2) + ((18:ℝ) * x)) + (80:ℝ)) = ((x + (8:ℝ)) * (x + (11:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2292
+#print axioms c2768
 
--- slip on factor2-9 step 1: x^2 - 6x - 7  ->  (x + 2)(x - 7)  [engine: differs at {"x":"2"}]
-theorem c2295 : ¬ ∀ x : ℝ, (((x^2) - ((6:ℝ) * x)) - (7:ℝ)) = ((x + (2:ℝ)) * (x - (7:ℝ))) := by
+-- slip on factor2-31 step 1: x^2 + 11x + 24  ->  (x + 4)(x + 8)  [engine: differs at {"x":"2"}]
+theorem c2771 : ¬ ∀ x : ℝ, (((x^2) + ((11:ℝ) * x)) + (24:ℝ)) = ((x + (4:ℝ)) * (x + (8:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2295
+#print axioms c2771
 
--- slip on factor2-9 step 1: x^2 - 6x - 7  ->  (x + 1)(x - 6)  [engine: differs at {"x":"2"}]
-theorem c2298 : ¬ ∀ x : ℝ, (((x^2) - ((6:ℝ) * x)) - (7:ℝ)) = ((x + (1:ℝ)) * (x - (6:ℝ))) := by
+-- slip on factor2-31 step 1: x^2 + 11x + 24  ->  (x + 3)(x + 9)  [engine: differs at {"x":"2"}]
+theorem c2774 : ¬ ∀ x : ℝ, (((x^2) + ((11:ℝ) * x)) + (24:ℝ)) = ((x + (3:ℝ)) * (x + (9:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2298
+#print axioms c2774
 
--- slip on factor2-10 step 1: x^2 - 7x - 8  ->  (x + 2)(x - 8)  [engine: differs at {"x":"2"}]
-theorem c2301 : ¬ ∀ x : ℝ, (((x^2) - ((7:ℝ) * x)) - (8:ℝ)) = ((x + (2:ℝ)) * (x - (8:ℝ))) := by
+-- slip on factor2-39 step 1: x^2 + 18x + 72  ->  (x + 7)(x + 12)  [engine: differs at {"x":"2"}]
+theorem c2777 : ¬ ∀ x : ℝ, (((x^2) + ((18:ℝ) * x)) + (72:ℝ)) = ((x + (7:ℝ)) * (x + (12:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2301
+#print axioms c2777
 
--- slip on factor2-10 step 1: x^2 - 7x - 8  ->  (x + 1)(x - 7)  [engine: differs at {"x":"2"}]
-theorem c2304 : ¬ ∀ x : ℝ, (((x^2) - ((7:ℝ) * x)) - (8:ℝ)) = ((x + (1:ℝ)) * (x - (7:ℝ))) := by
+-- slip on factor2-39 step 1: x^2 + 18x + 72  ->  (x + 6)(x + 13)  [engine: differs at {"x":"2"}]
+theorem c2780 : ¬ ∀ x : ℝ, (((x^2) + ((18:ℝ) * x)) + (72:ℝ)) = ((x + (6:ℝ)) * (x + (13:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2304
+#print axioms c2780
 
--- slip on factor2-11 step 1: x^2 + 4x - 32  ->  (x + 9)(x - 4)  [engine: differs at {"x":"2"}]
-theorem c2307 : ¬ ∀ x : ℝ, (((x^2) + ((4:ℝ) * x)) - (32:ℝ)) = ((x + (9:ℝ)) * (x - (4:ℝ))) := by
+-- slip on factor2-47 step 1: x^2 + 9x + 18  ->  (x + 4)(x + 6)  [engine: differs at {"x":"2"}]
+theorem c2783 : ¬ ∀ x : ℝ, (((x^2) + ((9:ℝ) * x)) + (18:ℝ)) = ((x + (4:ℝ)) * (x + (6:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2307
+#print axioms c2783
 
--- slip on factor2-11 step 1: x^2 + 4x - 32  ->  (x + 8)(x - 5)  [engine: differs at {"x":"2"}]
-theorem c2310 : ¬ ∀ x : ℝ, (((x^2) + ((4:ℝ) * x)) - (32:ℝ)) = ((x + (8:ℝ)) * (x - (5:ℝ))) := by
+-- slip on factor2-47 step 1: x^2 + 9x + 18  ->  (x + 3)(x + 7)  [engine: differs at {"x":"2"}]
+theorem c2786 : ¬ ∀ x : ℝ, (((x^2) + ((9:ℝ) * x)) + (18:ℝ)) = ((x + (3:ℝ)) * (x + (7:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2310
+#print axioms c2786
 
--- slip on factor2-12 step 1: x^2 - 6x - 16  ->  (x + 3)(x - 8)  [engine: differs at {"x":"2"}]
-theorem c2313 : ¬ ∀ x : ℝ, (((x^2) - ((6:ℝ) * x)) - (16:ℝ)) = ((x + (3:ℝ)) * (x - (8:ℝ))) := by
+-- slip on factor2-55 step 1: x^2 + 12x + 27  ->  (x + 4)(x + 9)  [engine: differs at {"x":"2"}]
+theorem c2789 : ¬ ∀ x : ℝ, (((x^2) + ((12:ℝ) * x)) + (27:ℝ)) = ((x + (4:ℝ)) * (x + (9:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2313
+#print axioms c2789
 
--- slip on factor2-12 step 1: x^2 - 6x - 16  ->  (x + 2)(x - 9)  [engine: differs at {"x":"2"}]
-theorem c2316 : ¬ ∀ x : ℝ, (((x^2) - ((6:ℝ) * x)) - (16:ℝ)) = ((x + (2:ℝ)) * (x - (9:ℝ))) := by
+-- slip on factor2-55 step 1: x^2 + 12x + 27  ->  (x + 3)(x + 10)  [engine: differs at {"x":"2"}]
+theorem c2792 : ¬ ∀ x : ℝ, (((x^2) + ((12:ℝ) * x)) + (27:ℝ)) = ((x + (3:ℝ)) * (x + (10:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2316
+#print axioms c2792
 
--- slip on factor2-13 step 1: x^2 + 3x - 18  ->  (x + 7)(x - 3)  [engine: differs at {"x":"2"}]
-theorem c2319 : ¬ ∀ x : ℝ, (((x^2) + ((3:ℝ) * x)) - (18:ℝ)) = ((x + (7:ℝ)) * (x - (3:ℝ))) := by
+-- slip on factor2-63 step 1: x^2 - 3x - 18  ->  (x + 4)(x - 6)  [engine: differs at {"x":"2"}]
+theorem c2795 : ¬ ∀ x : ℝ, (((x^2) - ((3:ℝ) * x)) - (18:ℝ)) = ((x + (4:ℝ)) * (x - (6:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2319
+#print axioms c2795
 
--- slip on factor2-13 step 1: x^2 + 3x - 18  ->  (x + 6)(x - 4)  [engine: differs at {"x":"2"}]
-theorem c2322 : ¬ ∀ x : ℝ, (((x^2) + ((3:ℝ) * x)) - (18:ℝ)) = ((x + (6:ℝ)) * (x - (4:ℝ))) := by
+-- slip on factor2-63 step 1: x^2 - 3x - 18  ->  (x + 3)(x - 7)  [engine: differs at {"x":"2"}]
+theorem c2798 : ¬ ∀ x : ℝ, (((x^2) - ((3:ℝ) * x)) - (18:ℝ)) = ((x + (3:ℝ)) * (x - (7:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2322
+#print axioms c2798
 
--- slip on factor2-14 step 1: x^2 - 4x - 5  ->  (x + 2)(x - 5)  [engine: differs at {"x":"2"}]
-theorem c2325 : ¬ ∀ x : ℝ, (((x^2) - ((4:ℝ) * x)) - (5:ℝ)) = ((x + (2:ℝ)) * (x - (5:ℝ))) := by
+-- slip on factor2-71 step 1: x^2 - x - 42  ->  (x + 7)(x - 7)  [engine: differs at {"x":"2"}]
+theorem c2801 : ¬ ∀ x : ℝ, (((x^2) - x) - (42:ℝ)) = ((x + (7:ℝ)) * (x - (7:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2325
+#print axioms c2801
 
--- slip on factor2-14 step 1: x^2 - 4x - 5  ->  (x + 1)(x - 4)  [engine: differs at {"x":"2"}]
-theorem c2328 : ¬ ∀ x : ℝ, (((x^2) - ((4:ℝ) * x)) - (5:ℝ)) = ((x + (1:ℝ)) * (x - (4:ℝ))) := by
+-- slip on factor2-71 step 1: x^2 - x - 42  ->  (x + 6)(x - 8)  [engine: differs at {"x":"2"}]
+theorem c2804 : ¬ ∀ x : ℝ, (((x^2) - x) - (42:ℝ)) = ((x + (6:ℝ)) * (x - (8:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2328
+#print axioms c2804
 
--- slip on factor2-15 step 1: x^2 + x - 6  ->  (x + 4)(x - 2)  [engine: differs at {"x":"1"}]
-theorem c2331 : ¬ ∀ x : ℝ, (((x^2) + x) - (6:ℝ)) = ((x + (4:ℝ)) * (x - (2:ℝ))) := by
+-- slip on factor2-79 step 1: x^2 + 3x - 10  ->  (x + 6)(x - 2)  [engine: differs at {"x":"1"}]
+theorem c2807 : ¬ ∀ x : ℝ, (((x^2) + ((3:ℝ) * x)) - (10:ℝ)) = ((x + (6:ℝ)) * (x - (2:ℝ))) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c2331
+#print axioms c2807
 
--- slip on factor2-15 step 1: x^2 + x - 6  ->  (x + 3)(x - 3)  [engine: differs at {"x":"2"}]
-theorem c2334 : ¬ ∀ x : ℝ, (((x^2) + x) - (6:ℝ)) = ((x + (3:ℝ)) * (x - (3:ℝ))) := by
+-- slip on factor2-79 step 1: x^2 + 3x - 10  ->  (x + 5)(x - 3)  [engine: differs at {"x":"2"}]
+theorem c2810 : ¬ ∀ x : ℝ, (((x^2) + ((3:ℝ) * x)) - (10:ℝ)) = ((x + (5:ℝ)) * (x - (3:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2334
+#print axioms c2810
 
--- slip on factor2-16 step 1: x^2 - 9x + 20  ->  (x - 5)(x - 5)  [engine: differs at {"x":"2"}]
-theorem c2337 : ¬ ∀ x : ℝ, (((x^2) - ((9:ℝ) * x)) + (20:ℝ)) = ((x - (5:ℝ)) * (x - (5:ℝ))) := by
-  intro h
-  have h2 := h (2:ℝ)
-  norm_num at h2
-#print axioms c2337
-
--- slip on factor2-16 step 1: x^2 - 9x + 20  ->  (x - 4)(x - 6)  [engine: differs at {"x":"2"}]
-theorem c2340 : ¬ ∀ x : ℝ, (((x^2) - ((9:ℝ) * x)) + (20:ℝ)) = ((x - (4:ℝ)) * (x - (6:ℝ))) := by
-  intro h
-  have h2 := h (2:ℝ)
-  norm_num at h2
-#print axioms c2340
-
--- slip on factor2-17 step 1: x^2 - 8x + 7  ->  (x - 2)(x - 7)  [engine: differs at {"x":"2"}]
-theorem c2343 : ¬ ∀ x : ℝ, (((x^2) - ((8:ℝ) * x)) + (7:ℝ)) = ((x - (2:ℝ)) * (x - (7:ℝ))) := by
-  intro h
-  have h2 := h (2:ℝ)
-  norm_num at h2
-#print axioms c2343
-
--- slip on factor2-17 step 1: x^2 - 8x + 7  ->  (x - 1)(x - 6)  [engine: differs at {"x":"2"}]
-theorem c2346 : ¬ ∀ x : ℝ, (((x^2) - ((8:ℝ) * x)) + (7:ℝ)) = ((x - (1:ℝ)) * (x - (6:ℝ))) := by
-  intro h
-  have h2 := h (2:ℝ)
-  norm_num at h2
-#print axioms c2346
-
--- slip on factor2-18 step 1: x^2 - 8x + 12  ->  (x - 3)(x - 6)  [engine: differs at {"x":"2"}]
-theorem c2349 : ¬ ∀ x : ℝ, (((x^2) - ((8:ℝ) * x)) + (12:ℝ)) = ((x - (3:ℝ)) * (x - (6:ℝ))) := by
-  intro h
-  have h2 := h (2:ℝ)
-  norm_num at h2
-#print axioms c2349
-
--- slip on factor2-18 step 1: x^2 - 8x + 12  ->  (x - 2)(x - 7)  [engine: differs at {"x":"1"}]
-theorem c2352 : ¬ ∀ x : ℝ, (((x^2) - ((8:ℝ) * x)) + (12:ℝ)) = ((x - (2:ℝ)) * (x - (7:ℝ))) := by
+-- slip on factor2-87 step 1: x^2 + 2x - 8  ->  (x + 5)(x - 2)  [engine: differs at {"x":"1"}]
+theorem c2813 : ¬ ∀ x : ℝ, (((x^2) + ((2:ℝ) * x)) - (8:ℝ)) = ((x + (5:ℝ)) * (x - (2:ℝ))) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c2352
+#print axioms c2813
 
--- slip on factor2-19 step 1: x^2 - 11x + 24  ->  (x - 4)(x - 8)  [engine: differs at {"x":"2"}]
-theorem c2355 : ¬ ∀ x : ℝ, (((x^2) - ((11:ℝ) * x)) + (24:ℝ)) = ((x - (4:ℝ)) * (x - (8:ℝ))) := by
+-- slip on factor2-87 step 1: x^2 + 2x - 8  ->  (x + 4)(x - 3)  [engine: differs at {"x":"2"}]
+theorem c2816 : ¬ ∀ x : ℝ, (((x^2) + ((2:ℝ) * x)) - (8:ℝ)) = ((x + (4:ℝ)) * (x - (3:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2355
+#print axioms c2816
 
--- slip on factor2-19 step 1: x^2 - 11x + 24  ->  (x - 3)(x - 9)  [engine: differs at {"x":"2"}]
-theorem c2358 : ¬ ∀ x : ℝ, (((x^2) - ((11:ℝ) * x)) + (24:ℝ)) = ((x - (3:ℝ)) * (x - (9:ℝ))) := by
+-- slip on factor2-95 step 1: x^2 - 2x - 15  ->  (x + 4)(x - 5)  [engine: differs at {"x":"2"}]
+theorem c2819 : ¬ ∀ x : ℝ, (((x^2) - ((2:ℝ) * x)) - (15:ℝ)) = ((x + (4:ℝ)) * (x - (5:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2358
+#print axioms c2819
 
--- slip on factor2-20 step 1: x^2 - 7x + 12  ->  (x - 4)(x - 4)  [engine: differs at {"x":"2"}]
-theorem c2361 : ¬ ∀ x : ℝ, (((x^2) - ((7:ℝ) * x)) + (12:ℝ)) = ((x - (4:ℝ)) * (x - (4:ℝ))) := by
+-- slip on factor2-95 step 1: x^2 - 2x - 15  ->  (x + 3)(x - 6)  [engine: differs at {"x":"2"}]
+theorem c2822 : ¬ ∀ x : ℝ, (((x^2) - ((2:ℝ) * x)) - (15:ℝ)) = ((x + (3:ℝ)) * (x - (6:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2361
+#print axioms c2822
 
--- slip on factor2-20 step 1: x^2 - 7x + 12  ->  (x - 3)(x - 5)  [engine: differs at {"x":"2"}]
-theorem c2364 : ¬ ∀ x : ℝ, (((x^2) - ((7:ℝ) * x)) + (12:ℝ)) = ((x - (3:ℝ)) * (x - (5:ℝ))) := by
+-- slip on factor2-103 step 1: x^2 + 4x - 21  ->  (x + 8)(x - 3)  [engine: differs at {"x":"2"}]
+theorem c2825 : ¬ ∀ x : ℝ, (((x^2) + ((4:ℝ) * x)) - (21:ℝ)) = ((x + (8:ℝ)) * (x - (3:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2364
+#print axioms c2825
 
--- slip on factor2-21 step 1: x^2 + 6x + 9  ->  (x + 4)^2  [engine: differs at {"x":"2"}]
-theorem c2367 : ¬ ∀ x : ℝ, (((x^2) + ((6:ℝ) * x)) + (9:ℝ)) = ((x + (4:ℝ))^2) := by
+-- slip on factor2-103 step 1: x^2 + 4x - 21  ->  (x + 7)(x - 4)  [engine: differs at {"x":"2"}]
+theorem c2828 : ¬ ∀ x : ℝ, (((x^2) + ((4:ℝ) * x)) - (21:ℝ)) = ((x + (7:ℝ)) * (x - (4:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2367
+#print axioms c2828
 
--- slip on factor2-21 step 1: x^2 + 6x + 9  ->  (x + 3)^3  [engine: differs at {"x":"2"}]
-theorem c2370 : ¬ ∀ x : ℝ, (((x^2) + ((6:ℝ) * x)) + (9:ℝ)) = ((x + (3:ℝ))^3) := by
+-- slip on factor2-111 step 1: x^2 - 7x - 8  ->  (x + 2)(x - 8)  [engine: differs at {"x":"2"}]
+theorem c2831 : ¬ ∀ x : ℝ, (((x^2) - ((7:ℝ) * x)) - (8:ℝ)) = ((x + (2:ℝ)) * (x - (8:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2370
+#print axioms c2831
 
--- slip on factor2-22 step 1: x^2 + 8x + 16  ->  (x + 5)^2  [engine: differs at {"x":"2"}]
-theorem c2373 : ¬ ∀ x : ℝ, (((x^2) + ((8:ℝ) * x)) + (16:ℝ)) = ((x + (5:ℝ))^2) := by
+-- slip on factor2-111 step 1: x^2 - 7x - 8  ->  (x + 1)(x - 7)  [engine: differs at {"x":"2"}]
+theorem c2834 : ¬ ∀ x : ℝ, (((x^2) - ((7:ℝ) * x)) - (8:ℝ)) = ((x + (1:ℝ)) * (x - (7:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2373
+#print axioms c2834
 
--- slip on factor2-22 step 1: x^2 + 8x + 16  ->  (x + 4)^3  [engine: differs at {"x":"2"}]
-theorem c2376 : ¬ ∀ x : ℝ, (((x^2) + ((8:ℝ) * x)) + (16:ℝ)) = ((x + (4:ℝ))^3) := by
+-- slip on factor2-119 step 1: x^2 - 13x + 42  ->  (x - 7)(x - 7)  [engine: differs at {"x":"2"}]
+theorem c2837 : ¬ ∀ x : ℝ, (((x^2) - ((13:ℝ) * x)) + (42:ℝ)) = ((x - (7:ℝ)) * (x - (7:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2376
+#print axioms c2837
 
--- slip on factor2-23 step 1: x^2 + 16x + 64  ->  (x + 9)^2  [engine: differs at {"x":"2"}]
-theorem c2379 : ¬ ∀ x : ℝ, (((x^2) + ((16:ℝ) * x)) + (64:ℝ)) = ((x + (9:ℝ))^2) := by
+-- slip on factor2-119 step 1: x^2 - 13x + 42  ->  (x - 6)(x - 8)  [engine: differs at {"x":"2"}]
+theorem c2840 : ¬ ∀ x : ℝ, (((x^2) - ((13:ℝ) * x)) + (42:ℝ)) = ((x - (6:ℝ)) * (x - (8:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2379
+#print axioms c2840
 
--- slip on factor2-23 step 1: x^2 + 16x + 64  ->  (x + 8)^3  [engine: differs at {"x":"2"}]
-theorem c2382 : ¬ ∀ x : ℝ, (((x^2) + ((16:ℝ) * x)) + (64:ℝ)) = ((x + (8:ℝ))^3) := by
+-- slip on factor2-127 step 1: x^2 - 11x + 30  ->  (x - 6)(x - 6)  [engine: differs at {"x":"2"}]
+theorem c2843 : ¬ ∀ x : ℝ, (((x^2) - ((11:ℝ) * x)) + (30:ℝ)) = ((x - (6:ℝ)) * (x - (6:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2382
+#print axioms c2843
 
--- slip on factor2-24 step 1: x^2 - 16  ->  (x + 5)(x - 4)  [engine: differs at {"x":"2"}]
-theorem c2385 : ¬ ∀ x : ℝ, ((x^2) - (16:ℝ)) = ((x + (5:ℝ)) * (x - (4:ℝ))) := by
+-- slip on factor2-127 step 1: x^2 - 11x + 30  ->  (x - 5)(x - 7)  [engine: differs at {"x":"2"}]
+theorem c2846 : ¬ ∀ x : ℝ, (((x^2) - ((11:ℝ) * x)) + (30:ℝ)) = ((x - (5:ℝ)) * (x - (7:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2385
+#print axioms c2846
 
--- slip on factor2-24 step 1: x^2 - 16  ->  (x + 4)(x - 5)  [engine: differs at {"x":"2"}]
-theorem c2388 : ¬ ∀ x : ℝ, ((x^2) - (16:ℝ)) = ((x + (4:ℝ)) * (x - (5:ℝ))) := by
+-- slip on factor2-135 step 1: x^2 - 20x + 99  ->  (x - 10)(x - 11)  [engine: differs at {"x":"2"}]
+theorem c2849 : ¬ ∀ x : ℝ, (((x^2) - ((20:ℝ) * x)) + (99:ℝ)) = ((x - (10:ℝ)) * (x - (11:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2388
+#print axioms c2849
 
--- slip on factor2-25 step 1: x^2 - 64  ->  (x + 9)(x - 8)  [engine: differs at {"x":"2"}]
-theorem c2391 : ¬ ∀ x : ℝ, ((x^2) - (64:ℝ)) = ((x + (9:ℝ)) * (x - (8:ℝ))) := by
+-- slip on factor2-135 step 1: x^2 - 20x + 99  ->  (x - 9)(x - 12)  [engine: differs at {"x":"2"}]
+theorem c2852 : ¬ ∀ x : ℝ, (((x^2) - ((20:ℝ) * x)) + (99:ℝ)) = ((x - (9:ℝ)) * (x - (12:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2391
+#print axioms c2852
 
--- slip on factor2-25 step 1: x^2 - 64  ->  (x + 8)(x - 9)  [engine: differs at {"x":"2"}]
-theorem c2394 : ¬ ∀ x : ℝ, ((x^2) - (64:ℝ)) = ((x + (8:ℝ)) * (x - (9:ℝ))) := by
+-- slip on factor2-143 step 1: x^2 - 10x + 16  ->  (x - 3)(x - 8)  [engine: differs at {"x":"2"}]
+theorem c2855 : ¬ ∀ x : ℝ, (((x^2) - ((10:ℝ) * x)) + (16:ℝ)) = ((x - (3:ℝ)) * (x - (8:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c2394
+#print axioms c2855
 
--- slip on factor2-26 step 1: x^2 - 9  ->  (x + 4)(x - 3)  [engine: differs at {"x":"2"}]
-theorem c2397 : ¬ ∀ x : ℝ, ((x^2) - (9:ℝ)) = ((x + (4:ℝ)) * (x - (3:ℝ))) := by
-  intro h
-  have h2 := h (2:ℝ)
-  norm_num at h2
-#print axioms c2397
-
--- slip on factor2-26 step 1: x^2 - 9  ->  (x + 3)(x - 4)  [engine: differs at {"x":"2"}]
-theorem c2400 : ¬ ∀ x : ℝ, ((x^2) - (9:ℝ)) = ((x + (3:ℝ)) * (x - (4:ℝ))) := by
-  intro h
-  have h2 := h (2:ℝ)
-  norm_num at h2
-#print axioms c2400
-
--- slip on collect-w37 step 1: 5x + 3 + 2x - 8  ->  8x - 5  [engine: differs at {"x":"1"}]
-theorem c2897 : ¬ ∀ x : ℝ, (((((5:ℝ) * x) + (3:ℝ)) + ((2:ℝ) * x)) - (8:ℝ)) = (((8:ℝ) * x) - (5:ℝ)) := by
+-- slip on factor2-143 step 1: x^2 - 10x + 16  ->  (x - 2)(x - 9)  [engine: differs at {"x":"1"}]
+theorem c2858 : ¬ ∀ x : ℝ, (((x^2) - ((10:ℝ) * x)) + (16:ℝ)) = ((x - (2:ℝ)) * (x - (9:ℝ))) := by
   intro h
   have h2 := h (1:ℝ)
+  norm_num at h2
+#print axioms c2858
+
+-- slip on factor2-151 step 1: x^2 - 8x + 7  ->  (x - 2)(x - 7)  [engine: differs at {"x":"2"}]
+theorem c2861 : ¬ ∀ x : ℝ, (((x^2) - ((8:ℝ) * x)) + (7:ℝ)) = ((x - (2:ℝ)) * (x - (7:ℝ))) := by
+  intro h
+  have h2 := h (2:ℝ)
+  norm_num at h2
+#print axioms c2861
+
+-- slip on factor2-151 step 1: x^2 - 8x + 7  ->  (x - 1)(x - 6)  [engine: differs at {"x":"2"}]
+theorem c2864 : ¬ ∀ x : ℝ, (((x^2) - ((8:ℝ) * x)) + (7:ℝ)) = ((x - (1:ℝ)) * (x - (6:ℝ))) := by
+  intro h
+  have h2 := h (2:ℝ)
+  norm_num at h2
+#print axioms c2864
+
+-- slip on factor2-159 step 1: x^2 - 18x + 80  ->  (x - 9)(x - 10)  [engine: differs at {"x":"2"}]
+theorem c2867 : ¬ ∀ x : ℝ, (((x^2) - ((18:ℝ) * x)) + (80:ℝ)) = ((x - (9:ℝ)) * (x - (10:ℝ))) := by
+  intro h
+  have h2 := h (2:ℝ)
+  norm_num at h2
+#print axioms c2867
+
+-- slip on factor2-159 step 1: x^2 - 18x + 80  ->  (x - 8)(x - 11)  [engine: differs at {"x":"2"}]
+theorem c2870 : ¬ ∀ x : ℝ, (((x^2) - ((18:ℝ) * x)) + (80:ℝ)) = ((x - (8:ℝ)) * (x - (11:ℝ))) := by
+  intro h
+  have h2 := h (2:ℝ)
+  norm_num at h2
+#print axioms c2870
+
+-- slip on factor2-167 step 1: x^2 + 18x + 81  ->  (x + 10)^2  [engine: differs at {"x":"2"}]
+theorem c2873 : ¬ ∀ x : ℝ, (((x^2) + ((18:ℝ) * x)) + (81:ℝ)) = ((x + (10:ℝ))^2) := by
+  intro h
+  have h2 := h (2:ℝ)
+  norm_num at h2
+#print axioms c2873
+
+-- slip on factor2-167 step 1: x^2 + 18x + 81  ->  (x + 9)^3  [engine: differs at {"x":"2"}]
+theorem c2876 : ¬ ∀ x : ℝ, (((x^2) + ((18:ℝ) * x)) + (81:ℝ)) = ((x + (9:ℝ))^3) := by
+  intro h
+  have h2 := h (2:ℝ)
+  norm_num at h2
+#print axioms c2876
+
+-- slip on factor2-175 step 1: x^2 + 22x + 121  ->  (x + 12)^2  [engine: differs at {"x":"2"}]
+theorem c2879 : ¬ ∀ x : ℝ, (((x^2) + ((22:ℝ) * x)) + (121:ℝ)) = ((x + (12:ℝ))^2) := by
+  intro h
+  have h2 := h (2:ℝ)
+  norm_num at h2
+#print axioms c2879
+
+-- slip on factor2-175 step 1: x^2 + 22x + 121  ->  (x + 11)^3  [engine: differs at {"x":"2"}]
+theorem c2882 : ¬ ∀ x : ℝ, (((x^2) + ((22:ℝ) * x)) + (121:ℝ)) = ((x + (11:ℝ))^3) := by
+  intro h
+  have h2 := h (2:ℝ)
+  norm_num at h2
+#print axioms c2882
+
+-- slip on factor2-183 step 1: x^2 - 28x + 196  ->  (x - 15)^2  [engine: differs at {"x":"2"}]
+theorem c2885 : ¬ ∀ x : ℝ, (((x^2) - ((28:ℝ) * x)) + (196:ℝ)) = ((x - (15:ℝ))^2) := by
+  intro h
+  have h2 := h (2:ℝ)
+  norm_num at h2
+#print axioms c2885
+
+-- slip on factor2-183 step 1: x^2 - 28x + 196  ->  (x - 14)^3  [engine: differs at {"x":"2"}]
+theorem c2888 : ¬ ∀ x : ℝ, (((x^2) - ((28:ℝ) * x)) + (196:ℝ)) = ((x - (14:ℝ))^3) := by
+  intro h
+  have h2 := h (2:ℝ)
+  norm_num at h2
+#print axioms c2888
+
+-- slip on factor2-191 step 1: x^2 - 9  ->  (x + 4)(x - 3)  [engine: differs at {"x":"2"}]
+theorem c2891 : ¬ ∀ x : ℝ, ((x^2) - (9:ℝ)) = ((x + (4:ℝ)) * (x - (3:ℝ))) := by
+  intro h
+  have h2 := h (2:ℝ)
+  norm_num at h2
+#print axioms c2891
+
+-- slip on factor2-191 step 1: x^2 - 9  ->  (x + 3)(x - 4)  [engine: differs at {"x":"2"}]
+theorem c2894 : ¬ ∀ x : ℝ, ((x^2) - (9:ℝ)) = ((x + (3:ℝ)) * (x - (4:ℝ))) := by
+  intro h
+  have h2 := h (2:ℝ)
+  norm_num at h2
+#print axioms c2894
+
+-- slip on factor2-199 step 1: x^2 - 16  ->  (x + 5)(x - 4)  [engine: differs at {"x":"2"}]
+theorem c2897 : ¬ ∀ x : ℝ, ((x^2) - (16:ℝ)) = ((x + (5:ℝ)) * (x - (4:ℝ))) := by
+  intro h
+  have h2 := h (2:ℝ)
   norm_num at h2
 #print axioms c2897
 
--- slip on collect-w37 step 1: 5x + 3 + 2x - 8  ->  7x - 6  [engine: differs at {"x":"1"}]
-theorem c2900 : ¬ ∀ x : ℝ, (((((5:ℝ) * x) + (3:ℝ)) + ((2:ℝ) * x)) - (8:ℝ)) = (((7:ℝ) * x) - (6:ℝ)) := by
+-- slip on factor2-199 step 1: x^2 - 16  ->  (x + 4)(x - 5)  [engine: differs at {"x":"2"}]
+theorem c2900 : ¬ ∀ x : ℝ, ((x^2) - (16:ℝ)) = ((x + (4:ℝ)) * (x - (5:ℝ))) := by
   intro h
-  have h2 := h (1:ℝ)
+  have h2 := h (2:ℝ)
   norm_num at h2
 #print axioms c2900
-
--- slip on expand1-w39 step 1: 3(x + 4) - 2(x - 5)  ->  4x + 12 - 2x + 10  [engine: differs at {"x":"1"}]
-theorem c2903 : ¬ ∀ x : ℝ, (((3:ℝ) * (x + (4:ℝ))) - ((2:ℝ) * (x - (5:ℝ)))) = (((((4:ℝ) * x) + (12:ℝ)) - ((2:ℝ) * x)) + (10:ℝ)) := by
-  intro h
-  have h2 := h (1:ℝ)
-  norm_num at h2
-#print axioms c2903
-
--- slip on expand1-w39 step 1: 3(x + 4) - 2(x - 5)  ->  3x + 13 - 2x + 10  [engine: differs at {"x":"1"}]
-theorem c2906 : ¬ ∀ x : ℝ, (((3:ℝ) * (x + (4:ℝ))) - ((2:ℝ) * (x - (5:ℝ)))) = (((((3:ℝ) * x) + (13:ℝ)) - ((2:ℝ) * x)) + (10:ℝ)) := by
-  intro h
-  have h2 := h (1:ℝ)
-  norm_num at h2
-#print axioms c2906
-
--- slip on expand1-w39 step 2: 3x + 12 - 2x + 10  ->  x + 23  [engine: differs at {"x":"1"}]
-theorem c2909 : ¬ ∀ x : ℝ, (((((3:ℝ) * x) + (12:ℝ)) - ((2:ℝ) * x)) + (10:ℝ)) = (x + (23:ℝ)) := by
-  intro h
-  have h2 := h (1:ℝ)
-  norm_num at h2
-#print axioms c2909
-
--- slip on expand1-w39 step 2: 3x + 12 - 2x + 10  ->  x - 22  [engine: differs at {"x":"1"}]
-theorem c2912 : ¬ ∀ x : ℝ, (((((3:ℝ) * x) + (12:ℝ)) - ((2:ℝ) * x)) + (10:ℝ)) = (x - (22:ℝ)) := by
-  intro h
-  have h2 := h (1:ℝ)
-  norm_num at h2
-#print axioms c2912
-
--- slip on factor1-w29 step 1: 8x + 12  ->  8(2x + 3)  [engine: differs at {"x":"1"}]
-theorem c2915 : ¬ ∀ x : ℝ, (((8:ℝ) * x) + (12:ℝ)) = ((8:ℝ) * (((2:ℝ) * x) + (3:ℝ))) := by
-  intro h
-  have h2 := h (1:ℝ)
-  norm_num at h2
-#print axioms c2915
-
--- slip on factor1-w29 step 1: 8x + 12  ->  4(4x + 3)  [engine: differs at {"x":"1"}]
-theorem c2918 : ¬ ∀ x : ℝ, (((8:ℝ) * x) + (12:ℝ)) = ((4:ℝ) * (((4:ℝ) * x) + (3:ℝ))) := by
-  intro h
-  have h2 := h (1:ℝ)
-  norm_num at h2
-#print axioms c2918
-
--- slip on powers-w30 step 1: 3x^2*4x^5  ->  24x^7  [engine: differs at {"x":"2"}]
-theorem c2921 : ¬ ∀ x : ℝ, ((((3:ℝ) * (x^2)) * (4:ℝ)) * (x^5)) = ((24:ℝ) * (x^7)) := by
-  intro h
-  have h2 := h (2:ℝ)
-  norm_num at h2
-#print axioms c2921
-
--- slip on expand2-w32 step 1: (x + 4)(x - 3)  ->  x^3 - 3x + 4x - 12  [engine: differs at {"x":"2"}]
-theorem c2950 : ¬ ∀ x : ℝ, ((x + (4:ℝ)) * (x - (3:ℝ))) = ((((x^3) - ((3:ℝ) * x)) + ((4:ℝ) * x)) - (12:ℝ)) := by
-  intro h
-  have h2 := h (2:ℝ)
-  norm_num at h2
-#print axioms c2950
-
--- slip on expand2-w32 step 1: (x + 4)(x - 3)  ->  x^2 - 4x + 4x - 12  [engine: differs at {"x":"2"}]
-theorem c2953 : ¬ ∀ x : ℝ, ((x + (4:ℝ)) * (x - (3:ℝ))) = ((((x^2) - ((4:ℝ) * x)) + ((4:ℝ) * x)) - (12:ℝ)) := by
-  intro h
-  have h2 := h (2:ℝ)
-  norm_num at h2
-#print axioms c2953
-
--- slip on expand2-w32 step 2: x^2 - 3x + 4x - 12  ->  x^3 + x - 12  [engine: differs at {"x":"2"}]
-theorem c2956 : ¬ ∀ x : ℝ, ((((x^2) - ((3:ℝ) * x)) + ((4:ℝ) * x)) - (12:ℝ)) = (((x^3) + x) - (12:ℝ)) := by
-  intro h
-  have h2 := h (2:ℝ)
-  norm_num at h2
-#print axioms c2956
-
--- slip on expand2-w32 step 2: x^2 - 3x + 4x - 12  ->  x^2 + x - 13  [engine: differs at {"x":"2"}]
-theorem c2959 : ¬ ∀ x : ℝ, ((((x^2) - ((3:ℝ) * x)) + ((4:ℝ) * x)) - (12:ℝ)) = (((x^2) + x) - (13:ℝ)) := by
-  intro h
-  have h2 := h (2:ℝ)
-  norm_num at h2
-#print axioms c2959
-
--- slip on factor2-w27 step 1: x^2 + 7x + 12  ->  (x + 4)(x + 4)  [engine: differs at {"x":"2"}]
-theorem c2962 : ¬ ∀ x : ℝ, (((x^2) + ((7:ℝ) * x)) + (12:ℝ)) = ((x + (4:ℝ)) * (x + (4:ℝ))) := by
-  intro h
-  have h2 := h (2:ℝ)
-  norm_num at h2
-#print axioms c2962
-
--- slip on factor2-w27 step 1: x^2 + 7x + 12  ->  (x + 3)(x + 5)  [engine: differs at {"x":"2"}]
-theorem c2965 : ¬ ∀ x : ℝ, (((x^2) + ((7:ℝ) * x)) + (12:ℝ)) = ((x + (3:ℝ)) * (x + (5:ℝ))) := by
-  intro h
-  have h2 := h (2:ℝ)
-  norm_num at h2
-#print axioms c2965

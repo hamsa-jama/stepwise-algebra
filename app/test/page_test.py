@@ -231,6 +231,8 @@ def main(p):
         ok(inside == ['investigation', 'primer', 'skipped'], f'{name}: in sessions the investigation was worked, swapped and skipped in turn: {inside}')
         page.goto(URL + '#bench'); page.wait_for_selector('.invs')
         ok(page.locator('.invs .tag.good', has_text='Done').count() == 1, 'only the investigation that was finished is marked done')
+        page.goto(URL + '#skill-lineq'); page.wait_for_selector('#unseen')
+        ok('have not met yet' in page.locator('#unseen').inner_text() and str(page.evaluate("BANK.items.filter(i => i.skill === 'lineq').length")) in page.locator('#unseen').inner_text(), 'the skill page counts the practice questions not yet met')
         # the three investigations, start to finish
         page.goto(URL + '#bench'); page.wait_for_selector('.invs')
         ok(page.locator('.invs .invcard').count() == 3, 'the bench lists three investigations')
@@ -274,6 +276,7 @@ def main(p):
         ok(f"{page.evaluate('BANK.stats.theorems'):,}" in page.locator('.stats').inner_text() and page.evaluate('BANK.stats.theorems') >= 1373, 'method page shows the proof count')
         ok('Conjecture' in page.locator('.prose').inner_text(), 'method page explains investigations')
         ok('One move per line' in page.locator('.prose').inner_text(), 'method page explains the one-move rule')
+        ok('No question twice' in page.locator('.prose').inner_text(), 'method page explains that questions do not repeat')
         page.screenshot(path=f'{SHOTS}/{name}-method.png', full_page=True)
         print(name, 'kinds seen:', {k: kinds.count(k) for k in set(kinds)})
         for k in ('solve', 'classify', 'why'): ok(k in kinds, f'{name}: saw a {k} screen')

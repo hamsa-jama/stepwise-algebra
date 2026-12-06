@@ -113,10 +113,16 @@
   /* ---------- picking variants ---------- */
   function nextVariant(state, card, pool) {
     pool = pool || card.pool;
-    var key = card.id + (pool === card.pool ? '' : '#clean');
-    var i = state.ptr[key] || 0;
-    state.ptr[key] = (i + 1) % pool.length;
-    return pool[i % pool.length];
+    var clean = pool !== card.pool, key = card.id + (clean ? '#clean' : '');
+    var i = state.ptr[key] || 0, k = i % pool.length;
+    state.ptr[key] = i + 1; // counts every question served: no question comes back until the whole pool has been used
+    return pool[clean ? pool.length - 1 - k : k]; // correct workings shown in find-the-mistake are drawn from the far end of the pool
+  }
+  // practice questions of a skill: how many there are, and how many this learner has not met yet
+  function unseen(state, cards, id) {
+    var total = 0, left = 0;
+    cards.forEach(function (c) { if (c.skill === id && c.kind === 'solve') { total += c.pool.length; left += Math.max(0, c.pool.length - (state.ptr[c.id] || 0)); } });
+    return { total: total, left: left };
   }
   function dayKey(now) { var d = new Date(now); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function newToday(state, now) { return state.daily.day === dayKey(now) ? state.daily.n : 0; }
@@ -236,7 +242,7 @@
     DAY: DAY, W: W, FACTOR: FACTOR, recall: recall, interval: interval, review: review, cardRecall: cardRecall, dueAt: dueAt,
     B: B, pSuccess: pSuccess, K: K, grade: grade, CONF_P: CONF_P, fresh: fresh, sk: sk,
     buildCards: buildCards, proficient: proficient, isOpen: isOpen, durability: durability, abilityScore: abilityScore,
-    expertise: expertise, rank: rank, RANKS: RANKS, status: status, nextVariant: nextVariant,
+    expertise: expertise, rank: rank, RANKS: RANKS, status: status, nextVariant: nextVariant, unseen: unseen,
     startSession: startSession, nextItem: nextItem, record: record, summary: summary, predict: predict, newToday: newToday, DAILY_CAP: DAILY_CAP, MIN_ANSWERS: MIN_ANSWERS
   };
 });
