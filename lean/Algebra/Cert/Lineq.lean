@@ -1522,101 +1522,101 @@ theorem c836 (x : ℝ) : ((((4:ℝ) * x) + (3:ℝ)) = (((2:ℝ) * x) + (11:ℝ))
 #print axioms c836
 
 -- lineq-b1 line 2 is WRONG: 3x + 5 = 20  ->  3x = 25
-theorem c966 : ¬ ∀ x : ℝ, (((((3:ℝ) * x) + (5:ℝ)) = (20:ℝ)) ↔ (((3:ℝ) * x) = (25:ℝ))) := by
+theorem c998 : ¬ ∀ x : ℝ, (((((3:ℝ) * x) + (5:ℝ)) = (20:ℝ)) ↔ (((3:ℝ) * x) = (25:ℝ))) := by
   intro h
   have h2 := h (5:ℝ)
   norm_num at h2
-#print axioms c966
+#print axioms c998
 
 -- lineq-b1 line 3 follows: 3x = 25  ->  x = 25/3
-theorem c967 (x : ℝ) : (((3:ℝ) * x) = (25:ℝ)) ↔ (x = ((25:ℝ) / (3:ℝ))) := by
+theorem c999 (x : ℝ) : (((3:ℝ) * x) = (25:ℝ)) ↔ (x = ((25:ℝ) / (3:ℝ))) := by
   constructor
   · intro h
     linear_combination (((1:ℝ)/3)) * h
   · intro h
     linear_combination ((3:ℝ)) * h
-#print axioms c967
+#print axioms c999
 
 -- lineq-b1 correction: 3x + 5 = 20  ->  3x = 15
-theorem c968 (x : ℝ) : ((((3:ℝ) * x) + (5:ℝ)) = (20:ℝ)) ↔ (((3:ℝ) * x) = (15:ℝ)) := by
+theorem c1000 (x : ℝ) : ((((3:ℝ) * x) + (5:ℝ)) = (20:ℝ)) ↔ (((3:ℝ) * x) = (15:ℝ)) := by
   constructor
   · intro h
     linear_combination ((1:ℝ)) * h
   · intro h
     linear_combination ((1:ℝ)) * h
-#print axioms c968
+#print axioms c1000
 
 -- lineq-b2 line 2 is WRONG: 2(x + 3) = 14  ->  2x + 3 = 14
-theorem c969 : ¬ ∀ x : ℝ, ((((2:ℝ) * (x + (3:ℝ))) = (14:ℝ)) ↔ ((((2:ℝ) * x) + (3:ℝ)) = (14:ℝ))) := by
+theorem c1001 : ¬ ∀ x : ℝ, ((((2:ℝ) * (x + (3:ℝ))) = (14:ℝ)) ↔ ((((2:ℝ) * x) + (3:ℝ)) = (14:ℝ))) := by
   intro h
   have h2 := h (4:ℝ)
   norm_num at h2
-#print axioms c969
+#print axioms c1001
 
 -- lineq-b2 line 3 follows: 2x + 3 = 14  ->  2x = 11
-theorem c970 (x : ℝ) : ((((2:ℝ) * x) + (3:ℝ)) = (14:ℝ)) ↔ (((2:ℝ) * x) = (11:ℝ)) := by
+theorem c1002 (x : ℝ) : ((((2:ℝ) * x) + (3:ℝ)) = (14:ℝ)) ↔ (((2:ℝ) * x) = (11:ℝ)) := by
   constructor
   · intro h
     linear_combination ((1:ℝ)) * h
   · intro h
     linear_combination ((1:ℝ)) * h
-#print axioms c970
+#print axioms c1002
 
 -- lineq-b2 line 4 follows: 2x = 11  ->  x = 11/2
-theorem c971 (x : ℝ) : (((2:ℝ) * x) = (11:ℝ)) ↔ (x = ((11:ℝ) / (2:ℝ))) := by
+theorem c1003 (x : ℝ) : (((2:ℝ) * x) = (11:ℝ)) ↔ (x = ((11:ℝ) / (2:ℝ))) := by
   constructor
   · intro h
     linear_combination (((1:ℝ)/2)) * h
   · intro h
     linear_combination ((2:ℝ)) * h
-#print axioms c971
+#print axioms c1003
 
 -- lineq-b2 correction: 2(x + 3) = 14  ->  2x + 6 = 14
-theorem c972 (x : ℝ) : (((2:ℝ) * (x + (3:ℝ))) = (14:ℝ)) ↔ ((((2:ℝ) * x) + (6:ℝ)) = (14:ℝ)) := by
+theorem c1004 (x : ℝ) : (((2:ℝ) * (x + (3:ℝ))) = (14:ℝ)) ↔ ((((2:ℝ) * x) + (6:ℝ)) = (14:ℝ)) := by
   constructor
   · intro h
     linear_combination ((1:ℝ)) * h
   · intro h
     linear_combination ((1:ℝ)) * h
-#print axioms c972
+#print axioms c1004
 
 -- lineq-b3 line 2 is WRONG: 5x = 2x + 12  ->  7x = 12
-theorem c973 : ¬ ∀ x : ℝ, ((((5:ℝ) * x) = (((2:ℝ) * x) + (12:ℝ))) ↔ (((7:ℝ) * x) = (12:ℝ))) := by
+theorem c1005 : ¬ ∀ x : ℝ, ((((5:ℝ) * x) = (((2:ℝ) * x) + (12:ℝ))) ↔ (((7:ℝ) * x) = (12:ℝ))) := by
   intro h
   have h2 := h (4:ℝ)
   norm_num at h2
-#print axioms c973
+#print axioms c1005
 
 -- lineq-b3 line 3 follows: 7x = 12  ->  x = 12/7
-theorem c974 (x : ℝ) : (((7:ℝ) * x) = (12:ℝ)) ↔ (x = ((12:ℝ) / (7:ℝ))) := by
+theorem c1006 (x : ℝ) : (((7:ℝ) * x) = (12:ℝ)) ↔ (x = ((12:ℝ) / (7:ℝ))) := by
   constructor
   · intro h
     linear_combination (((1:ℝ)/7)) * h
   · intro h
     linear_combination ((7:ℝ)) * h
-#print axioms c974
+#print axioms c1006
 
 -- lineq-b3 correction: 5x = 2x + 12  ->  3x = 12
-theorem c975 (x : ℝ) : (((5:ℝ) * x) = (((2:ℝ) * x) + (12:ℝ))) ↔ (((3:ℝ) * x) = (12:ℝ)) := by
+theorem c1007 (x : ℝ) : (((5:ℝ) * x) = (((2:ℝ) * x) + (12:ℝ))) ↔ (((3:ℝ) * x) = (12:ℝ)) := by
   constructor
   · intro h
     linear_combination ((1:ℝ)) * h
   · intro h
     linear_combination ((1:ℝ)) * h
-#print axioms c975
+#print axioms c1007
 
 -- lineq-b4 line 2 is WRONG: x/4 = 3  ->  x = 3/4
-theorem c976 : ¬ ∀ x : ℝ, (((x / (4:ℝ)) = (3:ℝ)) ↔ (x = ((3:ℝ) / (4:ℝ)))) := by
+theorem c1008 : ¬ ∀ x : ℝ, (((x / (4:ℝ)) = (3:ℝ)) ↔ (x = ((3:ℝ) / (4:ℝ)))) := by
   intro h
   have h2 := h (12:ℝ)
   norm_num at h2
-#print axioms c976
+#print axioms c1008
 
 -- lineq-b4 correction: x/4 = 3  ->  x = 12
-theorem c977 (x : ℝ) : ((x / (4:ℝ)) = (3:ℝ)) ↔ (x = (12:ℝ)) := by
+theorem c1009 (x : ℝ) : ((x / (4:ℝ)) = (3:ℝ)) ↔ (x = (12:ℝ)) := by
   constructor
   · intro h
     linear_combination ((4:ℝ)) * h
   · intro h
     linear_combination (((1:ℝ)/4)) * h
-#print axioms c977
+#print axioms c1009

@@ -74,12 +74,13 @@
     });
     return cards;
   }
+  var MIN_ANSWERS = 6; // plenty of practice first: a skill needs at least this many worked answers before it counts as proficient
   function proficient(state, id) {
     var s = sk(state, id);
     if (s.out) return true;
-    if (s.n >= 3 && s.theta >= 0.4) return true;
+    if (s.n >= MIN_ANSWERS && s.theta >= 0.4) return true;
     var r = s.recent.slice(-8);
-    return r.length >= 4 && r.reduce(function (a, b) { return a + b; }, 0) / r.length >= 0.75;
+    return r.length >= MIN_ANSWERS && r.reduce(function (a, b) { return a + b; }, 0) / r.length >= 0.75;
   }
   function isOpen(state, skill) { return skill.needs.every(function (n) { return proficient(state, n); }); }
   function median(a) { if (!a.length) return 0; a = a.slice().sort(function (x, y) { return x - y; }); var m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; }
@@ -236,6 +237,6 @@
     B: B, pSuccess: pSuccess, K: K, grade: grade, CONF_P: CONF_P, fresh: fresh, sk: sk,
     buildCards: buildCards, proficient: proficient, isOpen: isOpen, durability: durability, abilityScore: abilityScore,
     expertise: expertise, rank: rank, RANKS: RANKS, status: status, nextVariant: nextVariant,
-    startSession: startSession, nextItem: nextItem, record: record, summary: summary, predict: predict, newToday: newToday, DAILY_CAP: DAILY_CAP
+    startSession: startSession, nextItem: nextItem, record: record, summary: summary, predict: predict, newToday: newToday, DAILY_CAP: DAILY_CAP, MIN_ANSWERS: MIN_ANSWERS
   };
 });

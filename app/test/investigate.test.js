@@ -7,7 +7,7 @@ let n = 0, bad = 0;
 const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
 const P = (t, vars) => A.parse(t, { vars });
 const extra = Object.fromEntries(bank.extra.map(i => [i.id, i]));
-const TYPES = ['conjecture', 'test', 'guess', 'solve', 'judge', 'explain', 'routes', 'claim'];
+const TYPES = ['conjecture', 'test', 'guess', 'solve', 'judge', 'explain', 'routes'];
 
 ok(bank.investigations.length === 3, 'three investigations');
 // the engine reaches the same verdict as every stored (and Lean-proved) claim
@@ -19,8 +19,8 @@ Object.entries(bank.claims).forEach(([id, c]) => {
 });
 // extra items: every line follows from the one before, and the last line is a finished answer
 bank.extra.forEach(it => {
-  const task = { kind: it.kind, v: it.vars[0] }; let prev = P(it.start, it.vars);
-  it.steps.forEach((s, i) => { const cur = P(s.to, it.vars); ok(A.checkStep(task, prev, cur).verdict === 'proved', it.id + ' step ' + (i + 1) + ' follows'); prev = cur; });
+  const task = { kind: it.kind, v: it.vars[0], goal: it.goal }; let prev = P(it.start, it.vars);
+  it.steps.forEach((s, i) => { const cur = P(s.to, it.vars); ok(A.checkStep(task, prev, cur).verdict === 'proved', it.id + ' step ' + (i + 1) + ' follows'); ok(A.stepSize(task, prev, cur).one, it.id + ' step ' + (i + 1) + ' is one move'); prev = cur; });
   ok(A.finished(task, prev).done, it.id + ' ends on a finished answer');
 });
 const badAnswers = { identity: ['9', 'x + 1', 'x^2', '6x', '2x + 9'], statement: ['x = 1', 'x = 35', 'x = 0 or x = 1', 'x = 5'] };
@@ -48,6 +48,11 @@ bank.investigations.forEach(inv => {
       ok(JSON.stringify(a.steps.map(s => s.to)) !== JSON.stringify(b.steps.map(s => s.to)), at + 'the routes differ');
     }
     if (st.type === 'solve') ok(!!extra[st.item], at + 'points at a proved item');
+    if (st.type === 'solve' && st.target) { // the worked steps end on the proved result that the page then states
+      const c = bank.claims[st.target], it = extra[st.item];
+      ok(c && c.same && c.a === it.start && c.b === it.steps[it.steps.length - 1].to, at + 'works from the claim\'s starting line to its proved result');
+      ok(it.steps.length >= 2, at + 'needs more than one line');
+    }
     if (st.type === 'solve' && st.chart) {
       const c = bank.claims[st.solution], eq = P(c.a, ['x']), env = { x: A.qparse(st.chart.x) };
       ok(c.same && c.b === 'x = ' + st.chart.x, at + 'chart marks the proved solution');
@@ -75,7 +80,7 @@ bank.investigations.forEach(inv => {
       const next = inv.stages[i + 1];
       ok(next && next.type === 'test' && next.base === st.base, at + 'is followed by its test');
     }
-    if (st.type === 'test' || st.type === 'claim') {
+    if (st.type === 'test') {
       const c = bank.claims[st.target];
       ok(c && c.same && c.a === st.base && c.kind === st.kind && JSON.stringify(c.vars) === JSON.stringify(st.vars), at + 'target is a proved claim about its starting line');
       ok(I.check(st, c.b).v === 'accept', at + 'accepts the proved answer ' + c.b);

@@ -159,49 +159,49 @@ theorem c829 (x : ℝ) : ((((3:ℝ) * (x^2)) * (4:ℝ)) * (x^5)) = ((12:ℝ) * (
 #print axioms c829
 
 -- powers-b1 line 2 is WRONG: x^3 * x^4  ->  x^12
-theorem c958 : ¬ ∀ x : ℝ, ((x^3) * (x^4)) = (x^12) := by
+theorem c990 : ¬ ∀ x : ℝ, ((x^3) * (x^4)) = (x^12) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c958
+#print axioms c990
 
 -- powers-b1 correction: x^3 * x^4  ->  x^7
-theorem c959 (x : ℝ) : ((x^3) * (x^4)) = (x^7) := by
+theorem c991 (x : ℝ) : ((x^3) * (x^4)) = (x^7) := by
   ring
-#print axioms c959
+#print axioms c991
 
 -- powers-b2 line 2 is WRONG: (x^3)^2  ->  x^5
-theorem c960 : ¬ ∀ x : ℝ, ((x^3)^2) = (x^5) := by
+theorem c992 : ¬ ∀ x : ℝ, ((x^3)^2) = (x^5) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c960
+#print axioms c992
 
 -- powers-b2 correction: (x^3)^2  ->  x^6
-theorem c961 (x : ℝ) : ((x^3)^2) = (x^6) := by
+theorem c993 (x : ℝ) : ((x^3)^2) = (x^6) := by
   ring
-#print axioms c961
+#print axioms c993
 
 -- powers-b3 line 2 is WRONG: 2x^3 * 5x^2  ->  7x^5
-theorem c962 : ¬ ∀ x : ℝ, ((((2:ℝ) * (x^3)) * (5:ℝ)) * (x^2)) = ((7:ℝ) * (x^5)) := by
+theorem c994 : ¬ ∀ x : ℝ, ((((2:ℝ) * (x^3)) * (5:ℝ)) * (x^2)) = ((7:ℝ) * (x^5)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c962
+#print axioms c994
 
 -- powers-b3 correction: 2x^3 * 5x^2  ->  10x^5
-theorem c963 (x : ℝ) : ((((2:ℝ) * (x^3)) * (5:ℝ)) * (x^2)) = ((10:ℝ) * (x^5)) := by
+theorem c995 (x : ℝ) : ((((2:ℝ) * (x^3)) * (5:ℝ)) * (x^2)) = ((10:ℝ) * (x^5)) := by
   ring
-#print axioms c963
+#print axioms c995
 
 -- powers-b4 line 2 is WRONG: (3x^2)^2  ->  3x^4
-theorem c964 : ¬ ∀ x : ℝ, (((3:ℝ) * (x^2))^2) = ((3:ℝ) * (x^4)) := by
+theorem c996 : ¬ ∀ x : ℝ, (((3:ℝ) * (x^2))^2) = ((3:ℝ) * (x^4)) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c964
+#print axioms c996
 
 -- powers-b4 correction: (3x^2)^2  ->  9x^4
-theorem c965 (x : ℝ) : (((3:ℝ) * (x^2))^2) = ((9:ℝ) * (x^4)) := by
+theorem c997 (x : ℝ) : (((3:ℝ) * (x^2))^2) = ((9:ℝ) * (x^4)) := by
   ring
-#print axioms c965
+#print axioms c997

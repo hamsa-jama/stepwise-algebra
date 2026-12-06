@@ -1308,8 +1308,8 @@ theorem c788 (x : ℝ) : ((x^2) = (((5:ℝ) * x) + (14:ℝ))) ↔ ((x = (7:ℝ))
       norm_num
 #print axioms c788
 
--- quad-23 step 1: x^2 = 1x + 6  ->  x^2 - x = 6
-theorem c789 (x : ℝ) : ((x^2) = (((1:ℝ) * x) + (6:ℝ))) ↔ (((x^2) - x) = (6:ℝ)) := by
+-- quad-23 step 1: x^2 = x + 6  ->  x^2 - x = 6
+theorem c789 (x : ℝ) : ((x^2) = (x + (6:ℝ))) ↔ (((x^2) - x) = (6:ℝ)) := by
   constructor
   · intro h
     linear_combination ((1:ℝ)) * h
@@ -1318,7 +1318,7 @@ theorem c789 (x : ℝ) : ((x^2) = (((1:ℝ) * x) + (6:ℝ))) ↔ (((x^2) - x) = 
 #print axioms c789
 
 -- quad-23 step 1 is "sub x" on both sides
-theorem c790 (x : ℝ) : (x^2) - x = ((x^2) - x) ∧ (((1:ℝ) * x) + (6:ℝ)) - x = (6:ℝ) := by
+theorem c790 (x : ℝ) : (x^2) - x = ((x^2) - x) ∧ (x + (6:ℝ)) - x = (6:ℝ) := by
   constructor <;> ring
 #print axioms c790
 
@@ -1373,8 +1373,8 @@ theorem c795 (x : ℝ) : (((x - (3:ℝ)) = (0:ℝ)) ∨ ((x + (2:ℝ)) = (0:ℝ)
     · right; linarith
 #print axioms c795
 
--- quad-23 answer: x^2 = 1x + 6  ->  x = 3 or x = -2
-theorem c796 (x : ℝ) : ((x^2) = (((1:ℝ) * x) + (6:ℝ))) ↔ ((x = (3:ℝ)) ∨ (x = (-(2:ℝ)))) := by
+-- quad-23 answer: x^2 = x + 6  ->  x = 3 or x = -2
+theorem c796 (x : ℝ) : ((x^2) = (x + (6:ℝ))) ↔ ((x = (3:ℝ)) ∨ (x = (-(2:ℝ)))) := by
   constructor
   · intro h
     have h2 : (x - (3:ℝ)) * (x - (-2:ℝ)) = 0 := by linear_combination ((1:ℝ)) * h
@@ -1390,8 +1390,8 @@ theorem c796 (x : ℝ) : ((x^2) = (((1:ℝ) * x) + (6:ℝ))) ↔ ((x = (3:ℝ)) 
       norm_num
 #print axioms c796
 
--- quad-24 step 1: x^2 = 1x + 12  ->  x^2 - x = 12
-theorem c797 (x : ℝ) : ((x^2) = (((1:ℝ) * x) + (12:ℝ))) ↔ (((x^2) - x) = (12:ℝ)) := by
+-- quad-24 step 1: x^2 = x + 12  ->  x^2 - x = 12
+theorem c797 (x : ℝ) : ((x^2) = (x + (12:ℝ))) ↔ (((x^2) - x) = (12:ℝ)) := by
   constructor
   · intro h
     linear_combination ((1:ℝ)) * h
@@ -1400,7 +1400,7 @@ theorem c797 (x : ℝ) : ((x^2) = (((1:ℝ) * x) + (12:ℝ))) ↔ (((x^2) - x) =
 #print axioms c797
 
 -- quad-24 step 1 is "sub x" on both sides
-theorem c798 (x : ℝ) : (x^2) - x = ((x^2) - x) ∧ (((1:ℝ) * x) + (12:ℝ)) - x = (12:ℝ) := by
+theorem c798 (x : ℝ) : (x^2) - x = ((x^2) - x) ∧ (x + (12:ℝ)) - x = (12:ℝ) := by
   constructor <;> ring
 #print axioms c798
 
@@ -1455,8 +1455,8 @@ theorem c803 (x : ℝ) : (((x - (4:ℝ)) = (0:ℝ)) ∨ ((x + (3:ℝ)) = (0:ℝ)
     · right; linarith
 #print axioms c803
 
--- quad-24 answer: x^2 = 1x + 12  ->  x = 4 or x = -3
-theorem c804 (x : ℝ) : ((x^2) = (((1:ℝ) * x) + (12:ℝ))) ↔ ((x = (4:ℝ)) ∨ (x = (-(3:ℝ)))) := by
+-- quad-24 answer: x^2 = x + 12  ->  x = 4 or x = -3
+theorem c804 (x : ℝ) : ((x^2) = (x + (12:ℝ))) ↔ ((x = (4:ℝ)) ∨ (x = (-(3:ℝ)))) := by
   constructor
   · intro h
     have h2 : (x - (4:ℝ)) * (x - (-3:ℝ)) = 0 := by linear_combination ((1:ℝ)) * h
@@ -1680,39 +1680,39 @@ theorem c849 (x : ℝ) : ((((x^2) + ((2:ℝ) * x)) - (15:ℝ)) = (0:ℝ)) ↔ ((
 #print axioms c849
 
 -- quad-b1 line 2 is WRONG: x^2 = 3x  ->  x = 3
-theorem c1001 : ¬ ∀ x : ℝ, (((x^2) = ((3:ℝ) * x)) ↔ (x = (3:ℝ))) := by
+theorem c1033 : ¬ ∀ x : ℝ, (((x^2) = ((3:ℝ) * x)) ↔ (x = (3:ℝ))) := by
   intro h
   have h2 := h (0:ℝ)
   norm_num at h2
-#print axioms c1001
+#print axioms c1033
 
 -- quad-b1 correction: x^2 = 3x  ->  x^2 - 3x = 0
-theorem c1002 (x : ℝ) : ((x^2) = ((3:ℝ) * x)) ↔ (((x^2) - ((3:ℝ) * x)) = (0:ℝ)) := by
+theorem c1034 (x : ℝ) : ((x^2) = ((3:ℝ) * x)) ↔ (((x^2) - ((3:ℝ) * x)) = (0:ℝ)) := by
   constructor
   · intro h
     linear_combination ((1:ℝ)) * h
   · intro h
     linear_combination ((1:ℝ)) * h
-#print axioms c1002
+#print axioms c1034
 
 -- quad-b2 line 2 follows: x^2 + 5x + 6 = 0  ->  (x + 2)(x + 3) = 0
-theorem c1003 (x : ℝ) : ((((x^2) + ((5:ℝ) * x)) + (6:ℝ)) = (0:ℝ)) ↔ (((x + (2:ℝ)) * (x + (3:ℝ))) = (0:ℝ)) := by
+theorem c1035 (x : ℝ) : ((((x^2) + ((5:ℝ) * x)) + (6:ℝ)) = (0:ℝ)) ↔ (((x + (2:ℝ)) * (x + (3:ℝ))) = (0:ℝ)) := by
   constructor
   · intro h
     linear_combination ((1:ℝ)) * h
   · intro h
     linear_combination ((1:ℝ)) * h
-#print axioms c1003
+#print axioms c1035
 
 -- quad-b2 line 3 is WRONG: (x + 2)(x + 3) = 0  ->  x = 2 or x = 3
-theorem c1004 : ¬ ∀ x : ℝ, ((((x + (2:ℝ)) * (x + (3:ℝ))) = (0:ℝ)) ↔ ((x = (2:ℝ)) ∨ (x = (3:ℝ)))) := by
+theorem c1036 : ¬ ∀ x : ℝ, ((((x + (2:ℝ)) * (x + (3:ℝ))) = (0:ℝ)) ↔ ((x = (2:ℝ)) ∨ (x = (3:ℝ)))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1004
+#print axioms c1036
 
 -- quad-b2 correction: (x + 2)(x + 3) = 0  ->  x = -2 or x = -3
-theorem c1005 (x : ℝ) : (((x + (2:ℝ)) * (x + (3:ℝ))) = (0:ℝ)) ↔ ((x = (-(2:ℝ))) ∨ (x = (-(3:ℝ)))) := by
+theorem c1037 (x : ℝ) : (((x + (2:ℝ)) * (x + (3:ℝ))) = (0:ℝ)) ↔ ((x = (-(2:ℝ))) ∨ (x = (-(3:ℝ)))) := by
   constructor
   · intro h
     have h2 : (x - (-2:ℝ)) * (x - (-3:ℝ)) = 0 := by linear_combination ((1:ℝ)) * h
@@ -1726,17 +1726,17 @@ theorem c1005 (x : ℝ) : (((x + (2:ℝ)) * (x + (3:ℝ))) = (0:ℝ)) ↔ ((x = 
     · have hx : x = (-3:ℝ) := by linarith
       subst hx
       norm_num
-#print axioms c1005
+#print axioms c1037
 
 -- quad-b3 line 2 is WRONG: x^2 - x - 6 = 0  ->  (x - 2)(x + 3) = 0
-theorem c1006 : ¬ ∀ x : ℝ, (((((x^2) - x) - (6:ℝ)) = (0:ℝ)) ↔ (((x - (2:ℝ)) * (x + (3:ℝ))) = (0:ℝ))) := by
+theorem c1038 : ¬ ∀ x : ℝ, (((((x^2) - x) - (6:ℝ)) = (0:ℝ)) ↔ (((x - (2:ℝ)) * (x + (3:ℝ))) = (0:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c1006
+#print axioms c1038
 
 -- quad-b3 line 3 follows: (x - 2)(x + 3) = 0  ->  x = 2 or x = -3
-theorem c1007 (x : ℝ) : (((x - (2:ℝ)) * (x + (3:ℝ))) = (0:ℝ)) ↔ ((x = (2:ℝ)) ∨ (x = (-(3:ℝ)))) := by
+theorem c1039 (x : ℝ) : (((x - (2:ℝ)) * (x + (3:ℝ))) = (0:ℝ)) ↔ ((x = (2:ℝ)) ∨ (x = (-(3:ℝ)))) := by
   constructor
   · intro h
     have h2 : (x - (2:ℝ)) * (x - (-3:ℝ)) = 0 := by linear_combination ((1:ℝ)) * h
@@ -1750,35 +1750,35 @@ theorem c1007 (x : ℝ) : (((x - (2:ℝ)) * (x + (3:ℝ))) = (0:ℝ)) ↔ ((x = 
     · have hx : x = (-3:ℝ) := by linarith
       subst hx
       norm_num
-#print axioms c1007
+#print axioms c1039
 
 -- quad-b3 correction: x^2 - x - 6 = 0  ->  (x + 2)(x - 3) = 0
-theorem c1008 (x : ℝ) : ((((x^2) - x) - (6:ℝ)) = (0:ℝ)) ↔ (((x + (2:ℝ)) * (x - (3:ℝ))) = (0:ℝ)) := by
+theorem c1040 (x : ℝ) : ((((x^2) - x) - (6:ℝ)) = (0:ℝ)) ↔ (((x + (2:ℝ)) * (x - (3:ℝ))) = (0:ℝ)) := by
   constructor
   · intro h
     linear_combination ((1:ℝ)) * h
   · intro h
     linear_combination ((1:ℝ)) * h
-#print axioms c1008
+#print axioms c1040
 
 -- quad-b4 line 2 follows: x^2 + 4x = 5  ->  x(x + 4) = 5
-theorem c1009 (x : ℝ) : (((x^2) + ((4:ℝ) * x)) = (5:ℝ)) ↔ ((x * (x + (4:ℝ))) = (5:ℝ)) := by
+theorem c1041 (x : ℝ) : (((x^2) + ((4:ℝ) * x)) = (5:ℝ)) ↔ ((x * (x + (4:ℝ))) = (5:ℝ)) := by
   constructor
   · intro h
     linear_combination ((1:ℝ)) * h
   · intro h
     linear_combination ((1:ℝ)) * h
-#print axioms c1009
+#print axioms c1041
 
 -- quad-b4 line 3 is WRONG: x(x + 4) = 5  ->  x = 5 or x + 4 = 5
-theorem c1010 : ¬ ∀ x : ℝ, (((x * (x + (4:ℝ))) = (5:ℝ)) ↔ ((x = (5:ℝ)) ∨ ((x + (4:ℝ)) = (5:ℝ)))) := by
+theorem c1042 : ¬ ∀ x : ℝ, (((x * (x + (4:ℝ))) = (5:ℝ)) ↔ ((x = (5:ℝ)) ∨ ((x + (4:ℝ)) = (5:ℝ)))) := by
   intro h
   have h2 := h (5:ℝ)
   norm_num at h2
-#print axioms c1010
+#print axioms c1042
 
 -- quad-b4 line 4 follows: x = 5 or x + 4 = 5  ->  x = 5 or x = 1
-theorem c1011 (x : ℝ) : ((x = (5:ℝ)) ∨ ((x + (4:ℝ)) = (5:ℝ))) ↔ ((x = (5:ℝ)) ∨ (x = (1:ℝ))) := by
+theorem c1043 (x : ℝ) : ((x = (5:ℝ)) ∨ ((x + (4:ℝ)) = (5:ℝ))) ↔ ((x = (5:ℝ)) ∨ (x = (1:ℝ))) := by
   constructor
   · rintro (h | h)
     · left; linarith
@@ -1786,13 +1786,13 @@ theorem c1011 (x : ℝ) : ((x = (5:ℝ)) ∨ ((x + (4:ℝ)) = (5:ℝ))) ↔ ((x 
   · rintro (h | h)
     · left; linarith
     · right; linarith
-#print axioms c1011
+#print axioms c1043
 
 -- quad-b4 correction: x(x + 4) = 5  ->  x^2 + 4x - 5 = 0
-theorem c1012 (x : ℝ) : ((x * (x + (4:ℝ))) = (5:ℝ)) ↔ ((((x^2) + ((4:ℝ) * x)) - (5:ℝ)) = (0:ℝ)) := by
+theorem c1044 (x : ℝ) : ((x * (x + (4:ℝ))) = (5:ℝ)) ↔ ((((x^2) + ((4:ℝ) * x)) - (5:ℝ)) = (0:ℝ)) := by
   constructor
   · intro h
     linear_combination ((1:ℝ)) * h
   · intro h
     linear_combination ((1:ℝ)) * h
-#print axioms c1012
+#print axioms c1044

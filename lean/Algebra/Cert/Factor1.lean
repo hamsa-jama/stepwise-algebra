@@ -154,37 +154,37 @@ theorem c828 (x : ℝ) : (((8:ℝ) * x) + (12:ℝ)) = ((4:ℝ) * (((2:ℝ) * x) 
 #print axioms c828
 
 -- factor1-b1 line 2 is WRONG: 6x + 9  ->  3(2x + 9)
-theorem c952 : ¬ ∀ x : ℝ, (((6:ℝ) * x) + (9:ℝ)) = ((3:ℝ) * (((2:ℝ) * x) + (9:ℝ))) := by
+theorem c984 : ¬ ∀ x : ℝ, (((6:ℝ) * x) + (9:ℝ)) = ((3:ℝ) * (((2:ℝ) * x) + (9:ℝ))) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c952
+#print axioms c984
 
 -- factor1-b1 correction: 6x + 9  ->  3(2x + 3)
-theorem c953 (x : ℝ) : (((6:ℝ) * x) + (9:ℝ)) = ((3:ℝ) * (((2:ℝ) * x) + (3:ℝ))) := by
+theorem c985 (x : ℝ) : (((6:ℝ) * x) + (9:ℝ)) = ((3:ℝ) * (((2:ℝ) * x) + (3:ℝ))) := by
   ring
-#print axioms c953
+#print axioms c985
 
 -- factor1-b2 line 2 is WRONG: x^2 + 5x  ->  x(x + 5x)
-theorem c954 : ¬ ∀ x : ℝ, ((x^2) + ((5:ℝ) * x)) = (x * (x + ((5:ℝ) * x))) := by
+theorem c986 : ¬ ∀ x : ℝ, ((x^2) + ((5:ℝ) * x)) = (x * (x + ((5:ℝ) * x))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
-#print axioms c954
+#print axioms c986
 
 -- factor1-b2 correction: x^2 + 5x  ->  x(x + 5)
-theorem c955 (x : ℝ) : ((x^2) + ((5:ℝ) * x)) = (x * (x + (5:ℝ))) := by
+theorem c987 (x : ℝ) : ((x^2) + ((5:ℝ) * x)) = (x * (x + (5:ℝ))) := by
   ring
-#print axioms c955
+#print axioms c987
 
 -- factor1-b3 line 2 is WRONG: 4x - 10  ->  2(2x + 5)
-theorem c956 : ¬ ∀ x : ℝ, (((4:ℝ) * x) - (10:ℝ)) = ((2:ℝ) * (((2:ℝ) * x) + (5:ℝ))) := by
+theorem c988 : ¬ ∀ x : ℝ, (((4:ℝ) * x) - (10:ℝ)) = ((2:ℝ) * (((2:ℝ) * x) + (5:ℝ))) := by
   intro h
   have h2 := h (1:ℝ)
   norm_num at h2
-#print axioms c956
+#print axioms c988
 
 -- factor1-b3 correction: 4x - 10  ->  2(2x - 5)
-theorem c957 (x : ℝ) : (((4:ℝ) * x) - (10:ℝ)) = ((2:ℝ) * (((2:ℝ) * x) - (5:ℝ))) := by
+theorem c989 (x : ℝ) : (((4:ℝ) * x) - (10:ℝ)) = ((2:ℝ) * (((2:ℝ) * x) - (5:ℝ))) := by
   ring
-#print axioms c957
+#print axioms c989

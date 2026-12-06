@@ -3,8 +3,12 @@
 A trainer for GCSE and IGCSE algebra, built to grow towards A level. The learner types their own working
 one line at a time. Every line gets a verdict with evidence:
 
-- **Checked**: the line has the same value (or the same solutions) as the line above.
+- **Checked**: the line has the same value (or the same solutions) as the line above. It is labelled with
+  the move it made, such as "Subtract 6 from both sides".
 - **Broken here**: it does not, and the app shows a number that proves it.
+- **Right, but more than one step**: the line is correct but does two things at once. It is handed back,
+  with no penalty and a note on what to split, and the learner writes the line in between. One move per
+  line is required.
 - **Can't check yet**: the checker will not guess. Split the step into smaller ones.
 
 Understanding comes first. Three skills open with an **investigation**: one real question worked in the five
@@ -16,17 +20,18 @@ behaviour, interleaved sessions, cold reads before primers, confidence ratings a
 
 ## Status (6 December 2026)
 
-Second release: investigations added. Everything below has been run and passes (`./app/build/check_all.sh`).
+Third release: one move per line is required, each line shows its reason, and a picture follows the working. Everything below has been run and passes (`./app/build/check_all.sh`).
 
 | Part | State |
 |---|---|
 | Checking engine (`app/src/engine.js`) | 18,068 test assertions pass. |
-| Question bank (`app/build/gen_bank.js`) | 332 practice questions, 37 find-the-mistake tasks, 24 always/sometimes/never questions, 11 worked examples, 11 skills, 3 investigations (25 claims and 8 worked routes). |
-| Lean proofs of the bank (`lean/Algebra/Cert`) | 1,377 theorems, zero errors, zero warnings, standard axioms only. |
+| Question bank (`app/build/gen_bank.js`) | 332 practice questions, 37 find-the-mistake tasks, 24 always/sometimes/never questions, 11 worked examples, 11 skills, 3 investigations (25 claims and 14 worked routes), 184 multiplication-grid cells. |
+| Lean proofs of the bank (`lean/Algebra/Cert`) | 1,593 theorems, zero errors, zero warnings, standard axioms only. |
+| One move per line (`stepSize` in `app/src/engine.js`) | 6,298 test assertions pass. Every line of every model solution is accepted as one move. A jump straight to the answer is handed back in all 183 multi-step questions, and 253 of 266 two-moves-in-one lines are handed back. The 13 let through are deliberate: 10 where a square goes straight to its four terms (writing it as a product first is optional) and 3 where two terms are taken to one side, leaving 0. A sweep of over 2,500 single moves on linear equations and inequalities checks that each is accepted and labelled with the move that was made. |
 | Engine checked against Lean (`lean/Algebra/Fuzz`) | 6,043 engine verdicts each confirmed by a Lean theorem. |
-| Learner model (`app/src/model.js`) | 5,341 test assertions pass. |
-| Investigations (`app/src/investigate.js`) | 265 test assertions pass: every stage points at proved data, proved answers are accepted, tempting ones are refuted with a witness. |
-| App (`app/src/app.js`, `runners.js`, `investigate.js`, `pictures.js`) | Walked through in headless Chrome on a desktop and a phone-sized screen, including every investigation from start to finish: 926 checks, no console errors, no sideways scrolling. |
+| Learner model (`app/src/model.js`) | 5,298 test assertions pass. |
+| Investigations (`app/src/investigate.js`) | 307 test assertions pass: every stage points at proved data, proved answers are accepted, tempting ones are refuted with a witness. |
+| App (`app/src/app.js`, `runners.js`, `investigate.js`, `pictures.js`) | Walked through in headless Chrome on a desktop and a phone-sized screen, including every investigation from start to finish, jumps being handed back, the pictures of each line, and every hint's reason matching the line it gives: 1,272 checks, no console errors, no sideways scrolling. |
 
 ## How it teaches
 
@@ -34,6 +39,12 @@ Second release: investigations added. Everything below has been run and passes (
   before any method is shown, test it against a picture, a table or a graph, explain why the result holds
   and why the tempting answer fails, compare two proved routes side by side, then vary one condition at a
   time up to the general rule.
+- **One move per line, with its reason.** A correct line that skips a step is handed back with a note on
+  what to split. Model solutions and hints show one move per line with the reason.
+- **A picture of the line you just had checked**, where one helps: a balance scale for an equation, a
+  multiplication grid for brackets, pieces for like terms. It can be closed.
+- **Plenty of practice before a skill counts.** Unless the learner tests out, a skill is proficient only
+  after at least six answers, and the memory model then brings it back over days and weeks.
 - **Sessions** of mixed questions. Due reviews come first, then new ideas aimed at about 85% predicted success.
 - **Cold read, then investigation or primer.** The first question of a new skill comes before its explanation.
 - **Confidence before every answer.** A wrong answer you were certain about is flagged and comes back first.
@@ -48,9 +59,11 @@ Second release: investigations added. Everything below has been run and passes (
 ## What "no errors" covers
 
 1. **Proved in Lean before release:** every question, answer, worked step, named operation, stored
-   counterexample, every symbolic statement shown by the pictures, and every result, route and piece of
-   arithmetic an investigation states.
-2. **Exact but not proved:** the live checking of lines a learner types. It uses exact fractions, accepts
+   counterexample, every symbolic statement shown by the primer explorers, every cell of every
+   multiplication grid, and every result, route and piece of arithmetic an investigation states.
+2. **Exact but not proved:** the live checking of lines a learner types; the judgement of whether a
+   correct line is one move or several, and the label put on it (judgements about the size and kind of a
+   step, never about whether it is true); and the balance scale and pieces drawn from the learner's own line. It uses exact fractions, accepts
    only when two independent methods agree, was tested against Lean on 6,043 cases, and refuses when unsure.
    Of the test cases, 60 came back "can't check" and 6 correct verdicts had no Lean proof template.
 3. **Reviewed by people only:** wording, curve shapes, syllabus coverage.
@@ -74,7 +87,7 @@ app/build/build_site.js assembles the static site in dist/
 app/build/lean.sh      bank -> Lean -> gate
 app/build/fuzz.sh      engine verdicts -> Lean -> gate
 app/build/check_all.sh runs every check in order
-app/test/              engine, model and investigation tests, browser walk-through
+app/test/              engine, model, investigation and one-move-per-line tests, browser walk-through
 lean/                  Lean project (Mathlib); Algebra/Cert and Algebra/Fuzz are generated
 lean/Algebra/Examples.lean  six hand-written examples from GCSE to A level
 plan/                  the two planning drafts and reviews
@@ -93,7 +106,7 @@ Progress is stored in the browser (localStorage). There is no server.
 
 ## Deploying
 
-Pushing to `main` runs `.github/workflows/pages.yml`. It runs the engine, model and investigation tests, regenerates the
+Pushing to `main` runs `.github/workflows/pages.yml`. It runs the engine, model, investigation and one-move-per-line tests, regenerates the
 bank and fails if it differs from the committed bank that Lean proved, checks that the committed Lean
 certificates match the bank, builds `dist/` and deploys it to GitHub Pages. In the repository settings,
 Pages must use "GitHub Actions" as its source. The workflow does not compile Lean; run `./app/build/lean.sh`

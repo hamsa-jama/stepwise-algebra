@@ -184,6 +184,7 @@ bank.classify.forEach(it => {
 });
 
   Object.keys(bank.facts).forEach(k => { const f = bank.facts[k]; identityCert('Pictures', P(f.a, f.vars), P(f.b, f.vars), 'picture fact: ' + f.a + ' = ' + f.b); });
+  Object.keys(bank.grid || {}).forEach(k => { const f = bank.grid[k]; identityCert('Pictures', P(f.a, f.vars), P(f.b, f.vars), 'grid cell: ' + f.a + ' = ' + f.b); });
   Object.keys(bank.values).forEach(k => {
     const f = bank.values[k], env = { x: f.x }, e = P(f.expr, ['x']);
     substCert('Pictures', e, P(f.put), env, true, 'picture value: ' + f.expr + ' at x = ' + f.x + ' is written ' + f.put);

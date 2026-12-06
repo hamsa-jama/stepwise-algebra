@@ -653,77 +653,77 @@ theorem c823 : ∀ x : ℝ, x = (4:ℝ) → ((3:ℝ) * (x^2)) = (48:ℝ) := by
 #print axioms c823
 
 -- sub-b1 line 2 is WRONG: 3x^2  ->  6^2
-theorem c923 : ∀ x : ℝ, x = (2:ℝ) → ((3:ℝ) * (x^2)) ≠ ((6:ℝ)^2) := by
+theorem c955 : ∀ x : ℝ, x = (2:ℝ) → ((3:ℝ) * (x^2)) ≠ ((6:ℝ)^2) := by
   intro x hx
   subst hx
   norm_num
-#print axioms c923
+#print axioms c955
 
 -- sub-b1 line 3 follows: 6^2  ->  36
-theorem c924 : ((6:ℝ)^2) = (36:ℝ) := by
+theorem c956 : ((6:ℝ)^2) = (36:ℝ) := by
   norm_num
-#print axioms c924
+#print axioms c956
 
 -- sub-b1 correction: 3x^2  ->  3*2^2
-theorem c925 : ∀ x : ℝ, x = (2:ℝ) → ((3:ℝ) * (x^2)) = ((3:ℝ) * ((2:ℝ)^2)) := by
+theorem c957 : ∀ x : ℝ, x = (2:ℝ) → ((3:ℝ) * (x^2)) = ((3:ℝ) * ((2:ℝ)^2)) := by
   intro x hx
   subst hx
   norm_num
-#print axioms c925
+#print axioms c957
 
 -- sub-b2 line 2 is WRONG: 2x + 3  ->  24 + 3
-theorem c926 : ∀ x : ℝ, x = (4:ℝ) → (((2:ℝ) * x) + (3:ℝ)) ≠ ((24:ℝ) + (3:ℝ)) := by
+theorem c958 : ∀ x : ℝ, x = (4:ℝ) → (((2:ℝ) * x) + (3:ℝ)) ≠ ((24:ℝ) + (3:ℝ)) := by
   intro x hx
   subst hx
   norm_num
-#print axioms c926
+#print axioms c958
 
 -- sub-b2 line 3 follows: 24 + 3  ->  27
-theorem c927 : ((24:ℝ) + (3:ℝ)) = (27:ℝ) := by
+theorem c959 : ((24:ℝ) + (3:ℝ)) = (27:ℝ) := by
   norm_num
-#print axioms c927
+#print axioms c959
 
 -- sub-b2 correction: 2x + 3  ->  2*4 + 3
-theorem c928 : ∀ x : ℝ, x = (4:ℝ) → (((2:ℝ) * x) + (3:ℝ)) = (((2:ℝ) * (4:ℝ)) + (3:ℝ)) := by
+theorem c960 : ∀ x : ℝ, x = (4:ℝ) → (((2:ℝ) * x) + (3:ℝ)) = (((2:ℝ) * (4:ℝ)) + (3:ℝ)) := by
   intro x hx
   subst hx
   norm_num
-#print axioms c928
+#print axioms c960
 
 -- sub-b3 line 2 is WRONG: 10 - 2x  ->  8*3
-theorem c929 : ∀ x : ℝ, x = (3:ℝ) → ((10:ℝ) - ((2:ℝ) * x)) ≠ ((8:ℝ) * (3:ℝ)) := by
+theorem c961 : ∀ x : ℝ, x = (3:ℝ) → ((10:ℝ) - ((2:ℝ) * x)) ≠ ((8:ℝ) * (3:ℝ)) := by
   intro x hx
   subst hx
   norm_num
-#print axioms c929
+#print axioms c961
 
 -- sub-b3 line 3 follows: 8*3  ->  24
-theorem c930 : ((8:ℝ) * (3:ℝ)) = (24:ℝ) := by
+theorem c962 : ((8:ℝ) * (3:ℝ)) = (24:ℝ) := by
   norm_num
-#print axioms c930
+#print axioms c962
 
 -- sub-b3 correction: 10 - 2x  ->  10 - 2*3
-theorem c931 : ∀ x : ℝ, x = (3:ℝ) → ((10:ℝ) - ((2:ℝ) * x)) = ((10:ℝ) - ((2:ℝ) * (3:ℝ))) := by
+theorem c963 : ∀ x : ℝ, x = (3:ℝ) → ((10:ℝ) - ((2:ℝ) * x)) = ((10:ℝ) - ((2:ℝ) * (3:ℝ))) := by
   intro x hx
   subst hx
   norm_num
-#print axioms c931
+#print axioms c963
 
 -- sub-b4 line 2 is WRONG: x^2 + 1  ->  -9 + 1
-theorem c932 : ∀ x : ℝ, x = (-3:ℝ) → ((x^2) + (1:ℝ)) ≠ ((-(9:ℝ)) + (1:ℝ)) := by
+theorem c964 : ∀ x : ℝ, x = (-3:ℝ) → ((x^2) + (1:ℝ)) ≠ ((-(9:ℝ)) + (1:ℝ)) := by
   intro x hx
   subst hx
   norm_num
-#print axioms c932
+#print axioms c964
 
 -- sub-b4 line 3 follows: -9 + 1  ->  -8
-theorem c933 : ((-(9:ℝ)) + (1:ℝ)) = (-(8:ℝ)) := by
+theorem c965 : ((-(9:ℝ)) + (1:ℝ)) = (-(8:ℝ)) := by
   norm_num
-#print axioms c933
+#print axioms c965
 
 -- sub-b4 correction: x^2 + 1  ->  (-3)^2 + 1
-theorem c934 : ∀ x : ℝ, x = (-3:ℝ) → ((x^2) + (1:ℝ)) = (((-(3:ℝ))^2) + (1:ℝ)) := by
+theorem c966 : ∀ x : ℝ, x = (-3:ℝ) → ((x^2) + (1:ℝ)) = (((-(3:ℝ))^2) + (1:ℝ)) := by
   intro x hx
   subst hx
   norm_num
-#print axioms c934
+#print axioms c966

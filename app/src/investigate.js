@@ -10,9 +10,7 @@
   var PHASES = ['Conjecture', 'Test', 'Explain', 'Compare', 'Vary'];
 
   /* ---------- pure rules, shared with the tests ---------- */
-  function isSquareForm(s) {
-    return s.t === 'rel' && s.op === '=' && s.a.t === 'pow' && s.a.n === 2 && Object.keys(A.astVars(s.a)).length > 0 && A.isNumberLiteral(s.b).ok;
-  }
+  var isSquareForm = A.isSquareForm;
   // Decide a typed answer against the stage's starting line.
   // v: 'accept' | 'form' (right, but not in the form asked for) | 'refuted' (with an exact witness) | 'unknown' | 'parse'
   function check(stage, text) {
@@ -83,7 +81,7 @@
       if (i >= inv.stages.length) return finish();
       var st = inv.stages[i], sec = doc.createElement('section');
       sec.className = 'istage' + (st.type === 'solve' ? ' plain' : ' sheet panel'); sec.dataset.type = st.type; sec.dataset.i = String(i);
-      if (st.target) sec.dataset.answer = B.claims[st.target].b;
+      if (st.target && st.type === 'test') sec.dataset.answer = B.claims[st.target].b;
       sec.innerHTML = '<div class="shead"><div class="ask">' + st.phase + ' · step ' + (i + 1) + ' of ' + inv.stages.length + '</div><p class="lead">' + rich(st.prompt) + '</p></div><div class="sbody"></div><div class="fb" aria-live="polite"></div><div class="go"></div>';
       book.appendChild(sec); setPhase(st.phase);
       STAGE[st.type](sec, st, function () {
@@ -284,6 +282,10 @@
       R.Ladder(body.firstChild, ITEM[st.item], { conf: false }, function (res) {
         graded(res.right && !res.hint);
         if (st.chart) body.lastChild.innerHTML = chartHTML(st);
+        if (st.target) { // what the working has established, from the proved bank
+          var c = B.claims[st.target];
+          sec.querySelector(':scope > .fb').innerHTML = flat('good', '<p><span class="tag good">Proved</span> ' + (c.kind === 'identity' ? MV(c.a, c.vars) + ' = ' + MV(c.b, c.vars) + ' for every value of ' + names(c.vars) + '.' : MV(c.a, c.vars) + ' has exactly the same solutions as ' + MV(c.b, c.vars) + '.') + '</p>');
+        }
         ok();
       });
     };
@@ -327,30 +329,6 @@
           it.steps.map(function (s) { return '<li>' + MV(s.to, it.vars) + '<span class="why">' + R.reasonLabel(s.why, false) + '</span></li>'; }).join('') + '</ol></div>';
       }).join('') + '</div><p class="note">Every line in both routes was proved before release.</p><p class="lead">' + rich(st.ask.prompt) + '</p>' + optionsHTML(st.ask.options, st.ask.prompt);
       wireOptions(body, st.ask.options, function (first) { graded(first); ok(); });
-    };
-
-    /* ----- claim: work it out and state it ----- */
-    STAGE.claim = function (sec, st, ok) {
-      var body = sec.querySelector('.sbody'), fb = sec.querySelector('.fb'), tries = 0;
-      body.innerHTML = '<p class="given big">' + MV(st.base, st.vars) + (st.kind === 'identity' ? ' <span class="when">= ?</span>' : '') + '</p>' +
-        entryHTML(st.vars, st.kind, st.kind === 'identity' ? 'Your expression' : 'Your statement', 'Check it') + '<div class="showslot"></div>';
-      wireEntry(sec, st.vars, function (t, en) {
-        var c = check(st, t);
-        if (c.v === 'parse') return en.err(c.msg);
-        if (c.v === 'accept') {
-          en.lock(); body.querySelector('.showslot').innerHTML = '';
-          fb.innerHTML = flat('good', '<h3>Checked</h3><p>' + statedHTML(st, c.ast) + '</p>');
-          graded(tries === 0); return ok();
-        }
-        tries++;
-        if (c.v === 'unknown') fb.innerHTML = flat('warn', '<h3>Can\'t check yet</h3><p>' + esc(c.msg) + '</p><p class="note">This is not a verdict that you are wrong.</p>');
-        else if (c.v === 'form') fb.innerHTML = flat('warn', '<h3>Not finished</h3><p>' + esc(c.msg) + '</p>');
-        else fb.innerHTML = flat('bad', '<h3>That does not hold</h3>' + refutedHTML(st, c, 'The original'));
-        if (tries >= 2 && !body.querySelector('[data-show]')) {
-          body.querySelector('.showslot').innerHTML = '<button type="button" class="btn small quiet" data-show>Show the result</button>';
-          body.querySelector('[data-show]').addEventListener('click', function () { en.lock(); this.parentNode.innerHTML = ''; ctx.graded++; showAnswer(sec, st, ok); });
-        }
-      });
     };
 
     function finish() {
