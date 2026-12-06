@@ -9,6 +9,7 @@
   var ASK = { substitute: 'Work out', simplify: 'Simplify', expand: 'Expand and simplify', powers: 'Simplify', factorise: 'Factorise fully', solve: 'Solve' };
   var REASON = {
     put: 'Put the number in place of the letter', calc: 'Work out the value', collect: 'Collect the like terms',
+    group: 'Put the like terms next to each other, each keeping its own sign',
     expand: 'Multiply out the bracket', expand2: 'Multiply every term in one bracket by every term in the other',
     twice: 'Write the square as two brackets', factor: 'Take out the common factor', factor2: 'Factorise the quadratic',
     pair: 'Find two numbers that multiply to give the last number and add to give the middle number',
@@ -19,7 +20,7 @@
   };
   var POOL = { expr: ['collect', 'expand', 'factor', 'powers', 'powpow', 'expand2', 'pair'], solve: ['zero', 'each', 'factor2', 'expand', 'collect'], substitute: ['put', 'calc', 'collect'] };
   var uid = 0;
-  function taskOf(it) { var t = { kind: it.kind, v: it.vars[0] }; if (it.env) { t.env = {}; for (var k in it.env) t.env[k] = A.qparse(it.env[k]); } if (it.goal) t.goal = it.goal; return t; }
+  function taskOf(it) { var t = { kind: it.kind, v: it.vars[0] }; if (it.env) { t.env = {}; for (var k in it.env) t.env[k] = A.qparse(it.env[k]); } if (it.goal) t.goal = it.goal; if (it.skill) t.skill = it.skill; return t; }
   function QH(q) { return '<span class="m">' + A.qHTML(q) + '</span>'; }
   function rich(t, vars) { return esc(t).replace(/`([^`]+)`/g, function (m, e) { return '<span class="m">' + A.toHTML(A.parse(e, vars ? { vars: vars } : undefined)) + '</span>'; }); } // maths sits between backticks
   function givenHTML(it) { return M(it.start) + (it.env ? ' <span class="when">when <span class="m"><i>x</i> = ' + num(it.env.x) + '</span></span>' : ''); }
@@ -89,11 +90,11 @@
     var model = it.steps.map(function (s) { return A.parse(s.to, { vars: it.vars }); });
     function routeAt(ast) { var t = A.toText(ast), at = t === A.toText(start) ? -1 : -2; model.forEach(function (m, i) { if (A.toText(m) === t) at = i; }); return at; } // where a line sits on the model route, or -2
     // the reason shown for a line: the model's own proved reason when the line is the model's next line, otherwise the move the checker recognised
-    function reasonFor(prevAst, curAst, size) { var at = routeAt(prevAst); return at >= -1 && at + 1 < model.length && A.toText(model[at + 1]) === A.toText(curAst) ? reasonLabel(it.steps[at + 1].why, isIneq(it)) : rich(size.label, it.vars); }
+    function reasonFor(prevAst, curAst, size) { var at = routeAt(prevAst); return at >= -1 && at + 1 < model.length && A.toText(model[at + 1]) === A.toText(curAst) ? stepReason(it, at + 1) : rich(size.label, it.vars); }
     function nextModel() { // which model line to offer as a hint, and the true reason for it from where the learner is
       var here = A.toText(st.prev), at = routeAt(st.prev), j;
       // on the model route: the next model line, with the model's own (proved) reason
-      if (at >= -1 && at + 1 < model.length) return { i: at + 1, exempt: false, why: reasonLabel(it.steps[at + 1].why, isIneq(it)) };
+      if (at >= -1 && at + 1 < model.length) return { i: at + 1, exempt: false, why: stepReason(it, at + 1) };
       // off the route: the model line furthest along that is one move from the learner's line, with the reason for that move
       for (j = model.length - 1; j >= 0; j--) {
         if (A.toText(model[j]) === here || A.checkStep(task, it.kind === 'substitute' ? start : st.prev, model[j]).verdict !== 'proved') continue;
@@ -143,7 +144,7 @@
       if (solved) {
         fb.innerHTML = '<div class="evidence good"><h3>Solved</h3><p>Every line was checked' + (st.skipped ? '. ' + (st.skipped === 1 ? 'One line was' : st.skipped + ' lines were') + ' taken from the model solution and skipped steps.' : ', one move at a time.') + (st.broken ? ' You fixed ' + st.broken + ' broken line' + (st.broken > 1 ? 's' : '') + ' on the way.' : '') + '</p></div>';
       } else {
-        fb.innerHTML = '<div class="evidence"><h3>A model solution</h3><ol class="model">' + it.steps.map(function (s) { return '<li><span class="m">' + A.toHTML(A.parse(s.to, { vars: it.vars })) + '</span><span class="why">' + reasonLabel(s.why, isIneq(it)) + '</span></li>'; }).join('') + '</ol><p class="note">Each of these lines is one move, and each was proved before release.</p></div>';
+        fb.innerHTML = '<div class="evidence"><h3>A model solution</h3><ol class="model">' + it.steps.map(function (s, i) { return '<li><span class="m">' + A.toHTML(A.parse(s.to, { vars: it.vars })) + '</span><span class="why">' + stepReason(it, i) + '</span></li>'; }).join('') + '</ol><p class="note">Each of these lines is one move, and each was proved before release.</p></div>';
       }
       if (done) done(result(solved && st.broken === 0 && !st.gave));
     }
@@ -187,6 +188,15 @@
     return w.op === 'add' ? 'Add ' + k + ' to both sides' : w.op === 'sub' ? 'Subtract ' + k + ' from both sides' : w.op === 'mul' ? 'Multiply both sides by ' + k + flip : 'Divide both sides by ' + k + flip;
   }
   function reasonLabel(why, ineq) { return typeof why === 'object' ? opLabel(why, ineq) : REASON[why]; }
+  // the reason for line i of a model solution. In the skill of collecting like terms, the reason names the kind of term collected.
+  function stepReason(it, i) {
+    var s = it.steps[i];
+    if (it.skill === 'collect' && s.why === 'collect') {
+      var size = A.stepSize(taskOf(it), A.parse(i ? it.steps[i - 1].to : it.start, { vars: it.vars }), A.parse(s.to, { vars: it.vars }));
+      if (size.one) return rich(size.label, it.vars);
+    }
+    return reasonLabel(s.why, isIneq(it));
+  }
   function whyOptions(it, idx) {
     var s = it.steps[idx], vars = it.vars, prev = A.parse(idx === 0 ? it.start : it.steps[idx - 1].to, { vars: vars }), cur = A.parse(s.to, { vars: vars }), ineq = isIneq(it), opts = [];
     if (typeof s.why === 'object') {
@@ -203,8 +213,9 @@
         opts.push({ label: label, right: false, gives: A.toText(res) });
       });
     } else {
-      opts.push({ label: REASON[s.why], right: true });
-      var kin = [['powers', 'powpow', 'powall'], ['pair', 'dots']].filter(function (g) { return g.indexOf(s.why) >= 0; })[0] || []; // reasons that overlap are never offered as wrong reasons for one another
+      var mine = stepReason(it, idx);
+      opts.push({ label: mine, right: true });
+      var kin = [['powers', 'powpow', 'powall'], ['pair', 'dots'], ['group', 'collect']].filter(function (g) { return g.indexOf(s.why) >= 0; })[0] || []; // reasons that overlap are never offered as wrong reasons for one another
       var pool = POOL[it.kind === 'solve' ? 'solve' : it.kind === 'substitute' ? 'substitute' : 'expr'].filter(function (k) { return k !== s.why && REASON[k] !== REASON[s.why] && kin.indexOf(k) < 0; });
       shuffled(pool, it.id + idx).slice(0, 2).forEach(function (k) { opts.push({ label: REASON[k], right: false }); });
     }
@@ -249,12 +260,12 @@
       } else {
         var li = root.querySelectorAll('.line')[it.bad - 1]; li.classList.add('bad'); li.querySelector('.mark').className = 'mark bad'; li.querySelector('.mark').textContent = 'Broken';
         var w = it.witness, ev;
-        if (w.env) ev = 'At <span class="m"><i>' + v + '</i> = ' + num(w.env[v]) + '</span> the line before is worth ' + M(w.left) + ', but this line is worth ' + M(w.right) + '.';
+        if (w.env) ev = 'At ' + Object.keys(w.env).sort().map(function (k) { return '<span class="m"><i>' + k + '</i> = ' + num(w.env[k]) + '</span>'; }).join(' and ') + ' the line before is worth ' + M(w.left) + ', but this line is worth ' + M(w.right) + '.';
         else if (w.x !== undefined) ev = '<span class="m"><i>' + v + '</i> = ' + num(w.x) + '</span> makes ' + (w.first ? 'the line before true but this line false, so a solution was lost.' : 'this line true but the line before false, so a wrong value was let in.');
         else ev = 'The expression is worth ' + M(w.left) + ', but this line is worth ' + M(w.right) + '.';
         h = '<div class="evidence ' + (right ? 'good' : 'bad') + '"><h3>' + (right ? 'Right: line ' + it.bad + ' is broken' : (i === 0 ? 'There is a mistake' : 'Not that line') + ': line ' + it.bad + ' is the first broken one') + '</h3>' +
           '<p>' + ev + '</p><p><strong>' + esc(it.slip) + '</strong></p><p>A correct line ' + it.bad + ' would be ' + M(it.fix) + '.' + (it.bad < texts.length - 1 ? ' The later lines follow from the broken one, so the mistake carries through.' : '') + '</p>' +
-          (w.numeric || (!w.env && w.x === undefined) ? '' : '<form class="own entry-row" novalidate><label for="own' + (++uid) + '">Find your own value of <span class="m"><i>' + v + '</i></span> that shows the break:</label><input type="text" id="own' + uid + '" size="5" autocomplete="off"><button class="btn small" type="submit">Test it</button></form><div class="ownfb echo" aria-live="polite"></div>') + '</div>';
+          (w.numeric || (!w.env && w.x === undefined) || it.vars.length > 1 ? '' : '<form class="own entry-row" novalidate><label for="own' + (++uid) + '">Find your own value of <span class="m"><i>' + v + '</i></span> that shows the break:</label><input type="text" id="own' + uid + '" size="5" autocomplete="off"><button class="btn small" type="submit">Test it</button></form><div class="ownfb echo" aria-live="polite"></div>') + '</div>';
       }
       root.querySelector('.fb').innerHTML = h;
       var own = root.querySelector('.own');
@@ -302,9 +313,8 @@
 
   /* ---------- primer: the idea, something to play with, one worked example ---------- */
   function workedHTML(it) {
-    var ineq = isIneq(it);
     return '<div class="sheet squared work"><div class="task"><div class="ask">Worked example: ' + ASK[it.kind].toLowerCase() + '</div><div class="given">' + givenHTML(it) + '</div></div><ol class="lines">' +
-      it.steps.map(function (s) { return '<li class="line"><span class="mark good">Proved</span><span class="body">' + M(s.to) + '<span class="why">' + reasonLabel(s.why, ineq) + '</span></span></li>'; }).join('') + '</ol></div>';
+      it.steps.map(function (s, i) { return '<li class="line"><span class="mark good">Proved</span><span class="body">' + M(s.to) + '<span class="why">' + stepReason(it, i) + '</span></span></li>'; }).join('') + '</ol></div>';
   }
   function primer(root, skill, meta) {
     var w = B.worked.filter(function (x) { return x.skill === skill; })[0];
