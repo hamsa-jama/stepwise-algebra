@@ -2759,22 +2759,22 @@ theorem c2795 : ¬ ∀ x : ℝ, ((((x - (7:ℝ)) = (0:ℝ)) ∨ ((x + (2:ℝ)) =
   norm_num at h2
 #print axioms c2795
 
--- slip on quad-23 step 1: x^2 = 1x + 6  ->  x^3 - x = 6  [engine: differs at x = 2]
-theorem c2796 : ¬ ∀ x : ℝ, (((x^2) = (((1:ℝ) * x) + (6:ℝ))) ↔ (((x^3) - x) = (6:ℝ))) := by
+-- slip on quad-23 step 1: x^2 = x + 6  ->  x^3 - x = 6  [engine: differs at x = 2]
+theorem c2796 : ¬ ∀ x : ℝ, (((x^2) = (x + (6:ℝ))) ↔ (((x^3) - x) = (6:ℝ))) := by
   intro h
   have h2 := h (2:ℝ)
   norm_num at h2
 #print axioms c2796
 
--- slip on quad-23 step 1: x^2 = 1x + 6  ->  x^1 - x = 6  [engine: differs at x = -2]
-theorem c2797 : ¬ ∀ x : ℝ, (((x^2) = (((1:ℝ) * x) + (6:ℝ))) ↔ (((x^1) - x) = (6:ℝ))) := by
+-- slip on quad-23 step 1: x^2 = x + 6  ->  x^1 - x = 6  [engine: differs at x = -2]
+theorem c2797 : ¬ ∀ x : ℝ, (((x^2) = (x + (6:ℝ))) ↔ (((x^1) - x) = (6:ℝ))) := by
   intro h
   have h2 := h (-2:ℝ)
   norm_num at h2
 #print axioms c2797
 
--- slip on quad-23 step 1: x^2 = 1x + 6  ->  x^2 - x = 12  [engine: differs at x = -2]
-theorem c2798 : ¬ ∀ x : ℝ, (((x^2) = (((1:ℝ) * x) + (6:ℝ))) ↔ (((x^2) - x) = (12:ℝ))) := by
+-- slip on quad-23 step 1: x^2 = x + 6  ->  x^2 - x = 12  [engine: differs at x = -2]
+theorem c2798 : ¬ ∀ x : ℝ, (((x^2) = (x + (6:ℝ))) ↔ (((x^2) - x) = (12:ℝ))) := by
   intro h
   have h2 := h (-2:ℝ)
   norm_num at h2
@@ -2927,8 +2927,8 @@ theorem c2819 : ¬ ∀ x : ℝ, ((((x - (3:ℝ)) = (0:ℝ)) ∨ ((x + (2:ℝ)) =
   norm_num at h2
 #print axioms c2819
 
--- slip on quad-24 step 1: x^2 = 1x + 12  ->  x^1 - x = 12  [engine: differs at x = -3]
-theorem c2820 : ¬ ∀ x : ℝ, (((x^2) = (((1:ℝ) * x) + (12:ℝ))) ↔ (((x^1) - x) = (12:ℝ))) := by
+-- slip on quad-24 step 1: x^2 = x + 12  ->  x^1 - x = 12  [engine: differs at x = -3]
+theorem c2820 : ¬ ∀ x : ℝ, (((x^2) = (x + (12:ℝ))) ↔ (((x^1) - x) = (12:ℝ))) := by
   intro h
   have h2 := h (-3:ℝ)
   norm_num at h2

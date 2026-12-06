@@ -86,13 +86,22 @@
     var input = $('#' + id), echo = $('.entry .echo:last-child'), fb = $('.fb'), lines = $('.lines'), form = $('.entry'), livepic = $('.livepic');
     function paintLive() { var h = P.live(it, task, start, st.prev); livepic.querySelector('.lp').innerHTML = h; livepic.hidden = !h; } // a drawing of the line just checked
     livepic.open = picOpen; livepic.addEventListener('toggle', function () { picOpen = livepic.open; });
-    function nextModel() { // the model line furthest along that is one move from the current line
-      var prevForCheck = it.kind === 'substitute' ? start : st.prev;
-      for (var j = it.steps.length - 1; j >= 0; j--) {
-        var cand = A.parse(it.steps[j].to, { vars: it.vars });
-        if (A.toText(cand) !== A.toText(st.prev) && A.checkStep(task, prevForCheck, cand).verdict === 'proved' && A.stepSize(task, st.prev, cand).one) return { i: j, exempt: false };
+    var model = it.steps.map(function (s) { return A.parse(s.to, { vars: it.vars }); });
+    function routeAt(ast) { var t = A.toText(ast), at = t === A.toText(start) ? -1 : -2; model.forEach(function (m, i) { if (A.toText(m) === t) at = i; }); return at; } // where a line sits on the model route, or -2
+    // the reason shown for a line: the model's own proved reason when the line is the model's next line, otherwise the move the checker recognised
+    function reasonFor(prevAst, curAst, size) { var at = routeAt(prevAst); return at >= -1 && at + 1 < model.length && A.toText(model[at + 1]) === A.toText(curAst) ? reasonLabel(it.steps[at + 1].why, isIneq(it)) : rich(size.label, it.vars); }
+    function nextModel() { // which model line to offer as a hint, and the true reason for it from where the learner is
+      var here = A.toText(st.prev), at = routeAt(st.prev), j;
+      // on the model route: the next model line, with the model's own (proved) reason
+      if (at >= -1 && at + 1 < model.length) return { i: at + 1, exempt: false, why: reasonLabel(it.steps[at + 1].why, isIneq(it)) };
+      // off the route: the model line furthest along that is one move from the learner's line, with the reason for that move
+      for (j = model.length - 1; j >= 0; j--) {
+        if (A.toText(model[j]) === here || A.checkStep(task, it.kind === 'substitute' ? start : st.prev, model[j]).verdict !== 'proved') continue;
+        var size = A.stepSize(task, st.prev, model[j]);
+        if (size.one) return { i: j, exempt: false, why: reasonFor(st.prev, model[j], size) };
       }
-      return { i: Math.min(st.lines, it.steps.length - 1), exempt: true }; // off the model path: offer a model line and let it through
+      // nothing in the model is one move away: offer the model's last line before the answer, and say plainly that it skips steps
+      return { i: Math.max(0, model.length - 2), exempt: true, why: null };
     }
     wireConf(root, st); paintLive();
     function showEcho() {
@@ -112,7 +121,8 @@
         st.hints++;
         var nm = nextModel(), idx = nm.i;
         st.exempt = nm.exempt ? A.toText(A.parse(it.steps[idx].to, { vars: it.vars })) : null;
-        $('.hintslot').innerHTML = '<div class="hintbox"><span>A next line could be <span class="m">' + A.toHTML(A.parse(it.steps[idx].to, { vars: it.vars })) + '</span><span class="why">' + reasonLabel(it.steps[idx].why, false) + '</span></span><button type="button" class="btn small quiet" data-use="' + idx + '">Use it</button></div>';
+        $('.hintslot').innerHTML = '<div class="hintbox"><span>' + (nm.exempt ? 'Your working has left the model route, and no model line is one move from yours. You can carry on your own way, or pick the model route up at ' : 'A next line could be ') +
+          '<span class="m">' + A.toHTML(A.parse(it.steps[idx].to, { vars: it.vars })) + '</span><span class="why">' + (nm.exempt ? 'This skips steps from where you are.' : nm.why) + '</span></span><button type="button" class="btn small quiet" data-use="' + idx + '">Use it</button></div>';
         return;
       }
       var u = e.target.closest('[data-use]');
@@ -131,9 +141,9 @@
       st.over = true; form.hidden = true;
       var hr = $('.helprow'); if (hr) hr.hidden = true; $('.hintslot').innerHTML = '';
       if (solved) {
-        fb.innerHTML = '<div class="evidence good"><h3>Solved</h3><p>Every line was checked, one move at a time.' + (st.broken ? ' You fixed ' + st.broken + ' broken line' + (st.broken > 1 ? 's' : '') + ' on the way.' : '') + '</p></div>';
+        fb.innerHTML = '<div class="evidence good"><h3>Solved</h3><p>Every line was checked' + (st.skipped ? '. ' + (st.skipped === 1 ? 'One line was' : st.skipped + ' lines were') + ' taken from the model solution and skipped steps.' : ', one move at a time.') + (st.broken ? ' You fixed ' + st.broken + ' broken line' + (st.broken > 1 ? 's' : '') + ' on the way.' : '') + '</p></div>';
       } else {
-        fb.innerHTML = '<div class="evidence"><h3>A model solution</h3><ol class="model">' + it.steps.map(function (s) { return '<li><span class="m">' + A.toHTML(A.parse(s.to, { vars: it.vars })) + '</span><span class="why">' + reasonLabel(s.why, false) + '</span></li>'; }).join('') + '</ol><p class="note">Each of these lines is one move, and each was proved before release.</p></div>';
+        fb.innerHTML = '<div class="evidence"><h3>A model solution</h3><ol class="model">' + it.steps.map(function (s) { return '<li><span class="m">' + A.toHTML(A.parse(s.to, { vars: it.vars })) + '</span><span class="why">' + reasonLabel(s.why, isIneq(it)) + '</span></li>'; }).join('') + '</ol><p class="note">Each of these lines is one move, and each was proved before release.</p></div>';
       }
       if (done) done(result(solved && st.broken === 0 && !st.gave));
     }
@@ -146,13 +156,15 @@
       var prev = it.kind === 'substitute' ? start : st.prev, r = A.checkStep(task, prev, cur);
       $('.hintslot').innerHTML = '';
       if (r.verdict === 'proved') {
+        if (A.toText(cur) === A.toText(st.prev)) { fb.innerHTML = '<div class="evidence warn"><h3>No change</h3><p>That is the same as the line above. Write the next line.</p></div>'; input.focus(); return; }
         var size = A.stepSize(task, st.prev, cur), fromHint = st.exempt !== null && A.toText(cur) === st.exempt;
         if (!size.one && !fromHint) { // correct, but more than one move: ask for the line in between, with no penalty
           st.jumps++;
           fb.innerHTML = '<div class="evidence warn jump"><h3>Right, but more than one step</h3><p>' + rich(size.why, it.vars) + '</p><p class="note">Nothing is marked against you. Write the line that comes in between, so that each move can be checked and practised.</p></div>';
           input.focus(); return;
         }
-        addLine(cur, size.one ? rich(size.label, it.vars) + '.' : 'A line from the model solution.');
+        if (!size.one) st.skipped = (st.skipped || 0) + 1;
+        addLine(cur, size.one ? reasonFor(st.prev, cur, size) + '.' : 'Taken from the model solution. It skips steps from the line above.');
         st.prev = cur; st.exempt = null; input.value = ''; showEcho(); paintLive();
         var fin = A.finished(task, cur);
         if (fin.done) finish(true);

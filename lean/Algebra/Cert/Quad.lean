@@ -1308,8 +1308,8 @@ theorem c788 (x : ℝ) : ((x^2) = (((5:ℝ) * x) + (14:ℝ))) ↔ ((x = (7:ℝ))
       norm_num
 #print axioms c788
 
--- quad-23 step 1: x^2 = 1x + 6  ->  x^2 - x = 6
-theorem c789 (x : ℝ) : ((x^2) = (((1:ℝ) * x) + (6:ℝ))) ↔ (((x^2) - x) = (6:ℝ)) := by
+-- quad-23 step 1: x^2 = x + 6  ->  x^2 - x = 6
+theorem c789 (x : ℝ) : ((x^2) = (x + (6:ℝ))) ↔ (((x^2) - x) = (6:ℝ)) := by
   constructor
   · intro h
     linear_combination ((1:ℝ)) * h
@@ -1318,7 +1318,7 @@ theorem c789 (x : ℝ) : ((x^2) = (((1:ℝ) * x) + (6:ℝ))) ↔ (((x^2) - x) = 
 #print axioms c789
 
 -- quad-23 step 1 is "sub x" on both sides
-theorem c790 (x : ℝ) : (x^2) - x = ((x^2) - x) ∧ (((1:ℝ) * x) + (6:ℝ)) - x = (6:ℝ) := by
+theorem c790 (x : ℝ) : (x^2) - x = ((x^2) - x) ∧ (x + (6:ℝ)) - x = (6:ℝ) := by
   constructor <;> ring
 #print axioms c790
 
@@ -1373,8 +1373,8 @@ theorem c795 (x : ℝ) : (((x - (3:ℝ)) = (0:ℝ)) ∨ ((x + (2:ℝ)) = (0:ℝ)
     · right; linarith
 #print axioms c795
 
--- quad-23 answer: x^2 = 1x + 6  ->  x = 3 or x = -2
-theorem c796 (x : ℝ) : ((x^2) = (((1:ℝ) * x) + (6:ℝ))) ↔ ((x = (3:ℝ)) ∨ (x = (-(2:ℝ)))) := by
+-- quad-23 answer: x^2 = x + 6  ->  x = 3 or x = -2
+theorem c796 (x : ℝ) : ((x^2) = (x + (6:ℝ))) ↔ ((x = (3:ℝ)) ∨ (x = (-(2:ℝ)))) := by
   constructor
   · intro h
     have h2 : (x - (3:ℝ)) * (x - (-2:ℝ)) = 0 := by linear_combination ((1:ℝ)) * h
@@ -1390,8 +1390,8 @@ theorem c796 (x : ℝ) : ((x^2) = (((1:ℝ) * x) + (6:ℝ))) ↔ ((x = (3:ℝ)) 
       norm_num
 #print axioms c796
 
--- quad-24 step 1: x^2 = 1x + 12  ->  x^2 - x = 12
-theorem c797 (x : ℝ) : ((x^2) = (((1:ℝ) * x) + (12:ℝ))) ↔ (((x^2) - x) = (12:ℝ)) := by
+-- quad-24 step 1: x^2 = x + 12  ->  x^2 - x = 12
+theorem c797 (x : ℝ) : ((x^2) = (x + (12:ℝ))) ↔ (((x^2) - x) = (12:ℝ)) := by
   constructor
   · intro h
     linear_combination ((1:ℝ)) * h
@@ -1400,7 +1400,7 @@ theorem c797 (x : ℝ) : ((x^2) = (((1:ℝ) * x) + (12:ℝ))) ↔ (((x^2) - x) =
 #print axioms c797
 
 -- quad-24 step 1 is "sub x" on both sides
-theorem c798 (x : ℝ) : (x^2) - x = ((x^2) - x) ∧ (((1:ℝ) * x) + (12:ℝ)) - x = (12:ℝ) := by
+theorem c798 (x : ℝ) : (x^2) - x = ((x^2) - x) ∧ (x + (12:ℝ)) - x = (12:ℝ) := by
   constructor <;> ring
 #print axioms c798
 
@@ -1455,8 +1455,8 @@ theorem c803 (x : ℝ) : (((x - (4:ℝ)) = (0:ℝ)) ∨ ((x + (3:ℝ)) = (0:ℝ)
     · right; linarith
 #print axioms c803
 
--- quad-24 answer: x^2 = 1x + 12  ->  x = 4 or x = -3
-theorem c804 (x : ℝ) : ((x^2) = (((1:ℝ) * x) + (12:ℝ))) ↔ ((x = (4:ℝ)) ∨ (x = (-(3:ℝ)))) := by
+-- quad-24 answer: x^2 = x + 12  ->  x = 4 or x = -3
+theorem c804 (x : ℝ) : ((x^2) = (x + (12:ℝ))) ↔ ((x = (4:ℝ)) ∨ (x = (-(3:ℝ)))) := by
   constructor
   · intro h
     have h2 : (x - (4:ℝ)) * (x - (-3:ℝ)) = 0 := by linear_combination ((1:ℝ)) * h

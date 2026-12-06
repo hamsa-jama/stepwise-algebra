@@ -1,5 +1,6 @@
-/* Pictures and the "See it" explorers. Every symbolic statement shown here is looked up from the
-   proved bank (BANK.facts, values, pairs, sets, balance). Number labels use exact arithmetic.
+/* Pictures and the "See it" explorers. Every symbolic statement the explorers show is looked up from the
+   proved bank (BANK.facts, values, pairs, sets, balance, grid). Number labels use exact arithmetic.
+   The pictures that follow a learner's own working (live) draw that line itself, read by the exact engine.
    Curves are drawn with ordinary floating point: they are illustrations only. */
 (function () {
   'use strict';
@@ -181,7 +182,7 @@
   }
 
   /* ---------- area model ---------- */
-  function areaSvg(cols, rows, cell) { // cols, rows: [{len, label}], cell(r, c) -> label
+  function areaSvg(cols, rows, cell, label) { // cols, rows: [{len, label}], cell(r, c) -> label
     var totalC = cols.reduce(function (t, c) { return t + c.len; }, 0), totalR = rows.reduce(function (t, c) { return t + c.len; }, 0);
     var u = Math.max(12, Math.min(30, Math.floor(330 / totalC), Math.floor(230 / totalR)));
     var ox = 46, oy = 34, W = ox + totalC * u + 16, H = oy + totalR * u + 14, s = '', x, y = oy;
@@ -198,7 +199,7 @@
       s += '<text x="' + (ox - 10) + '" y="' + (y + r.len * u / 2 + 6) + '" font-size="16" text-anchor="end" class="mt" font-weight="600">' + esc(r.label) + '</text>';
       y += r.len * u;
     });
-    return svg(W, H, s, 'Area model');
+    return svg(W, H, s, label || 'Area model');
   }
 
   /* ---------- small control helpers ---------- */
@@ -437,16 +438,19 @@
     var s = { lx: l.x, lu: l.u, rx: r.x, ru: r.u };
     if ((s.ru - s.lu) / (s.lx - s.rx) < 0) return ''; // a bag cannot hold a negative amount
     var solved = A.balSolved(s), val = s.lx ? s.ru : s.lu;
-    return '<div class="pic">' + balanceSvg(s, 0, val, solved) + '</div><p class="note">' + (solved
+    return '<div class="pic bal">' + balanceSvg(s, 0, val, solved) + '</div><p class="note">' + (solved
       ? 'One bag balances a weight of ' + val + '. That is what this line says.'
       : 'This line as a scale. Each bag hides the same number, <span class="m"><i>' + v + '</i></span>. Each small square weighs 1' + (Math.max(s.lu, s.ru) > 12 ? ', and a block weighs the number written on it' : '') + '. A legal move does the same thing to both pans, so the scale stays level.') + '</p>';
   }
   function gridSvg(g, reveal) {
     function side(list) { return list.map(function (t) { return { len: /[a-z]/.test(t) ? 5 : 3, label: pretty(t) }; }); }
-    return areaSvg(side(g.cols), side(g.rows), function (r, c) {
+    function cell(r, c) {
       var a = g.rows[r], b = g.cols[c], f = B.grid && (B.grid[a + ' * ' + b] || B.grid[b + ' * ' + a]);
       return reveal && f ? pretty(f.b) : pretty(a) + ' × ' + pretty(b);
-    });
+    }
+    var said = 'Multiplication grid. Rows: ' + g.rows.map(pretty).join(', ') + '. Columns: ' + g.cols.map(pretty).join(', ') + '. Cells, row by row: ' +
+      g.rows.map(function (x, r) { return g.cols.map(function (y, c) { return cell(r, c); }).join(', '); }).join('; ') + '.';
+    return areaSvg(side(g.cols), side(g.rows), cell, said);
   }
   function liveGrid(start, cur, kind) {
     var gs, reveal, note;
@@ -454,15 +458,17 @@
       if (cur.t !== 'rel' || cur.op !== '=') return '';
       var za = A.toPoly(cur.a).size === 0, zb = A.toPoly(cur.b).size === 0;
       if (za === zb) return '';
-      gs = A.gridOf(za ? cur.b : cur.a).filter(function (g) { return g.rows.length > 1; });
+      var side = za ? cur.b : cur.a;
+      if (A.signedTerms(side, 1).length !== 1) return ''; // only when that side is one product and nothing else
+      gs = A.gridOf(side).filter(function (g) { return g.rows.length > 1; });
       if (gs.length !== 1) return '';
       reveal = true; note = 'The factorised side as a multiplication grid. Each cell is its row times its column, and together the cells make that side.';
     } else {
       gs = A.gridOf(start);
       if (!gs.length || gs.length > 2) return '';
       reveal = cur !== start && A.brackets(cur) === 0;
-      note = reveal ? 'Each cell is one term of the multiplied-out line: its row times its column. Cells with the same letters are like terms.'
-        : 'A multiplication grid for the brackets. Each cell is its row times its column. Work out each cell, and the cells are the terms of your next line.';
+      note = reveal ? 'Each cell is its row times its column. Together the cells are what the brackets multiply out to.'
+        : 'A multiplication grid for the brackets. Each cell is its row times its column. Work out each cell: together the cells are what the brackets become.';
     }
     return '<div class="pic grids">' + gs.map(function (g) { return gridSvg(g, reveal); }).join('') + '</div><p class="note">' + note + '</p>';
   }
@@ -477,10 +483,12 @@
     }
     var names = Object.keys(letters).sort();
     if (!gs.length || gs.length > 8 || total > 44 || names.length > 2) return '';
-    var W = 520, x = 8, y = 6, rowH = 58, s = '', size = { u: [11, 11], b: [11, 40], q: [40, 40] };
+    var W = 520, x = 8, y = 6, rowH = 74, s = '', size = { u: [11, 11], b: [11, 40], q: [40, 40] };
     gs.forEach(function (g, gi) {
       var w = size[g.kind][0], h = size[g.kind][1], gw = g.n * (w + 4) + 26;
       if (x + gw > W && x > 8) { x = 8; y += rowH; }
+      var name = g.kind === 'u' ? String(g.n) : (g.n === 1 ? '' : g.n) + g.v + (g.kind === 'q' ? '²' : ''); // what this group is, written under it
+      s += '<text x="' + (x + 18 + (g.n * (w + 4) - 4) / 2) + '" y="' + (y + 62) + '" font-size="14" text-anchor="middle" class="mt">' + name + '</text>';
       if (gi > 0 || g.neg) s += '<text x="' + (x + 6) + '" y="' + (y + 28) + '" font-size="18" text-anchor="middle" class="mt">' + (g.neg ? '−' : '+') + '</text>';
       x += 18;
       var col = g.kind === 'u' ? 'var(--ink)' : names.indexOf(g.v) === 0 ? 'var(--accent)' : 'var(--margin)';
@@ -490,10 +498,14 @@
       }
       x += 8;
     });
-    var key = names.map(function (v) { return 'bars are <span class="m"><i>' + v + '</i></span>'; });
-    if (gs.some(function (g) { return g.kind === 'q'; })) key.push('big squares are a letter squared');
-    key.push('small squares are 1');
-    return '<div class="pic">' + svg(W, y + rowH, s, 'The terms of this line as pieces') + '</div><p class="note">This line as pieces: ' + key.join(', ') + '. Dashed pieces are being taken away. Only pieces of the same shape and colour can be counted together.</p>';
+    function has(kind) { return gs.some(function (g) { return g.kind === kind; }); }
+    var key = [];
+    if (has('b')) key.push('each bar is one of a letter');
+    if (has('q')) key.push('each big square is a letter squared');
+    if (has('u')) key.push('each small square is 1');
+    var said = 'The terms of this line as pieces: ' + gs.map(function (g, i) { return (g.neg ? 'take away ' : i ? 'add ' : '') + g.n + ' ' + (g.kind === 'u' ? 'ones' : g.kind === 'q' ? g.v + ' squared' : g.v); }).join(', ');
+    return '<div class="pic">' + svg(W, y + rowH, s, said) + '</div><p class="note">This line as pieces: ' + key.join(', ') + '. The label under each group says what it is.' +
+      (gs.some(function (g) { return g.neg; }) ? ' Dashed pieces are being taken away.' : '') + ' Only groups of the same kind, with the same letter, can be counted together.</p>';
   }
   function live(it, task, start, cur) {
     try {

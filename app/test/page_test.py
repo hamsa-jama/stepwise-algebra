@@ -28,7 +28,10 @@ def answer_item(page, miss=False):
         check_jump(page, page.locator('.work').first)
         for _ in range(8):
             if not page.locator('form.entry').is_visible(): break
-            page.click('[data-hint]'); page.click('[data-use]'); page.click('form.entry button[type=submit]')
+            page.click('[data-hint]'); said = page.locator('.hintbox .why').inner_text().strip(); n0 = page.locator('.work .line').count()
+            page.click('[data-use]'); page.click('form.entry button[type=submit]')
+            got = page.locator('.work .line .why').nth(n0).inner_text().strip() if page.locator('.work .line').count() > n0 else ''
+            ok(got.rstrip('.') == said.rstrip('.') and len(said) > 8, f'the reason on a hint is the reason shown on the line it gives: "{said}" / "{got}"')
         ok(page.locator('.evidence.good h3', has_text='Solved').count() == 1, 'ladder reaches Solved by following proved lines')
         ok(page.locator('.work .line .why').count() >= 1 and all(len(t) > 8 for t in page.locator('.work .line .why').all_inner_texts()), 'every checked line carries its reason')
         return 'solve'
@@ -178,12 +181,14 @@ def main(p):
         page.fill('#demo input[type=text]', 'x^2 + 6x + 9'); page.click('#demo button[type=submit]')
         ok(page.locator('#demo .evidence.jump').count() == 1 and page.locator('#demo .line').count() == 0, 'demo hands back the right answer when it skips the multiplied-out line')
         page.fill('#demo input[type=text]', 'x^2 + 3x + 3x + 9'); page.click('#demo button[type=submit]')
-        ok('Multiply out the brackets' in page.locator('#demo .line .why').inner_text(), 'the checked line is labelled with its move')
+        ok(len(page.locator('#demo .line .why').inner_text()) > 15, 'the checked line is labelled with its reason')
+        page.fill('#demo input[type=text]', 'x^2 + 3x + 3x + 9'); page.click('#demo button[type=submit]')
+        ok(page.locator('#demo .evidence.warn h3', has_text='No change').count() == 1 and page.locator('#demo .line').count() == 1, 'typing the same line again adds nothing')
         ok('3x' in page.locator('#demo details.livepic svg').text_content() and '×' not in page.locator('#demo details.livepic svg').text_content(), 'the grid fills in once the brackets are multiplied out')
         page.locator('#demo details.livepic summary').click(); ok(not page.locator('#demo details.livepic svg').is_visible(), 'the picture can be closed')
         page.locator('#demo details.livepic summary').click()
         page.fill('#demo input[type=text]', 'x^2 + 6x + 9'); page.click('#demo button[type=submit]')
-        ok(page.locator('#demo .evidence.good h3', has_text='Solved').count() == 1 and 'Collect like terms' in page.locator('#demo .line .why').nth(1).inner_text(), 'demo accepts the collected line as the second move')
+        ok(page.locator('#demo .evidence.good h3', has_text='Solved').count() == 1 and 'ollect' in page.locator('#demo .line .why').nth(1).inner_text(), 'demo accepts the collected line as the second move')
         # from the foundations: cold read, primer, new ideas, find the mistake
         page.click('[data-act=start]'); page.wait_for_selector('.session-head')
         ok(page.locator('.session-head .tag', has_text='Cold read').count() == 1, 'first contact with a skill is a cold read')

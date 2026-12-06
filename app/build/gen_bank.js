@@ -50,6 +50,7 @@ function validate(it) {
       if (!A.sameSides(res, cur)) throw new Error('operation does not give the line in ' + it.id + ': ' + s.to);
     }
     if (A.toText(cur) === A.toText(prev)) throw new Error('step changes nothing in ' + it.id + ': ' + s.to);
+    if (/(^|[^0-9.])1[a-z]/.test(s.to) || /(^|[^0-9.])1[a-z]/.test(it.start)) throw new Error('a coefficient of 1 is written out in ' + it.id + ': ' + it.start + ' -> ' + s.to);
     const size = A.stepSize(tk, prev, cur); // the app asks for one move per line, so every model line must be one move
     if (!size.one) throw new Error('model step is more than one move in ' + it.id + ': ' + A.toText(prev) + ' -> ' + s.to);
     prev = cur;
@@ -291,7 +292,7 @@ take(range(2, 9), 2).forEach(a => add(bank.items, qd(2, `x^2 + ${a}x = 0`)));
 take(range(2, 9), 2).forEach(a => add(bank.items, qd(2, `x^2 - ${a}x = 0`)));
 take(range(2, 9), 3).forEach(a => add(bank.items, qd(2, `x^2 = ${a}x`)));
 take(combos(range(1, 7), range(1, 7)).filter(([p, q]) => p < q), 3).forEach(([p, q]) => add(bank.items, qd(3, `x^2 + ${p + q}x = -${p * q}`)));
-take(combos(range(1, 7), range(1, 7)).filter(([p, q]) => p < q), 3).forEach(([p, q]) => add(bank.items, qd(3, `x^2 = ${q - p}x + ${p * q}`)));
+take(combos(range(1, 7), range(1, 7)).filter(([p, q]) => p < q), 3).forEach(([p, q]) => add(bank.items, qd(3, 'x^2 = ' + sum([[q - p, 'x'], [p * q, '']]))));
 take(range(2, 7), 3).forEach(p => add(bank.items, qd(3, qtext(2 * p, p * p) + ' = 0')));
 add(bank.worked, qd(1, 'x^2 + 2x - 15 = 0'));
 

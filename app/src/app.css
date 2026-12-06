@@ -320,3 +320,5 @@ table.tries th:first-child { white-space: nowrap; }
 .hintbox .why, .model .why { display: block; color: var(--muted); font-size: 14.5px; }
 .model li .m { font-size: 20px; }
 @media (max-width: 640px) { .livepic { margin-left: 74px; margin-right: 10px; } }
+.livepic .pic.bal { overflow-x: auto; }
+.livepic .pic.bal svg { min-width: 420px; max-width: none; }

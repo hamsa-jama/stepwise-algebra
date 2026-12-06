@@ -7,7 +7,8 @@ one line at a time. Every line gets a verdict with evidence:
   the move it made, such as "Subtract 6 from both sides".
 - **Broken here**: it does not, and the app shows a number that proves it.
 - **Right, but more than one step**: the line is correct but does two things at once. It is handed back,
-  with no penalty, and the learner writes the line in between. One move per line is required.
+  with no penalty and a note on what to split, and the learner writes the line in between. One move per
+  line is required.
 - **Can't check yet**: the checker will not guess. Split the step into smaller ones.
 
 Understanding comes first. Three skills open with an **investigation**: one real question worked in the five
@@ -26,11 +27,11 @@ Third release: one move per line is required, each line shows its reason, and a 
 | Checking engine (`app/src/engine.js`) | 18,068 test assertions pass. |
 | Question bank (`app/build/gen_bank.js`) | 332 practice questions, 37 find-the-mistake tasks, 24 always/sometimes/never questions, 11 worked examples, 11 skills, 3 investigations (25 claims and 14 worked routes), 184 multiplication-grid cells. |
 | Lean proofs of the bank (`lean/Algebra/Cert`) | 1,593 theorems, zero errors, zero warnings, standard axioms only. |
-| One move per line (`stepSize` in `app/src/engine.js`) | 2,523 test assertions pass. Every line of every model solution is accepted as one move. A jump straight to the answer is handed back in all 183 multi-step questions, and 252 of 266 two-moves-in-one lines are handed back. The 14 let through are deliberate: writing a square as a product first is optional, and taking everything to one side counts as one move. |
+| One move per line (`stepSize` in `app/src/engine.js`) | 6,283 test assertions pass. Every line of every model solution is accepted as one move. A jump straight to the answer is handed back in all 183 multi-step questions, and 253 of 266 two-moves-in-one lines are handed back. The 13 let through are deliberate: 10 where a square goes straight to its four terms (writing it as a product first is optional) and 3 where two terms are taken to one side, leaving 0. A sweep of over 2,500 single moves on linear equations and inequalities checks that each is accepted and labelled with the move that was made. |
 | Engine checked against Lean (`lean/Algebra/Fuzz`) | 6,043 engine verdicts each confirmed by a Lean theorem. |
-| Learner model (`app/src/model.js`) | 5,293 test assertions pass. |
+| Learner model (`app/src/model.js`) | 5,298 test assertions pass. |
 | Investigations (`app/src/investigate.js`) | 307 test assertions pass: every stage points at proved data, proved answers are accepted, tempting ones are refuted with a witness. |
-| App (`app/src/app.js`, `runners.js`, `investigate.js`, `pictures.js`) | Walked through in headless Chrome on a desktop and a phone-sized screen, including every investigation from start to finish, jumps being handed back and the pictures of each line: 1,100 checks, no console errors, no sideways scrolling. |
+| App (`app/src/app.js`, `runners.js`, `investigate.js`, `pictures.js`) | Walked through in headless Chrome on a desktop and a phone-sized screen, including every investigation from start to finish, jumps being handed back, the pictures of each line, and every hint's reason matching the line it gives: 1,250 checks, no console errors, no sideways scrolling. |
 
 ## How it teaches
 
@@ -38,12 +39,12 @@ Third release: one move per line is required, each line shows its reason, and a 
   before any method is shown, test it against a picture, a table or a graph, explain why the result holds
   and why the tempting answer fails, compare two proved routes side by side, then vary one condition at a
   time up to the general rule.
-- **One move per line, with its reason.** A correct line that skips a step is handed back with a note
-  naming the two moves it combined. Model solutions and hints show one move per line with the reason.
+- **One move per line, with its reason.** A correct line that skips a step is handed back with a note on
+  what to split. Model solutions and hints show one move per line with the reason.
 - **A picture of the line you just had checked**, where one helps: a balance scale for an equation, a
   multiplication grid for brackets, pieces for like terms. It can be closed.
-- **Plenty of practice before a skill counts.** A skill is proficient only after at least six worked
-  answers, and the memory model then brings it back over days and weeks.
+- **Plenty of practice before a skill counts.** Unless the learner tests out, a skill is proficient only
+  after at least six answers, and the memory model then brings it back over days and weeks.
 - **Sessions** of mixed questions. Due reviews come first, then new ideas aimed at about 85% predicted success.
 - **Cold read, then investigation or primer.** The first question of a new skill comes before its explanation.
 - **Confidence before every answer.** A wrong answer you were certain about is flagged and comes back first.
@@ -58,10 +59,11 @@ Third release: one move per line is required, each line shows its reason, and a 
 ## What "no errors" covers
 
 1. **Proved in Lean before release:** every question, answer, worked step, named operation, stored
-   counterexample, every symbolic statement shown by the pictures (including every cell of every
-   multiplication grid), and every result, route and piece of arithmetic an investigation states.
-2. **Exact but not proved:** the live checking of lines a learner types, and the judgement of whether a
-   correct line is one move or several (a judgement about the size of a step, never about whether it is true). It uses exact fractions, accepts
+   counterexample, every symbolic statement shown by the primer explorers, every cell of every
+   multiplication grid, and every result, route and piece of arithmetic an investigation states.
+2. **Exact but not proved:** the live checking of lines a learner types; the judgement of whether a
+   correct line is one move or several, and the label put on it (judgements about the size and kind of a
+   step, never about whether it is true); and the balance scale and pieces drawn from the learner's own line. It uses exact fractions, accepts
    only when two independent methods agree, was tested against Lean on 6,043 cases, and refuses when unsure.
    Of the test cases, 60 came back "can't check" and 6 correct verdicts had no Lean proof template.
 3. **Reviewed by people only:** wording, curve shapes, syllabus coverage.

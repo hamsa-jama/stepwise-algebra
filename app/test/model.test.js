@@ -64,6 +64,15 @@ function simulate(pRight, days, conf) {
 }
 const good = simulate(1, 40);
 ok(bank.skills.every(s => M.proficient(good.st, s.id)), 'a learner who is always right becomes proficient everywhere');
+// plenty of practice first: five answers are never enough, however good; six can be
+(function () {
+  const st = M.fresh(0), s = M.sk(st, 'sub');
+  s.n = 5; s.theta = 3; s.recent = [1, 1, 1, 1, 1]; ok(!M.proficient(st, 'sub'), 'five right answers do not make a skill proficient');
+  s.n = 6; ok(M.proficient(st, 'sub'), 'six answers with high ability do');
+  s.theta = 0; s.recent = [1, 1, 1, 1, 1, 0]; ok(M.proficient(st, 'sub'), 'six answers with five right do');
+  s.recent = [1, 1, 1, 0, 0, 1]; ok(!M.proficient(st, 'sub'), 'six answers with four right do not');
+  s.n = 0; s.recent = []; s.out = true; ok(M.proficient(st, 'sub') && M.MIN_ANSWERS === 6, 'testing out still counts');
+})();
 ok(Object.keys(good.st.cards).length === cards.length, 'every idea gets introduced: ' + Object.keys(good.st.cards).length + '/' + cards.length);
 ok(good.primers === bank.skills.length, 'one primer per skill after its cold read: ' + good.primers);
 ok(good.maxReviewShare <= 0.8, 'reviews leave room for new material: ' + good.maxReviewShare);

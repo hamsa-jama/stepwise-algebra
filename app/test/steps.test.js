@@ -10,7 +10,7 @@ const all = [...bank.items, ...bank.worked, ...bank.extra];
 const taskOf = it => { const t = { kind: it.kind, v: it.vars[0] }; if (it.env) { t.env = {}; for (const k in it.env) t.env[k] = A.qparse(it.env[k]); } if (it.goal) t.goal = it.goal; return t; };
 const rich = t => t.replace(/`([^`]+)`/g, (m, e) => A.toText(A.parse(e)));
 
-let skips = 0, caught = 0, ends = 0;
+let skips = 0, caught = 0, ends = 0, letSquare = 0, letSide = 0;
 all.forEach(it => {
   const task = taskOf(it), lines = [it.start, ...it.steps.map(s => s.to)].map(t => A.parse(t, { vars: it.vars }));
   for (let i = 1; i < lines.length; i++) {
@@ -21,7 +21,13 @@ all.forEach(it => {
   for (let i = 2; i < lines.length; i++) {
     skips++; const r = A.stepSize(task, lines[i - 2], lines[i]);
     if (!r.one) caught++;
-    else ok(['twice', 'dots'].includes(it.steps[i - 2].why) || r.move === 'clear', it.id + ': a let-through pair is one of the deliberate ones (writing a square as a product, or taking everything to one side): ' + A.toText(lines[i - 2]) + ' -> ' + A.toText(lines[i]));
+    else { // only two kinds of pair are let through on purpose
+      const first = it.steps[i - 2].why, second = it.steps[i - 1].why;
+      const squareWrittenOut = first === 'twice'; // (x + 3)^2 may go straight to its four terms: writing it as a product first is optional
+      const oneSide = typeof first === 'object' && typeof second === 'object' && ['add', 'sub'].includes(first.op) && ['add', 'sub'].includes(second.op) && A.toPoly(lines[i].b).size === 0; // two terms taken to one side, leaving 0
+      ok(squareWrittenOut || oneSide, it.id + ': a let-through pair is one of the two deliberate kinds: ' + A.toText(lines[i - 2]) + ' -> ' + A.toText(lines[i]));
+      if (squareWrittenOut) letSquare++; else letSide++;
+    }
   }
   if (lines.length > 2) {
     ends++;
@@ -33,7 +39,7 @@ all.forEach(it => {
 });
 ok(ends >= 170, 'the bank has many multi-step questions: ' + ends);
 ok(caught / skips >= 0.9, 'at least 90% of two-moves-in-one lines are turned away: ' + caught + ' of ' + skips);
-console.log('two moves in one line turned away: ' + caught + ' of ' + skips + '; straight to the answer turned away: ' + ends + ' of ' + ends);
+console.log('two moves in one line turned away: ' + caught + ' of ' + skips + ' (let through on purpose: ' + letSquare + ' squares written out, ' + letSide + ' everything to one side); straight to the answer turned away: ' + ends + ' of ' + ends);
 
 const S = (kind, a, b, env) => A.stepSize({ kind, v: 'x', env }, A.parse(a, { vars: ['x'] }), A.parse(b, { vars: ['x'] }));
 const one = (kind, a, b, move, env) => { const r = S(kind, a, b, env); ok(r.one && (!move || r.move === move), a + '  ->  ' + b + '  is one move' + (move ? ' (' + move + '), got ' + (r.one ? r.move : 'a jump') : '')); return r; };
@@ -67,7 +73,7 @@ jump('solve', 'x(x + 2) = 35', 'x = 5 or x = -7'); jump('solve', '(x + 3)^2 = 0'
 // expressions
 one('expand', '5(x + 6)', '5x + 30', 'expand'); one('expand', '(x + 2)(x + 9)', 'x^2 + 9x + 2x + 18', 'expand'); one('expand', 'x^2 + 9x + 2x + 18', 'x^2 + 11x + 18', 'collect');
 one('expand', '(x + 7)^2', '(x + 7)(x + 7)', 'rewrite'); one('expand', '(x + 7)^2', 'x^2 + 7x + 7x + 49', 'expand'); one('expand', '2(x + 5) + 2(x + 5)', '2x + 10 + 2(x + 5)');
-one('expand', '(x + 2)(x + 9)', 'x(x + 9) + 2(x + 9)', 'rewrite'); one('expand', 'x(x + 9) + 2(x + 9)', 'x^2 + 9x + 2x + 18', 'expand');
+one('expand', '(x + 2)(x + 9)', 'x(x + 9) + 2(x + 9)', 'part'); one('expand', 'x(x + 9) + 2(x + 9)', 'x^2 + 9x + 2x + 18', 'expand');
 jump('expand', '(x + 2)(x + 9)', 'x^2 + 11x + 18'); jump('expand', '(x + 7)^2', 'x^2 + 14x + 49'); jump('expand', '2(x + 5) + 2(x + 5)', '4x + 20'); jump('expand', '3(x + 2) + 4', '3x + 10');
 jump('expand', '(x + 3)^2 - x^2', '6x + 9');
 one('simplify', '3x + 4 + 5x + 3', '8x + 7', 'collect'); one('simplify', '3x + 4 + 5x + 3', '8x + 4 + 3', 'collect');
@@ -79,6 +85,57 @@ const env = { x: A.qparse('4') }, neg = { x: A.qparse('-3') };
 one('substitute', '2x + 8', '2*4 + 8', 'put', env); one('substitute', '2*4 + 8', '8 + 8', 'calc', env); one('substitute', '2*4 + 8', '16', 'calc', env);
 one('substitute', 'x^2 + 1', '(-3)^2 + 1', 'put', neg); one('substitute', '5 - x', '5 - (-3)', 'put', neg);
 jump('substitute', '2x + 8', '16', env); jump('substitute', '2x + 8', '8 + 8', env); jump('substitute', 'x^2 + 1', '10', neg);
+
+// arithmetic inside brackets of plain numbers is arithmetic, not multiplying out
+one('solve', '6x + 2 = 50', '6x = 50 - 2', 'sub'); one('solve', '6x = 50 - 2', 'x = (50 - 2)/6', 'scale'); one('solve', 'x = (50 - 2)/6', 'x = 48/6', 'arith'); one('solve', 'x = (50 - 2)/6', 'x = 8'); one('solve', 'x = 48/6', 'x = 8', 'arith');
+one('solve', 'x = 2(3 + 1)', 'x = 2*4'); one('solve', 'x = 2(3 + 1)', 'x = 8'); one('solve', 'x < (11 - 14)/(-3)', 'x < 1');
+one('simplify', '3x + 4 + 5x + 3', '(3 + 5)x + 4 + 3', 'rewrite'); one('simplify', '(3 + 5)x + 4 + 3', '8x + 4 + 3', 'collect'); one('simplify', '(3 + 5)x + 4 + 3', '8x + 7', 'collect');
+// like brackets added together: nothing is multiplied out
+one('expand', '2(x + 2) + 5(x + 2)', '7(x + 2)', 'collect'); one('expand', '2(x + 2) + 5(x + 2)', '(2 + 5)(x + 2)', 'rewrite'); one('expand', '7(x + 2)', '7x + 14', 'expand');
+one('expand', '2(x + 5) + 2(x + 5)', '2x + 10 + 2(x + 5)', 'part'); jump('expand', '2(x + 5) + 2(x + 5) + 3', '2x + 13 + 2(x + 5)'); jump('expand', '2(3(x + 1) + 4)', '2(3x + 7)'); jump('expand', '(x + 3)^2 - x^2', '3(2x + 3)');
+// the sides swapped as well: the label says so, and says what happens to the sign
+const lab = (a, b, want) => { const r = S('solve', a, b); ok(r.one && r.label === want, a + '  ->  ' + b + '  is labelled "' + want + '", got "' + (r.one ? r.label : 'a jump') + '"'); };
+lab('3 < x', 'x > 3', 'Swap the two sides, which turns the sign round'); lab('8 = 2x', '2x = 8', 'Swap the two sides');
+lab('9 < 3x', 'x > 3', 'Divide both sides by `3`, then swap the sides, which turns the sign round');
+lab('-3x > -3', '1 > x', 'Divide both sides by `-3`, which turns the sign round, then swap the sides, which turns the sign round again');
+lab('-3x > -3', 'x < 1', 'Divide both sides by `-3`, which turns the sign round');
+lab('3 <= 5 + x', 'x >= -2', 'Subtract `5` from both sides, then swap the sides, which turns the sign round');
+lab('8 = 2x', 'x = 4', 'Divide both sides by `2`, then swap the sides'); lab('0 = x^2 - x - 6', '(x - 3)(x + 2) = 0', 'Factorise, then swap the sides');
+jump('solve', '10 = 2(x + 1) + 3x + 4', '5x + 6 = 10');
+// multiplying by -1 with the letter on either side
+lab('-12 = -x', 'x = 12', 'Divide both sides by `-1`, then swap the sides'); lab('-x = 5', 'x = -5', 'Divide both sides by `-1`'); lab('-x = 5', '-5 = x', 'Divide both sides by `-1`, then swap the sides');
+lab('-x > 2', 'x < -2', 'Divide both sides by `-1`, which turns the sign round'); lab('-x > 2', '-2 > x', 'Divide both sides by `-1`, which turns the sign round, then swap the sides, which turns the sign round again');
+// dividing must not multiply brackets out as well
+one('solve', '2(x + 3) = 10', 'x + 3 = 5', 'scale'); one('solve', '(x + 1)/2 = 3', 'x + 1 = 6', 'scale'); jump('solve', '2(x + 3) + 4(x - 1) = 20', '3x + 1 = 10');
+// a number in front of a factor, and a square equal to 0
+one('solve', '2x(x + 2) = 0', '2x = 0 or x + 2 = 0', 'zero'); one('solve', '2x(x + 2) = 0', 'x = 0 or x + 2 = 0', 'zero'); one('solve', 'x^2 = 0', 'x = 0', 'zero'); one('solve', 'x^2 = 0', 'x = 0 or x = 0', 'zero');
+
+// every single move on a linear equation or inequality is accepted and labelled with what was done
+(function () {
+  let seed = 7, made = 0; const rnd = n => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed % n; };
+  const lin = (a, b) => (a === 0 ? String(b) : (a === 1 ? 'x' : a === -1 ? '-x' : a + 'x') + (b === 0 ? '' : b > 0 ? ' + ' + b : ' - ' + (-b)));
+  for (let t = 0; t < 4000; t++) {
+    const a = rnd(13) - 6, b = rnd(21) - 10, c = rnd(13) - 6, d = rnd(21) - 10, op = ['=', '<', '>', '<=', '>='][rnd(5)];
+    if (a === c) continue;
+    const prev = A.parse(lin(a, b) + ' ' + op + ' ' + lin(c, d), { vars: ['x'] });
+    const kinds = ['add', 'sub', 'mul', 'div'], kind = kinds[rnd(4)];
+    const k = kind === 'add' || kind === 'sub' ? (rnd(2) ? String(1 + rnd(9)) : (rnd(5) + 1 === 1 ? '' : String(rnd(5) + 2)) + 'x') : String([2, 3, 4, 5, -1, -2, -3][rnd(7)]);
+    let cur; try { cur = A.applyBoth(prev, kind, k); } catch (e) { continue; }
+    if (A.toText(cur) === A.toText(prev) || A.compareStatements(prev, cur, 'x').verdict !== 'proved') continue;
+    const r = A.stepSize({ kind: 'solve', v: 'x' }, prev, cur), neg = /^-/.test(k), ineq = op !== '=';
+    const pa = A.toPoly(prev.a), pb = A.toPoly(prev.b), ca = A.toPoly(cur.a), cb = A.toPoly(cur.b);
+    if (A.pEq(ca, pb) && A.pEq(cb, pa)) continue; // the move happens to be the same as swapping the sides
+    made++;
+    let want;
+    if (kind === 'add' || kind === 'sub') want = (kind === 'add' ? 'Add `' + k + '` to both sides' : 'Subtract `' + k + '` from both sides');
+    else if (kind === 'div') want = (k === '-1' ? 'Divide both sides by `-1`' : 'Divide both sides by `' + k + '`') + (ineq && neg ? ', which turns the sign round' : '');
+    else want = (k === '-1' ? 'Divide both sides by `-1`' : 'Multiply both sides by `' + k + '`') + (ineq && neg ? ', which turns the sign round' : '');
+    const alt = kind === 'add' || kind === 'sub' ? 'Take everything to one side, leaving 0' : null; // adding or subtracting a whole side is described that way
+    if (!(r.one && (r.label === want || (alt && r.label === alt && (ca.size === 0 || cb.size === 0))))) { ok(false, A.toText(prev) + '  ->  ' + A.toText(cur) + '  (' + kind + ' ' + k + ') should be one move labelled "' + want + '", got ' + (r.one ? '"' + r.label + '"' : 'a jump: ' + r.why)); }
+    else ok(true, '');
+  }
+  ok(made > 2500, 'many single moves were tried: ' + made);
+})();
 
 // the counters the rule is built on
 [['(x + 2)(x + 9)', 4, 1], ['x^2 + 9x + 2x + 18', 4, 0], ['x^2 + 11x + 18', 3, 0], ['(x + 7)^2', 4, 1], ['2(x + 5) + 2(x + 5)', 4, 2], ['((x + 3) - x)((x + 3) + x)', 9, 1], ['3(2x + 3)', 2, 1], ['5 - (x + 2)', 3, 0], ['(2x + 4)/2', 2, 1]]
