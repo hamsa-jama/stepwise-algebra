@@ -247,6 +247,12 @@ table.vals td.t { color: var(--good); } table.vals td.f { color: var(--bad); }
 .given.big { font-size: 28px; }
 .given.big .m { white-space: normal; }
 .own { align-items: center; margin-top: 4px; }
+.final, .finalfb { min-width: 0; }
+.final { display: block; margin-top: 8px; }
+.final label { display: block; font-weight: 600; }
+.final input { display: block; width: 190px; max-width: 100%; margin: 6px 0 8px; padding: 6px 10px; font: 19px var(--math); border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--sheet); }
+.finalfb p { margin: 8px 0 0; }
+.answer { font-weight: 600; }
 .own input { flex: 0 0 90px; padding: 6px 10px; font: 19px var(--math); border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--sheet); }
 .lesson-acts { margin: 0 0 12px; }
 .section-head { margin-top: 22px; }

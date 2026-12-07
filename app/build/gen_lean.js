@@ -207,6 +207,11 @@ function chain(it) {
   });
   if (it.steps.length > 1) { // the final answer, checked directly against the question as well
     const note = `${it.id} answer: ${it.start}  ->  ${it.steps[it.steps.length - 1].to}`;
+    if (it.wants && it.wants.expr !== v) { // the quantity the situation asks for, worked out from the solved letter
+      const solved = it.steps[it.steps.length - 1].to.split(' = ')[1], env = { [v]: solved }, e = P(it.wants.expr, vars);
+      substCert(f, e, P(it.wants.put), env, true, `${it.id}: ${it.wants.what} is ${it.wants.expr}, written ${it.wants.put} when ${v} = ${solved}`);
+      substCert(f, e, P(it.wants.value), env, true, `${it.id}: ${it.wants.what} is ${it.wants.value} when ${v} = ${solved}`);
+    }
     if (it.kind === 'solve') {
       if (iffProof(start, prev, v)) iffCert(f, start, prev, v, note);
     } else if (it.kind === 'formula') formulaIffCert(f, start, prev, v, note);

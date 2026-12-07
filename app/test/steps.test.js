@@ -206,6 +206,18 @@ const jump = (kind, a, b, env) => { const r = S(kind, a, b, env); ok(!r.one, a +
   // using a formula: each number goes in place of its letter
   { const U = { kind: 'substitute', v: 'u', env: { u: A.Q(4), a: A.Q(5), t: A.Q(5) } }, pu = A.stepSize(U, Pf('u + at'), Pf('4 + 5*5'));
     ok(pu.one && pu.label === 'Put each number in place of its letter' && !A.stepSize(U, Pf('u + at'), Pf('29')).one && /each number in place of its letter/.test(A.stepSize(U, Pf('u + at'), Pf('29')).why), 'with several letters the wording is plural'); }
+  // a final formula is tidy: nothing left to cancel, collect or work out
+  { const F2 = t => A.finished(T('x'), Pf(t));
+    ['x = (y - 5)/3', 'x = y/3 - 5/3', 'x = 2(y - 3)', 'x = 9y/5 + 32', 'x = 2a/b', 'x = (15 - y)/4', 'x = -(5 - y)/3', 'x = 0.5y', 'x = y - 12', 'x = a(y - b)'].forEach(t => ok(F2(t).done, t + '  is a finished formula'));
+    ['x = (2y - 6)/2', 'x = 4y/2', 'x = (y - 5)/3 + 0', 'x = y + y - 5', 'x = (y - 2 - 3)/4', 'x = 2(y - 6)/4', 'x = at/t', 'x = (ab + ac)/a', 'x = a/(b/2)', 'x = 1y', 'x = y/1', 'x = 6/4 + y'].forEach(t => { const r = F2(t); ok(!r.done && /tidy the other side/.test(r.note), t + '  is asked to be tidied'); });
+    ok(all.filter(it => it.kind === 'formula').every(it => !A.untidy(A.parse(it.steps[it.steps.length - 1].to, { vars: it.vars }).b)), 'every model answer to a formula question is tidy'); }
+  // a final answer has no multiplication sign beside a letter
+  { const fz = (kind, t, v) => A.finished({ kind, v: v || 'x' }, A.parse(t, V));
+    [['simplify', '3*y', 'write 3y.'], ['express', '3*(x + 2)', 'write 3(x + 2).'], ['factorise', '6*(x + 2)', 'write 6(x + 2).'], ['formula', 'x = 3*y', 'write x = 3y.'], ['express', 'x*y', 'write xy.'], ['express', 'x*3', 'already means multiply']].forEach(([k, t, say]) => { const r = fz(k, t); ok(!r.done && /leave out the multiplication sign/.test(r.note) && r.note.indexOf(say) >= 0, k + ': ' + t + '  is not a finished answer: ' + r.note); });
+    [['simplify', '3y'], ['express', '3(x + 2)'], ['factorise', '6(x + 2)'], ['formula', 'x = 3y'], ['solve', 'x = 3'], ['powers', 'x^5']].forEach(([k, t]) => ok(fz(k, t).done, k + ': ' + t + '  is a finished answer'));
+    ok(A.finished({ kind: 'substitute', v: 'x', env: { x: A.Q(2) } }, A.parse('12', V)).done && A.checkStep({ kind: 'simplify', v: 'y' }, A.parse('2y + y', V), A.parse('3*y', V)).verdict === 'proved', 'a multiplication sign is still fine in working lines and with plain numbers');
+    let withSign = 0; [...all, ...bank.bugs.map(b => ({ vars: b.vars, steps: [{ to: b.fix }] }))].forEach(it => { if (A.timesSign(A.parse(it.steps[it.steps.length - 1].to, { vars: it.vars }))) withSign++; });
+    ok(withSign === 0, 'no model answer in the bank ends with a multiplication sign beside a letter'); }
   const fin = (s, t) => A.finished(T(s), Pf(t)).done;
   ok(fin('a', 'a = (v - u)/t') && !fin('a', '(v - u)/t = a') && !fin('a', 'at = v - u') && !fin('a', '-a = (u - v)/t') && !fin('a', 'a = (v - u)/t + a - a') && !fin('x', '2x = y'), 'finished means the subject on its own on the left and nowhere else');
   // every formula question in the bank: each model line is the same formula as the one before and is the move it is labelled with; a slip in each line is refuted
@@ -272,20 +284,35 @@ const jump = (kind, a, b, env) => { const r = S(kind, a, b, env); ok(!r.one, a +
     [/length is (\d+) cm more than its width\. Write an expression for its perimeter/, (e, k) => e.w + (e.w + k) + e.w + (e.w + k)],
     [/£(\d+) for an adult and £(\d+) for a child/, (e, a, b) => a * e.x + b * e.y], [/fare is £(\d+), plus £(\d+) for each mile\. Write an expression/, (e, a, b) => a + b * e.m]
   ];
-  let readEq = 0, readEx = 0;
+  // what each situation asks for at the end, read from its words: [pattern, the quantity from the answer v, unit]
+  const WANT = [
+    [/length is (\d+) cm more than its width\..*then give the length of the rectangle\.$/, (v, k) => v + k, 'cm'],
+    [/A journey of `m` miles.*then give the length of the journey\.$/, v => v, 'miles'],
+    [/Ali is (\d+) years older than Sam\..*then give Ali's age\.$/, (v, k) => v + k, 'years'],
+    [/Three whole numbers in a row.*then give the largest of the three numbers\.$/, v => v + 2, ''],
+    [/pad costs (\d+) pence more than a pen\..*then give the cost of a pad\.$/, (v, k) => v + k, 'pence']
+  ];
+  let readEq = 0, readEx = 0, readWant = 0;
   all.filter(it => it.story).forEach(it => {
     ok(it.vars.every(v => it.story.indexOf('`' + v + '`') >= 0) && /^[A-Z0-9]/.test(it.story) && /\.$/.test(it.story) && rich(it.story).indexOf('`') < 0, it.id + ': the words name each letter and read as sentences');
     if (it.kind === 'solve') {
       const last = it.steps[it.steps.length - 1].to.match(/^([a-z]) = (-?\d+)$/), rule = READ.find(r => r[0].test(it.story));
       ok(last && last[1] === it.vars[0] && Number(last[2]) > 0 && rule && rule[1](Number(last[2]), ...num(it.story, rule[0])) === true, it.id + ': the answer, put back into the words, makes them true: ' + it.story);
       if (rule) readEq++;
+      const wr = WANT.find(r => r[0].test(it.story));
+      ok(!!wr === !!it.wants && !!it.wants === (it.level === 4), it.id + ': a situation with a quantity to name asks for it at the end, and only such a situation does');
+      if (wr && it.wants) {
+        readWant++; const w = it.wants, v = Number(last[2]), want = wr[1](v, ...num(it.story, wr[0]));
+        ok(Number(w.value) === want && w.unit === wr[2] && (w.unit === '' ? w.units.length === 0 : w.units.indexOf(w.unit) >= 0) && A.qeq(A.evalAst(A.parse(w.expr, { vars: it.vars }), { [it.vars[0]]: A.Q(v) }), A.Q(want)) && A.qeq(A.evalAst(A.parse(w.put, { vars: it.vars }), {}), A.Q(want)), it.id + ': the quantity asked for is ' + want + ' ' + wr[2] + ', and the bank says ' + w.value + ' ' + w.unit);
+        ok(w.ask.endsWith('?') && it.story.indexOf(w.what.replace('the three numbers', 'the three numbers')) >= 0 && w.letterIs.length > 4, it.id + ': the question names what the words ask for: ' + w.ask);
+      }
     } else {
       const rule = SAY.find(r => r[0].test(it.story)); let good = !!rule;
       if (rule) { readEx++; [[2, 3, 5], [10, 7, 4], [1, 1, 9]].forEach(vals => { const e = {}, q = {}; it.vars.forEach((v, i) => { e[v] = vals[i]; q[v] = A.Q(vals[i]); }); const want = rule[1](e, ...num(it.story, rule[0])), got = A.evalAst(A.parse(it.start, { vars: it.vars }), q); if (Math.abs(Number(got.n) / Number(got.d) - want) > 1e-9) good = false; }); }
       ok(good, it.id + ': the expression has the value the words describe, at three sets of numbers: ' + it.story + '  ->  ' + it.start);
     }
   });
-  ok(readEq >= 120 && readEx >= 150, 'situations read back from their words: ' + readEq + ' equations, ' + readEx + ' expressions');
+  ok(readEq >= 120 && readEx >= 150 && readWant === 60, 'situations read back from their words: ' + readEq + ' equations, ' + readEx + ' expressions, ' + readWant + ' quantities asked for');
   // adding or subtracting a term while also collecting like terms is two things
   const S1 = (a, b) => A.stepSize({ kind: 'solve', v: 'p' }, A.parse(a, { vars: ['p'] }), A.parse(b, { vars: ['p'] }));
   ok(!S1('2p + 4p + 40 = 370', '6p = 330').one && /collects like terms/.test(S1('2p + 4p + 40 = 370', '6p = 330').why) && S1('2p + 4p + 40 = 370', '2p + 4p = 330').one && S1('2p + 4p + 40 = 370', '6p + 40 = 370').one && S1('6p + 40 = 370', '6p = 330').one && S1('4p + 3 = 2p + 11', '2p + 3 = 11').one && S1('p^2 = 5p', 'p^2 - 5p = 0').one, 'a term moved across, with like terms collected in the same line, is handed back; each alone is one move');
