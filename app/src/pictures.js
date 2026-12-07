@@ -338,6 +338,16 @@
       brk: function (st) { st.broken = true; }, fix: function (st) { st.broken = false; }, again: function (st) { reset(st); }
     });
   };
+  E.formula = function (root) { // one formula, two forms: the same numbers fit both
+    mount(root, { u: 2, a: 3, t: 4 }, function (st) {
+      return slider('u', '<span class="m"><i>u</i></span>', 0, 6, st.u) + slider('a', '<span class="m"><i>a</i></span>', 1, 5, st.a) + slider('t', '<span class="m"><i>t</i></span>', 1, 6, st.t);
+    }, function (st) {
+      var f = B.uses[st.u + '|' + st.a + '|' + st.t];
+      return '<p class="result">' + M('v = u + at') + ' gives ' + M('v = ' + f.put) + ' = <strong>' + M(f.v) + '</strong></p>' +
+        '<p class="result">' + M('a = (v - u)/t') + ' gives ' + M('a = ' + f.backPut) + ' = <strong>' + M(f.env.a) + '</strong></p>' +
+        '<p class="note">The second line is the first formula with <span class="m"><i>a</i></span> made the subject. Put the value of <span class="m"><i>v</i></span> into it and the <span class="m"><i>a</i></span> you started with comes back. Changing the subject does not change which numbers fit a formula. It changes which letter is worked out from the others.</p>';
+    });
+  };
   E.ineq = function (root) {
     mount(root, { i: 0, x: 2, tested: {}, show: false }, function (st) {
       return chips('i', B.sets.map(function (s) { return M(s.start); }), st.i, 'Choose an inequality') + slider('x', 'Try <span class="m"><i>x</i></span> =', -8, 10, st.x);

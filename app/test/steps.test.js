@@ -10,7 +10,7 @@ const all = [...bank.items, ...bank.worked, ...bank.extra];
 const taskOf = it => { const t = { kind: it.kind, v: it.vars[0] }; if (it.env) { t.env = {}; for (const k in it.env) t.env[k] = A.qparse(it.env[k]); } if (it.goal) t.goal = it.goal; if (it.skill) t.skill = it.skill; return t; };
 const rich = t => t.replace(/`([^`]+)`/g, (m, e) => A.toText(A.parse(e)));
 
-let skips = 0, caught = 0, ends = 0, letSquare = 0, letSide = 0, letGroup = 0;
+let skips = 0, caught = 0, ends = 0, letSquare = 0, letSide = 0, letGroup = 0, letSwap = 0;
 all.forEach(it => {
   const task = taskOf(it), lines = [it.start, ...it.steps.map(s => s.to)].map(t => A.parse(t, { vars: it.vars }));
   for (let i = 1; i < lines.length; i++) {
@@ -21,16 +21,18 @@ all.forEach(it => {
   for (let i = 2; i < lines.length; i++) {
     skips++; const r = A.stepSize(task, lines[i - 2], lines[i]);
     if (!r.one) caught++;
-    else { // only three kinds of pair are let through on purpose
+    else { // only four kinds of pair are let through on purpose
       const first = it.steps[i - 2].why, second = it.steps[i - 1].why;
       const squareWrittenOut = first === 'twice'; // (x + 3)^2 may go straight to its four terms: writing it as a product first is optional
       const oneSide = typeof first === 'object' && typeof second === 'object' && ['add', 'sub'].includes(first.op) && ['add', 'sub'].includes(second.op) && A.toPoly(lines[i].b).size === 0; // two terms taken to one side, leaving 0
       const grouped = first === 'group' && second === 'collect' && r.move === 'collect' && /^Collect (the numbers|the `[a-z^0-9]+` terms)$/.test(r.label); // one kind of like term may be collected without first being put side by side
-      ok(squareWrittenOut || oneSide || grouped, it.id + ': a let-through pair is one of the three deliberate kinds: ' + A.toText(lines[i - 2]) + ' -> ' + A.toText(lines[i]));
-      if (squareWrittenOut) letSquare++; else if (oneSide) letSide++; else letGroup++;
+      const thenSwap = it.kind === 'formula' && second === 'swap' && typeof first === 'object' && r.swap === true && r.move === first.op && / then swap the sides$/.test(r.label); // one thing done to both sides, with the sides swapped in the same line
+      ok(squareWrittenOut || oneSide || grouped || thenSwap, it.id + ': a let-through pair is one of the four deliberate kinds: ' + A.toText(lines[i - 2]) + ' -> ' + A.toText(lines[i]));
+      if (squareWrittenOut) letSquare++; else if (oneSide) letSide++; else if (grouped) letGroup++; else letSwap++;
     }
   }
-  if (lines.length > 2) {
+  const moveThenSwap = it.kind === 'formula' && it.steps.length === 2 && it.steps[1].why === 'swap'; // one move and a swap may share a line (checked above), so these have no jump to turn away
+  if (lines.length > 2 && !moveThenSwap) {
     ends++;
     const r = A.stepSize(task, lines[0], lines[lines.length - 1]);
     ok(!r.one && r.why.length > 30 && rich(r.why).indexOf('`') < 0, it.id + ': going straight to the answer is turned away with a reason');
@@ -39,8 +41,8 @@ all.forEach(it => {
   ok(A.finished(task, lines[lines.length - 1]).done, it.id + ': last model line is finished');
 });
 ok(ends >= 170, 'the bank has many multi-step questions: ' + ends);
-ok(caught / (skips - letGroup) >= 0.9, 'apart from the optional re-ordering, at least 90% of two-moves-in-one lines are turned away: ' + caught + ' of ' + (skips - letGroup));
-console.log('two moves in one line turned away: ' + caught + ' of ' + skips + ' (let through on purpose: ' + letSquare + ' squares written out, ' + letSide + ' everything to one side, ' + letGroup + ' like terms collected without re-ordering first); straight to the answer turned away: ' + ends + ' of ' + ends);
+ok(caught / (skips - letGroup - letSwap) >= 0.9, 'apart from the optional re-ordering and swap, at least 90% of two-moves-in-one lines are turned away: ' + caught + ' of ' + (skips - letGroup - letSwap));
+console.log('two moves in one line turned away: ' + caught + ' of ' + skips + ' (let through on purpose: ' + letSquare + ' squares written out, ' + letSide + ' everything to one side, ' + letGroup + ' like terms collected without re-ordering first, ' + letSwap + ' formula moves with the sides swapped in the same line); straight to the answer turned away: ' + ends + ' of ' + ends);
 
 const S = (kind, a, b, env) => A.stepSize({ kind, v: 'x', env }, A.parse(a, { vars: ['x'] }), A.parse(b, { vars: ['x'] }));
 const one = (kind, a, b, move, env) => { const r = S(kind, a, b, env); ok(r.one && (!move || r.move === move), a + '  ->  ' + b + '  is one move' + (move ? ' (' + move + '), got ' + (r.one ? r.move : 'a jump') : '')); return r; };
@@ -121,6 +123,109 @@ const jump = (kind, a, b, env) => { const r = S(kind, a, b, env); ok(!r.one, a +
   // outside that skill, collecting several kinds while tidying up stays one move
   const E = A.stepSize({ kind: 'expand', v: 'x', skill: 'expand2' }, A.parse('x^2 + 3x + 2x + 6 + x^2'), A.parse('2x^2 + 5x + 6'));
   ok(E.one && E.move === 'collect' && E.label === 'Collect like terms', 'in other skills, collecting is one move');
+}
+
+// formulae: several letters, one to be made the subject
+{
+  const V = { vars: ['a', 'v', 'u', 't', 'x', 'y', 'b', 'h', 'd', 's', 'm', 'c', 'f'] }, Pf = t => A.parse(t, V);
+  const T = s => ({ kind: 'formula', v: s });
+  const chk = (s, a, b) => A.checkStep(T(s), Pf(a), Pf(b));
+  const good = (s, a, b, move, label) => {
+    const r = chk(s, a, b); ok(r.verdict === 'proved', a + '  ->  ' + b + '  is the same formula, got ' + r.verdict);
+    if (r.verdict !== 'proved' || !move) return;
+    const z = A.stepSize(T(s), Pf(a), Pf(b));
+    if (move === 'jump') ok(!z.one && z.why.length > 30 && rich(z.why).indexOf('`') < 0, a + '  ->  ' + b + '  is handed back as more than one move');
+    else ok(z.one && z.move === move && (!label || z.label === label) && rich(z.label).indexOf('`') < 0, a + '  ->  ' + b + '  is one move (' + move + (label ? ', "' + label + '"' : '') + '), got ' + (z.one ? z.move + ' "' + z.label + '"' : 'a jump'));
+  };
+  const bad = (s, a, b) => {
+    const r = chk(s, a, b); ok(r.verdict === 'refuted' && r.witness && r.witness.formula, a + '  ->  ' + b + '  is a different formula, got ' + r.verdict);
+    if (r.verdict !== 'refuted') return;
+    // the witness is checked here by plain evaluation: it fits exactly one of the two lines, the one it says
+    const t1 = A.evalStatement(Pf(a), r.witness.env), t2 = A.evalStatement(Pf(b), r.witness.env);
+    ok(t1 !== t2 && t1 === r.witness.first, a + '  ->  ' + b + ': the values shown fit one line and not the other');
+  };
+  good('a', 'v = u + at', 'v - u = at', 'sub', 'Subtract `u` from both sides');
+  good('a', 'v - u = at', '(v - u)/t = a', 'div', 'Divide both sides by `t`');
+  good('a', '(v - u)/t = a', 'a = (v - u)/t', 'swap', 'Swap the two sides');
+  good('a', 'v - u = at', 'a = (v - u)/t', 'div', 'Divide both sides by `t`, then swap the sides');
+  good('a', 'v = u + at', 'a = (v - u)/t', 'jump'); good('a', 'v = u + at', 'u + at = v', 'swap'); good('a', 'v = u + at', 'v = at + u', 'rewrite');
+  good('x', 'y = 3x + 5', 'y - 5 = 3x', 'sub', 'Subtract `5` from both sides'); good('x', 'y - 5 = 3x', 'x = y/3 - 5/3', 'div');
+  good('x', 'y = x/4 + 2', 'y - 2 = x/4', 'sub'); good('x', 'y - 2 = x/4', '4(y - 2) = x', 'mul', 'Multiply both sides by `4`'); good('x', 'y - 2 = x/4', '4y - 8 = x', 'mul');
+  good('x', 'y = 2(x + 3)', 'y = 2x + 6', 'expand'); good('x', 'y = 2(x + 3)', 'y/2 = x + 3', 'div', 'Divide both sides by `2`');
+  good('h', 'a = bh/2', '2a = bh', 'mul', 'Multiply both sides by `2`'); good('h', '2a = bh', '2a/b = h', 'div', 'Divide both sides by `b`');
+  good('h', 'a = bh/2', 'h = 2a/b', 'jump'); good('h', 'a = bh/2', '2a/b = h', 'jump'); // multiplying by 2 and dividing by b are two moves
+  good('x', 'y = 7 - 2x', 'y + 2x = 7', 'add', 'Add `2x` to both sides'); good('x', 'y + 2x = 7', '2x = 7 - y', 'sub', 'Subtract `y` from both sides');
+  good('x', 'y = 7 - 2x', '2x = 7 - y', 'jump'); good('x', 'y = 5 - x', 'x = 5 - y', 'jump'); // two terms moved in one line
+  good('x', 'y = 3x + 5', 'x = (y - 5)/3', 'jump'); good('s', 'd = st', 's = d/t', 'div', 'Divide both sides by `t`, then swap the sides');
+  good('x', '2y = 3x', 'x = 2y/3', 'div'); good('x', 'y = 3x/2', 'x = 2y/3', 'jump'); good('a', 'v = u + at', 't = (v - u)/a', 'jump'); // true, though it makes t the subject
+  bad('a', 'v = u + at', 'v + u = at'); bad('a', 'v - u = at', 'a = (v - u)t'); bad('a', 'v - u = at', 'a = v - u/t'); bad('a', 'v = u + at', 'v - u = v - u');
+  bad('x', 'y - 5 = 3x', 'x = y - 5/3'); bad('s', 'd = st', 's = dt'); bad('x', 'y = 7 - 2x', 'y - 7 = 2x'); bad('x', 'y = x/4 + 2', '(y - 2)/4 = x'); bad('x', 'y = 3x + 5', 'x = 4');
+  ok(chk('x', 'y = 3x + 5', 'y - 5').verdict === 'unknown' && chk('x', 'y = 3x + 5', 'y > 3x').verdict === 'unknown', 'a line that is not a formula gets no verdict');
+  ok(chk('x', 'y = 3x + 5', 'y = 3x^2').verdict === 'unknown' && chk('x', 'y = 3x + 5', 'y/0 = x').verdict === 'unknown', 'a squared subject or a division by 0 gets no verdict');
+  ok(chk('x', 'y = 3x + 5', 'y - 5 = 3').verdict !== 'proved' && chk('x', 'y = 3x + 5', '2 = 2').verdict !== 'proved', 'a line without the subject is never accepted');
+  // only a factor made of numbers and letters is accepted: a bracket could be 0 for some values
+  const unk = (s, a, b) => ok(chk(s, a, b).verdict === 'unknown', a + '  ->  ' + b + '  gets no verdict');
+  unk('x', 'y = x + 6', 'y(y - 2) = (x + 6)(y - 2)'); unk('x', 'ax + b = cx + d', 'x(a - c) = d - b'); unk('x', 'y = x + 1', '1/y = 1/(x + 1)');
+  good('x', 'y = x + 6', 'ty = t(x + 6)', 'mul', 'Multiply both sides by `t`'); bad('x', 'y = x + 6', '0y = 0(x + 6)'); bad('x', 'ax + b = cx + d', 'x = (d - b)/(c - a)');
+  // multiplying by -1 with the sides swapped is one move; the swapped reading is tried before the line is handed back
+  good('x', 'y - 12 = -x', 'x = 12 - y', 'mul', 'Multiply both sides by `-1`, then swap the sides'); good('x', 'y - 12 = -x', '12 - y = x', 'mul', 'Multiply both sides by `-1`');
+  good('x', 'y = -x', 'x = -y', 'mul'); good('x', 'y - 7 = -2x', '2x = 7 - y', 'mul', 'Multiply both sides by `-1`, then swap the sides');
+  // a move with a bracket multiplied out, or terms collected, in the same line is two things
+  good('x', 'y = 2(x + 3)', 'y - 6 = 2x', 'jump'); good('x', 'y = 3x + 2x', 'x = y/5', 'jump'); good('x', 'y = 3x + 2x', 'y/5 = x', 'jump'); good('x', 'y = 3x + 2x', 'y = 5x', 'collect');
+  // a term with a letter underneath is named, with the right sign; two of them are two moves
+  good('x', 'y/m = x + c/m', 'y/m - c/m = x', 'sub', 'Subtract `c/m` from both sides'); good('a', 'v/t = u/t + a', 'v/t - u/t = a', 'sub', 'Subtract `u/t` from both sides');
+  good('a', 'v/t = u/t + a', '0 = a - v/t + u/t', 'sub', 'Subtract `v/t` from both sides'); good('a', 'v/t = u/t + a', '-a = u/t - v/t', 'jump'); good('a', '2v = 2u + 2at', '2v - 2u = 2at', 'sub', 'Subtract `2u` from both sides'); good('u', '2v = 2u + 2at', '2v - 2at = 2u', 'sub', 'Subtract `2at` from both sides');
+  // a fraction in a label is written so that it can be read back: c/(2m), never c/2/m
+  good('h', '1 = bh/(2a)', '1 - bh/(2a) = 0', 'sub', 'Subtract `bh/(2a)` from both sides'); good('x', 'y/(2m) = x/2 + c/(2m)', 'y/(2m) - c/(2m) = x/2', 'sub', 'Subtract `c/(2m)` from both sides');
+  good('x', 'y = 3x + 5', 'y - 5/(3y) = 3x + 5 - 5/(3y)', 'sub', 'Subtract `5/(3y)` from both sides');
+  // every label the checker can produce from one thing done to both sides of a bank line can be read back as maths
+  { let made = 0, unread = 0;
+    const seen = new Set();
+    all.filter(it => it.kind === 'formula').forEach(it => {
+      if (seen.has(it.fam)) return; seen.add(it.fam);
+      const task = taskOf(it), P1 = t => A.parse(t, { vars: it.vars }), [p, q] = it.vars, ks = ['3', p, q, `${p}/2`, `${q}/(2${p})`, `5/(3${q})`, `2${p}${q}`, `${p}^2`, `1/${q}`, `${q}/${p}`];
+      [it.start, ...it.steps.map(x => x.to)].forEach(text => {
+        const [l, r] = text.split(' = ');
+        ks.forEach(k => [`${l} + ${k} = ${r} + ${k}`, `${l} - ${k} = ${r} - ${k}`, `${k}(${l}) = ${k}(${r})`, `(${l})/(${k}) = (${r})/(${k})`, `${r} - ${k} = ${l} - ${k}`].forEach(line => {
+          let cur; try { cur = P1(line); } catch (e) { return; }
+          if (A.checkStep(task, P1(text), cur).verdict !== 'proved') return;
+          const z = A.stepSize(task, P1(text), cur); made++;
+          try { (z.one ? z.label : z.why).replace(/`([^`]+)`/g, (m, e) => A.parse(e, { vars: it.vars })); } catch (e) { unread++; ok(false, text + '  ->  ' + line + ': the label cannot be read back: ' + (z.one ? z.label : z.why)); }
+        }));
+      });
+    });
+    ok(made >= 1500 && unread === 0, 'labels read back as maths: ' + made + ' lines, ' + unread + ' unreadable'); }
+  // exact division of polynomials, used to name what both sides were multiplied by
+  { const Q = t => A.toPoly(A.parse(t, V)), dv = (a, b) => { const q = A.pDivExact(Q(a), Q(b)); return q ? A.toText(A.polyToAst(q)) : null; };
+    ok(dv('a^2 + ab', 'a + b') === 'a' && dv('(a + b)(u - v)(t + 2)', 'u - v') !== null && dv('uv - u^2', 'u') === A.toText(A.polyToAst(Q('v - u'))) && dv('a^2 + ab + 1', 'a + b') === null && dv('x^3 - 1', 'x - 1') === 'x^2 + x + 1', 'exact division finds the quotient when there is one, and says so when there is not');
+    let okAll = true; const ps = ['a + b', 'u - 2v', 'a^2 + t', 't + 1', 'ab - u', 'a + b + u', '2a - 3b + v', 'u^2 + uv + v^2'];
+    ps.forEach(x => ps.forEach(y => { const q = A.pDivExact(A.pMul(Q(x), Q(y)), Q(y)); if (!q || !A.pEq(q, Q(x))) okAll = false; })); ok(okAll, 'a product divided by one of its factors gives back the other, for 64 pairs'); }
+  // using a formula: each number goes in place of its letter
+  { const U = { kind: 'substitute', v: 'u', env: { u: A.Q(4), a: A.Q(5), t: A.Q(5) } }, pu = A.stepSize(U, Pf('u + at'), Pf('4 + 5*5'));
+    ok(pu.one && pu.label === 'Put each number in place of its letter' && !A.stepSize(U, Pf('u + at'), Pf('29')).one && /each number in place of its letter/.test(A.stepSize(U, Pf('u + at'), Pf('29')).why), 'with several letters the wording is plural'); }
+  const fin = (s, t) => A.finished(T(s), Pf(t)).done;
+  ok(fin('a', 'a = (v - u)/t') && !fin('a', '(v - u)/t = a') && !fin('a', 'at = v - u') && !fin('a', '-a = (u - v)/t') && !fin('a', 'a = (v - u)/t + a - a') && !fin('x', '2x = y'), 'finished means the subject on its own on the left and nowhere else');
+  // every formula question in the bank: each model line is the same formula as the one before and is the move it is labelled with; a slip in each line is refuted
+  let fl = 0, slips = 0;
+  all.filter(it => it.kind === 'formula').forEach(it => {
+    const task = taskOf(it), P1 = t => A.parse(t, { vars: it.vars }), texts = [it.start, ...it.steps.map(x => x.to)];
+    it.steps.forEach((x, i) => {
+      fl++;
+      const prev = P1(texts[i]), cur = P1(texts[i + 1]), r = A.checkStep(task, prev, cur), z = A.stepSize(task, prev, cur);
+      const want = typeof x.why === 'object' ? { add: 'Add `K` to both sides', sub: 'Subtract `K` from both sides', mul: 'Multiply both sides by `K`', div: 'Divide both sides by `K`' }[x.why.op].replace('K', A.toText(A.polyToAst(A.toPoly(P1(x.why.k))))) : 'Swap the two sides';
+      ok(r.verdict === 'proved' && z.one && z.label === want, it.id + ' line ' + (i + 1) + ' is "' + want + '", got ' + (z.one ? z.label : 'a jump'));
+      const slip = texts[i + 1].replace(' + ', ' ~ ').replace(' - ', ' + ').replace(' ~ ', ' - ');
+      if (slip !== texts[i + 1]) { slips++; const w = A.checkStep(task, prev, P1(slip)); ok(w.verdict === 'refuted' && A.evalStatement(prev, w.witness.env) !== A.evalStatement(P1(slip), w.witness.env), it.id + ': a sign slip in line ' + (i + 1) + ' is refuted with values that show it: ' + slip); }
+    });
+    ok(A.finished(task, P1(texts[texts.length - 1])).done && !A.finished(task, P1(it.start)).done && A.checkStep(task, P1(it.start), P1(texts[texts.length - 1])).verdict === 'proved', it.id + ': the last line has the subject on its own and is the same formula as the question');
+  });
+  ok(fl >= 800 && slips >= 400, 'formula lines checked: ' + fl + ', sign slips refuted: ' + slips);
+  // using a formula: a number for each letter
+  all.filter(it => it.skill === 'formula' && it.kind === 'substitute').forEach(it => {
+    const task = taskOf(it), P1 = t => A.parse(t, { vars: it.vars });
+    ok(Object.keys(it.env).sort().join() === it.vars.slice().sort().join() && typeof it.lhs === 'string' && it.vars.indexOf(it.lhs) < 0, it.id + ': every letter of the formula has a value, and the subject is a different letter');
+    ok(A.checkStep(task, P1(it.start), P1(it.steps[1].to)).verdict === 'proved' && /^-?\d+$/.test(it.steps[1].to), it.id + ': the value is a whole number and the checker agrees');
+  });
 }
 
 // linear equations

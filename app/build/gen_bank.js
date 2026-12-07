@@ -61,7 +61,11 @@ function validate(it) {
     const cur = P(s.to, vars);
     const r = A.checkStep(tk, it.kind === 'substitute' ? start : prev, cur);
     if (r.verdict !== 'proved') throw new Error('bad step in ' + it.id + ': ' + it.start + ' -> ' + s.to + ' (' + r.verdict + ' ' + (r.why || '') + ')');
-    if (typeof s.why === 'object') {
+    if (it.kind === 'formula') { // the named move must be the move the checker reads from the two lines
+      const got = A.stepSize(tk, prev, cur);
+      const want = typeof s.why === 'object' ? s.why.op + ' ' + A.toText(A.polyToAst(A.toPoly(P(s.why.k, vars)))) : s.why;
+      if (!got.one || got.swap || (typeof s.why === 'object' ? got.move + ' ' + got.k : got.move) !== want) throw new Error('formula step is not "' + want + '" in ' + it.id + ': ' + A.toText(prev) + ' -> ' + s.to + ' (read as ' + (got.one ? got.move + ' ' + (got.k || '') : 'more than one move') + ')');
+    } else if (typeof s.why === 'object') {
       const res = A.applyBoth(prev, s.why.op, s.why.k);
       if (!A.sameSides(res, cur)) throw new Error('operation does not give the line in ' + it.id + ': ' + s.to);
     }
@@ -76,7 +80,7 @@ function validate(it) {
 }
 let counter = {};
 function add(list, it) {
-  const keyOf = x => x.skill + '|' + questionKey(x.start, x.vars, x.env) + '|' + (x.tag || '');
+  const keyOf = x => x.skill + '|' + questionKey(x.start, x.vars, x.env) + '|' + (x.tag || '') + (x.kind === 'formula' ? '|for ' + x.vars[0] : ''); // one formula can be rearranged for different letters
   const key = keyOf(it);
   if (seen.has(key)) { // a worked example keeps its place; the practice question with the same numbers gives way
     if (list !== bank.worked) return false;
@@ -371,6 +375,7 @@ function bug(skill, kind, vars, lines, bad, fix, slip, env) {
       if (r.verdict !== 'refuted') throw new Error('bug line is not wrong in ' + it.id);
       const w = r.witness;
       it.witness = w.numeric ? { left: A.qstr(w.left), right: A.qstr(w.right) }
+        : w.formula ? { formula: true, env: Object.fromEntries(Object.entries(w.env).map(([k, q]) => [k, A.qstr(q)])), first: w.first }
         : w.env ? { env: Object.fromEntries(Object.entries(w.env).map(([k, q]) => [k, A.qstr(q)])), left: A.qstr(w.left), right: A.qstr(w.right) }
           : { x: A.qstr(w.x), first: w.first, second: w.second };
     } else if (r.verdict !== 'proved') throw new Error('line ' + i + ' should follow in ' + it.id + ' (' + r.verdict + ')');
@@ -403,6 +408,16 @@ bug('powers', 'powers', ['x'], ['x^3 * x^4', 'x^12'], 1, 'x^7', 'When you multip
 bug('powers', 'powers', ['x'], ['(x^3)^2', 'x^5'], 1, 'x^6', 'For a power of a power, you multiply the powers.');
 bug('powers', 'powers', ['x'], ['2x^3 * 5x^2', '7x^5'], 1, '10x^5', 'The numbers in front are multiplied.');
 bug('powers', 'powers', ['x'], ['(3x^2)^2', '3x^4'], 1, '9x^4', 'The power applies to the number as well as the letter.');
+bug('formula', 'formula', ['x', 'y'], ['y = 7x + 12', 'y - 12 = 7x', 'y - 12/7 = x', 'x = y - 12/7'], 2, '(y - 12)/7 = x', 'Dividing both sides by 7 divides the whole of each side: all of y - 12, not only the 12.');
+bug('formula', 'formula', ['a', 'v', 'u', 't'], ['v = u + at', 'v + u = at', '(v + u)/t = a', 'a = (v + u)/t'], 1, 'v - u = at', 'To undo adding u, subtract u from both sides.');
+bug('formula', 'formula', ['x', 'y'], ['y = x/8 + 6', 'y - 6 = x/8', '(y - 6)/8 = x', 'x = (y - 6)/8'], 2, '8(y - 6) = x', 'To undo dividing by 8, multiply both sides by 8.');
+bug('formula', 'formula', ['x', 'y'], ['y = 7 - 2x', 'y - 7 = 2x', '(y - 7)/2 = x', 'x = (y - 7)/2'], 1, 'y + 2x = 7', 'The term 2x is subtracted, so taking 7 from both sides leaves -2x on the right, not 2x. Adding 2x to both sides first avoids the minus sign.');
+// shorter workings too, so that the length of a working does not show whether it has a mistake
+bug('formula', 'formula', ['x', 'y'], ['y = x - 16', 'y - 16 = x', 'x = y - 16'], 1, 'y + 16 = x', 'To undo subtracting 16, add 16 to both sides.');
+bug('formula', 'formula', ['s', 'd', 't'], ['d = st', 'd - t = s', 's = d - t'], 1, 'd/t = s', 'Here s is multiplied by t. To undo multiplying by t, divide both sides by t.');
+bug('formula', 'formula', ['x', 'y'], ['y = x/14', 'y/14 = x', 'x = y/14'], 1, '14y = x', 'To undo dividing by 14, multiply both sides by 14.');
+bug('formula', 'formula', ['x', 'y'], ['y = x + 9', 'y - 9 = x', 'x = 9 - y'], 2, 'x = y - 9', 'Swapping the two sides does not change either side. The side y - 9 stays y - 9.');
+bank.cleanFrom = { formula: [2, 3] }; // the correct workings shown beside these come from the two-move and three-move questions
 bug('lineq', 'solve', ['x'], ['3x + 5 = 20', '3x = 25', 'x = 25/3'], 1, '3x = 15', 'To undo adding 5, subtract 5 from both sides.');
 bug('lineq', 'solve', ['x'], ['2(x + 3) = 14', '2x + 3 = 14', '2x = 11', 'x = 11/2'], 1, '2x + 6 = 14', 'The number outside multiplies every term inside the bracket.');
 bug('lineq', 'solve', ['x'], ['5x = 2x + 12', '7x = 12', 'x = 12/7'], 1, '3x = 12', 'To collect the x terms, subtract 2x from both sides.');
@@ -475,6 +490,12 @@ EXPLORE.ineq.forEach(([s, sol]) => {
     });
   }
 })();
+// the formula explorer: v = u + at over a grid of whole numbers, and the same numbers put back into the form for a
+bank.uses = {};
+combos(range(0, 6), range(1, 5), range(1, 6)).forEach(([u, a, t]) => {
+  const v = u + a * t, env = { u: String(u), a: String(a), t: String(t) }, back = { v: String(v), u: String(u), t: String(t) };
+  bank.uses[u + '|' + a + '|' + t] = { env, v: String(v), put: substText('u + at', ['u', 'a', 't'], env), back, backPut: substText('(v - u)/t', ['v', 'u', 't'], back) };
+});
 console.log('picture facts:', Object.keys(bank.facts).length, 'values:', Object.keys(bank.values).length, 'pairs:', bank.pairs.length, 'sets:', bank.sets.length, 'balance moves:', Object.keys(bank.balance).length);
 
 /* ================= investigations: conjecture, test, explain, compare, vary ================= */
@@ -592,16 +613,72 @@ const arith = (id, a, b) => yes(id, 'identity', a, b, []); // a piece of arithme
 // the question worked on the welcome screen
 route('demo', 'expand', '(x + 3)^2', [{ to: '(x + 3)(x + 3)', why: 'twice' }, { to: 'x^2 + 3x + 3x + 9', why: 'expand2' }, { to: 'x^2 + 6x + 9', why: 'collect' }]);
 
+/* ================= formulae: using one, and changing its subject =================
+   Kept after every other skill so that adding it leaves their question sets exactly as they were. */
+const thin = (list, n) => list.filter((x, i) => Math.floor(i * n / list.length) !== Math.floor((i - 1) * n / list.length) || i === 0).slice(0, n); // n items spread evenly through the list, order kept
+function formulaUse(level, lhs, expr, vars, vals) { // put numbers in place of the letters
+  const env = {}, q = {};
+  vars.forEach((v, i) => { env[v] = String(vals[i]); q[v] = A.qparse(env[v]); });
+  const it = item('formula', level, 'substitute', vars, expr, [{ to: substText(expr, vars, env), why: 'put' }, { to: A.qstr(A.evalAst(P(expr, vars), q)), why: 'calc' }], env);
+  it.lhs = lhs;
+  return it;
+}
+// every line of a rearrangement is written out in full; validate() checks that each is the one move named
+function rearr(level, subject, others, start, lines) {
+  return item('formula', level, 'formula', [subject].concat(others), start, lines.map(([to, op, k]) => ({ to, why: op === 'swap' ? 'swap' : { op, k: String(k) } })));
+}
+const XY = (level, start, lines) => rearr(level, 'x', ['y'], start, lines);
+// level 1: use a formula
+thin(take(combos(range(1, 9), range(2, 5), range(2, 6)), 3), 20).forEach(([u, a, t]) => add(bank.items, formulaUse(1, 'v', 'u + at', ['u', 'a', 't'], [u, a, t])));
+thin(take(combos(range(2, 12), range(1, 9)).filter(([l, w]) => l > w), 3), 20).forEach(([l, w]) => add(bank.items, formulaUse(1, 'p', '2l + 2w', ['l', 'w'], [l, w])));
+thin(take(combos(range(2, 12), range(2, 10)).filter(([b, h]) => (b * h) % 2 === 0 && b !== h), 3), 20).forEach(([b, h]) => add(bank.items, formulaUse(1, 'a', 'bh/2', ['b', 'h'], [b, h])));
+thin(take(combos(range(2, 6), range(2, 9), range(1, 9)), 3), 20).forEach(([m, x, c]) => add(bank.items, formulaUse(1, 'y', 'mx + c', ['m', 'x', 'c'], [m, x, c])));
+thin(take(combos(range(2, 9), range(2, 9)).map(([s, t]) => [s * t, t]), 2), 20).forEach(([d, t]) => add(bank.items, formulaUse(1, 's', 'd/t', ['d', 't'], [d, t])));
+thin(take(combos(range(2, 5), range(2, 6), range(1, 9)), 2), 20).forEach(([m, x, c]) => add(bank.items, formulaUse(1, 'y', 'mx + c', ['m', 'x', 'c'], [-m, x, c])));
+// level 2: one move, then the subject is written on the left
+thin(take(range(1, 20), 2), 20).forEach(b => add(bank.items, XY(2, `y = x + ${b}`, [[`y - ${b} = x`, 'sub', b], [`x = y - ${b}`, 'swap']])));
+thin(take(range(1, 20), 2), 20).forEach(b => add(bank.items, XY(2, `y = x - ${b}`, [[`y + ${b} = x`, 'add', b], [`x = y + ${b}`, 'swap']])));
+thin(take(range(2, 20), 2), 20).forEach(a => add(bank.items, XY(2, `y = ${a}x`, [[`y/${a} = x`, 'div', a], [`x = y/${a}`, 'swap']])));
+thin(take(range(2, 20), 2), 20).forEach(a => add(bank.items, XY(2, `y = x/${a}`, [[`${a}y = x`, 'mul', a], [`x = ${a}y`, 'swap']])));
+const product = (lhs, p, q) => [rearr(2, p, [lhs, q], `${lhs} = ${p}${q}`, [[`${lhs}/${q} = ${p}`, 'div', q], [`${p} = ${lhs}/${q}`, 'swap']]), rearr(2, q, [lhs, p], `${lhs} = ${p}${q}`, [[`${lhs}/${p} = ${q}`, 'div', p], [`${q} = ${lhs}/${p}`, 'swap']])];
+take([...product('d', 's', 't'), ...product('f', 'm', 'a'), ...product('v', 'i', 'r'), ...product('a', 'l', 'w'), ...product('w', 'f', 'd'), ...product('c', 'n', 'p'),
+  rearr(2, 'd', ['s', 't'], 's = d/t', [['st = d', 'mul', 't'], ['d = st', 'swap']]), rearr(2, 'm', ['d', 'v'], 'd = m/v', [['dv = m', 'mul', 'v'], ['m = dv', 'swap']]),
+  rearr(2, 'a', ['p', 'b'], 'p = a + b', [['p - b = a', 'sub', 'b'], ['a = p - b', 'swap']]), rearr(2, 'b', ['p', 'a'], 'p = a + b', [['p - a = b', 'sub', 'a'], ['b = p - a', 'swap']]),
+  rearr(2, 'd', ['c', 'e'], 'c = d - e', [['c + e = d', 'add', 'e'], ['d = c + e', 'swap']]), rearr(2, 'u', ['v', 'a', 't'], 'v = u + at', [['v - at = u', 'sub', 'at'], ['u = v - at', 'swap']])], 2).forEach(it => add(bank.items, it));
+// level 3: two moves
+thin(take(combos(range(2, 9), range(1, 9)), 2), 24).forEach(([a, b]) => add(bank.items, XY(3, `y = ${a}x + ${b}`, [[`y - ${b} = ${a}x`, 'sub', b], [`(y - ${b})/${a} = x`, 'div', a], [`x = (y - ${b})/${a}`, 'swap']])));
+thin(take(combos(range(2, 9), range(1, 9)), 2), 24).forEach(([a, b]) => add(bank.items, XY(3, `y = ${a}x - ${b}`, [[`y + ${b} = ${a}x`, 'add', b], [`(y + ${b})/${a} = x`, 'div', a], [`x = (y + ${b})/${a}`, 'swap']])));
+thin(take(combos(range(2, 9), range(1, 9)), 2), 24).forEach(([a, b]) => add(bank.items, XY(3, `y = x/${a} + ${b}`, [[`y - ${b} = x/${a}`, 'sub', b], [`${a}(y - ${b}) = x`, 'mul', a], [`x = ${a}(y - ${b})`, 'swap']])));
+thin(take(combos(range(2, 9), range(1, 9)), 2), 24).forEach(([a, b]) => add(bank.items, XY(3, `y = x/${a} - ${b}`, [[`y + ${b} = x/${a}`, 'add', b], [`${a}(y + ${b}) = x`, 'mul', a], [`x = ${a}(y + ${b})`, 'swap']])));
+take([rearr(3, 'a', ['v', 'u', 't'], 'v = u + at', [['v - u = at', 'sub', 'u'], ['(v - u)/t = a', 'div', 't'], ['a = (v - u)/t', 'swap']]),
+  rearr(3, 't', ['v', 'u', 'a'], 'v = u + at', [['v - u = at', 'sub', 'u'], ['(v - u)/a = t', 'div', 'a'], ['t = (v - u)/a', 'swap']]),
+  rearr(3, 'x', ['y', 'm', 'c'], 'y = mx + c', [['y - c = mx', 'sub', 'c'], ['(y - c)/m = x', 'div', 'm'], ['x = (y - c)/m', 'swap']]),
+  rearr(3, 'm', ['y', 'x', 'c'], 'y = mx + c', [['y - c = mx', 'sub', 'c'], ['(y - c)/x = m', 'div', 'x'], ['m = (y - c)/x', 'swap']]),
+  rearr(3, 'l', ['p', 'w'], 'p = 2l + 2w', [['p - 2w = 2l', 'sub', '2w'], ['(p - 2w)/2 = l', 'div', 2], ['l = (p - 2w)/2', 'swap']]),
+  rearr(3, 'w', ['p', 'l'], 'p = 2l + 2w', [['p - 2l = 2w', 'sub', '2l'], ['(p - 2l)/2 = w', 'div', 2], ['w = (p - 2l)/2', 'swap']]),
+  rearr(3, 'h', ['a', 'b'], 'a = bh/2', [['2a = bh', 'mul', 2], ['2a/b = h', 'div', 'b'], ['h = 2a/b', 'swap']]),
+  rearr(3, 'b', ['a', 'h'], 'a = bh/2', [['2a = bh', 'mul', 2], ['2a/h = b', 'div', 'h'], ['b = 2a/h', 'swap']]),
+  rearr(3, 'n', ['c', 'p', 'f'], 'c = np + f', [['c - f = np', 'sub', 'f'], ['(c - f)/p = n', 'div', 'p'], ['n = (c - f)/p', 'swap']])], 2).forEach(it => add(bank.items, it));
+// level 4: a bracket, a fraction of a whole side, or a subject that is subtracted
+thin(take(combos(range(2, 9), range(1, 9)), 2), 20).forEach(([a, b]) => add(bank.items, XY(4, `y = ${a}(x + ${b})`, [[`y/${a} = x + ${b}`, 'div', a], [`y/${a} - ${b} = x`, 'sub', b], [`x = y/${a} - ${b}`, 'swap']])));
+thin(take(combos(range(2, 9), range(1, 9)), 2), 20).forEach(([a, b]) => add(bank.items, XY(4, `y = ${a}(x - ${b})`, [[`y/${a} = x - ${b}`, 'div', a], [`y/${a} + ${b} = x`, 'add', b], [`x = y/${a} + ${b}`, 'swap']])));
+thin(take(combos(range(2, 9), range(1, 9)), 2), 20).forEach(([a, b]) => add(bank.items, XY(4, `y = (x + ${b})/${a}`, [[`${a}y = x + ${b}`, 'mul', a], [`${a}y - ${b} = x`, 'sub', b], [`x = ${a}y - ${b}`, 'swap']])));
+thin(take(combos(range(2, 9), range(1, 9)), 2), 20).forEach(([a, b]) => add(bank.items, XY(4, `y = (x - ${b})/${a}`, [[`${a}y = x - ${b}`, 'mul', a], [`${a}y + ${b} = x`, 'add', b], [`x = ${a}y + ${b}`, 'swap']])));
+thin(take(combos(range(2, 9), range(1, 20)), 2), 20).forEach(([a, b]) => add(bank.items, XY(4, `y = ${b} - ${a}x`, [[`y + ${a}x = ${b}`, 'add', `${a}x`], [`${a}x = ${b} - y`, 'sub', 'y'], [`x = (${b} - y)/${a}`, 'div', a]])));
+thin(take(range(1, 20), 1), 20).forEach(b => add(bank.items, XY(4, `y = ${b} - x`, [[`y + x = ${b}`, 'add', 'x'], [`x = ${b} - y`, 'sub', 'y']])));
+add(bank.worked, XY(3, 'y = 3x + 5', [['y - 5 = 3x', 'sub', 5], ['(y - 5)/3 = x', 'div', 3], ['x = (y - 5)/3', 'swap']]));
+
 /* ================= the practice sets: no question twice, every shape met early ================= */
 (function () {
   // 1. a practice question is dropped if the same question is shown, with its answer, somewhere else in the app
   const shown = new Set();
-  bank.bugs.forEach(b => shown.add(questionKey(b.lines[0], b.vars, b.env)));
+  const subjectOf = x => (x.kind === 'formula' ? '|for ' + x.vars[0] : ''); // a formula rearranged for another letter is another question
+  bank.bugs.forEach(b => shown.add(questionKey(b.lines[0], b.vars, b.env) + subjectOf(b)));
   bank.classify.forEach(c => shown.add(questionKey(c.start, c.vars || ['x'])));
-  bank.extra.forEach(e => shown.add(questionKey(e.start, e.vars, e.env)));
-  bank.worked.forEach(w => shown.add(questionKey(w.start, w.vars, w.env)));
-  let dropped = bank.items.filter(i => shown.has(questionKey(i.start, i.vars, i.env))).length;
-  bank.items = bank.items.filter(i => !shown.has(questionKey(i.start, i.vars, i.env)));
+  bank.extra.forEach(e => shown.add(questionKey(e.start, e.vars, e.env) + subjectOf(e)));
+  bank.worked.forEach(w => shown.add(questionKey(w.start, w.vars, w.env) + subjectOf(w)));
+  let dropped = bank.items.filter(i => shown.has(questionKey(i.start, i.vars, i.env) + subjectOf(i))).length;
+  bank.items = bank.items.filter(i => !shown.has(questionKey(i.start, i.vars, i.env) + subjectOf(i)));
   // 2. no two quadratic questions are the same quadratic: when two are, the one that asks for more rearranging stays
   const quadKey = i => { const n = P(i.start, i.vars), d = A.pAdd(A.toPoly(n.a), A.toPoly(n.b), -1), t = [A.toText(A.polyToAst(d)), A.toText(A.polyToAst(A.pScale(d, A.Q(-1))))].sort(); return t[0]; };
   const best = {};
@@ -640,7 +717,7 @@ console.log('investigations:', bank.investigations.length, 'claims:', Object.key
 
 bank.skills = [
   { id: 'sub', needs: [] }, { id: 'collect', needs: ['sub'] }, { id: 'expand1', needs: ['collect'] }, { id: 'factor1', needs: ['expand1'] },
-  { id: 'powers', needs: ['collect'] }, { id: 'lineq', needs: ['expand1'] }, { id: 'ineq', needs: ['lineq'] }, { id: 'expand2', needs: ['expand1'] },
+  { id: 'powers', needs: ['collect'] }, { id: 'lineq', needs: ['expand1'] }, { id: 'ineq', needs: ['lineq'] }, { id: 'formula', needs: ['lineq'] }, { id: 'expand2', needs: ['expand1'] },
   { id: 'factor2', needs: ['expand2', 'factor1'] }, { id: 'quad', needs: ['factor2', 'lineq'] }, { id: 'ident', needs: ['lineq', 'expand1'] }
 ];
 

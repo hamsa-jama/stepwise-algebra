@@ -20,18 +20,18 @@ behaviour, interleaved sessions, cold reads before primers, confidence ratings a
 
 ## Status (6 December 2026)
 
-Fifth release: in the skill Collecting like terms, each kind of term takes its own line, in the learner's working and in every model solution. Practice questions do not repeat: each level of each skill draws on a large proved set. The bank and its proofs are generated and proved on every change, and are not committed. Everything below has been run and passes (`./app/build/check_all.sh`).
+Sixth release: a new skill, Formulae. The learner uses a formula with a number for each letter, then changes its subject one move at a time. The checker now handles formulae with several letters, including dividing by a letter. In the skill Collecting like terms, each kind of term takes its own line. Practice questions do not repeat: each level of each skill draws on a large proved set. The bank and its proofs are generated and proved on every change, and are not committed. Everything below has been run and passes (`./app/build/check_all.sh`).
 
 | Part | State |
 |---|---|
 | Checking engine (`app/src/engine.js`) | 18,068 test assertions pass. |
-| Question bank (`app/build/gen_bank.js`) | 3,090 questions for practice: 2,932 set as practice (between 37 and 194 for each level of each skill) and 158 kept back as the correct workings shown in find-the-mistake tasks; 37 find-the-mistake tasks, 24 always/sometimes/never questions, 11 worked examples, 11 skills, 3 investigations (25 claims and 14 worked routes), the welcome demo, 558 multiplication-grid cells. |
-| Lean proofs of the bank (`lean/Algebra/Cert`) | 10,105 theorems, zero errors, zero warnings, standard axioms only. |
-| One move per line (`stepSize` in `app/src/engine.js`) | 27,713 test assertions pass. Every line of every model solution is accepted as one move. A jump straight to the answer is handed back in all 1,881 multi-step questions, and 2,323 of 2,675 two-moves-in-one lines are handed back. The 352 let through are deliberate: 31 where a square goes straight to its four terms (writing it as a product first is optional), 20 where two terms are taken to one side, leaving 0, and 301 where one kind of like term is collected without first re-ordering the line (putting like terms side by side is optional). In the collecting like terms skill, a line that collects two kinds of term is handed back in every question. A sweep of over 2,500 single moves on linear equations and inequalities checks that each is accepted and labelled with the move that was made. |
-| Engine checked against Lean (`lean/Algebra/Fuzz`) | 7,331 engine verdicts each confirmed by a Lean theorem, on every eighth question of each family of questions and every worked example. |
-| Learner model (`app/src/model.js`) | 5,464 test assertions pass, including that every set is served in full before any question comes back, that no two questions are the same in any order of terms, that no practice question is also a question shown elsewhere in the app, and that every shape of question in a level appears within its first few questions. |
+| Question bank (`app/build/gen_bank.js`) | 3,526 questions for practice: 3,352 set as practice (between 37 and 194 for each level of each skill) and 174 kept back as the correct workings shown in find-the-mistake tasks; 45 find-the-mistake tasks, 24 always/sometimes/never questions, 12 worked examples, 12 skills, 3 investigations (25 claims and 14 worked routes), the welcome demo, 581 multiplication-grid cells, 210 settings of the formula explorer. |
+| Lean proofs of the bank (`lean/Algebra/Cert`) | 12,955 theorems, zero errors, zero warnings, standard axioms only. |
+| One move per line (`stepSize` in `app/src/engine.js`) | 33,455 test assertions pass. Every line of every model solution is accepted as one move. A jump straight to the answer is handed back in all 2,226 questions that have one, and 2,688 of 3,317 two-moves-in-one lines are handed back. The 629 let through are deliberate: 31 where a square goes straight to its four terms (writing it as a product first is optional), 20 where two terms are taken to one side, leaving 0, 301 where one kind of like term is collected without first re-ordering the line (putting like terms side by side is optional), and 277 where one thing is done to both sides of a formula and the sides are swapped in the same line. For formulae, every model line is checked to be the move it is labelled with, and a sign slip in each of over 400 lines is refuted with values that show it. In the collecting like terms skill, a line that collects two kinds of term is handed back in every question. A sweep of over 2,500 single moves on linear equations and inequalities checks that each is accepted and labelled with the move that was made. |
+| Engine checked against Lean (`lean/Algebra/Fuzz`) | 9,046 engine verdicts each confirmed by a Lean theorem (for formulae: 738 lines the checker accepts and 816 it refutes), on every eighth question of each family of questions and every worked example. |
+| Learner model (`app/src/model.js`) | 5,486 test assertions pass, including that every set is served in full before any question comes back, that no two questions are the same in any order of terms, that no practice question is also a question shown elsewhere in the app, and that every shape of question in a level appears within its first few questions. |
 | Investigations (`app/src/investigate.js`) | 314 test assertions pass: every stage points at proved data, proved answers are accepted, tempting ones are refuted with a witness. |
-| App (`app/src/app.js`, `runners.js`, `investigate.js`, `pictures.js`) | Walked through in headless Chrome on a desktop and a phone-sized screen, including every investigation from start to finish, jumps being handed back, the pictures of each line, and every hint's reason matching the line it gives: 1,322 checks, no console errors, no sideways scrolling. |
+| App (`app/src/app.js`, `runners.js`, `investigate.js`, `pictures.js`) | Walked through in headless Chrome on a desktop and a phone-sized screen, including every investigation from start to finish, jumps being handed back, the pictures of each line, and every hint's reason matching the line it gives: 1,344 checks, no console errors, no sideways scrolling. |
 
 ## How it teaches
 
@@ -72,7 +72,7 @@ Fifth release: in the skill Collecting like terms, each kind of term takes its o
 2. **Exact but not proved:** the live checking of lines a learner types; the judgement of whether a
    correct line is one move or several, and the label put on it (judgements about the size and kind of a
    step, never about whether it is true); and the balance scale and pieces drawn from the learner's own line. It uses exact fractions, accepts
-   only when two independent methods agree, was tested against Lean on 7,331 cases, and refuses when unsure.
+   only when two independent methods agree, was tested against Lean on 9,046 cases, and refuses when unsure.
    Of the test cases, 57 came back "can't check" and 4 correct verdicts had no Lean proof template.
 3. **Reviewed by people only:** wording, curve shapes, syllabus coverage.
 
@@ -142,12 +142,17 @@ cd lean && lake exe cache get && cd ..   # once: downloads prebuilt Mathlib
 The Lean scripts end with `GATE PASSED` or `GATE FAILED`. The browser walk-through needs Python Playwright
 and Chrome.
 
-## Scope of this first release
+## Scope of this release
 
 GCSE and IGCSE Foundation core: substitution, collecting like terms, expanding one bracket, common
-factors, multiplying powers, linear equations, linear inequalities, expanding two brackets, factorising
+factors, multiplying powers, linear equations, linear inequalities, using formulae and changing the
+subject (where the subject appears once and is not squared), expanding two brackets, factorising
 quadratics, solving quadratics by factorising, equation or identity. Higher tier, the A-level bridge,
 A level and Further Maths are later phases.
 
-Not checked yet: division by a letter, surds, solutions that are irrational, simultaneous equations,
-rearranging formulae with several letters. The checker answers "can't check yet" for these.
+Not checked yet: division by a letter outside formulae, surds, solutions that are irrational,
+simultaneous equations, and formulae where the subject is squared or sits under a root, where terms in
+the subject with letters in front of them have to be collected (as in ax + bx), or where both sides are
+multiplied or divided by a bracket. The checker answers "can't check
+yet" for these. In a formula, a letter that both sides are multiplied or divided by is taken not to be 0,
+by the checker and in the Lean proofs.

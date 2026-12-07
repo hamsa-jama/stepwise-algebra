@@ -58,16 +58,26 @@
   /* ---------- curriculum built from the bank ---------- */
   // skills: [{id, needs}]; returns cards [{id, skill, level, kind, c, pool}]
   function buildCards(bank, skills) {
-    var cards = [];
+    var cards = [], famOf = {};
+    bank.items.forEach(function (i) { famOf[i.id] = i.fam; });
     skills.forEach(function (s) {
       var levels = {};
       bank.items.forEach(function (i) { if (i.skill === s.id) (levels[i.level] = levels[i.level] || []).push(i.id); });
       var ls = Object.keys(levels).map(Number).sort();
       var bugs = bank.bugs.filter(function (b) { return b.skill === s.id; }).map(function (b) { return b.id; });
       var bugAt = ls.length ? ls[Math.min(1, ls.length - 1)] : null, clean = [];
-      if (bugs.length) [ls[0], bugAt].forEach(function (l, i, a) { // a few questions are set aside as the correct workings shown in find-the-mistake, and are never set as practice
+      var from = (bank.cleanFrom || {})[s.id];
+      if (bugs.length) (from || [ls[0], bugAt]).forEach(function (l, i, a) { // a few questions are set aside as the correct workings shown in find-the-mistake, and are never set as practice
         if (i && a[0] === l) return;
-        clean = clean.concat(levels[l].splice(levels[l].length - Math.min(8, Math.floor(levels[l].length / 6))));
+        var take = Math.min(8, Math.floor(levels[l].length / 6));
+        if (!from) { clean = clean.concat(levels[l].splice(levels[l].length - take)); return; }
+        // one from each shape of question in turn, from different places in its run of numbers, so that neither the shape
+        // nor the size of the numbers shows which workings are the correct ones
+        var groups = {}, order = [], picked = [];
+        levels[l].forEach(function (id) { var f = famOf[id]; if (!groups[f]) { groups[f] = []; order.push(f); } groups[f].push(id); });
+        for (var k = 0, per = Math.ceil(take / order.length); k < take; k++) { var g = groups[order[k % order.length]]; picked.push(g[Math.floor((Math.floor(k / order.length) + 0.5) * g.length / per)]); }
+        levels[l] = levels[l].filter(function (id) { return picked.indexOf(id) < 0; });
+        clean = clean.concat(picked);
       });
       ls.forEach(function (l) {
         cards.push({ id: s.id + ':' + l, skill: s.id, level: l, kind: 'solve', c: 0, pool: levels[l] });
