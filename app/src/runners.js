@@ -6,7 +6,7 @@
   var A = window.Algebra, B = window.BANK, P = window.Pics, M = P.M, esc = P.esc, num = P.num;
   var ITEM = {};
   [B.items, B.worked, B.bugs, B.classify].forEach(function (l) { l.forEach(function (i) { ITEM[i.id] = i; }); });
-  var ASK = { formula: 'Change the subject', substitute: 'Work out', simplify: 'Simplify', expand: 'Expand and simplify', powers: 'Simplify', factorise: 'Factorise fully', solve: 'Solve' };
+  var ASK = { express: 'Write an expression', formula: 'Change the subject', substitute: 'Work out', simplify: 'Simplify', expand: 'Expand and simplify', powers: 'Simplify', factorise: 'Factorise fully', solve: 'Solve' };
   var REASON = {
     put: 'Put the number in place of the letter', calc: 'Work out the value', collect: 'Collect the like terms',
     group: 'Put the like terms next to each other, each keeping its own sign',
@@ -14,7 +14,7 @@
     twice: 'Write the square as two brackets', factor: 'Take out the common factor', factor2: 'Factorise the quadratic',
     pair: 'Find two numbers that multiply to give the last number and add to give the middle number',
     powers: 'Multiply the numbers and add the powers', powpow: 'Multiply the powers', powall: 'Raise the number to the power, and multiply the powers',
-    zero: 'A product is 0 only when one of its factors is 0', each: 'Solve each small equation', swap: 'Swap the two sides, so the subject is on the left',
+    zero: 'A product is 0 only when one of its factors is 0', each: 'Solve each small equation', form: 'Write what the words say', swap: 'Swap the two sides, so the subject is on the left',
     dots: 'A difference of two squares factorises: <span class="m"><i>a</i><sup>2</sup> − <i>b</i><sup>2</sup> = (<i>a</i> − <i>b</i>)(<i>a</i> + <i>b</i>)</span>',
     square: 'Write the left side as a square', roots: 'Two numbers have this square, one positive and one negative'
   };
@@ -28,9 +28,9 @@
   function V(v) { return '<span class="m"><i>' + v + '</i></span>'; }
   function listOf(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
   function whenHTML(it) { return it.env ? ' <span class="when">when ' + listOf(Object.keys(it.env).map(function (k) { return '<span class="m"><i>' + k + '</i> = ' + num(it.env[k]) + '</span>'; })) + '</span>' : ''; }
-  function givenHTML(it) { return '<span class="m">' + (it.lhs ? '<i>' + it.lhs + '</i> = ' : '') + A.toHTML(A.parse(it.start || it.lines[0], { vars: it.vars })) + '</span>' + whenHTML(it); }
+  function givenHTML(it) { if (it.story) return '<span class="story">' + rich(it.story, it.vars) + '</span>'; return '<span class="m">' + (it.lhs ? '<i>' + it.lhs + '</i> = ' : '') + A.toHTML(A.parse(it.start || it.lines[0], { vars: it.vars })) + '</span>' + whenHTML(it); }
   // what the question asks for, in words
-  function askOf(it) { return it.kind === 'formula' ? 'Make ' + V(it.vars[0]) + ' the subject' : it.lhs ? 'Use the formula to work out ' + V(it.lhs) : ASK[it.kind]; }
+  function askOf(it) { return it.story && it.kind === 'solve' ? 'Write an equation, then solve it' : it.kind === 'formula' ? 'Make ' + V(it.vars[0]) + ' the subject' : it.lhs ? 'Use the formula to work out ' + V(it.lhs) : ASK[it.kind]; }
   function askLower(it) { var t = askOf(it); return t.charAt(0).toLowerCase() + t.slice(1); }
   function isIneq(it) { return /[<>]/.test(it.start || it.lines[0]); }
   function hash(s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 100003; return h; }
@@ -79,7 +79,7 @@
   function Ladder(root, it, opts, done) {
     opts = opts || {};
     var task = taskOf(it), start = A.parse(it.start, { vars: it.vars }), id = 'ln' + (++uid);
-    var st = { lines: 0, prev: start, broken: 0, jumps: 0, hints: 0, exempt: null, gave: false, conf: opts.conf === false ? 'none' : null, over: false };
+    var st = { lines: 0, prev: start, broken: 0, jumps: 0, hints: 0, exempt: null, gave: false, conf: opts.conf === false ? 'none' : null, over: false, formed: !it.story }; // a situation in words: the first line is the learner's own expression or equation
     var keys = it.vars.slice();
     keys = keys.concat(['²', '^', '(', ')', '−', '/']);
     if (it.kind === 'solve') keys = keys.concat(isIneq(it) ? ['<', '>', '≤', '≥'] : ['=', 'or']);
@@ -97,13 +97,14 @@
       '<div class="hintslot"></div></div>';
     var $ = function (s) { return root.querySelector(s); };
     var input = $('#' + id), echo = $('.entry .echo:last-child'), fb = $('.fb'), lines = $('.lines'), form = $('.entry'), livepic = $('.livepic');
-    function paintLive() { var h = P.live(it, task, start, st.prev); livepic.querySelector('.lp').innerHTML = h; livepic.hidden = !h; } // a drawing of the line just checked
+    function paintLive() { var h = st.formed ? P.live(it, task, start, st.prev) : ''; livepic.querySelector('.lp').innerHTML = h; livepic.hidden = !h; } // a drawing of the line just checked (never of an equation the learner has still to write)
     livepic.open = picOpen; livepic.addEventListener('toggle', function () { picOpen = livepic.open; });
     var model = it.steps.map(function (s) { return A.parse(s.to, { vars: it.vars }); });
     function routeAt(ast) { var t = A.toText(ast), at = t === A.toText(start) ? -1 : -2; model.forEach(function (m, i) { if (A.toText(m) === t) at = i; }); return at; } // where a line sits on the model route, or -2
     // the reason shown for a line: the model's own proved reason when the line is the model's next line, otherwise the move the checker recognised
     function reasonFor(prevAst, curAst, size) { var at = routeAt(prevAst); return at >= -1 && at + 1 < model.length && A.toText(model[at + 1]) === A.toText(curAst) ? stepReason(it, at + 1) : rich(size.label, it.vars); }
     function nextModel() { // which model line to offer as a hint, and the true reason for it from where the learner is
+      if (!st.formed) return { i: 0, exempt: false, why: REASON.form };
       var here = A.toText(st.prev), at = routeAt(st.prev), j;
       // on the model route: the next model line, with the model's own (proved) reason
       if (at >= -1 && at + 1 < model.length) return { i: at + 1, exempt: false, why: stepReason(it, at + 1) };
@@ -168,8 +169,28 @@
       if (st.conf === null) { $('.confwarn').textContent = 'First say how sure you are.'; return; }
       var cur;
       try { cur = A.parse(text, { vars: it.vars }); } catch (e) { if (!e.isAlg) throw e; echo.className = 'echo err'; echo.textContent = e.message; return; }
-      var prev = it.kind === 'substitute' ? start : st.prev, r = A.checkStep(task, prev, cur);
       $('.hintslot').innerHTML = '';
+      if (!st.formed) { // the line that turns the words into algebra
+        var f = A.formLine(task, start, cur);
+        if (f.verdict === 'proved') {
+          addLine(cur, REASON.form + '.'); st.prev = cur; st.formed = true; input.value = ''; showEcho(); paintLive();
+          if (A.finished(task, cur).done) finish(true);
+          else { fb.innerHTML = '<div class="evidence good"><p><strong>Checked.</strong> That is what the words say. Now solve it, one move per line.</p></div>'; input.focus(); }
+        } else if (f.verdict === 'later') {
+          st.jumps++;
+          fb.innerHTML = '<div class="evidence warn jump"><h3>Right, but write the words first</h3><p>' + esc(f.why) + '</p><p class="note">Nothing is marked against you.</p></div>'; input.focus();
+        } else if (f.verdict === 'refuted') {
+          st.broken++;
+          var w = f.witness, isEq = start.t === 'rel';
+          fb.innerHTML = '<div class="evidence bad"><h3>' + (isEq ? 'Not what the words say' : 'Not what the words say') + '</h3><p class="struck"><span class="m">' + A.toHTML(cur) + '</span></p>' +
+            (w.form ? (w.x !== undefined ? '<p>Try ' + span(task.v, w.x) + '. For that number the words give ' + QH(w.words) + ' on one side. Your equation has ' + QH(w.mine) + ' there.</p>' : '<p>Read the situation again, one phrase at a time, and write each phrase in symbols.</p>')
+              : w.env ? '<p>Try ' + listOf(Object.keys(w.env).sort().map(function (k) { return span(k, w.env[k]); })) + '. For ' + (Object.keys(w.env).length > 1 ? 'those numbers' : 'that number') + ' the words give ' + QH(w.left) + '. Your expression gives ' + QH(w.right) + '.</p>' : '') + '</div>';
+        } else {
+          fb.innerHTML = '<div class="evidence warn"><h3>Can\'t check yet</h3><p>' + esc(f.why || 'I cannot check that line.') + '</p><p class="note">This is not a verdict that you are wrong.</p></div>';
+        }
+        return;
+      }
+      var prev = it.kind === 'substitute' ? start : st.prev, r = A.checkStep(task, prev, cur);
       if (r.verdict === 'proved') {
         if (A.toText(cur) === A.toText(st.prev)) { fb.innerHTML = '<div class="evidence warn"><h3>No change</h3><p>That is the same as the line above. Write the next line.</p></div>'; input.focus(); return; }
         var size = A.stepSize(task, st.prev, cur), fromHint = st.exempt !== null && A.toText(cur) === st.exempt;
@@ -246,7 +267,8 @@
     return { prev: prev, cur: cur, opts: shuffled(opts, it.id + 'o' + idx) };
   }
   function why(root, it, done) {
-    var pick = it.steps.map(function (s, i) { return i; }).filter(function (i) { return it.kind !== 'formula' || typeof it.steps[i].why === 'object'; }); // for a formula, ask about a step that does something to both sides
+    var pick = it.steps.map(function (s, i) { return i; }).filter(function (i) { return it.steps[i].why !== 'form' && (it.kind !== 'formula' || typeof it.steps[i].why === 'object'); }); // never the line that only writes the words down; for a formula, a step that does something to both sides
+    if (!pick.length) return;
     var idx = pick[hash(it.id) % pick.length], q = whyOptions(it, idx), over = false;
     root.innerHTML = '<div class="sheet panel"><h2>Why?</h2><p class="lead">In a model solution, <span class="m">' + A.toHTML(q.prev) + '</span> is followed by <span class="m">' + A.toHTML(q.cur) + '</span>. What makes that step allowed?</p>' +
       '<div class="reasons">' + q.opts.map(function (o, i) { return '<button type="button" class="reason" data-i="' + i + '">' + o.label + '</button>'; }).join('') + '</div><div class="fb" aria-live="polite"></div></div>';

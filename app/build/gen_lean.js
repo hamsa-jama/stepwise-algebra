@@ -186,13 +186,18 @@ function formulaOpCert(file, prev, cur, why, vars, note) { // the named operatio
 
 function walkBank() {
 /* ----- walk the bank ----- */
-const FILE = { sub: 'Sub', collect: 'Collect', expand1: 'Expand1', factor1: 'Factor1', powers: 'Powers', lineq: 'Lineq', ineq: 'Ineq', expand2: 'Expand2', factor2: 'Factor2', quad: 'Quad', ident: 'Ident', formula: 'Formula', inv: 'Investigate' };
+const FILE = { sub: 'Sub', collect: 'Collect', expand1: 'Expand1', factor1: 'Factor1', powers: 'Powers', lineq: 'Lineq', ineq: 'Ineq', expand2: 'Expand2', factor2: 'Factor2', quad: 'Quad', ident: 'Ident', formula: 'Formula', form: 'Form', inv: 'Investigate' };
 function chain(it) {
   const f = FILE[it.skill], vars = it.vars, v = vars[0];
   const start = P(it.start, vars);
   let prev = start;
   it.steps.forEach((s, i) => {
     const cur = P(s.to, vars), note = `${it.id} step ${i + 1}: ${A.toText(prev)}  ->  ${s.to}`;
+    if (s.why === 'form') { // the line the words describe: there is no line before it to prove it from. An expression that has a tidier form is proved equal to it
+      const tidy = it.kind === 'express' ? A.polyToAst(A.toPoly(start)) : null;
+      if (tidy && A.toText(tidy) !== A.toText(start)) identityCert(f, start, tidy, `${it.id}: the expression for the words, and the same expression collected: ${it.start}  =  ${A.toText(tidy)}`);
+      return;
+    }
     if (it.kind === 'substitute') substCert(f, start, cur, it.env, true, note);
     else if (it.kind === 'solve') iffCert(f, prev, cur, v, note);
     else if (it.kind === 'formula') formulaIffCert(f, prev, cur, v, note);
@@ -249,6 +254,11 @@ bank.classify.forEach(it => {
     const f = bank.values[k], env = { x: f.x }, e = P(f.expr, ['x']);
     substCert('Pictures', e, P(f.put), env, true, 'picture value: ' + f.expr + ' at x = ' + f.x + ' is written ' + f.put);
     substCert('Pictures', e, P(f.value), env, true, 'picture value: ' + f.expr + ' at x = ' + f.x + ' is ' + f.value);
+  });
+  Object.keys(bank.sayValues || {}).forEach(k => {
+    const [text, n] = k.split('|'), f = bank.sayValues[k], e = P(text, ['n']), env = { n };
+    substCert('Form', e, P(f.put), env, true, `words explorer: ${text} at n = ${n} is written ${f.put}`);
+    substCert('Form', e, P(f.value), env, true, `words explorer: ${text} at n = ${n} is worth ${f.value}`);
   });
   if (bank.uses) formulaIffCert('Formula', P('v = u + at', ['v', 'u', 'a', 't']), P('a = (v - u)/t', ['v', 'u', 'a', 't']), 'a', 'formula explorer: a = (v - u)/t is v = u + at with a made the subject');
   Object.keys(bank.uses || {}).forEach(k => {

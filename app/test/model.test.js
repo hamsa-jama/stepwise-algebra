@@ -82,7 +82,7 @@ ok(bank.skills.every(s => M.proficient(good.st, s.id)), 'a learner who is always
   const all = [].concat(...solve.map(c => c.pool)); ok(new Set(all).size === all.length, 'no practice question belongs to two sets');
   // the same question written in another order counts as the same question
   // one formula rearranged for two different letters is two questions
-  const keys = bank.items.map(i => i.skill + '|' + qkey(i.start, i.vars, i.env) + (i.kind === 'formula' ? '|make ' + i.vars[0] + ' the subject' : ''));
+  const keys = bank.items.map(i => i.skill + '|' + qkey(i.start, i.vars, i.env) + (i.kind === 'formula' ? '|make ' + i.vars[0] + ' the subject' : '') + (i.story ? '|' + i.story : '')); // and two situations in words may lead to the same line
   ok(new Set(keys).size === keys.length, 'no two practice questions are the same question, in any order of terms or factors');
   ok(A.shapeKey(A.parse('x^3 * x^4')) === A.shapeKey(A.parse('x^4 * x^3')) && A.shapeKey(A.parse('3x + 4 + 5x + 3')) === A.shapeKey(A.parse('5x + 3 + 3x + 4')) && A.shapeKey(A.parse('5(x + 3) + 5(x + 5)')) === A.shapeKey(A.parse('5(x + 5) + 5(x + 3)')) && A.shapeKey(A.parse('(x + 2)(x + 9)')) === A.shapeKey(A.parse('(x + 9)(x + 2)')), 'reordered terms and factors give the same key');
   ok(A.shapeKey(A.parse('x^3 * x^4')) !== A.shapeKey(A.parse('x^3 * x^5')) && A.shapeKey(A.parse('x - 2 = 6')) !== A.shapeKey(A.parse('x + 2 = 6')) && A.shapeKey(A.parse('2x = 6')) !== A.shapeKey(A.parse('6 = 2x')), 'different questions give different keys');

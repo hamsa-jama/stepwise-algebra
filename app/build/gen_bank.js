@@ -57,8 +57,12 @@ function validate(it) {
   const start = P(it.start, vars);
   let prev = start;
   if (!it.steps.length) throw new Error('no steps ' + it.id);
-  it.steps.forEach(s => {
+  it.steps.forEach((s, si) => {
     const cur = P(s.to, vars);
+    if (s.why === 'form') { // a situation in words: the first model line is the line the words describe, which is `start`
+      if (si !== 0 || !it.story || s.to !== it.start || A.formLine(tk, start, cur).verdict !== 'proved') throw new Error('the forming line must be the first line and must be the line for the words in ' + it.id);
+      return;
+    }
     const r = A.checkStep(tk, it.kind === 'substitute' ? start : prev, cur);
     if (r.verdict !== 'proved') throw new Error('bad step in ' + it.id + ': ' + it.start + ' -> ' + s.to + ' (' + r.verdict + ' ' + (r.why || '') + ')');
     if (it.kind === 'formula') { // the named move must be the move the checker reads from the two lines
@@ -76,11 +80,12 @@ function validate(it) {
     prev = cur;
   });
   if (!A.finished(tk, prev).done) throw new Error('last line not finished in ' + it.id + ': ' + it.steps[it.steps.length - 1].to);
-  if (A.finished(tk, start).done) throw new Error('start already finished in ' + it.id + ': ' + it.start);
+  if (it.kind !== 'express' && A.finished(tk, start).done) throw new Error('start already finished in ' + it.id + ': ' + it.start);
+  if (!!it.story !== (it.steps[0].why === 'form')) throw new Error('a situation in words needs a forming line, and only such a question has one: ' + it.id);
 }
 let counter = {};
 function add(list, it) {
-  const keyOf = x => x.skill + '|' + questionKey(x.start, x.vars, x.env) + '|' + (x.tag || '') + (x.kind === 'formula' ? '|for ' + x.vars[0] : ''); // one formula can be rearranged for different letters
+  const keyOf = x => x.skill + '|' + questionKey(x.start, x.vars, x.env) + '|' + (x.tag || '') + (x.kind === 'formula' ? '|for ' + x.vars[0] : '') + (x.story ? '|' + x.story : ''); // one formula can be rearranged for different letters; two situations can lead to the same line
   const key = keyOf(it);
   if (seen.has(key)) { // a worked example keeps its place; the practice question with the same numbers gives way
     if (list !== bank.worked) return false;
@@ -124,15 +129,15 @@ function subItem(level, start, xval) {
   return item('sub', level, 'substitute', ['x'], start, [{ to: put, why: 'put' }, { to: val, why: 'calc' }], env);
 }
 function absText(q) { return A.qstr({ n: q.n < 0n ? -q.n : q.n, d: q.d }); }
-function linearSteps(start) {
-  let cur = P(start, ['x']); const steps = [];
-  const push = (ast, why) => { const t = A.toText(ast); steps.push({ to: t, why }); cur = P(t, ['x']); };
+function linearSteps(start, v = 'x') {
+  let cur = P(start, [v]); const steps = [];
+  const push = (ast, why) => { const t = A.toText(ast); steps.push({ to: t, why }); cur = P(t, [v]); };
   const tidy = { t: 'rel', op: cur.op, a: A.polyToAst(A.toPoly(cur.a)), b: A.polyToAst(A.toPoly(cur.b)) };
   if (/\(/.test(start) && A.toText(tidy) !== A.toText(cur)) push(tidy, 'expand');
-  const cf = side => { const c = A.pCoeffs(A.toPoly(side), 'x'); return [c[1] || A.Q(0), c[0]]; };
+  const cf = side => { const c = A.pCoeffs(A.toPoly(side), v); return [c[1] || A.Q(0), c[0]]; };
   const ra = cf(cur.b)[0];
   if (ra.n !== 0n) {
-    const m = absText(ra), k = (m === '1' ? '' : m) + 'x', op = ra.n > 0n ? 'sub' : 'add';
+    const m = absText(ra), k = (m === '1' ? '' : m) + v, op = ra.n > 0n ? 'sub' : 'add';
     push(A.applyBoth(cur, op, k), { op, k });
   }
   const lb = cf(cur.a)[1];
@@ -668,11 +673,56 @@ thin(take(combos(range(2, 9), range(1, 20)), 2), 20).forEach(([a, b]) => add(ban
 thin(take(range(1, 20), 1), 20).forEach(b => add(bank.items, XY(4, `y = ${b} - x`, [[`y + x = ${b}`, 'add', 'x'], [`x = ${b} - y`, 'sub', 'y']])));
 add(bank.worked, XY(3, 'y = 3x + 5', [['y - 5 = 3x', 'sub', 5], ['(y - 5)/3 = x', 'div', 3], ['x = (y - 5)/3', 'swap']]));
 
+/* ================= forming: a situation in words becomes an expression or an equation =================
+   `start` is the line the words describe, and the first model line repeats it with the reason "form".
+   The algebra after that line is proved like every other question. That the line matches the words is checked by hand. */
+function story(level, kind, vars, words, start, steps) {
+  const it = item('form', level, kind, vars, start, [{ to: start, why: 'form' }].concat(steps || []));
+  it.story = words;
+  return it;
+}
+const say = (level, words, expr, vars) => story(level, 'express', vars || ['n'], words, expr);
+const solveFor = (level, v, words, start, before) => story(level, 'solve', [v], words, start, (before || []).concat(linearSteps(before && before.length ? before[before.length - 1].to : start, v)));
+// level 1: a phrase about a number n
+thin(take(range(2, 30), 2), 10).forEach(k => add(bank.items, say(1, `Write an expression for ${k} more than \`n\`.`, `n + ${k}`)));
+thin(take(range(2, 30), 2), 10).forEach(k => add(bank.items, say(1, `Write an expression for ${k} less than \`n\`.`, `n - ${k}`)));
+thin(take(range(2, 20), 2), 8).forEach(k => add(bank.items, say(1, `Write an expression for \`n\` multiplied by ${k}.`, `${k}n`)));
+thin(take(range(2, 20), 2), 8).forEach(k => add(bank.items, say(1, `Write an expression for \`n\` divided by ${k}.`, `n/${k}`)));
+thin(take(range(2, 30), 2), 8).forEach(k => add(bank.items, say(1, `Write an expression for \`n\` subtracted from ${k}.`, `${k} - n`)));
+thin(take(combos(range(2, 9), range(1, 12)), 2), 12).forEach(([m, k]) => add(bank.items, say(1, `Write an expression for ${k} more than ${m} times \`n\`.`, `${m}n + ${k}`)));
+thin(take(combos(range(2, 9), range(1, 12)), 2), 12).forEach(([m, k]) => add(bank.items, say(1, `Write an expression for ${k} less than ${m} times \`n\`.`, `${m}n - ${k}`)));
+// level 2: two things done in order, where the order decides the brackets
+thin(take(combos(range(2, 9), range(1, 12)), 2), 12).forEach(([m, k]) => add(bank.items, say(2, `Start with \`n\`. Add ${k}, then multiply the result by ${m}. Write an expression for the answer.`, `${m}(n + ${k})`)));
+thin(take(combos(range(2, 9), range(1, 12)), 2), 12).forEach(([m, k]) => add(bank.items, say(2, `Start with \`n\`. Multiply by ${m}, then add ${k}. Write an expression for the answer.`, `${m}n + ${k}`)));
+thin(take(combos(range(2, 9), range(1, 12)), 2), 12).forEach(([m, k]) => add(bank.items, say(2, `Start with \`n\`. Subtract ${k}, then divide the result by ${m}. Write an expression for the answer.`, `(n - ${k})/${m}`)));
+thin(take(combos(range(2, 9), range(1, 12)), 2), 12).forEach(([m, k]) => add(bank.items, say(2, `Start with \`n\`. Divide by ${m}, then subtract ${k}. Write an expression for the answer.`, `n/${m} - ${k}`)));
+thin(take(combos(range(2, 6), range(1, 12).map(x => 5 * x), range(2, 5)), 2), 12).forEach(([a, k, b]) => add(bank.items, say(2, `A pen costs \`p\` pence. A pad costs ${k} pence more than a pen. Write an expression for the total cost, in pence, of ${a} pens and ${b} pads.`, `${a}p + ${b}(p + ${k})`, ['p'])));
+thin(take(range(1, 20), 2), 10).forEach(k => add(bank.items, say(2, `A rectangle is \`w\` cm wide. Its length is ${k} cm more than its width. Write an expression for its perimeter in cm.`, `2w + 2(w + ${k})`, ['w'])));
+thin(take(combos(range(3, 12), range(2, 8)).filter(([a, b]) => a > b), 2), 10).forEach(([a, b]) => add(bank.items, say(2, `A ticket costs £${a} for an adult and £${b} for a child. Write an expression for the total cost, in pounds, of \`x\` adult tickets and \`y\` child tickets.`, `${a}x + ${b}y`, ['x', 'y'])));
+thin(take(combos(range(2, 9), range(2, 6)), 2), 10).forEach(([a, b]) => add(bank.items, say(2, `A taxi fare is £${a}, plus £${b} for each mile. Write an expression for the fare, in pounds, for a journey of \`m\` miles.`, `${a} + ${b}m`, ['m'])));
+// level 3: a number puzzle: write the equation, then solve it
+thin(take(combos(range(2, 9), range(1, 12), range(2, 12)), 2), 14).forEach(([a, b, x]) => add(bank.items, solveFor(3, 'n', `I think of a number, \`n\`. I multiply it by ${a} and add ${b}. The answer is ${a * x + b}. Write an equation for \`n\`, then solve it.`, `${a}n + ${b} = ${a * x + b}`)));
+thin(take(combos(range(2, 9), range(1, 12), range(3, 12)).filter(([a, b, x]) => a * x > b), 2), 14).forEach(([a, b, x]) => add(bank.items, solveFor(3, 'n', `I think of a number, \`n\`. I multiply it by ${a} and subtract ${b}. The answer is ${a * x - b}. Write an equation for \`n\`, then solve it.`, `${a}n - ${b} = ${a * x - b}`)));
+thin(take(combos(range(2, 6), range(1, 9), range(2, 9)), 2), 12).forEach(([a, b, q]) => add(bank.items, solveFor(3, 'n', `I think of a number, \`n\`. I divide it by ${a} and add ${b}. The answer is ${q + b}. Write an equation for \`n\`, then solve it.`, `n/${a} + ${b} = ${q + b}`)));
+thin(take(combos(range(2, 6), range(1, 9), range(1, 9)), 2), 12).forEach(([a, b, x]) => add(bank.items, solveFor(3, 'n', `I think of a number, \`n\`. I add ${b}, then multiply the result by ${a}. The answer is ${a * (x + b)}. Write an equation for \`n\`, then solve it.`, `${a}(n + ${b}) = ${a * (x + b)}`)));
+thin(take(combos(range(3, 7), range(2, 9)), 2), 10).forEach(([a, x]) => add(bank.items, solveFor(3, 'n', `${a} times a number \`n\` is ${(a - 1) * x} more than the number itself. Write an equation for \`n\`, then solve it.`, `${a}n = n + ${(a - 1) * x}`)));
+// level 4: a situation with a quantity to name
+thin(take(combos(range(1, 12), range(2, 15)), 2), 12).forEach(([k, w]) => add(bank.items, solveFor(4, 'w', `A rectangle is \`w\` cm wide. Its length is ${k} cm more than its width. Its perimeter is ${4 * w + 2 * k} cm. Write an equation for \`w\`, then solve it.`, `2w + 2(w + ${k}) = ${4 * w + 2 * k}`, [{ to: `2w + 2w + ${2 * k} = ${4 * w + 2 * k}`, why: 'expand' }, { to: `4w + ${2 * k} = ${4 * w + 2 * k}`, why: 'collect' }])));
+thin(take(combos(range(2, 9), range(2, 6), range(2, 15)), 2), 12).forEach(([a, b, m]) => add(bank.items, solveFor(4, 'm', `A taxi fare is £${a}, plus £${b} for each mile. A journey of \`m\` miles costs £${a + b * m}. Write an equation for \`m\`, then solve it.`, `${a} + ${b}m = ${a + b * m}`)));
+thin(take(combos(range(2, 12), range(5, 40)), 2), 12).forEach(([k, s]) => add(bank.items, solveFor(4, 's', `Sam is \`s\` years old. Ali is ${k} years older than Sam. Their ages add up to ${2 * s + k}. Write an equation for \`s\`, then solve it.`, `s + s + ${k} = ${2 * s + k}`, [{ to: `2s + ${k} = ${2 * s + k}`, why: 'collect' }])));
+thin(take(range(2, 60), 2), 12).forEach(n => add(bank.items, solveFor(4, 'n', `Three whole numbers in a row add up to ${3 * n + 3}. The smallest is \`n\`, so the others are \`n + 1\` and \`n + 2\`. Write an equation for \`n\`, then solve it.`, `n + n + 1 + n + 2 = ${3 * n + 3}`, [{ to: `3n + 3 = ${3 * n + 3}`, why: 'collect' }])));
+thin(take(combos(range(2, 5), range(1, 6).map(x => 10 * x), range(2, 4), range(2, 12).map(x => 5 * x)), 2), 12).forEach(([a, k, b, p]) => add(bank.items, solveFor(4, 'p', `A pen costs \`p\` pence. A pad costs ${k} pence more than a pen. ${a} pens and ${b} pads cost ${a * p + b * (p + k)} pence in total. Write an equation for \`p\`, then solve it.`, `${a}p + ${b}(p + ${k}) = ${a * p + b * (p + k)}`, [{ to: `${a}p + ${b}p + ${b * k} = ${a * p + b * (p + k)}`, why: 'expand' }, { to: `${a + b}p + ${b * k} = ${a * p + b * (p + k)}`, why: 'collect' }])));
+add(bank.worked, solveFor(3, 'n', 'I think of a number, `n`. I multiply it by 4 and add 3. The answer is 31. Write an equation for `n`, then solve it.', '4n + 3 = 31'));
+// the explorer: phrases and the expressions they describe, with the value of each for some values of n
+bank.says = [['7 more than `n`', 'n + 7'], ['7 less than `n`', 'n - 7'], ['`n` subtracted from 7', '7 - n'], ['3 times `n`, then add 2', '3n + 2'], ['add 2 to `n`, then multiply by 3', '3(n + 2)'], ['`n` divided by 2, then subtract 1', 'n/2 - 1'], ['subtract 1 from `n`, then divide by 2', '(n - 1)/2']];
+bank.sayValues = {};
+bank.says.forEach(([, e]) => range(0, 9).forEach(n => { const env = { n: String(n) }; bank.sayValues[e + '|' + n] = { put: substText(e, ['n'], env), value: A.qstr(A.evalAst(P(e, ['n']), { n: A.Q(n) })) }; }));
+
 /* ================= the practice sets: no question twice, every shape met early ================= */
 (function () {
   // 1. a practice question is dropped if the same question is shown, with its answer, somewhere else in the app
   const shown = new Set();
-  const subjectOf = x => (x.kind === 'formula' ? '|for ' + x.vars[0] : ''); // a formula rearranged for another letter is another question
+  const subjectOf = x => (x.kind === 'formula' ? '|for ' + x.vars[0] : '') + (x.story ? '|' + x.story : ''); // a formula rearranged for another letter is another question; so is another situation in words
   bank.bugs.forEach(b => shown.add(questionKey(b.lines[0], b.vars, b.env) + subjectOf(b)));
   bank.classify.forEach(c => shown.add(questionKey(c.start, c.vars || ['x'])));
   bank.extra.forEach(e => shown.add(questionKey(e.start, e.vars, e.env) + subjectOf(e)));
@@ -717,7 +767,7 @@ console.log('investigations:', bank.investigations.length, 'claims:', Object.key
 
 bank.skills = [
   { id: 'sub', needs: [] }, { id: 'collect', needs: ['sub'] }, { id: 'expand1', needs: ['collect'] }, { id: 'factor1', needs: ['expand1'] },
-  { id: 'powers', needs: ['collect'] }, { id: 'lineq', needs: ['expand1'] }, { id: 'ineq', needs: ['lineq'] }, { id: 'formula', needs: ['lineq'] }, { id: 'expand2', needs: ['expand1'] },
+  { id: 'powers', needs: ['collect'] }, { id: 'lineq', needs: ['expand1'] }, { id: 'ineq', needs: ['lineq'] }, { id: 'formula', needs: ['lineq'] }, { id: 'form', needs: ['lineq'] }, { id: 'expand2', needs: ['expand1'] },
   { id: 'factor2', needs: ['expand2', 'factor1'] }, { id: 'quad', needs: ['factor2', 'lineq'] }, { id: 'ident', needs: ['lineq', 'expand1'] }
 ];
 

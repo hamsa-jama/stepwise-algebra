@@ -11,7 +11,10 @@ const taskOf = it => { const t = { kind: it.kind, v: it.vars[0] }; if (it.env) {
 const rich = t => t.replace(/`([^`]+)`/g, (m, e) => A.toText(A.parse(e)));
 
 let skips = 0, caught = 0, ends = 0, letSquare = 0, letSide = 0, letGroup = 0, letSwap = 0;
-all.forEach(it => {
+all.forEach(it0 => {
+  // a situation in words: its first model line is the line the words describe, the same as `start`, so the moves begin after it
+  const it = it0.story ? Object.assign({}, it0, { steps: it0.steps.slice(1) }) : it0;
+  if (it0.story) ok(it0.steps[0].why === 'form' && it0.steps[0].to === it0.start && A.formLine(taskOf(it0), A.parse(it0.start, { vars: it0.vars }), A.parse(it0.start, { vars: it0.vars })).verdict === 'proved' && A.stepSize(taskOf(it0), A.parse(it0.start, { vars: it0.vars }), A.parse(it0.start, { vars: it0.vars })).one, it0.id + ': the forming line is the line for the words');
   const task = taskOf(it), lines = [it.start, ...it.steps.map(s => s.to)].map(t => A.parse(t, { vars: it.vars }));
   for (let i = 1; i < lines.length; i++) {
     const r = A.stepSize(task, lines[i - 1], lines[i]);
@@ -226,6 +229,66 @@ const jump = (kind, a, b, env) => { const r = S(kind, a, b, env); ok(!r.one, a +
     ok(Object.keys(it.env).sort().join() === it.vars.slice().sort().join() && typeof it.lhs === 'string' && it.vars.indexOf(it.lhs) < 0, it.id + ': every letter of the formula has a value, and the subject is a different letter');
     ok(A.checkStep(task, P1(it.start), P1(it.steps[1].to)).verdict === 'proved' && /^-?\d+$/.test(it.steps[1].to), it.id + ': the value is a whole number and the checker agrees');
   });
+}
+
+// a situation in words: the first line is the learner's own expression or equation
+{
+  const F = (v, model, line) => A.formLine({ kind: 'solve', v }, A.parse(model, { vars: [v] }), A.parse(line, { vars: [v] }));
+  const X = (model, line, vars) => A.formLine({ kind: 'express', v: (vars || ['n'])[0] }, A.parse(model, { vars: vars || ['n'] }), A.parse(line, { vars: vars || ['n'] }));
+  // an equation is accepted when its sides are the sides the words describe, however each side is written
+  ['3n + 4 = 19', '4 + 3n = 19', '19 = 3n + 4', 'n*3 + 4 = 19', '3n + 2 + 2 = 19', '3n + 4 = 20 - 1'].forEach(t => ok(F('n', '3n + 4 = 19', t).verdict === 'proved', '3n + 4 = 19 as words: ' + t + ' is accepted'));
+  ['2w + 2(w + 5) = 38', '2(w + w + 5) = 38', 'w + w + 5 + w + w + 5 = 38', '4w + 10 = 38', '38 = 2(2w + 5)'].forEach(t => ok(F('w', '2w + 2(w + 5) = 38', t).verdict === 'proved', 'a perimeter: ' + t + ' is accepted'));
+  // a line that has already been worked on is handed back, not marked wrong and not accepted
+  ['3n = 15', 'n = 5', '6n + 8 = 38', '3n + 4 - 19 = 0', '2n + 9 = 19'].forEach(t => { const r = F('n', '3n + 4 = 19', t); ok(r.verdict === 'later' && /not the equation the words describe/.test(r.why), '3n + 4 = 19 as words: ' + t + ' is handed back'); });
+  // an equation that says something else is refuted; when one side is right, a value shows where the other side goes wrong
+  { const r = F('n', '3n + 4 = 19', '3(n + 4) = 19'); ok(r.verdict === 'refuted' && r.witness.form && A.qstr(r.witness.x) === '1' && A.qstr(r.witness.words) === '7' && A.qstr(r.witness.mine) === '15', 'add-then-multiply for multiply-then-add is refuted: at n = 1 the words give 7 and the line gives 15'); }
+  { const r = F('n', '3n + 4 = 19', '3n + 4 = 91'); ok(r.verdict === 'refuted' && r.witness.form && A.qstr(r.witness.words) === '19' && A.qstr(r.witness.mine) === '91', 'a wrong total is refuted against the total in the words'); }
+  { const r = F('n', '3n + 4 = 19', '4n + 3 = 20'); ok(r.verdict === 'refuted' && r.witness.form && r.witness.x === undefined, 'both sides wrong: refuted, with no value claimed'); }
+  ok(F('n', '3n + 4 = 19', '3n + 4').verdict === 'unknown' && F('n', '3n + 4 = 19', '3n + 4 > 19').verdict === 'unknown' && F('n', '3n + 4 = 19', '3n + 4 = 19 or n = 1').verdict === 'unknown', 'a line that is not one equation gets no verdict');
+  // an expression is accepted in any form with the same value, and refuted with a value otherwise
+  ['3(n + 2)', '(n + 2)*3', '3n + 6', '6 + 3n', '(n + 2) + (n + 2) + (n + 2)'].forEach(t => ok(X('3(n + 2)', t).verdict === 'proved', 'add 2 then multiply by 3: ' + t + ' is accepted'));
+  { const r = X('3(n + 2)', '3n + 2'); ok(r.verdict === 'refuted' && r.witness.env && !A.qeq(r.witness.left, r.witness.right) && A.qeq(A.evalAst(A.parse('3(n + 2)'), r.witness.env), r.witness.left), 'multiply-then-add for add-then-multiply is refuted with a value of n where the two differ'); }
+  ok(X('7 - n', 'n - 7').verdict === 'refuted' && X('n/2 - 1', '(n - 1)/2').verdict === 'refuted' && X('5x + 3y', '3x + 5y', ['x', 'y']).verdict === 'refuted' && X('5x + 3y', '3y + 5x', ['x', 'y']).verdict === 'proved' && X('n + 7', 'n + 7 = 0').verdict === 'unknown', 'order matters for subtracting and dividing; an equation is not an expression');
+  // every situation in the bank, read again here from its words alone, with the bank's answer put back into the words
+  const num = (t, re) => { const m = t.match(re); return m ? m.slice(1).map(Number) : null; };
+  const READ = [ // [pattern, what the words say about the answer v]
+    [/multiply it by (\d+) and add (\d+)\. The answer is (\d+)/, (v, a, b, c) => a * v + b === c],
+    [/multiply it by (\d+) and subtract (\d+)\. The answer is (\d+)/, (v, a, b, c) => a * v - b === c],
+    [/divide it by (\d+) and add (\d+)\. The answer is (\d+)/, (v, a, b, c) => v / a + b === c],
+    [/I add (\d+), then multiply the result by (\d+)\. The answer is (\d+)/, (v, b, a, c) => a * (v + b) === c],
+    [/^(\d+) times a number `n` is (\d+) more than the number itself/, (v, a, b) => a * v === v + b],
+    [/length is (\d+) cm more than its width\. Its perimeter is (\d+) cm/, (v, k, p) => v + (v + k) + v + (v + k) === p],
+    [/fare is £(\d+), plus £(\d+) for each mile\. A journey of `m` miles costs £(\d+)/, (v, a, b, c) => a + b * v === c],
+    [/Ali is (\d+) years older than Sam\. Their ages add up to (\d+)/, (v, k, t) => v + (v + k) === t],
+    [/Three whole numbers in a row add up to (\d+)/, (v, t) => v + (v + 1) + (v + 2) === t],
+    [/pad costs (\d+) pence more than a pen\. (\d+) pens and (\d+) pads cost (\d+) pence/, (v, k, a, b, c) => a * v + b * (v + k) === c]
+  ];
+  const SAY = [ // [pattern, the value the words describe, for given values of the letters]
+    [/for (\d+) more than (\d+) times `n`/, (e, k, m) => m * e.n + k], [/for (\d+) less than (\d+) times `n`/, (e, k, m) => m * e.n - k],
+    [/for (\d+) more than `n`/, (e, k) => e.n + k], [/for (\d+) less than `n`/, (e, k) => e.n - k], [/`n` multiplied by (\d+)/, (e, k) => e.n * k], [/`n` divided by (\d+)/, (e, k) => e.n / k], [/`n` subtracted from (\d+)/, (e, k) => k - e.n],
+    [/Add (\d+), then multiply the result by (\d+)/, (e, k, m) => (e.n + k) * m], [/Multiply by (\d+), then add (\d+)/, (e, m, k) => e.n * m + k],
+    [/Subtract (\d+), then divide the result by (\d+)/, (e, k, m) => (e.n - k) / m], [/Divide by (\d+), then subtract (\d+)/, (e, m, k) => e.n / m - k],
+    [/pad costs (\d+) pence more than a pen\. Write an expression for the total cost, in pence, of (\d+) pens and (\d+) pads/, (e, k, a, b) => a * e.p + b * (e.p + k)],
+    [/length is (\d+) cm more than its width\. Write an expression for its perimeter/, (e, k) => e.w + (e.w + k) + e.w + (e.w + k)],
+    [/£(\d+) for an adult and £(\d+) for a child/, (e, a, b) => a * e.x + b * e.y], [/fare is £(\d+), plus £(\d+) for each mile\. Write an expression/, (e, a, b) => a + b * e.m]
+  ];
+  let readEq = 0, readEx = 0;
+  all.filter(it => it.story).forEach(it => {
+    ok(it.vars.every(v => it.story.indexOf('`' + v + '`') >= 0) && /^[A-Z0-9]/.test(it.story) && /\.$/.test(it.story) && rich(it.story).indexOf('`') < 0, it.id + ': the words name each letter and read as sentences');
+    if (it.kind === 'solve') {
+      const last = it.steps[it.steps.length - 1].to.match(/^([a-z]) = (-?\d+)$/), rule = READ.find(r => r[0].test(it.story));
+      ok(last && last[1] === it.vars[0] && Number(last[2]) > 0 && rule && rule[1](Number(last[2]), ...num(it.story, rule[0])) === true, it.id + ': the answer, put back into the words, makes them true: ' + it.story);
+      if (rule) readEq++;
+    } else {
+      const rule = SAY.find(r => r[0].test(it.story)); let good = !!rule;
+      if (rule) { readEx++; [[2, 3, 5], [10, 7, 4], [1, 1, 9]].forEach(vals => { const e = {}, q = {}; it.vars.forEach((v, i) => { e[v] = vals[i]; q[v] = A.Q(vals[i]); }); const want = rule[1](e, ...num(it.story, rule[0])), got = A.evalAst(A.parse(it.start, { vars: it.vars }), q); if (Math.abs(Number(got.n) / Number(got.d) - want) > 1e-9) good = false; }); }
+      ok(good, it.id + ': the expression has the value the words describe, at three sets of numbers: ' + it.story + '  ->  ' + it.start);
+    }
+  });
+  ok(readEq >= 120 && readEx >= 150, 'situations read back from their words: ' + readEq + ' equations, ' + readEx + ' expressions');
+  // adding or subtracting a term while also collecting like terms is two things
+  const S1 = (a, b) => A.stepSize({ kind: 'solve', v: 'p' }, A.parse(a, { vars: ['p'] }), A.parse(b, { vars: ['p'] }));
+  ok(!S1('2p + 4p + 40 = 370', '6p = 330').one && /collects like terms/.test(S1('2p + 4p + 40 = 370', '6p = 330').why) && S1('2p + 4p + 40 = 370', '2p + 4p = 330').one && S1('2p + 4p + 40 = 370', '6p + 40 = 370').one && S1('6p + 40 = 370', '6p = 330').one && S1('4p + 3 = 2p + 11', '2p + 3 = 11').one && S1('p^2 = 5p', 'p^2 - 5p = 0').one, 'a term moved across, with like terms collected in the same line, is handed back; each alone is one move');
 }
 
 // linear equations
