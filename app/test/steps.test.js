@@ -7,10 +7,10 @@ const bank = require(path.join('..', 'build', 'out', 'bank.json'));
 let n = 0, bad = 0;
 const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
 const all = [...bank.items, ...bank.worked, ...bank.extra];
-const taskOf = it => { const t = { kind: it.kind, v: it.vars[0] }; if (it.env) { t.env = {}; for (const k in it.env) t.env[k] = A.qparse(it.env[k]); } if (it.goal) t.goal = it.goal; return t; };
+const taskOf = it => { const t = { kind: it.kind, v: it.vars[0] }; if (it.env) { t.env = {}; for (const k in it.env) t.env[k] = A.qparse(it.env[k]); } if (it.goal) t.goal = it.goal; if (it.skill) t.skill = it.skill; return t; };
 const rich = t => t.replace(/`([^`]+)`/g, (m, e) => A.toText(A.parse(e)));
 
-let skips = 0, caught = 0, ends = 0, letSquare = 0, letSide = 0;
+let skips = 0, caught = 0, ends = 0, letSquare = 0, letSide = 0, letGroup = 0;
 all.forEach(it => {
   const task = taskOf(it), lines = [it.start, ...it.steps.map(s => s.to)].map(t => A.parse(t, { vars: it.vars }));
   for (let i = 1; i < lines.length; i++) {
@@ -21,12 +21,13 @@ all.forEach(it => {
   for (let i = 2; i < lines.length; i++) {
     skips++; const r = A.stepSize(task, lines[i - 2], lines[i]);
     if (!r.one) caught++;
-    else { // only two kinds of pair are let through on purpose
+    else { // only three kinds of pair are let through on purpose
       const first = it.steps[i - 2].why, second = it.steps[i - 1].why;
       const squareWrittenOut = first === 'twice'; // (x + 3)^2 may go straight to its four terms: writing it as a product first is optional
       const oneSide = typeof first === 'object' && typeof second === 'object' && ['add', 'sub'].includes(first.op) && ['add', 'sub'].includes(second.op) && A.toPoly(lines[i].b).size === 0; // two terms taken to one side, leaving 0
-      ok(squareWrittenOut || oneSide, it.id + ': a let-through pair is one of the two deliberate kinds: ' + A.toText(lines[i - 2]) + ' -> ' + A.toText(lines[i]));
-      if (squareWrittenOut) letSquare++; else letSide++;
+      const grouped = first === 'group' && second === 'collect' && r.move === 'collect' && /^Collect (the numbers|the `[a-z^0-9]+` terms)$/.test(r.label); // one kind of like term may be collected without first being put side by side
+      ok(squareWrittenOut || oneSide || grouped, it.id + ': a let-through pair is one of the three deliberate kinds: ' + A.toText(lines[i - 2]) + ' -> ' + A.toText(lines[i]));
+      if (squareWrittenOut) letSquare++; else if (oneSide) letSide++; else letGroup++;
     }
   }
   if (lines.length > 2) {
@@ -38,12 +39,89 @@ all.forEach(it => {
   ok(A.finished(task, lines[lines.length - 1]).done, it.id + ': last model line is finished');
 });
 ok(ends >= 170, 'the bank has many multi-step questions: ' + ends);
-ok(caught / skips >= 0.9, 'at least 90% of two-moves-in-one lines are turned away: ' + caught + ' of ' + skips);
-console.log('two moves in one line turned away: ' + caught + ' of ' + skips + ' (let through on purpose: ' + letSquare + ' squares written out, ' + letSide + ' everything to one side); straight to the answer turned away: ' + ends + ' of ' + ends);
+ok(caught / (skips - letGroup) >= 0.9, 'apart from the optional re-ordering, at least 90% of two-moves-in-one lines are turned away: ' + caught + ' of ' + (skips - letGroup));
+console.log('two moves in one line turned away: ' + caught + ' of ' + skips + ' (let through on purpose: ' + letSquare + ' squares written out, ' + letSide + ' everything to one side, ' + letGroup + ' like terms collected without re-ordering first); straight to the answer turned away: ' + ends + ' of ' + ends);
 
 const S = (kind, a, b, env) => A.stepSize({ kind, v: 'x', env }, A.parse(a, { vars: ['x'] }), A.parse(b, { vars: ['x'] }));
 const one = (kind, a, b, move, env) => { const r = S(kind, a, b, env); ok(r.one && (!move || r.move === move), a + '  ->  ' + b + '  is one move' + (move ? ' (' + move + '), got ' + (r.one ? r.move : 'a jump') : '')); return r; };
 const jump = (kind, a, b, env) => { const r = S(kind, a, b, env); ok(!r.one, a + '  ->  ' + b + '  is more than one move'); return r; };
+
+// collecting like terms: one kind of term per line while that is the skill being learned
+{
+  const T = { kind: 'simplify', v: 'a', skill: 'collect' }, V = { vars: ['a', 'b', 'x', 'y'] };
+  const C = (a, b) => A.stepSize(T, A.parse(a, V), A.parse(b, V));
+  const is1 = (a, b, move, label) => { const r = C(a, b); ok(r.one && r.move === move && (!label || r.label === label), a + '  ->  ' + b + '  is one move (' + move + (label ? ', "' + label + '"' : '') + '), got ' + (r.one ? r.move + ' "' + r.label + '"' : 'a jump')); };
+  const is2 = (a, b, names) => { const r = C(a, b); ok(!r.one && names.every(nm => r.why.indexOf(nm) >= 0) && rich(r.why).indexOf('`') < 0, a + '  ->  ' + b + '  is handed back, naming ' + names.join(' and ')); };
+  is2('4a + 3b + 6a + 4b', '10a + 7b', ['the `a` terms', 'the `b` terms']);
+  is1('4a + 3b + 6a + 4b', '4a + 6a + 3b + 4b', 'order');
+  is1('4a + 6a + 3b + 4b', '10a + 3b + 4b', 'collect', 'Collect the `a` terms');
+  is1('10a + 3b + 4b', '10a + 7b', 'collect', 'Collect the `b` terms');
+  is1('4a + 3b + 6a + 4b', '10a + 3b + 4b', 'collect', 'Collect the `a` terms'); // re-ordering first is optional
+  is1('4a + 3b + 6a + 4b', '4a + 6a + 7b', 'collect', 'Collect the `b` terms');
+  is2('4a + 3b + 6a + 4b', '7b + 10a', ['the `a` terms', 'the `b` terms']); // a different order does not hide it
+  is2('5x + 3 + 2x - 8', '7x - 5', ['the `x` terms', 'the numbers']);
+  is1('5x + 3 + 2x - 8', '7x + 3 - 8', 'collect', 'Collect the `x` terms');
+  is1('7x + 3 - 8', '7x - 5', 'collect', 'Collect the numbers');
+  is2('2x^2 + 3x + x^2 - x', '3x^2 + 2x', ['the `x^2` terms', 'the `x` terms']);
+  is1('2x^2 + 3x + x^2 - x', '3x^2 + 3x - x', 'collect', 'Collect the `x^2` terms');
+  is2('2x + 3y + 4 + x + 2y', '3x + 5y + 4', ['the `x` terms', 'the `y` terms']);
+  is1('2x + 3x + 4x + 1', '9x + 1', 'collect', 'Collect the `x` terms'); // three terms of one kind are still one kind
+  is1('4a + 3b + 6a + 4b', '(4a + 6a) + (3b + 4b)', 'rewrite');
+  is2('(4a + 6a) + (3b + 4b)', '10a + 7b', ['the `a` terms', 'the `b` terms']);
+  is1('(4a + 6a) + (3b + 4b)', '10a + (3b + 4b)', 'collect', 'Collect like terms'); // one kind, but not plain lists of terms, so the kind is not named
+  is1('4a + 3b + 6a + 4b', '(4 + 6)a + (3 + 4)b', 'rewrite');
+  is2('(4 + 6)a + (3 + 4)b', '10a + 7b', ['the `a` terms', 'the `b` terms']);
+  is1('3x + 5 - 3x + 2', '5 + 2', 'collect', 'Collect the `x` terms'); // a kind that cancels is still one kind
+  // a bracket that is only added or subtracted does not hide a second kind
+  is1('3x + 4 + 5x + 3', '3x + 4 + (5x + 3)', 'rewrite');
+  is2('3x + 4 + (5x + 3)', '8x + 7', ['the `x` terms', 'the numbers']);
+  is2('5x + 3 + 2x - 8', '-(5 - 7x)', ['the `x` terms', 'the numbers']);
+  is1('4a + 3b + 6a + 4b', '(4a + 3b) + (6a + 4b)', 'rewrite');
+  is2('(4a + 3b) + (6a + 4b)', '10a + 7b', ['the `a` terms', 'the `b` terms']);
+  is1('(4a + 3b) + (6a + 4b)', '10a + 3b + 4b', 'collect', 'Collect like terms');
+  is2('3x + 5 + 2x + 4', '0 + (5x + 9)', ['the `x` terms', 'the numbers']);
+  is2('2x + 3y + 4 + x + 2y + 1', '3x + 5y + 5', ['the `x` terms, the `y` terms and the numbers']);
+  // "change the order" is said only when the order changed and nothing else did
+  is1('8x + 3 - 2x - 7', '8x - 2x + 3 - 7', 'order', 'Change the order of the terms, each keeping its own sign');
+  is1('8x + 7', '7 + 8x', 'order');
+  is1('8x + 3 - 2x - 7', '8x + 3 + -2x + -7', 'rewrite'); is1('3x + 4 + 5x + 3', '3*x + 4 + 5*x + 3', 'rewrite');
+  is1('3x + 4 + 5x + 3', '3*x + 5*x + 4 + 3', 'rewrite'); is1('8x + 3 - 2x - 7', '8x + -2x + 3 + -7', 'rewrite');
+  // the label names a kind only when the other terms are written as before
+  is1('3x + 5 + 2x + 4', 'x + 4x + 9', 'collect', 'Collect like terms'); is1('4a + 3b + 6a + 4b', '(4 + 6)a + 7b', 'collect', 'Collect like terms');
+  is1('2*3x + 4x + 5 + 1', '6x + 4x + 6', 'collect', 'Collect like terms');
+  is1('7x + 3 - 8', '-(5 - 7x)', 'collect', 'Collect like terms'); is1('8x - (2x - 3) - 7', '6x + 3 - 7', 'collect', 'Collect like terms');
+  // a bracket of two kinds standing beside the terms does not switch the rule off
+  is1('3x + 4 + 5x + 3', '2(x + 1) + x + 2 + 5x + 3', 'factor');
+  is2('2(x + 1) + x + 2 + 5x + 3', '2(x + 1) + 6x + 5', ['the `x` terms', 'the numbers']);
+  is1('2(x + 1) + x + 2 + 5x + 3', '2(x + 1) + 6x + 2 + 3', 'collect', 'Collect like terms');
+  ok(!C('2(x + 1) + x + 2 + 5x + 3', '8x + 7').one, 'multiplying out and collecting together is still handed back');
+  // every collecting question, read here as plain text so that the check does not lean on the rule it is testing
+  const split = t => t.replace(/^-/, '- ').replace(/^(?!- )/, '+ ').match(/[+-] [^ ]+/g).map(x => ({ text: x, kind: x.slice(2).replace(/^\d+/, '') }));
+  const runs = ts => ts.map(t => t.kind).filter((k, i, a) => i === 0 || a[i - 1] !== k);
+  let kinds = 0;
+  all.filter(it => it.skill === 'collect').forEach(it => {
+    const task = taskOf(it), texts = [it.start, ...it.steps.map(s => s.to)], ls = texts.map(t => A.parse(t, { vars: it.vars }));
+    it.steps.forEach((s, i) => {
+      const r = A.stepSize(task, ls[i], ls[i + 1]), before = split(texts[i]), after = split(texts[i + 1]);
+      if (s.why === 'group') {
+        ok(r.one && r.move === 'order', it.id + ': the re-ordering line is read as a change of order');
+        ok(before.map(t => t.text).sort().join() === after.map(t => t.text).sort().join() && before.map(t => t.text).join() !== after.map(t => t.text).join(), it.id + ': the re-ordering line has the same signed terms in a new order');
+        ok(runs(after).length === new Set(after.map(t => t.kind)).size, it.id + ': after re-ordering, like terms are next to each other: ' + texts[i + 1]);
+      } else {
+        kinds++;
+        const count = (ts, k) => ts.filter(t => t.kind === k).length, ks = [...new Set(before.map(t => t.kind))], fell = ks.filter(k => count(after, k) < count(before, k));
+        const same = ks.filter(k => k !== fell[0]).every(k => before.filter(t => t.kind === k).map(t => t.text).join() === after.filter(t => t.kind === k).map(t => t.text).join());
+        ok(fell.length === 1 && count(after, fell[0]) <= 1 && same, it.id + ': a collecting line collects one kind and leaves the rest as written: ' + texts[i] + ' -> ' + texts[i + 1]);
+        ok(r.one && r.move === 'collect' && r.label === (fell[0] === '' ? 'Collect the numbers' : 'Collect the `' + fell[0] + '` terms'), it.id + ': the label names the kind that was collected: ' + r.label);
+      }
+    });
+    ok(it.steps.length >= 2 && it.steps.filter(s => s.why === 'collect').length >= 2, it.id + ': the model takes one line for each kind');
+  });
+  ok(kinds >= 500, 'collecting lines checked: ' + kinds);
+  // outside that skill, collecting several kinds while tidying up stays one move
+  const E = A.stepSize({ kind: 'expand', v: 'x', skill: 'expand2' }, A.parse('x^2 + 3x + 2x + 6 + x^2'), A.parse('2x^2 + 5x + 6'));
+  ok(E.one && E.move === 'collect' && E.label === 'Collect like terms', 'in other skills, collecting is one move');
+}
 
 // linear equations
 one('solve', '3x + 2 = x + 10', '2x + 2 = 10', 'sub'); one('solve', '2x + 2 = 10', '2x = 8', 'sub'); one('solve', '2x = 8', 'x = 4', 'scale');

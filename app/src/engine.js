@@ -737,7 +737,7 @@
   }
 
   /* ---------- one place that decides a learner's line (used by the app and by the build checks) ---------- */
-  // task: { kind: 'simplify'|'expand'|'powers'|'factorise'|'substitute'|'solve', v: 'x', env: {x: Q} }
+  // task: { kind: 'simplify'|'expand'|'powers'|'factorise'|'substitute'|'solve', v: 'x', env: {x: Q}, skill: 'collect'|... }
   function checkStep(task, prev, cur) {
     try {
       if (task.kind === 'substitute') {
@@ -842,7 +842,8 @@
     expand: 'Multiply out the brackets', part: 'Multiply out one of the brackets', collect: 'Collect like terms', factor: 'Factorise', rewrite: 'Rewrite it, same value',
     arith: 'Work out the arithmetic', powers: 'Use the laws of powers', put: 'Put the number in place of the letter', calc: 'Work out the value', swap: 'Swap the two sides',
     clear: 'Take everything to one side, leaving 0', zero: 'A product is 0 only when one of its factors is 0',
-    roots: 'Two numbers have this square, one positive and one negative', each: 'Solve each small equation', tidy: 'Tidy up'
+    roots: 'Two numbers have this square, one positive and one negative', each: 'Solve each small equation', tidy: 'Tidy up',
+    order: 'Change the order of the terms, each keeping its own sign'
   };
   function one(move, label) { return { one: true, move: move, label: label || MOVE[move] }; }
   function jump(why) { return { one: false, why: why }; }
@@ -865,6 +866,48 @@
     if (factored) return one('factor');
     if (collected) return one(hasLetter(prev) ? 'collect' : 'arith');
     return one(kind === 'powers' ? 'powers' : 'rewrite');
+  }
+  /* Collecting like terms, in the skill of that name: one kind of term per line.
+     A kind is a letter part: the x terms, the x^2 terms, the plain numbers. */
+  function flatTerms(n, sign, acc) { // every term of a sum with its sign, looking inside brackets that are only added or subtracted
+    acc = acc || [];
+    if (n.t === 'add') { flatTerms(n.a, sign, acc); flatTerms(n.b, sign, acc); }
+    else if (n.t === 'sub') { flatTerms(n.a, sign, acc); flatTerms(n.b, -sign, acc); }
+    else if (n.t === 'neg') flatTerms(n.a, -sign, acc);
+    else acc.push({ sign: sign, node: n });
+    return acc;
+  }
+  function kindLists(n) { // the terms of each kind, as written; a term of more than one kind, such as 2(x + 1), is set aside
+    var out = { kinds: {}, mixed: [] };
+    flatTerms(n, 1).forEach(function (t) {
+      var ks = [], text = (t.sign < 0 ? '-' : '+') + toText(t.node); toPoly(t.node).forEach(function (x, k) { ks.push(k); });
+      if (ks.length > 1) out.mixed.push(text);
+      else if (ks.length === 1) { var o = out.kinds[ks[0]] = out.kinds[ks[0]] || { n: 0, terms: [] }; o.n += rawTerms(t.node); o.terms.push(text); }
+    });
+    out.mixed.sort();
+    return out;
+  }
+  function kindName(k) { // 'x^1' -> the `x` terms, 'x^2' -> the `x^2` terms, '' -> the numbers
+    return k === '' ? 'the numbers' : 'the `' + k.split('*').map(function (f) { var p = f.split('^'); return p[1] === '1' ? p[0] : p[0] + '^' + p[1]; }).join('') + '` terms';
+  }
+  function plainTerms(n) { // the line as a plain list of signed terms, or null when it is written any other way (brackets, "+ -", and so on)
+    var ts = signedTerms(n, 1), text = ts.map(function (t, i) { var body = toText(t.node); return i ? (t.sign < 0 ? ' - ' : ' + ') + body : (t.sign < 0 ? '-' : '') + body; }).join('');
+    return text === toText(n) ? ts.map(function (t) { return (t.sign < 0 ? '-' : '+') + toText(t.node); }) : null;
+  }
+  function collectStep(prev, cur, size) {
+    var A0 = kindLists(prev), B0 = kindLists(cur), a = A0.kinds, b = B0.kinds;
+    if (A0.mixed.join(' ') !== B0.mixed.join(' ')) return size; // a bracket was multiplied out or made: the general rule has already judged that
+    var fell = Object.keys(a).filter(function (k) { return (b[k] ? b[k].n : 0) < a[k].n; });
+    if (fell.length > 1) {
+      var names = fell.map(kindName);
+      return jump('That is right, but it collects more than one kind of term in one line: ' + names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] + '. Collect one kind, write the line, then collect the next.');
+    }
+    var p0 = plainTerms(prev), p1 = plainTerms(cur), plain = p0 && p1 && !A0.mixed.length; // both lines are plain lists of terms
+    // the label names the kind only when both lines are plain and every other term is written as it was before
+    var others = Object.keys(a).concat(Object.keys(b)).every(function (k) { return k === fell[0] || (a[k] && b[k] && a[k].terms.slice().sort().join(' ') === b[k].terms.slice().sort().join(' ')); });
+    if (fell.length === 1 && size.move === 'collect' && plain && others) return one('collect', 'Collect ' + kindName(fell[0]));
+    if (!fell.length && size.move === 'rewrite' && plain && p0.join(' ') !== p1.join(' ') && p0.slice().sort().join(' ') === p1.slice().sort().join(' ')) return one('order');
+    return size;
   }
   function pTermAst(d) { // a one-term polynomial as a tree, without its sign
     var t; d.forEach(function (x) { t = x; });
@@ -963,7 +1006,10 @@
       if (!Object.keys(astVars(prev)).length) return one('calc');
       return opCount(cur) >= opCount(prev) ? one('put') : jump('That is the right value, but show the substitution first. Write the expression again with the number in place of the letter, and work nothing out yet.');
     }
-    if (task.kind !== 'solve') return exprStep(prev, cur, task.kind);
+    if (task.kind !== 'solve') {
+      var size = exprStep(prev, cur, task.kind);
+      return task.skill === 'collect' && size.one ? collectStep(prev, cur, size) : size;
+    }
     var v = task.v;
     if (prev.t === 'rel' && cur.t === 'rel') return relStep(prev, cur, v);
     if (prev.t === 'rel' && cur.t === 'or') return splitStep(prev, cur.items, v);

@@ -49,6 +49,7 @@ function mkTask(it) {
   const t = { kind: it.kind, v: it.vars[0] };
   if (it.env) { t.env = {}; for (const k in it.env) t.env[k] = A.qparse(it.env[k]); }
   if (it.goal) t.goal = it.goal;
+  if (it.skill) t.skill = it.skill;
   return t;
 }
 function validate(it) {
@@ -190,9 +191,20 @@ add(bank.worked, subItem(1, '2x + 7', 5));
 add(bank.worked, subItem(2, '3x^2', 4));
 
 /* ================= collecting like terms ================= */
+// One kind of term per line: put the like terms next to each other, then collect one kind at a time.
 function collectItem(level, vars, terms) {
-  const start = sum(terms), ans = canon(start);
-  return item('collect', level, 'simplify', vars, start, [{ to: ans, why: 'collect' }]);
+  const start = sum(terms), kinds = [...new Set(terms.map(t => t[1]))], steps = [];
+  let now = kinds.flatMap(k => terms.filter(t => t[1] === k)); // like terms side by side, in the order the kinds first appear
+  if (sum(now) !== start) steps.push({ to: sum(now), why: 'group' });
+  kinds.forEach(k => {
+    const mine = now.filter(t => t[1] === k);
+    if (mine.length < 2) return;
+    const at = now.indexOf(mine[0]), total = mine.reduce((n, t) => n + t[0], 0);
+    now = now.filter(t => t[1] !== k); now.splice(at, 0, [total, k]);
+    steps.push({ to: sum(now), why: 'collect' });
+  });
+  if (steps[steps.length - 1].to !== canon(start)) throw new Error('collecting ' + start + ' ends at ' + steps[steps.length - 1].to + ', not ' + canon(start));
+  return item('collect', level, 'simplify', vars, start, steps);
 }
 take(combos(range(2, 7), range(1, 9), range(2, 7), range(1, 9)), 7).forEach(([a, b, c, d]) => add(bank.items, collectItem(1, ['x'], [[a, 'x'], [b, ''], [c, 'x'], [d, '']])));
 take(combos(range(4, 9), range(1, 9), range(1, 3), range(1, 9)).filter(([a, b, c, d]) => b !== d), 7).forEach(([a, b, c, d]) => add(bank.items, collectItem(1, ['x'], [[a, 'x'], [b, ''], [-c, 'x'], [-d, '']])));
@@ -375,10 +387,11 @@ bug('sub', 'substitute', ['x'], ['3x^2', '6^2', '36'], 1, '3*2^2', 'Powers come 
 bug('sub', 'substitute', ['x'], ['2x + 3', '24 + 3', '27'], 1, '2*4 + 3', '2x means 2 times x. It does not mean the digits 2 and x written side by side.', { x: '4' });
 bug('sub', 'substitute', ['x'], ['10 - 2x', '8*3', '24'], 1, '10 - 2*3', 'Multiply before you subtract.', { x: '3' });
 bug('sub', 'substitute', ['x'], ['x^2 + 1', '-9 + 1', '-8'], 1, '(-3)^2 + 1', 'A negative number squared is positive.', { x: '-3' });
-bug('collect', 'simplify', ['x'], ['3x + 5 + 2x', '10x'], 1, '5x + 5', 'Only like terms can be added together. 5x and 5 are different kinds of term.');
-bug('collect', 'simplify', ['x'], ['2x + 3x + 4', '5x^2 + 4'], 1, '5x + 4', 'Adding like terms counts how many there are. The power stays the same.');
-bug('collect', 'simplify', ['a', 'b'], ['5a + 2b - 3a + b', '2a + 2b'], 1, '2a + 3b', 'A letter on its own counts as one of it, so b means 1b.');
-bug('collect', 'simplify', ['x'], ['7x - 2 - 3x + 5', '4x - 7'], 1, '4x + 3', 'Each term keeps the sign in front of it.');
+// each working is set out like a model solution (one kind of term per line), so its length gives nothing away
+bug('collect', 'simplify', ['x'], ['3x + 5 + 2x + 4', '3x + 2x + 5 + 4', '5x + 5 + 4', '14x'], 3, '5x + 9', 'Only like terms can be added together. A term in x and a plain number are different kinds of term.');
+bug('collect', 'simplify', ['x'], ['2x + 4 + 3x + 1', '2x + 3x + 4 + 1', '5x^2 + 4 + 1', '5x^2 + 5'], 2, '5x + 4 + 1', 'Adding like terms counts how many there are. The power stays the same.');
+bug('collect', 'simplify', ['a', 'b'], ['5a + 2b - 3a + b', '5a - 3a + 2b + b', '2a + 2b + b', '2a + 2b'], 3, '2a + 3b', 'A letter on its own counts as one of it, so b means 1b.');
+bug('collect', 'simplify', ['x'], ['7x - 2 - 3x + 5', '7x + 3x - 2 + 5', '10x - 2 + 5', '10x + 3'], 1, '7x - 3x - 2 + 5', 'Each term keeps the sign in front of it.');
 bug('expand1', 'expand', ['x'], ['3(x + 4)', '3x + 4'], 1, '3x + 12', 'The number outside multiplies every term inside the bracket.');
 bug('expand1', 'expand', ['x'], ['-2(x - 3)', '-2x - 6'], 1, '-2x + 6', 'A negative times a negative is positive.');
 bug('expand1', 'expand', ['x'], ['2(x + 3) + 4(x - 1)', '2x + 6 + 4x - 1', '6x + 5'], 1, '2x + 6 + 4x - 4', 'The number outside multiplies every term inside the bracket.');
