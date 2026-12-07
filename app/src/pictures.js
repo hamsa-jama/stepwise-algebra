@@ -348,6 +348,17 @@
         '<p class="note">The second line is the first formula with <span class="m"><i>a</i></span> made the subject. Put the value of <span class="m"><i>v</i></span> into it and the <span class="m"><i>a</i></span> you started with comes back. Changing the subject does not change which numbers fit a formula. It changes which letter is worked out from the others.</p>';
     });
   };
+  function rich(t) { return t.replace(/`([^`]+)`/g, function (m, e) { return M(e); }); } // maths sits between backticks
+  E.form = function (root) { // words and the expression they describe: the order of the words decides the expression
+    mount(root, { e: 3, n: 4 }, function (st) {
+      return chips('e', B.says.map(function (s) { return rich(s[0]); }), st.e, 'Choose the words') + slider('n', 'Value of <span class="m"><i>n</i></span>', 0, 9, st.n);
+    }, function (st) {
+      var s = B.says[st.e], f = B.sayValues[s[1] + '|' + st.n];
+      return '<p class="result">' + rich(s[0].charAt(0).toUpperCase() + s[0].slice(1)) + ' is written ' + M(s[1]) + '</p>' +
+        '<p class="result">When <span class="m"><i>n</i> = ' + num(st.n) + '</span> it becomes ' + M(f.put) + ' = <strong>' + M(f.value) + '</strong></p>' +
+        '<p class="note">Compare the pairs that use the same numbers. The words say which thing is done first, and a bracket keeps that order in the expression.</p>';
+    });
+  };
   E.ineq = function (root) {
     mount(root, { i: 0, x: 2, tested: {}, show: false }, function (st) {
       return chips('i', B.sets.map(function (s) { return M(s.start); }), st.i, 'Choose an inequality') + slider('x', 'Try <span class="m"><i>x</i></span> =', -8, 10, st.x);

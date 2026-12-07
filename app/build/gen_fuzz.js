@@ -53,13 +53,13 @@ function fmPair(file, a, b, subject, note) { // two lines of a formula: the engi
     G.formulaNotIffCert(file, a, b, env, note + '  [engine: ' + JSON.stringify(env) + ' fits one line and not the other]');
   } else stats.stUnknown++;
 }
-function stPair(file, a, b, note) {
-  const r = A.compareStatements(a, b, 'x');
+function stPair(file, a, b, note, v = 'x') { // v: the letter the statements are about
+  const r = A.compareStatements(a, b, v);
   if (r.verdict === 'proved') {
-    if (G.iffProof(a, b, 'x')) { stats.stProved++; G.iffCert(file, a, b, 'x', note); } else stats.stNoTemplate++;
+    if (G.iffProof(a, b, v)) { stats.stProved++; G.iffCert(file, a, b, v, note); } else stats.stNoTemplate++;
   } else if (r.verdict === 'refuted') {
     stats.stRefuted++;
-    G.notIffCert(file, a, b, 'x', A.qstr(r.witness.x), note + '  [engine: differs at x = ' + A.qstr(r.witness.x) + ']');
+    G.notIffCert(file, a, b, v, A.qstr(r.witness.x), note + '  [engine: differs at ' + v + ' = ' + A.qstr(r.witness.x) + ']');
   } else stats.stUnknown++;
 }
 
@@ -82,7 +82,7 @@ bank.items.concat(bank.worked).filter(it => { if (it.fam === undefined) return t
       const m = tryParse(mt, vars); if (!m) return;
       const note = `slip on ${it.id} step ${i + 1}: ${A.toText(prev)}  ->  ${mt}`;
       if (it.kind === 'formula') { if (m.t === 'rel' && mt !== s.to) fmPair('FuzzFormula', prev, m, vars[0], note); }
-      else if (it.kind === 'solve') { if (A.isStatement(m)) stPair('FuzzSolve' + (it.skill === 'quad' ? 'Q' : it.skill === 'ineq' ? 'I' : 'L'), prev, m, note); }
+      else if (it.kind === 'solve') { if (A.isStatement(m)) stPair('FuzzSolve' + (it.skill === 'quad' ? 'Q' : it.skill === 'ineq' ? 'I' : 'L'), prev, m, note, vars[0]); }
       else if (it.kind === 'substitute') {
         if (Object.keys(A.astVars(m)).length) return;
         const eq = A.qeq(A.evalAst(start, Object.fromEntries(Object.entries(it.env).map(([k, v]) => [k, A.qparse(v)]))), A.evalAst(m, {}));

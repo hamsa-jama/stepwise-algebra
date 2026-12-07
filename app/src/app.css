@@ -83,6 +83,8 @@ main { max-width: 980px; margin: 0 auto; padding: 6px 16px 40px; }
 .task .ask { color: var(--muted); font-size: 15px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
 .task .given { font-size: 26px; margin-top: 2px; }
 .task .given .m { font-size: 1.1em; white-space: normal; }
+.task .given .story { display: block; font-family: var(--ui); font-size: 19px; line-height: 1.45; max-width: 34em; }
+.task .given .story .m { font-size: 1.05em; }
 .lines { list-style: none; margin: 0; padding: 0; }
 .line { display: grid; grid-template-columns: 92px 1fr; align-items: baseline; min-height: 48px; }
 .line .mark { padding: 0 10px 0 8px; text-align: right; font-size: 13.5px; font-weight: 700; line-height: 1.2; }

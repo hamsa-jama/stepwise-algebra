@@ -854,6 +854,39 @@
     return cur.t === 'rel' && cur.op === '=' && cur.a.t === 'var' && cur.a.name === s && !astVars(cur.b)[s];
   }
 
+  /* ---------- a situation in words: the first line is the expression or equation that the words describe ----------
+     `model` is the bank's own line for the situation. An expression is accepted in any form with the same value.
+     An equation is accepted when each of its sides has the same value as a side of the model: a line that has
+     already been worked on (3n = 15 for 3n + 4 = 19) is handed back, since writing what the words say is the task. */
+  function formLine(task, model, cur) {
+    try {
+      if (model.t !== 'rel') {
+        if (isStatement(cur)) return { verdict: 'unknown', why: 'Write an expression, with no = sign.' };
+        return checkStep({ kind: 'simplify', v: task.v }, model, cur);
+      }
+      if (cur.t !== 'rel' || cur.op !== '=') return { verdict: 'unknown', why: 'Write an equation: two sides with one = sign between them.' };
+      var ma = toPoly(model.a), mb = toPoly(model.b), ca = toPoly(cur.a), cb = toPoly(cur.b);
+      if ((pEq(ma, ca) && pEq(mb, cb)) || (pEq(ma, cb) && pEq(mb, ca))) return { verdict: 'proved' };
+      var same = checkStep({ kind: 'solve', v: task.v }, model, cur);
+      if (same.verdict === 'proved') return { verdict: 'later', why: 'That equation has the same solution, but it is not the equation the words describe. Write what the words say first, before working anything out.' };
+      if (same.verdict !== 'refuted') return same;
+      // one side as the words have it: show a value at which the other side differs from the words
+      var pair = pEq(mb, cb) ? [cur.a, model.a] : pEq(ma, ca) ? [cur.b, model.b] : pEq(ma, cb) ? [cur.a, model.b] : pEq(mb, ca) ? [cur.b, model.a] : null;
+      if (pair) {
+        var tries = [1, 2, 3, 0, 4, 5, 10, -1];
+        for (var i = 0; i < tries.length; i++) {
+          var env = {}; env[task.v] = Q(tries[i]);
+          var mine, words; try { mine = evalAst(pair[0], env); words = evalAst(pair[1], env); } catch (e) { if (e.isAlg) continue; throw e; }
+          if (!qeq(mine, words)) return { verdict: 'refuted', witness: { form: true, x: env[task.v], mine: mine, words: words } };
+        }
+      }
+      return { verdict: 'refuted', witness: { form: true } };
+    } catch (e) {
+      if (e.isAlg) return { verdict: 'unknown', why: e.message };
+      throw e;
+    }
+  }
+
   /* ---------- one place that decides a learner's line (used by the app and by the build checks) ---------- */
   // task: { kind: 'simplify'|'expand'|'powers'|'factorise'|'substitute'|'solve'|'formula', v: 'x' (for a formula: the letter to make the subject), env: {x: Q}, skill: 'collect'|... }
   function checkStep(task, prev, cur) {
@@ -885,6 +918,8 @@
   function finished(task, cur) {
     if (task.goal === 'square') return { done: isSquareForm(cur), note: 'Keep going until the left side is written as a square and the right side is a number.' };
     switch (task.kind) {
+      case 'express':
+        return { done: true, note: '' }; // an expression for the words is the whole task
       case 'formula':
         return { done: subjectForm(cur, task.v), note: 'Keep going until ' + task.v + ' is on its own on the left, as ' + task.v + ' = ...' };
       case 'substitute':
@@ -967,7 +1002,8 @@
     arith: 'Work out the arithmetic', powers: 'Use the laws of powers', put: 'Put the number in place of the letter', calc: 'Work out the value', swap: 'Swap the two sides',
     clear: 'Take everything to one side, leaving 0', zero: 'A product is 0 only when one of its factors is 0',
     roots: 'Two numbers have this square, one positive and one negative', each: 'Solve each small equation', tidy: 'Tidy up',
-    order: 'Change the order of the terms, each keeping its own sign'
+    order: 'Change the order of the terms, each keeping its own sign',
+    form: 'Write what the words say'
   };
   function one(move, label, k) { var r = { one: true, move: move, label: label || MOVE[move] }; if (k !== undefined) r.k = k; return r; }
   function jump(why) { return { one: false, why: why }; }
@@ -1092,6 +1128,7 @@
       if (!pIsZero(d) && pEq(d, pAdd(B1, pb, -1))) { // the same thing added to, or taken from, both sides
         if (!sameBrackets(p, c)) return jump('That keeps the solutions, but it does two things in one line: it adds or subtracts on both sides and it also changes the brackets.' + TWO);
         var tail = tries[i][2] ? swapped(false) : '';
+        if (d.size === 1 && alsoCollects(p, c, d)) return jump('That keeps the solutions, but it does two things in one line: it adds or subtracts on both sides and it also collects like terms.' + TWO);
         if (d.size === 1) { var t = pTermAst(d); return one(t.neg ? 'sub' : 'add', (t.neg ? 'Subtract `' : 'Add `') + toText(t.ast) + (t.neg ? '` from both sides' : '` to both sides') + tail); }
         if (pIsZero(A1) || pIsZero(B1)) return one('clear', MOVE.clear + tail);
         multi = true;
@@ -1176,6 +1213,17 @@
     try { var ea = exprStep(x1, x2), eb = exprStep(y1, y2); if (!ea.one) return ea; if (!eb.one) return eb; return ea.move !== 'rewrite' ? ea : eb; }
     catch (e) { if (!e.isAlg) throw e; return one('rewrite'); } // a side with a letter underneath: no finer rule yet
   }
+  // one term is added to or taken from both sides: terms of every other kind must still be there in the same number,
+  // or the line has collected like terms as well (2p + 4p + 40 = 370 to 6p = 330)
+  function alsoCollects(p, c, d) {
+    var kd = null; d.forEach(function (t, k) { kd = k; });
+    function counts(rel) { var a = kindLists(rel.a), b = kindLists(rel.b), out = {}; [a, b].forEach(function (s) { for (var k in s.kinds) out[k] = (out[k] || 0) + s.kinds[k].n; }); return { n: out, mixed: a.mixed.concat(b.mixed).sort().join(' ') }; }
+    try {
+      var x = counts(p), y = counts(c);
+      if (x.mixed !== y.mixed) return false; // a bracket changed: the bracket rule has already judged that
+      return Object.keys(x.n).concat(Object.keys(y.n)).some(function (k) { return k !== kd && (x.n[k] || 0) !== (y.n[k] || 0); });
+    } catch (e) { if (!e.isAlg) throw e; return false; }
+  }
   function formulaStep(prev, cur) {
     if (prev.t !== 'rel' || cur.t !== 'rel') return one('tidy');
     var pa = toRat(prev.a), pb = toRat(prev.b), ca = toRat(cur.a), cb = toRat(cur.b);
@@ -1208,6 +1256,7 @@
       return opCount(cur) >= opCount(prev) ? one('put', several ? 'Put each number in place of its letter' : undefined) : jump('That is the right value, but show the substitution first. Write the expression again with ' + (several ? 'each number in place of its letter' : 'the number in place of the letter') + ', and work nothing out yet.');
     }
     if (task.kind === 'formula') return formulaStep(prev, cur);
+    if (task.kind === 'express') return one('form'); // the one line is the expression the words describe
     if (task.kind !== 'solve') {
       var size = exprStep(prev, cur, task.kind);
       return task.skill === 'collect' && size.one ? collectStep(prev, cur, size) : size;
@@ -1297,7 +1346,7 @@
     identity: identity, realRoots: realRoots, solutionSet: solutionSet, classify: classify,
     compareStatements: compareStatements, relations: relations,
     isSimplified: isSimplified, isFactorised: isFactorised, isNumberLiteral: isNumberLiteral, solvedForm: solvedForm,
-    compareFormulae: compareFormulae, formulaOpGives: formulaOpGives, formulaParts: formulaParts, subjectForm: subjectForm, toRat: toRat, pDivExact: pDivExact, pEval: pEval,
+    formLine: formLine, compareFormulae: compareFormulae, formulaOpGives: formulaOpGives, formulaParts: formulaParts, subjectForm: subjectForm, toRat: toRat, pDivExact: pDivExact, pEval: pEval,
     applyBoth: applyBoth, sameSides: sameSides, signedTerms: signedTerms, factorsOf: factorsOf, monomialInfo: monomialInfo
   };
 });
