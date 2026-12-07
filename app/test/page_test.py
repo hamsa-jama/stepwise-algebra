@@ -32,6 +32,13 @@ def answer_item(page, miss=False):
             page.click('[data-use]'); page.click('form.entry button[type=submit]')
             got = page.locator('.work .line .why').nth(n0).inner_text().strip() if page.locator('.work .line').count() > n0 else ''
             ok(got.rstrip('.') == said.rstrip('.') and len(said) > 8, f'the reason on a hint is the reason shown on the line it gives: "{said}" / "{got}"')
+        if page.locator('form.final').count():  # a situation that asks for a quantity: say it, with its unit
+            w = page.evaluate(ITEMS_JS, page.locator('.work').first.get_attribute('data-item'))['wants']
+            if w['unitNeeded']:
+                page.fill('form.final input', w['value']); page.click('form.final button')
+                ok('Add the unit' in page.locator('.finalfb').inner_text() and page.locator('form.final').count() == 1, f"a quantity without its unit is asked for the unit: {page.locator('.finalfb').inner_text()[:70]}")
+            page.fill('form.final input', w['value'] + ((' ' + w['units'][-1]) if w['unit'] else '')); page.click('form.final button')
+            ok(w['value'] in page.locator('.answer').inner_text(), 'the answer to the question is shown once it is given')
         ok(page.locator('.evidence.good h3', has_text='Solved').count() == 1, 'ladder reaches Solved by following proved lines')
         ok(page.locator('.work .line .why').count() >= 1 and all(len(t) > 8 for t in page.locator('.work .line .why').all_inner_texts()), 'every checked line carries its reason')
         return 'solve'
@@ -335,6 +342,31 @@ def main(p):
         line(f'{cb} + {ca}n = {rhs}')
         for st in sy['steps'][1:]: line(st['to'])
         ok(c1.locator('.evidence.good h3', has_text='Solved').count() == 1, f"forming: solved from the learner's own equation: {c1.locator('.line .why').all_inner_texts()}")
+        # a situation that asks for a quantity: the solved letter is not the answer, and the answer needs its unit
+        page.evaluate("""() => { var it = BANK.items.filter(x => x.wants && x.wants.unit === 'cm' && x.wants.value !== x.steps[x.steps.length - 1].to.split(' = ')[1])[0]; window.__w = it;
+          document.getElementById('c2').innerHTML = ''; Run.Ladder(document.getElementById('c2'), it, {}, function (r) { window.__wr = r; }); }""")
+        wi = page.evaluate('window.__w'); c2 = page.locator('#c2'); wv = wi['steps'][-1]['to'].split(' = ')[1]; wt = wi['wants']
+        ok('then answer the question' in c2.locator('.ask').inner_text().lower() and 'give the length of the rectangle' in c2.locator('.task').inner_text(), 'asking: the task says there is a question to answer at the end')
+        c2.locator('[data-conf=sure]').click()
+        for st in wi['steps']: c2.locator('.entry input[type=text]').fill(st['to']); c2.locator('form.entry button[type=submit]').click()
+        ok(c2.locator('form.final').count() == 1 and c2.locator('.evidence.good h3', has_text='Solved').count() == 0 and 'How long is the rectangle?' in c2.locator('form.final').inner_text() and page.evaluate('window.__wr') is None, 'asking: solving the equation is not the end, the question is asked')
+        def final(t): c2.locator('form.final input').fill(t); c2.locator('form.final button').click()
+        final(wv + ' cm')
+        ok('Not what was asked' in c2.locator('.finalfb').inner_text() and 'the width' in c2.locator('.finalfb').inner_text() and c2.locator('form.final').count() == 1, f"asking: the value of the letter is not the answer: {c2.locator('.finalfb').inner_text()[:90]}")
+        final(wt['value'])
+        ok('Add the unit' in c2.locator('.finalfb').inner_text() and c2.locator('form.final').count() == 1, 'asking: the right number without a unit is asked for its unit')
+        final(wt['value'] + ' m')
+        ok('Check the unit' in c2.locator('.finalfb').inner_text() and c2.locator('form.final').count() == 1, 'asking: the right number with the wrong unit is not accepted')
+        final(wt['value'] + ' cm')
+        res = page.evaluate('window.__wr')
+        ok(c2.locator('.evidence.good h3', has_text='Solved').count() == 1 and wt['value'] + ' cm' in c2.locator('.answer').inner_text() and wt['put'].replace(' ', '') in c2.locator('.answer').inner_text().replace(' ', '') and res and res['right'] is False, f"asking: the answer with its unit finishes the question, and the earlier wrong answer counts: {c2.locator('.answer').inner_text()[:80]}")
+        # a final answer written with a multiplication sign is checked, but is not the finished answer
+        page.evaluate("""() => { var it = BANK.items.filter(x => x.kind === 'express' && /then multiply the result/.test(x.story))[0]; document.getElementById('c2').innerHTML = ''; Run.Ladder(document.getElementById('c2'), it, {}, function () {}); window.__x = it; }""")
+        xi = page.evaluate('window.__x'); c2.locator('[data-conf=sure]').click()
+        c2.locator('.entry input[type=text]').fill(xi['start'].replace('(', '*(', 1)); c2.locator('form.entry button[type=submit]').click()
+        ok(c2.locator('.line').count() == 1 and 'leave out the multiplication sign' in c2.locator('.fb').inner_text() and c2.locator('.evidence.good h3', has_text='Solved').count() == 0, f"a final answer with a multiplication sign is asked to be written without it: {c2.locator('.fb').inner_text()[:90]}")
+        c2.locator('.entry input[type=text]').fill(xi['start']); c2.locator('form.entry button[type=submit]').click()
+        ok(c2.locator('.evidence.good h3', has_text='Solved').count() == 1, 'written without the sign, it is finished')
         page.evaluate("""() => { var it = BANK.items.filter(x => x.kind === 'express' && /then multiply the result/.test(x.story))[0]; window.__e = it; Run.Ladder(document.getElementById('c4'), it, {}, function () {}); Run.why(document.getElementById('c3'), it); }""")
         ex = page.evaluate('window.__e'); c4 = page.locator('#c4')
         m, k = _re.match(r'(\d+)\(n \+ (\d+)\)', ex['start']).groups()
@@ -343,6 +375,8 @@ def main(p):
         line4(f'{m}n + {k}')
         ok(c4.locator('.evidence.bad').count() == 1 and 'Your expression gives' in c4.locator('.evidence.bad').inner_text(), f"writing an expression: the wrong order is refused with a number to try: {c4.locator('.evidence.bad').inner_text()[:130]}")
         line4(f'(n + {k})*{m}')
+        ok(c4.locator('.line').count() == 1 and 'leave out the multiplication sign' in c4.locator('.fb').inner_text(), 'writing an expression: a form with a multiplication sign is right, but is not the finished answer')
+        line4(f'{m}n + {int(m) * int(k)}')
         ok(c4.locator('.evidence.good h3', has_text='Solved').count() == 1 and page.locator('#c3').inner_text().strip() == '', 'writing an expression: any form of the right expression finishes it, and there is no Why? question for a one-line task')
         overflow('forming')
         # find the mistake with two letters: the evidence gives a value for each letter, and there is no one-letter test box

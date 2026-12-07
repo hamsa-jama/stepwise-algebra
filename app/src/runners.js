@@ -30,7 +30,7 @@
   function whenHTML(it) { return it.env ? ' <span class="when">when ' + listOf(Object.keys(it.env).map(function (k) { return '<span class="m"><i>' + k + '</i> = ' + num(it.env[k]) + '</span>'; })) + '</span>' : ''; }
   function givenHTML(it) { if (it.story) return '<span class="story">' + rich(it.story, it.vars) + '</span>'; return '<span class="m">' + (it.lhs ? '<i>' + it.lhs + '</i> = ' : '') + A.toHTML(A.parse(it.start || it.lines[0], { vars: it.vars })) + '</span>' + whenHTML(it); }
   // what the question asks for, in words
-  function askOf(it) { return it.story && it.kind === 'solve' ? 'Write an equation, then solve it' : it.kind === 'formula' ? 'Make ' + V(it.vars[0]) + ' the subject' : it.lhs ? 'Use the formula to work out ' + V(it.lhs) : ASK[it.kind]; }
+  function askOf(it) { return it.story && it.kind === 'solve' ? (it.wants ? 'Write an equation, solve it, then answer the question' : 'Write an equation, then solve it') : it.kind === 'formula' ? 'Make ' + V(it.vars[0]) + ' the subject' : it.lhs ? 'Use the formula to work out ' + V(it.lhs) : ASK[it.kind]; }
   function askLower(it) { var t = askOf(it); return t.charAt(0).toLowerCase() + t.slice(1); }
   function isIneq(it) { return /[<>]/.test(it.start || it.lines[0]); }
   function hash(s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 100003; return h; }
@@ -153,13 +153,43 @@
       $('.lno').textContent = String(st.lines + 1);
     }
     function result(right) { return { right: right, conf: st.conf === 'none' ? null : st.conf, hint: st.hints > 0 }; }
+    // a situation that asks for a quantity: the solved letter is not yet the answer. The learner says what was asked for, with its unit.
+    function wanted() { var w = it.wants; return '<span class="m">' + (w.unit === 'pence' ? num(w.value) + 'p' : num(w.value) + (w.unit ? ' ' + w.unit : '')) + '</span>'; }
+    function wantedWorking() { var w = it.wants; return w.expr === it.vars[0] ? '' : ' It is ' + M(w.expr) + ' = ' + M(w.put) + ' = ' + M(w.value) + '.'; }
+    function askFinal() {
+      var w = it.wants, v = it.vars[0], solvedTo = it.steps[it.steps.length - 1].to.split(' = ')[1], tries = 0;
+      form.hidden = true; var hr = $('.helprow'); if (hr) hr.hidden = true; $('.hintslot').innerHTML = '';
+      fb.innerHTML = '<div class="evidence good"><p><strong>Checked.</strong> The equation is solved. Now answer the question.</p>' +
+        '<form class="final entry-row"><label>' + esc(w.ask) + ' <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + (w.unitNeeded ? 'a number and its unit' : 'your answer') + '"></label><button class="btn" type="submit">Check</button></form><div class="finalfb" aria-live="polite"></div></div>';
+      var ff = fb.querySelector('form.final'), fin = ff.querySelector('input'), out = fb.querySelector('.finalfb');
+      fin.focus();
+      ff.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var m = fin.value.replace(/\s+/g, ' ').trim().match(/^(£)?\s*(-?\d+(?:\.\d+)?(?:\/\d+)?)\s*(.*?)\.?$/), q = null;
+        if (m) { try { q = A.qparse(m[2]); } catch (err) { if (!err.isAlg) throw err; } }
+        if (!q) { out.innerHTML = '<p class="note">Write a number' + (w.unitNeeded ? ', then its unit' : '') + '.</p>'; return; }
+        var unit = ((m[1] || '') + m[3]).toLowerCase().trim(), rightUnit = w.units.indexOf(unit) >= 0;
+        if (A.qeq(q, A.qparse(w.value))) {
+          if (rightUnit || (!unit && !w.unitNeeded)) { st.answered = true; finish(true); return; }
+          out.innerHTML = unit ? '<p><span class="tag warn">Check the unit</span> ' + num(w.value) + ' is the right number, but the unit is not. The question is in ' + esc(w.unit) + '.</p>'
+            : '<p><span class="tag warn">Add the unit</span> ' + num(w.value) + ' is the right number. ' + num(w.value) + ' what? An answer about a quantity needs its unit.</p>';
+          return;
+        }
+        st.broken++; tries++;
+        if (tries >= 2) { st.gave = true; st.answered = true; finish(true); return; }
+        out.innerHTML = A.qeq(q, A.qparse(solvedTo)) ? '<p><span class="tag bad">Not what was asked</span> ' + num(solvedTo) + ' is <span class="m"><i>' + v + '</i></span>, ' + esc(w.letterIs) + '. The question asks for ' + esc(w.what) + '. Work it out from <span class="m"><i>' + v + '</i> = ' + num(solvedTo) + '</span>.</p>'
+          : '<p><span class="tag bad">Not yet</span> Read the question again: it asks for ' + esc(w.what) + '. Work it out from <span class="m"><i>' + v + '</i> = ' + num(solvedTo) + '</span>.</p>';
+      });
+    }
     function finish(solved) {
+      if (solved && it.wants && !st.answered) { askFinal(); return; }
       st.over = true; form.hidden = true;
       var hr = $('.helprow'); if (hr) hr.hidden = true; $('.hintslot').innerHTML = '';
+      var ans = it.wants ? '<p class="answer">' + (st.gave && solved ? 'The answer to the question is ' : 'The answer to the question: ') + wanted() + '.' + wantedWorking() + '</p>' : '';
       if (solved) {
-        fb.innerHTML = '<div class="evidence good"><h3>Solved</h3><p>Every line was checked' + (st.skipped ? '. ' + (st.skipped === 1 ? 'One line was' : st.skipped + ' lines were') + ' taken from the model solution and skipped steps.' : ', one move at a time.') + (st.broken ? ' You fixed ' + st.broken + ' broken line' + (st.broken > 1 ? 's' : '') + ' on the way.' : '') + '</p></div>';
+        fb.innerHTML = '<div class="evidence good"><h3>Solved</h3>' + ans + '<p>Every line was checked' + (st.skipped ? '. ' + (st.skipped === 1 ? 'One line was' : st.skipped + ' lines were') + ' taken from the model solution and skipped steps.' : ', one move at a time.') + (st.broken ? ' You fixed ' + st.broken + ' broken line' + (st.broken > 1 ? 's' : '') + ' on the way.' : '') + '</p></div>';
       } else {
-        fb.innerHTML = '<div class="evidence"><h3>A model solution</h3><ol class="model">' + it.steps.map(function (s, i) { return '<li><span class="m">' + A.toHTML(A.parse(s.to, { vars: it.vars })) + '</span><span class="why">' + stepReason(it, i) + '</span></li>'; }).join('') + '</ol><p class="note">Each of these lines is one move, and each was proved before release.</p></div>';
+        fb.innerHTML = '<div class="evidence"><h3>A model solution</h3><ol class="model">' + it.steps.map(function (s, i) { return '<li><span class="m">' + A.toHTML(A.parse(s.to, { vars: it.vars })) + '</span><span class="why">' + stepReason(it, i) + '</span></li>'; }).join('') + '</ol>' + ans + '<p class="note">Each of these lines is one move, and each was proved before release.</p></div>';
       }
       if (done) done(result(solved && st.broken === 0 && !st.gave));
     }
@@ -175,7 +205,7 @@
         if (f.verdict === 'proved') {
           addLine(cur, REASON.form + '.'); st.prev = cur; st.formed = true; input.value = ''; showEcho(); paintLive();
           if (A.finished(task, cur).done) finish(true);
-          else { fb.innerHTML = '<div class="evidence good"><p><strong>Checked.</strong> That is what the words say. Now solve it, one move per line.</p></div>'; input.focus(); }
+          else { fb.innerHTML = '<div class="evidence good"><p><strong>Checked.</strong> That is what the words say. ' + (it.kind === 'express' ? esc(A.finished(task, cur).note) : 'Now solve it, one move per line.') + '</p></div>'; input.focus(); }
         } else if (f.verdict === 'later') {
           st.jumps++;
           fb.innerHTML = '<div class="evidence warn jump"><h3>Right, but write the words first</h3><p>' + esc(f.why) + '</p><p class="note">Nothing is marked against you.</p></div>'; input.focus();

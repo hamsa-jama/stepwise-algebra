@@ -915,13 +915,74 @@
   function isSquareForm(s) { // (something with the letter)^2 = a number
     return s.t === 'rel' && s.op === '=' && s.a.t === 'pow' && s.a.n === 2 && Object.keys(astVars(s.a)).length > 0 && isNumberLiteral(s.b).ok;
   }
+  /* A final answer is written the way an examiner expects it: no multiplication sign beside a letter, and a formula tidied. */
+  function timesSign(n) { // a written multiplication sign with a letter on one side of it: 3*y, where 3y is meant
+    if (!n || typeof n !== 'object') return false;
+    if (n.t === 'mul' && n.imp === false && (hasLetter(n.a) || hasLetter(n.b))) return true;
+    return timesSign(n.a) || timesSign(n.b) || (n.items || []).some(timesSign);
+  }
+  function withoutTimes(n) { // the same line with those signs left out, or null when that cannot be written (y*3 would read y3)
+    function go(m) {
+      if (!m || typeof m !== 'object') return m;
+      var c = {}; for (var k in m) c[k] = k === 'a' || k === 'b' ? go(m[k]) : k === 'items' ? m[k].map(go) : m[k];
+      if (c.t === 'mul' && c.imp === false && (hasLetter(c.a) || hasLetter(c.b))) c.imp = true;
+      return c;
+    }
+    try { var t = toText(go(n)), back = parse(t, { vars: Object.keys(astVars(n)) }); return toText(back) === t && !timesSign(back) ? t : null; } catch (e) { if (!e.isAlg) throw e; return null; }
+  }
+  function untidy(n) { // something an examiner would want finished: like terms not collected, a fraction not cancelled, number work not done
+    var fs, i;
+    switch (n.t) {
+      case 'num': case 'var': return false;
+      case 'neg': return n.a.t === 'neg' || untidy(n.a);
+      case 'pow': return untidy(n.a);
+      case 'mul':
+        fs = factorsOf(n); var nums = 0;
+        for (i = 0; i < fs.length; i++) { if (fs[i].t === 'num') { nums++; if (fs[i].v.d === 1n && (fs[i].v.n === 1n || fs[i].v.n === 0n)) return true; } if (untidy(fs[i])) return true; }
+        return nums > 1;
+      case 'div':
+        if (untidy(n.a) || untidy(n.b)) return true;
+        if (n.a.t === 'num' && n.b.t === 'num') { var lit = isNumberLiteral(n); return !(lit.ok && lit.lowest); }
+        var ra = toRat(n.a), rb = toRat(n.b);
+        var hasDiv = function (m) { return !!m && typeof m === 'object' && (m.t === 'div' || hasDiv(m.a) || hasDiv(m.b)); };
+        if (hasDiv(n.b) || !pIsConst(ra.d) || !pIsConst(rb.d)) return true; // a fraction underneath a fraction, or a letter underneath inside the top
+        if (pIsConst(rb.n) && pConstVal(rb.n).d === 1n && pConstVal(rb.n).n === 1n) return true; // divided by 1
+        var top = pScale(ra.n, qdiv(Q1, pConstVal(ra.d))), low = pScale(rb.n, qdiv(Q1, pConstVal(rb.d)));
+        var g1 = gcdContent(top), g2 = gcdContent(low);
+        if (g1 !== null && g2 !== null) { var x = g1 < 0n ? -g1 : g1, y = g2 < 0n ? -g2 : g2; while (y) { var r = x % y; x = y; y = r; } if (x > 1n) return true; } // a number divides top and bottom
+        var shared = null; // a letter in every term of top and bottom
+        [top, low].forEach(function (p) { p.forEach(function (t) { var here = {}; for (var v in t.m) here[v] = 1; if (shared === null) shared = here; else for (var w in shared) if (!here[w]) delete shared[w]; }); });
+        return !!shared && Object.keys(shared).length > 0;
+      case 'add': case 'sub':
+        var ts = signedTerms(n, 1), seen = {};
+        for (i = 0; i < ts.length; i++) {
+          var node = ts[i].node, key;
+          if (untidy(node)) return true;
+          if (node.t === 'num' && node.v.n === 0n) return true;
+          try { var q = toRat(node); key = q.n.size === 1 && q.d.size === 1 ? mkey(leadTerm(q.n).m) + '/' + mkey(leadTerm(q.d).m) : 'B' + toText(node); } catch (e) { if (!e.isAlg) throw e; key = 'B' + toText(node); }
+          if (seen[key]) return true; // two terms of one kind
+          seen[key] = 1;
+        }
+        return false;
+    }
+    return false;
+  }
   function finished(task, cur) {
+    var r = finished0(task, cur);
+    if (r.done && task.kind !== 'substitute' && timesSign(cur)) {
+      var t = withoutTimes(cur);
+      return { done: false, note: 'For the final answer, leave out the multiplication sign' + (t ? ': write ' + t + '.' : '. A number or letter written next to a letter or a bracket already means multiply.') };
+    }
+    return r;
+  }
+  function finished0(task, cur) {
     if (task.goal === 'square') return { done: isSquareForm(cur), note: 'Keep going until the left side is written as a square and the right side is a number.' };
     switch (task.kind) {
       case 'express':
         return { done: true, note: '' }; // an expression for the words is the whole task
       case 'formula':
-        return { done: subjectForm(cur, task.v), note: 'Keep going until ' + task.v + ' is on its own on the left, as ' + task.v + ' = ...' };
+        if (!subjectForm(cur, task.v)) return { done: false, note: 'Keep going until ' + task.v + ' is on its own on the left, as ' + task.v + ' = ...' };
+        return { done: !untidy(cur.b), note: task.v + ' is on its own. Now tidy the other side: collect like terms, cancel anything the top and bottom of a fraction share, and finish any number work.' };
       case 'substitute':
         var lit = isStatement(cur) ? { ok: false } : isNumberLiteral(cur);
         return { done: lit.ok && lit.lowest, note: lit.ok ? 'Simplify the fraction to finish.' : 'Now work out the value as one number.' };
@@ -1347,6 +1408,7 @@
     compareStatements: compareStatements, relations: relations,
     isSimplified: isSimplified, isFactorised: isFactorised, isNumberLiteral: isNumberLiteral, solvedForm: solvedForm,
     formLine: formLine, compareFormulae: compareFormulae, formulaOpGives: formulaOpGives, formulaParts: formulaParts, subjectForm: subjectForm, toRat: toRat, pDivExact: pDivExact, pEval: pEval,
+    timesSign: timesSign, untidy: untidy,
     applyBoth: applyBoth, sameSides: sameSides, signedTerms: signedTerms, factorsOf: factorsOf, monomialInfo: monomialInfo
   };
 });
