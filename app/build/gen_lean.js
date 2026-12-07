@@ -9,6 +9,7 @@ const OUT = process.argv[2] || path.join(__dirname, 'out', 'lean');
 const P = (t, vars) => A.parse(t, vars ? { vars } : undefined);
 function qL(q) { return q.d === 1n ? `(${q.n}:ℝ)` : `((${q.n}:ℝ)/${q.d})`; }
 const REL = { '=': '=', '<': '<', '>': '>', '<=': '≤', '>=': '≥' };
+let ANY_DIV = false; // set while writing a formula: a letter may be divided by, and the theorem then assumes it is not 0
 function L(n) {
   switch (n.t) {
     case 'num': return qL(n.v);
@@ -17,7 +18,7 @@ function L(n) {
     case 'sub': return `(${L(n.a)} - ${L(n.b)})`;
     case 'mul': return `(${L(n.a)} * ${L(n.b)})`;
     case 'div':
-      if (!A.pIsConst(A.toPoly(n.b)) || A.pConstVal(A.toPoly(n.b)).n === 0n) throw new Error('division needs a non-zero number below');
+      if (!ANY_DIV && (!A.pIsConst(A.toPoly(n.b)) || A.pConstVal(A.toPoly(n.b)).n === 0n)) throw new Error('division needs a non-zero number below');
       return `(${L(n.a)} / ${L(n.b)})`;
     case 'neg': return `(-${L(n.a)})`;
     case 'pow': return `(${L(n.a)}^${n.n})`;
@@ -49,7 +50,11 @@ function notIdentityCert(file, a, b, env, note) { // env: {x: "2"}
   emit(file, 'nid', `: ¬ ∀ ${vs.join(' ')} : ℝ, ${L(a)} = ${L(b)}`, `intro h\nhave h2 := h ${vals}\nnorm_num at h2`, note);
 }
 function substCert(file, start, line, env, equal, note) {
-  const v = Object.keys(env)[0], val = qL(A.qparse(env[v]));
+  const vs = Object.keys(env);
+  if (vs.length > 1) { // a formula: a number for each letter
+    return emit(file, 'sub', `: ∀ ${vs.join(' ')} : ℝ, ${vs.map(v => `${v} = ${qL(A.qparse(env[v]))}`).join(' → ')} → ${F(start)} ${equal ? '=' : '≠'} ${L(line)}`, `intro ${vs.join(' ')} ${vs.map((v, i) => 'e' + i).join(' ')}\nsubst ${vs.map((v, i) => 'e' + i).join(' ')}\nnorm_num`, note);
+  }
+  const v = vs[0], val = qL(A.qparse(env[v]));
   emit(file, 'sub', `: ∀ ${v} : ℝ, ${v} = ${val} → ${L(start)} ${equal ? '=' : '≠'} ${L(line)}`, `intro ${v} hx\nsubst hx\nnorm_num`, note);
 }
 function numericCert(file, a, b, equal, note) { emit(file, 'num', `: ${L(a)} ${equal ? '=' : '≠'} ${L(b)}`, 'norm_num', note); }
@@ -129,9 +134,59 @@ function opCert(file, prev, cur, why, note) { // the named operation really give
   emit(file, 'op', `${binder(vs)}: ${L(prev.a)} ${sym} ${L(k)} = ${L(cur.a)} ∧ ${L(prev.b)} ${sym} ${L(k)} = ${L(cur.b)}`, 'constructor <;> ring', note);
 }
 
+/* ----- formulae: several letters, one of them the subject -----
+   A - B and C - D differ by a factor K that is not 0, so one is 0 exactly when the other is.
+   Every letter that is divided by, in the lines or in K, is assumed not to be 0. */
+const F = n => { ANY_DIV = true; try { return L(n); } finally { ANY_DIV = false; } };
+const Lp = p => F(A.polyToAst(p));
+function monoVars(polys, what) { // the letters of polynomials that must each be a single term
+  const out = {};
+  polys.forEach(q => { if (q.size !== 1) throw new Error('no proof template: ' + what + ' divides by more than a single term'); A.pVars(q).forEach(v => { out[v] = 1; }); });
+  return Object.keys(out).sort();
+}
+function formulaIffProofParts(s1, s2, v) {
+  const f1 = A.formulaParts(s1, v), f2 = A.formulaParts(s2, v);
+  if (f1.al.size === 0 || f2.al.size === 0 || !A.pEq(A.pMul(f1.al, f2.be), A.pMul(f2.al, f1.be))) return null;
+  monoVars([f1.al, f2.al, f1.d, f2.d], A.toText(s1) + '  <=>  ' + A.toText(s2));
+  // K = (al2 * d1) / (al1 * d2), with everything the top and bottom share cancelled, so that only letters the lines
+  // really multiply or divide by are assumed not to be 0
+  const top = A.pMul(f2.al, f1.d), bot = A.pMul(f1.al, f2.d), tm = [...top.values()][0], bm = [...bot.values()][0], up = {}, down = {};
+  [...new Set(Object.keys(tm.m).concat(Object.keys(bm.m)))].forEach(x => { const e = (tm.m[x] || 0) - (bm.m[x] || 0); if (e > 0) up[x] = e; if (e < 0) down[x] = -e; });
+  const mono = (c, m) => { const p = new Map(); p.set(Object.keys(m).sort().map(x => x + '^' + m[x]).join('*'), { c, m }); return p; };
+  const kn = mono(A.qdiv(tm.c, bm.c), up), kd = mono(A.Q(1), down);
+  if (!A.pEq(A.pMul(kn, bot), A.pMul(kd, top))) throw new Error('the factor between the lines was not reduced correctly');
+  const nz = [...new Set(Object.keys(up).concat(Object.keys(down), denomVars(s1, s2)))].sort();
+  const K = `(${Lp(kn)} / ${Lp(kd)})`, Kinv = `(${Lp(kd)} / ${Lp(kn)})`;
+  const d1 = `(${F(s1.a)} - ${F(s1.b)})`, d2 = `(${F(s2.a)} - ${F(s2.b)})`;
+  const proof = `have e1 : ${d2} = ${K} * ${d1} := by field\nhave e2 : ${d1} = ${Kinv} * ${d2} := by field\nconstructor\n· intro hyp\n  exact sub_eq_zero.mp (by rw [e1, sub_eq_zero.mpr hyp, mul_zero])\n· intro hyp\n  exact sub_eq_zero.mp (by rw [e2, sub_eq_zero.mpr hyp, mul_zero])`;
+  return { nz, proof };
+}
+const nzBinder = nz => nz.map(x => `(nz_${x} : ${x} ≠ 0) `).join('');
+function formulaIffCert(file, s1, s2, v, note) {
+  const pr = formulaIffProofParts(s1, s2, v);
+  if (!pr) throw new Error('no proof template for the formulae: ' + A.toText(s1) + '  <=>  ' + A.toText(s2));
+  emit(file, 'fiff', `${binder(varsOf(s1, s2))}${nzBinder(pr.nz)}: ${F(s1)} ↔ ${F(s2)}`, pr.proof, note);
+}
+function denomVars(...nodes) { // letters that sit under a division in these lines
+  const out = {};
+  (function walk(n) { if (!n || typeof n !== 'object') return; if (n.t === 'div') A.astVars(n.b, out); ['a', 'b'].forEach(k => walk(n[k])); (n.items || []).forEach(walk); })({ items: nodes });
+  return Object.keys(out).sort();
+}
+function formulaNotIffCert(file, s1, s2, env, note) { // env: a value for every letter, at which one line is true and the other false
+  const vs = varsOf(s1, s2), nz = denomVars(s1, s2);
+  vs.forEach(x => { if (env[x] === undefined) throw new Error('no value for ' + x + ' in the counterexample'); });
+  emit(file, 'fniff', `: ¬ ∀ ${vs.join(' ')} : ℝ, ${nz.map(x => `${x} ≠ 0 → `).join('')}(${F(s1)} ↔ ${F(s2)})`,
+    `intro hyp\nhave h2 := hyp ${vs.map(x => qL(A.qparse(env[x]))).join(' ')}${nz.map(() => ' (by norm_num)').join('')}\nnorm_num at h2`, note);
+}
+function formulaOpCert(file, prev, cur, why, vars, note) { // the named operation, done to both sides, gives the line
+  const k = P(why.k, vars), sym = { add: '+', sub: '-', mul: '*', div: '/' }[why.op];
+  const nz = [...new Set(denomVars(prev, cur).concat(why.op === 'div' ? monoVars([A.toPoly(k)], note) : []))].sort();
+  emit(file, 'fop', `${binder(varsOf(prev, cur, k))}${nzBinder(nz)}: ${F(prev.a)} ${sym} ${F(k)} = ${F(cur.a)} ∧ ${F(prev.b)} ${sym} ${F(k)} = ${F(cur.b)}`, 'constructor <;> field', note);
+}
+
 function walkBank() {
 /* ----- walk the bank ----- */
-const FILE = { sub: 'Sub', collect: 'Collect', expand1: 'Expand1', factor1: 'Factor1', powers: 'Powers', lineq: 'Lineq', ineq: 'Ineq', expand2: 'Expand2', factor2: 'Factor2', quad: 'Quad', ident: 'Ident', inv: 'Investigate' };
+const FILE = { sub: 'Sub', collect: 'Collect', expand1: 'Expand1', factor1: 'Factor1', powers: 'Powers', lineq: 'Lineq', ineq: 'Ineq', expand2: 'Expand2', factor2: 'Factor2', quad: 'Quad', ident: 'Ident', formula: 'Formula', inv: 'Investigate' };
 function chain(it) {
   const f = FILE[it.skill], vars = it.vars, v = vars[0];
   const start = P(it.start, vars);
@@ -140,15 +195,17 @@ function chain(it) {
     const cur = P(s.to, vars), note = `${it.id} step ${i + 1}: ${A.toText(prev)}  ->  ${s.to}`;
     if (it.kind === 'substitute') substCert(f, start, cur, it.env, true, note);
     else if (it.kind === 'solve') iffCert(f, prev, cur, v, note);
+    else if (it.kind === 'formula') formulaIffCert(f, prev, cur, v, note);
     else identityCert(f, prev, cur, note);
-    if (typeof s.why === 'object') opCert(f, prev, cur, s.why, `${it.id} step ${i + 1} is "${s.why.op} ${s.why.k}" on both sides`);
+    if (typeof s.why === 'object') (it.kind === 'formula' ? (p0, c0, w, nt) => formulaOpCert(f, p0, c0, w, vars, nt) : (p0, c0, w, nt) => opCert(f, p0, c0, w, nt))(prev, cur, s.why, `${it.id} step ${i + 1} is "${s.why.op} ${s.why.k}" on both sides`);
     prev = cur;
   });
   if (it.steps.length > 1) { // the final answer, checked directly against the question as well
     const note = `${it.id} answer: ${it.start}  ->  ${it.steps[it.steps.length - 1].to}`;
     if (it.kind === 'solve') {
       if (iffProof(start, prev, v)) iffCert(f, start, prev, v, note);
-    } else if (it.kind !== 'substitute') identityCert(f, start, prev, note);
+    } else if (it.kind === 'formula') formulaIffCert(f, start, prev, v, note);
+    else if (it.kind !== 'substitute') identityCert(f, start, prev, note);
   }
 }
 bank.items.forEach(chain);
@@ -167,6 +224,8 @@ bank.bugs.forEach(it => {
       if (i === 1) substCert(f, asts[0], asts[1], it.env, !bad, note); else numericCert(f, asts[i - 1], asts[i], !bad, note);
     } else if (it.kind === 'solve') {
       if (bad) notIffCert(f, asts[i - 1], asts[i], v, it.witness.x, note); else iffCert(f, asts[i - 1], asts[i], v, note);
+    } else if (it.kind === 'formula') {
+      if (bad) formulaNotIffCert(f, asts[i - 1], asts[i], it.witness.env, note); else formulaIffCert(f, asts[i - 1], asts[i], v, note);
     } else {
       if (bad) notIdentityCert(f, asts[i - 1], asts[i], it.witness.env, note); else identityCert(f, asts[i - 1], asts[i], note);
     }
@@ -174,6 +233,7 @@ bank.bugs.forEach(it => {
   const fx = P(it.fix, vars), note = `${it.id} correction: ${it.lines[it.bad - 1]}  ->  ${it.fix}`;
   if (it.kind === 'substitute') { if (it.bad === 1) substCert(f, asts[0], fx, it.env, true, note); else numericCert(f, asts[it.bad - 1], fx, true, note); }
   else if (it.kind === 'solve') iffCert(f, asts[it.bad - 1], fx, v, note);
+  else if (it.kind === 'formula') formulaIffCert(f, asts[it.bad - 1], fx, v, note);
   else identityCert(f, asts[it.bad - 1], fx, note);
 });
 bank.classify.forEach(it => {
@@ -189,6 +249,14 @@ bank.classify.forEach(it => {
     const f = bank.values[k], env = { x: f.x }, e = P(f.expr, ['x']);
     substCert('Pictures', e, P(f.put), env, true, 'picture value: ' + f.expr + ' at x = ' + f.x + ' is written ' + f.put);
     substCert('Pictures', e, P(f.value), env, true, 'picture value: ' + f.expr + ' at x = ' + f.x + ' is ' + f.value);
+  });
+  if (bank.uses) formulaIffCert('Formula', P('v = u + at', ['v', 'u', 'a', 't']), P('a = (v - u)/t', ['v', 'u', 'a', 't']), 'a', 'formula explorer: a = (v - u)/t is v = u + at with a made the subject');
+  Object.keys(bank.uses || {}).forEach(k => {
+    const f = bank.uses[k], e = P('u + at', ['u', 'a', 't']), r = P('(v - u)/t', ['v', 'u', 't']), at = `u = ${f.env.u}, a = ${f.env.a}, t = ${f.env.t}`;
+    substCert('Formula', e, P(f.put), f.env, true, `formula explorer: v = u + at with ${at} is written ${f.put}`);
+    substCert('Formula', e, P(f.v), f.env, true, `formula explorer: v = u + at with ${at} gives v = ${f.v}`);
+    substCert('Formula', r, P(f.backPut), f.back, true, `formula explorer: a = (v - u)/t with v = ${f.v} is written ${f.backPut}`);
+    substCert('Formula', r, P(f.env.a), f.back, true, `formula explorer: a = (v - u)/t with v = ${f.v}, u = ${f.env.u}, t = ${f.env.t} gives a = ${f.env.a}`);
   });
   bank.pairs.forEach(f => { if (f.same) identityCert('Pictures', P(f.a), P(f.b), 'picture pair: same'); else notIdentityCert('Pictures', P(f.a), P(f.b), f.env, 'picture pair: different'); });
   bank.sets.forEach(f => iffCert('Pictures', P(f.start, ['x']), P(f.sol, ['x']), 'x', 'picture solution set: ' + f.start + ' <=> ' + f.sol));
@@ -211,11 +279,12 @@ function writeAll(dir) {
   fs.mkdirSync(dir, { recursive: true });
   let total = 0;
   Object.keys(thms).forEach(f => {
-    fs.writeFileSync(path.join(dir, f + '.lean'), HEADER + thms[f].join('\n'));
+    const head = /Formula/.test(f) ? HEADER.replace('import Mathlib.Tactic.NormNum', 'import Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Field') : HEADER; // formulae divide by letters
+    fs.writeFileSync(path.join(dir, f + '.lean'), head + thms[f].join('\n'));
     console.log(f + ': ' + thms[f].length + ' theorems'); total += thms[f].length;
   });
   fs.writeFileSync(path.join(dir, 'count.txt'), String(total));
   console.log('total: ' + total);
 }
-module.exports = { P, L, qL, emit, identityCert, notIdentityCert, substCert, numericCert, iffProof, iffCert, notIffCert, writeAll };
+module.exports = { P, L, qL, emit, identityCert, notIdentityCert, substCert, numericCert, iffProof, iffCert, notIffCert, formulaIffProofParts, formulaIffCert, formulaNotIffCert, writeAll };
 if (require.main === module) { walkBank(); writeAll(OUT); }

@@ -81,24 +81,31 @@ ok(bank.skills.every(s => M.proficient(good.st, s.id)), 'a learner who is always
   ok(solve.every(c => c.pool.length >= 34 && new Set(c.pool).size === c.pool.length), 'every level of every skill has at least 34 distinct practice questions: smallest ' + Math.min(...solve.map(c => c.pool.length)));
   const all = [].concat(...solve.map(c => c.pool)); ok(new Set(all).size === all.length, 'no practice question belongs to two sets');
   // the same question written in another order counts as the same question
-  const keys = bank.items.map(i => i.skill + '|' + qkey(i.start, i.vars, i.env)); ok(new Set(keys).size === keys.length, 'no two practice questions are the same question, in any order of terms or factors');
+  // one formula rearranged for two different letters is two questions
+  const keys = bank.items.map(i => i.skill + '|' + qkey(i.start, i.vars, i.env) + (i.kind === 'formula' ? '|make ' + i.vars[0] + ' the subject' : ''));
+  ok(new Set(keys).size === keys.length, 'no two practice questions are the same question, in any order of terms or factors');
   ok(A.shapeKey(A.parse('x^3 * x^4')) === A.shapeKey(A.parse('x^4 * x^3')) && A.shapeKey(A.parse('3x + 4 + 5x + 3')) === A.shapeKey(A.parse('5x + 3 + 3x + 4')) && A.shapeKey(A.parse('5(x + 3) + 5(x + 5)')) === A.shapeKey(A.parse('5(x + 5) + 5(x + 3)')) && A.shapeKey(A.parse('(x + 2)(x + 9)')) === A.shapeKey(A.parse('(x + 9)(x + 2)')), 'reordered terms and factors give the same key');
   ok(A.shapeKey(A.parse('x^3 * x^4')) !== A.shapeKey(A.parse('x^3 * x^5')) && A.shapeKey(A.parse('x - 2 = 6')) !== A.shapeKey(A.parse('x + 2 = 6')) && A.shapeKey(A.parse('2x = 6')) !== A.shapeKey(A.parse('6 = 2x')), 'different questions give different keys');
   // nothing set as practice is shown with its answer elsewhere
-  const shown = new Set();
-  bank.bugs.forEach(b => shown.add(qkey(b.lines[0], b.vars, b.env))); bank.classify.forEach(c => shown.add(qkey(c.start, c.vars || ['x'])));
-  bank.extra.forEach(e => shown.add(qkey(e.start, e.vars, e.env))); bank.worked.forEach(w => shown.add(qkey(w.start, w.vars, w.env)));
-  const twins = bank.items.filter(i => shown.has(qkey(i.start, i.vars, i.env)));
+  const shown = new Set(), subj = x => (x.kind === 'formula' ? '|make ' + x.vars[0] + ' the subject' : ''); // a formula rearranged for another letter is another question
+  bank.bugs.forEach(b => shown.add(qkey(b.lines[0], b.vars, b.env) + subj(b))); bank.classify.forEach(c => shown.add(qkey(c.start, c.vars || ['x'])));
+  bank.extra.forEach(e => shown.add(qkey(e.start, e.vars, e.env) + subj(e))); bank.worked.forEach(w => shown.add(qkey(w.start, w.vars, w.env) + subj(w)));
+  const twins = bank.items.filter(i => shown.has(qkey(i.start, i.vars, i.env) + subj(i)));
   ok(twins.length === 0, 'no practice question is also a worked example, a find-the-mistake task, an always/sometimes/never statement, an investigation line or the welcome demo: ' + twins.slice(0, 3).map(i => i.id + ' ' + i.start));
   ok(bank.extra.filter(e => e.tag === 'demo').length === 1, 'the welcome demo has its own proved question');
   // no two quadratic questions are the same quadratic
   const quads = bank.items.filter(i => i.skill === 'quad').map(i => { const n = A.parse(i.start, { vars: i.vars }), d = A.pAdd(A.toPoly(n.a), A.toPoly(n.b), -1); return [A.toText(A.polyToAst(d)), A.toText(A.polyToAst(A.pScale(d, A.Q(-1))))].sort()[0]; });
   ok(new Set(quads).size === quads.length && quads.length > 150, 'no two quadratic questions are the same quadratic rearranged');
+  // find-the-mistake for formulae: a correct working and a broken one cannot be told apart by how many lines they have
+  { const fb = cards.filter(c => c.id === 'formula:bug')[0], broken = new Set(fb.pool.map(id => bank.bugs.find(b => b.id === id).lines.length - 1)), sound = new Set(fb.clean.map(id => byId[id].steps.length));
+    const biggest = t => Math.max(0, ...(t.match(/\d+/g) || []).map(Number)), cb = fb.clean.map(id => biggest(byId[id].start)), bb = fb.pool.map(id => biggest(bank.bugs.find(b => b.id === id).lines[0]));
+    ok(Math.min(...cb) <= Math.max(...bb) && Math.min(...bb) <= Math.max(...cb) && cb.filter(n => n < 10).length >= 4 && bb.filter(n => n >= 10).length >= 3, 'formula find-the-mistake: small and large numbers appear in both the correct and the broken workings: ' + cb + ' | ' + bb);
+    ok(fb.clean.length >= 12 && [...broken].every(n => sound.has(n)) && [...sound].every(n => broken.has(n)) && fb.clean.every(id => byId[id].kind === 'formula'), 'formula find-the-mistake: broken and correct workings come in the same lengths: ' + [...broken] + ' and ' + [...sound]); }
   // every shape of question in a level is met early, not after months
   solve.forEach(c => {
     const fams = new Set(c.pool.map(id => byId[id].fam)), first = new Set(c.pool.slice(0, 2 * fams.size).map(id => byId[id].fam));
     ok(first.size === fams.size, c.id + ': all ' + fams.size + ' shapes of question appear in the first ' + 2 * fams.size);
-    const nums = id => (byId[id].start.match(/\d+/g) || []).map(Number).reduce((a, b) => Math.max(a, b), 0), third = Math.ceil(c.pool.length / 3);
+    const nums = id => (byId[id].start.match(/\d+/g) || []).map(Number).concat(Object.values(byId[id].env || {}).map(v => Math.abs(Number(v)))).reduce((a, b) => Math.max(a, b), 0), third = Math.ceil(c.pool.length / 3);
     const early = c.pool.slice(0, third).map(nums).reduce((a, b) => a + b, 0) / third, late = c.pool.slice(-third).map(nums).reduce((a, b) => a + b, 0) / third;
     ok(early <= late, c.id + ': the first third of the set does not use larger numbers than the last third (' + early.toFixed(1) + ' against ' + late.toFixed(1) + ')');
   });

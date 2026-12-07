@@ -736,15 +736,137 @@
     return r1.t === 'rel' && r2.t === 'rel' && r1.op === r2.op && pEq(toPoly(r1.a), toPoly(r2.a)) && pEq(toPoly(r1.b), toPoly(r2.b));
   }
 
+  /* ---------- formulae: equations in several letters, where one letter is to be made the subject ----------
+     Each side is kept as a fraction of two polynomials. Two formulae count as the same when they give the same
+     value for the subject from every choice of the other letters. A letter that is divided by is taken not to be 0. */
+  var P_ONE = pConst(Q1);
+  function rat(n, d) { return { n: n, d: d }; }
+  function toRat(n) {
+    var a, b;
+    switch (n.t) {
+      case 'num': return rat(pConst(n.v), P_ONE);
+      case 'var': return rat(pVar(n.name), P_ONE);
+      case 'add': case 'sub': a = toRat(n.a); b = toRat(n.b); return rat(pAdd(pMul(a.n, b.d), pMul(b.n, a.d), n.t === 'add' ? 1 : -1), pMul(a.d, b.d));
+      case 'neg': a = toRat(n.a); return rat(pScale(a.n, Q(-1)), a.d);
+      case 'mul': a = toRat(n.a); b = toRat(n.b); return rat(pMul(a.n, b.n), pMul(a.d, b.d));
+      case 'div': a = toRat(n.a); b = toRat(n.b); if (pIsZero(b.n)) throw AlgError('div0', 'You cannot divide by 0.'); return rat(pMul(a.n, b.d), pMul(a.d, b.n));
+      case 'pow': a = toRat(n.a); return rat(pPow(a.n, n.n), pPow(a.d, n.n));
+    }
+    throw AlgError('cant', 'That is not an expression.');
+  }
+  function rEq(a, b) { return pEq(pMul(a.n, b.d), pMul(b.n, a.d)); }
+  function rSub(a, b) { return rat(pAdd(pMul(a.n, b.d), pMul(b.n, a.d), -1), pMul(a.d, b.d)); }
+  function rMul(a, b) { return rat(pMul(a.n, b.n), pMul(a.d, b.d)); }
+  function rDiv(a, b) { return rat(pMul(a.n, b.d), pMul(a.d, b.n)); }
+  function rIsZero(a) { return pIsZero(a.n); }
+  function pEval(p, env) { // the value of a polynomial at exact values of its letters
+    var sum = Q0;
+    p.forEach(function (t) { var c = t.c; for (var v in t.m) for (var i = 0; i < t.m[v]; i++) c = qmul(c, env[v]); sum = qadd(sum, c); });
+    return sum;
+  }
+  function leadTerm(p) { // the term of highest total degree, ties broken by the letters in order
+    var best = null, bd = -1;
+    function after(m1, m2) { // same degree: the one with the higher power of the first letter that differs
+      var vs = Object.keys(Object.assign({}, m1, m2)).sort();
+      for (var i = 0; i < vs.length; i++) { var d = (m1[vs[i]] || 0) - (m2[vs[i]] || 0); if (d) return d > 0; }
+      return false;
+    }
+    p.forEach(function (t) { var d = 0; for (var v in t.m) d += t.m[v]; if (d > bd || (d === bd && after(t.m, best.m))) { best = t; bd = d; } });
+    return best;
+  }
+  function pDivExact(a, b) { // the polynomial q with a = q*b, or null when b does not divide a exactly
+    if (pIsZero(b)) return null;
+    var q = new Map(), r = a, lb = leadTerm(b), guard = 0;
+    while (!pIsZero(r)) {
+      if (++guard > 200) return null;
+      var lr = leadTerm(r), m = {}, v;
+      for (v in lb.m) if ((lr.m[v] || 0) < lb.m[v]) return null;
+      for (v in lr.m) { var e = lr.m[v] - (lb.m[v] || 0); if (e > 0) m[v] = e; }
+      var term = new Map(); term.set(mkey(m), { c: qdiv(lr.c, lb.c), m: m });
+      q = pAdd(q, term, 1); r = pAdd(r, pMul(term, b), -1);
+    }
+    return q;
+  }
+  function clearedForm(rel) { // rel as "p = 0", every division multiplied away
+    var a = toRat(rel.a), b = toRat(rel.b);
+    return { p: pAdd(pMul(a.n, b.d), pMul(b.n, a.d), -1), d: pMul(a.d, b.d) };
+  }
+  function linearIn(p, s) { // p = al*s + be, with al and be free of s
+    var al = new Map(), be = new Map();
+    p.forEach(function (t, k) {
+      var e = t.m[s] || 0;
+      if (e > 1) throw AlgError('cant', 'I can only check a formula where ' + s + ' is not squared or multiplied by itself.');
+      if (!e) { be.set(k, t); return; }
+      var m = {}; for (var v in t.m) if (v !== s) m[v] = t.m[v];
+      al.set(mkey(m), { c: t.c, m: m });
+    });
+    return { al: al, be: be };
+  }
+  function formulaParts(rel, s) { var c = clearedForm(rel), l = linearIn(c.p, s); return { p: c.p, d: c.d, al: l.al, be: l.be }; }
+  var POINTS = [2, 3, 5, 1, 4, 7, 6, 10, -2, 8, 9, -1, -3]; // 13 values, so each letter runs through all of them
+  function compareFormulae(prev, cur, s) {
+    if (prev.t !== 'rel' || cur.t !== 'rel' || prev.op !== '=' || cur.op !== '=') return { verdict: 'unknown', why: 'Write a formula: two sides with one = sign between them.' };
+    var f1 = formulaParts(prev, s), f2 = formulaParts(cur, s);
+    if (pIsZero(f1.al)) return { verdict: 'unknown', why: 'The formula above does not fix ' + s + '.', kind: 'fault' };
+    // first check, with letters: both formulae give the same s
+    var same = !pIsZero(f2.al) && pEq(pMul(f1.al, f2.be), pMul(f2.al, f1.be));
+    // second check, with numbers: values that fit one formula must fit the other
+    var letters = Object.keys(astVars(cur, astVars(prev))).filter(function (v) { return v !== s; }).sort();
+    var witness = null, agreed = 0, clash = false;
+    function holds(st, env) { try { return evalStatement(st, env); } catch (e) { if (e.isAlg) return null; throw e; } }
+    function tryAt(env, from, other, parts, first) { // a value of s that fits `from` at these letters: does it fit `other`?
+      var a = pEval(parts.al, env); if (a.n === 0n) return;
+      var e2 = Object.assign({}, env); e2[s] = qdiv(qneg(pEval(parts.be, env)), a);
+      var t1 = holds(from, e2), t2 = holds(other, e2);
+      if (t1 === null || t2 === null) return;
+      if (!t1) { clash = true; return; }
+      if (t2) { agreed++; return; }
+      if (!witness) { var w = {}; Object.keys(e2).sort().forEach(function (k) { w[k] = e2[k]; }); witness = { formula: true, env: w, first: first }; }
+    }
+    var rounds = letters.length ? 40 : 1; // with no other letter there is only one point to test
+    for (var i = 0; i < rounds && !witness; i++) {
+      var env = {};
+      letters.forEach(function (v, j) { env[v] = Q(POINTS[(i * (j + 1) + j * 5) % POINTS.length]); });
+      tryAt(env, prev, cur, f1, true);
+      if (!witness && !pIsZero(f2.al)) tryAt(env, cur, prev, f2, false);
+      if (!witness && pIsZero(f2.al)) { // the new line does not have s in it: a value of s that breaks the formula above still fits it, if the line is true at all
+        var a1 = pEval(f1.al, env);
+        if (a1.n !== 0n) { var e3 = Object.assign({}, env); e3[s] = qadd(qdiv(qneg(pEval(f1.be, env)), a1), Q1); if (holds(cur, e3) === true && holds(prev, e3) === false) { var w3 = {}; Object.keys(e3).sort().forEach(function (k) { w3[k] = e3[k]; }); witness = { formula: true, env: w3, first: false }; } }
+      }
+    }
+    if (clash) return { verdict: 'unknown', why: 'My two checks disagree, so I will not give a verdict.', kind: 'fault' };
+    // a line is accepted only when the two differ by a factor made of numbers and letters: a bracket could be 0 for some values
+    var single = [f1.al, f2.al, f1.d, f2.d].every(function (q) { return q.size === 1; });
+    if (same && !single) return { verdict: 'unknown', why: 'I can check a line where both sides have been multiplied or divided by a number or by letters. I cannot yet check one that multiplies or divides by a bracket, or one that collects terms in ' + s + ' that have letters in front of them. Try a different step.' };
+    if (same && !witness && agreed >= (letters.length ? 6 : 1)) return { verdict: 'proved' };
+    if (!same && witness) return { verdict: 'refuted', witness: witness };
+    if (!same && pIsZero(f2.al)) return { verdict: 'unknown', why: 'In that line ' + s + ' is missing or cancels out, so it cannot be the same formula. Keep ' + s + ' in the line.' };
+    return { verdict: 'unknown', why: same ? 'I could not test that line with numbers. Try writing it another way.' : 'My two checks disagree, so I will not give a verdict.', kind: 'fault' };
+  }
+  function formulaOpGives(prev, cur, op, kAst) { // does doing this to both sides of prev give cur (either way round)?
+    var k = toRat(kAst), pa = toRat(prev.a), pb = toRat(prev.b), ca = toRat(cur.a), cb = toRat(cur.b);
+    function ap(x) { return op === 'add' ? rSub(x, rat(pScale(k.n, Q(-1)), k.d)) : op === 'sub' ? rSub(x, k) : op === 'mul' ? rMul(x, k) : rDiv(x, k); }
+    if (op === 'div' && rIsZero(k)) return false;
+    var a = ap(pa), b = ap(pb);
+    return (rEq(a, ca) && rEq(b, cb)) || (rEq(a, cb) && rEq(b, ca));
+  }
+  function subjectForm(cur, s) { // s on its own on the left, and not on the right: the usual way to write a formula for s
+    return cur.t === 'rel' && cur.op === '=' && cur.a.t === 'var' && cur.a.name === s && !astVars(cur.b)[s];
+  }
+
   /* ---------- one place that decides a learner's line (used by the app and by the build checks) ---------- */
-  // task: { kind: 'simplify'|'expand'|'powers'|'factorise'|'substitute'|'solve', v: 'x', env: {x: Q}, skill: 'collect'|... }
+  // task: { kind: 'simplify'|'expand'|'powers'|'factorise'|'substitute'|'solve'|'formula', v: 'x' (for a formula: the letter to make the subject), env: {x: Q}, skill: 'collect'|... }
   function checkStep(task, prev, cur) {
     try {
       if (task.kind === 'substitute') {
         if (isStatement(cur)) return { verdict: 'unknown', why: 'Write the working as a calculation, without an = sign.' };
-        if (Object.keys(astVars(cur)).length) return { verdict: 'unknown', why: 'Put the number in place of the letter first.' };
+        if (Object.keys(astVars(cur)).length) return { verdict: 'unknown', why: Object.keys(task.env || {}).length > 1 ? 'Put each number in place of its letter first.' : 'Put the number in place of the letter first.' };
         var want = evalAst(prev, task.env || {}), got = evalAst(cur, {});
         return qeq(want, got) ? { verdict: 'proved' } : { verdict: 'refuted', witness: { numeric: true, left: want, right: got } };
+      }
+      if (task.kind === 'formula') {
+        if (!isStatement(cur)) return { verdict: 'unknown', why: 'Write a formula: two sides with one = sign between them.' };
+        return compareFormulae(prev, cur, task.v);
       }
       if (task.kind === 'solve') {
         if (!isStatement(cur)) return { verdict: 'unknown', why: 'Write an equation or inequality, with ' + task.v + ' in it.' };
@@ -763,6 +885,8 @@
   function finished(task, cur) {
     if (task.goal === 'square') return { done: isSquareForm(cur), note: 'Keep going until the left side is written as a square and the right side is a number.' };
     switch (task.kind) {
+      case 'formula':
+        return { done: subjectForm(cur, task.v), note: 'Keep going until ' + task.v + ' is on its own on the left, as ' + task.v + ' = ...' };
       case 'substitute':
         var lit = isStatement(cur) ? { ok: false } : isNumberLiteral(cur);
         return { done: lit.ok && lit.lowest, note: lit.ok ? 'Simplify the fraction to finish.' : 'Now work out the value as one number.' };
@@ -845,7 +969,7 @@
     roots: 'Two numbers have this square, one positive and one negative', each: 'Solve each small equation', tidy: 'Tidy up',
     order: 'Change the order of the terms, each keeping its own sign'
   };
-  function one(move, label) { return { one: true, move: move, label: label || MOVE[move] }; }
+  function one(move, label, k) { var r = { one: true, move: move, label: label || MOVE[move] }; if (k !== undefined) r.k = k; return r; }
   function jump(why) { return { one: false, why: why }; }
   var TWO = ' Do one, write the line, then do the other.';
   function exprStep(prev, cur, kind) {
@@ -1001,11 +1125,89 @@
     return jump('That has the same solutions, but it skips the working. Get one side to 0 and factorise, or write the equation as a square equal to a number, and show each line.');
   }
   function permutations(n) { return n === 1 ? [[0]] : n === 2 ? [[0, 1], [1, 0]] : [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]; }
+  /* One move on a formula: rewrite a side, swap the sides, add or subtract the same thing on both sides,
+     or multiply or divide both sides by the same thing. */
+  function pText(p) { return toText(polyToAst(p)).replace(/(\d)\(([a-z](?:\^\d+)?(?:[a-z](?:\^\d+)?)*)\)/g, '$1$2'); } // 2(at) is written 2at
+  function allNegative(p) { var neg = true; p.forEach(function (t) { if (t.c.n > 0n) neg = false; }); return neg; }
+  function formulaMove(pa, pb, ca, cb) { // the one thing done to both sides that turns pa = pb into ca = cb, or null
+    if (rEq(ca, pa) && rEq(cb, pb)) return { move: 'same' };
+    var T = rSub(ca, pa), q;
+    if (rEq(rSub(cb, pb), T)) {
+      q = pDivExact(T.n, T.d);
+      var under = null;
+      if (!q) { // the amount has a letter underneath, such as c/m: cancel what the top and bottom share
+        if (T.d.size !== 1) return { move: 'many' };
+        var dm = leadTerm(T.d).m, share = {}, v;
+        for (v in dm) { var e = dm[v]; T.n.forEach(function (t) { e = Math.min(e, t.m[v] || 0); }); if (e > 0) share[v] = e; }
+        var sp = new Map(); sp.set(mkey(share), { c: leadTerm(T.d).c, m: share });
+        q = pDivExact(T.n, sp); under = pDivExact(T.d, sp);
+        if (!q || !under) return { move: 'many' };
+      }
+      if (q.size > 1) return { move: 'many' }; // more than one term moved across
+      var neg = allNegative(q), top = neg ? pScale(q, Q(-1)) : q, body = pText(top);
+      if (under) { // written as one fraction: a number under the top goes into the part underneath, so c/2 over m is c/(2m)
+        var tc = leadTerm(top).c, low = pText(pScale(under, Q(tc.d)));
+        body = pText(pScale(top, Q(tc.d))) + '/' + (/^[a-z]$/.test(low) ? low : '(' + low + ')');
+      }
+      return { move: neg ? 'sub' : 'add', k: body, label: neg ? 'Subtract `' + body + '` from both sides' : 'Add `' + body + '` to both sides' };
+    }
+    var base = rIsZero(pa) ? pb : pa, img = rIsZero(pa) ? cb : ca;
+    if (rIsZero(base) || rIsZero(img)) return null;
+    var k = rDiv(img, base);
+    if (!rEq(ca, rMul(pa, k)) || !rEq(cb, rMul(pb, k))) return null;
+    q = pDivExact(k.n, k.d);
+    var whole = function (p) { var ok = true; p.forEach(function (t) { if (t.c.d !== 1n) ok = false; }); return ok; };
+    var BOTH = { move: 'both' }; // multiplying by one thing and dividing by another, such as by 2/h, is two moves
+    if (q) {
+      if (pIsConst(q)) {
+        var c = pConstVal(q);
+        if ((c.n === 1n || c.n === -1n) && c.d !== 1n) { var dv = qstr(Q(c.n * c.d)); return { move: 'div', k: dv, label: 'Divide both sides by `' + dv + '`' }; }
+        if (c.d !== 1n) return BOTH;
+        return { move: 'mul', k: qstr(c), label: 'Multiply both sides by `' + qstr(c) + '`' };
+      }
+      if (!whole(q)) return BOTH;
+      return { move: 'mul', k: pText(q), label: 'Multiply both sides by `' + pText(q) + '`' };
+    }
+    q = pDivExact(k.d, k.n);
+    if (q) return whole(q) ? { move: 'div', k: pText(q), label: 'Divide both sides by `' + pText(q) + '`' } : BOTH;
+    return BOTH;
+  }
+  function sidesStep(x1, y1, x2, y2) { // each side rewritten, its value unchanged
+    try { var ea = exprStep(x1, x2), eb = exprStep(y1, y2); if (!ea.one) return ea; if (!eb.one) return eb; return ea.move !== 'rewrite' ? ea : eb; }
+    catch (e) { if (!e.isAlg) throw e; return one('rewrite'); } // a side with a letter underneath: no finer rule yet
+  }
+  function formulaStep(prev, cur) {
+    if (prev.t !== 'rel' || cur.t !== 'rel') return one('tidy');
+    var pa = toRat(prev.a), pb = toRat(prev.b), ca = toRat(cur.a), cb = toRat(cur.b);
+    var WHY = {
+      many: 'That is right, but it moves more than one term in one line. Add or subtract one term on both sides, write the line, then do the next.',
+      both: 'That is right, but it multiplies and divides in one line. Do one to both sides, write the line, then do the other.'
+    };
+    function sameBr() { try { return sameBrackets(prev, cur); } catch (e) { if (!e.isAlg) throw e; return true; } }
+    function clean(m) { // the move and nothing else: no bracket multiplied out, no terms collected on the way
+      if ((m.move === 'add' || m.move === 'sub') && !sameBr()) return jump('That is right, but it does two things in one line: it adds or subtracts on both sides and it also changes the brackets.' + TWO);
+      if ((m.move === 'mul' || m.move === 'div') && !scaleClean(prev, cur)) return jump('That is right, but it does two things in one line: it multiplies or divides both sides and it also collects terms.' + TWO);
+      return null;
+    }
+    var m = formulaMove(pa, pb, ca, cb), m2 = formulaMove(pa, pb, cb, ca), stop;
+    if (m && m.move === 'same') return sidesStep(prev.a, prev.b, cur.a, cur.b);
+    if (m && m.label) return clean(m) || one(m.move, m.label, m.k);
+    if (m2 && m2.move === 'same') {
+      var inner = sidesStep(prev.a, prev.b, cur.b, cur.a);
+      if (!inner.one) return inner;
+      if (inner.move !== 'rewrite') return jump('That is right, but it does two things in one line: it rewrites a side and it swaps the two sides.' + TWO);
+      return one('swap');
+    }
+    if (m2 && m2.label) { stop = clean(m2); if (stop) return stop; var r = one(m2.move, m2.label + ', then swap the sides', m2.k); r.swap = true; return r; }
+    return jump(WHY[(m && m.move) || (m2 && m2.move)] || 'That is right, but it is more than one step. Do one thing to both sides, write the line, then do the next.');
+  }
   function stepSize(task, prev, cur) {
     if (task.kind === 'substitute') {
       if (!Object.keys(astVars(prev)).length) return one('calc');
-      return opCount(cur) >= opCount(prev) ? one('put') : jump('That is the right value, but show the substitution first. Write the expression again with the number in place of the letter, and work nothing out yet.');
+      var several = Object.keys(task.env || {}).length > 1;
+      return opCount(cur) >= opCount(prev) ? one('put', several ? 'Put each number in place of its letter' : undefined) : jump('That is the right value, but show the substitution first. Write the expression again with ' + (several ? 'each number in place of its letter' : 'the number in place of the letter') + ', and work nothing out yet.');
     }
+    if (task.kind === 'formula') return formulaStep(prev, cur);
     if (task.kind !== 'solve') {
       var size = exprStep(prev, cur, task.kind);
       return task.skill === 'collect' && size.one ? collectStep(prev, cur, size) : size;
@@ -1095,6 +1297,7 @@
     identity: identity, realRoots: realRoots, solutionSet: solutionSet, classify: classify,
     compareStatements: compareStatements, relations: relations,
     isSimplified: isSimplified, isFactorised: isFactorised, isNumberLiteral: isNumberLiteral, solvedForm: solvedForm,
+    compareFormulae: compareFormulae, formulaOpGives: formulaOpGives, formulaParts: formulaParts, subjectForm: subjectForm, toRat: toRat, pDivExact: pDivExact, pEval: pEval,
     applyBoth: applyBoth, sameSides: sameSides, signedTerms: signedTerms, factorsOf: factorsOf, monomialInfo: monomialInfo
   };
 });

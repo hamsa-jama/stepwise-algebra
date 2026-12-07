@@ -6,7 +6,7 @@
   var A = window.Algebra, B = window.BANK, P = window.Pics, M = P.M, esc = P.esc, num = P.num;
   var ITEM = {};
   [B.items, B.worked, B.bugs, B.classify].forEach(function (l) { l.forEach(function (i) { ITEM[i.id] = i; }); });
-  var ASK = { substitute: 'Work out', simplify: 'Simplify', expand: 'Expand and simplify', powers: 'Simplify', factorise: 'Factorise fully', solve: 'Solve' };
+  var ASK = { formula: 'Change the subject', substitute: 'Work out', simplify: 'Simplify', expand: 'Expand and simplify', powers: 'Simplify', factorise: 'Factorise fully', solve: 'Solve' };
   var REASON = {
     put: 'Put the number in place of the letter', calc: 'Work out the value', collect: 'Collect the like terms',
     group: 'Put the like terms next to each other, each keeping its own sign',
@@ -14,7 +14,7 @@
     twice: 'Write the square as two brackets', factor: 'Take out the common factor', factor2: 'Factorise the quadratic',
     pair: 'Find two numbers that multiply to give the last number and add to give the middle number',
     powers: 'Multiply the numbers and add the powers', powpow: 'Multiply the powers', powall: 'Raise the number to the power, and multiply the powers',
-    zero: 'A product is 0 only when one of its factors is 0', each: 'Solve each small equation',
+    zero: 'A product is 0 only when one of its factors is 0', each: 'Solve each small equation', swap: 'Swap the two sides, so the subject is on the left',
     dots: 'A difference of two squares factorises: <span class="m"><i>a</i><sup>2</sup> − <i>b</i><sup>2</sup> = (<i>a</i> − <i>b</i>)(<i>a</i> + <i>b</i>)</span>',
     square: 'Write the left side as a square', roots: 'Two numbers have this square, one positive and one negative'
   };
@@ -22,8 +22,16 @@
   var uid = 0;
   function taskOf(it) { var t = { kind: it.kind, v: it.vars[0] }; if (it.env) { t.env = {}; for (var k in it.env) t.env[k] = A.qparse(it.env[k]); } if (it.goal) t.goal = it.goal; if (it.skill) t.skill = it.skill; return t; }
   function QH(q) { return '<span class="m">' + A.qHTML(q) + '</span>'; }
-  function rich(t, vars) { return esc(t).replace(/`([^`]+)`/g, function (m, e) { return '<span class="m">' + A.toHTML(A.parse(e, vars ? { vars: vars } : undefined)) + '</span>'; }); } // maths sits between backticks
-  function givenHTML(it) { return M(it.start) + (it.env ? ' <span class="when">when <span class="m"><i>x</i> = ' + num(it.env.x) + '</span></span>' : ''); }
+  function rich(t, vars) { // maths sits between backticks; text that will not parse is shown as it is, and never stops the line being answered
+    return esc(t).replace(/`([^`]+)`/g, function (m, e) { try { return '<span class="m">' + A.toHTML(A.parse(e, vars ? { vars: vars } : undefined)) + '</span>'; } catch (err) { if (!err.isAlg) throw err; return e; } });
+  }
+  function V(v) { return '<span class="m"><i>' + v + '</i></span>'; }
+  function listOf(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+  function whenHTML(it) { return it.env ? ' <span class="when">when ' + listOf(Object.keys(it.env).map(function (k) { return '<span class="m"><i>' + k + '</i> = ' + num(it.env[k]) + '</span>'; })) + '</span>' : ''; }
+  function givenHTML(it) { return '<span class="m">' + (it.lhs ? '<i>' + it.lhs + '</i> = ' : '') + A.toHTML(A.parse(it.start || it.lines[0], { vars: it.vars })) + '</span>' + whenHTML(it); }
+  // what the question asks for, in words
+  function askOf(it) { return it.kind === 'formula' ? 'Make ' + V(it.vars[0]) + ' the subject' : it.lhs ? 'Use the formula to work out ' + V(it.lhs) : ASK[it.kind]; }
+  function askLower(it) { var t = askOf(it); return t.charAt(0).toLowerCase() + t.slice(1); }
   function isIneq(it) { return /[<>]/.test(it.start || it.lines[0]); }
   function hash(s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 100003; return h; }
   function shuffled(list, key) { var h = hash(key); return list.map(function (v, i) { return [((h * (i + 3) * 7919) % 1009), v]; }).sort(function (a, b) { return a[0] - b[0]; }).map(function (p) { return p[1]; }); }
@@ -45,6 +53,8 @@
   function evidence(it, task, prev, cur, r) {
     var w = r.witness, h = '';
     if (w.numeric) return '<p>The expression is worth ' + QH(w.left) + '. Your line is worth ' + QH(w.right) + '.</p>';
+    if (w.formula) return '<p>Try ' + listOf(Object.keys(w.env).sort().map(function (k) { return span(k, w.env[k]); })) + '. ' + (w.first
+      ? 'These values fit the line above, but they do not fit your line.' : 'These values fit your line, but they do not fit the line above.') + ' Two forms of one formula are true for exactly the same values.</p>';
     if (w.env) {
       var vs = Object.keys(w.env).sort();
       h += '<p>Try ' + vs.map(function (v) { return span(v, w.env[v]); }).join(' and ') + '. The line above is worth ' + QH(w.left) + '. Your line is worth ' + QH(w.right) + '. They must match for every value.</p>';
@@ -73,8 +83,10 @@
     var keys = it.vars.slice();
     keys = keys.concat(['²', '^', '(', ')', '−', '/']);
     if (it.kind === 'solve') keys = keys.concat(isIneq(it) ? ['<', '>', '≤', '≥'] : ['=', 'or']);
+    if (it.kind === 'formula') keys.push('=');
+    if (it.kind === 'substitute') keys.push('×');
     root.innerHTML = '<div class="sheet squared work" data-item="' + esc(it.id || '') + '" data-kind="' + it.kind + '">' +
-      '<div class="task"><div class="ask">' + ASK[it.kind] + '</div><div class="given">' + givenHTML(it) + '</div><p class="rule">One move per line.</p></div>' +
+      '<div class="task"><div class="ask">' + askOf(it) + '</div><div class="given">' + givenHTML(it) + '</div><p class="rule">One move per line.</p></div>' +
       '<ol class="lines" aria-label="Your working"></ol><details class="livepic" hidden><summary>Picture of this line</summary><div class="lp"></div></details><div class="fb" aria-live="polite"></div>' +
       '<form class="entry" novalidate><div class="mark">Line <span class="lno">1</span></div><div class="body">' +
       (st.conf === null ? confHTML() + '<div class="confwarn echo err"></div>' : '') +
@@ -105,8 +117,10 @@
       return { i: Math.max(0, model.length - 2), exempt: true, why: null };
     }
     wireConf(root, st); paintLive();
+    // "v = 4 + 5×5": the letter being worked out may be written in front of the calculation
+    function bare(t) { t = t.trim(); return it.lhs ? t.replace(new RegExp('^' + it.lhs + '\\s*=\\s*'), '') : t; }
     function showEcho() {
-      var t = input.value.trim();
+      var t = bare(input.value);
       if (!t) { echo.className = 'echo'; echo.innerHTML = ''; return; }
       try { var ast = A.parse(t, { vars: it.vars }); echo.className = 'echo'; echo.innerHTML = 'I read this as <span class="m">' + A.toHTML(ast) + '</span>'; }
       catch (e) { if (!e.isAlg) throw e; echo.className = 'echo err'; echo.textContent = e.message; }
@@ -150,7 +164,7 @@
     }
     function submit(text) {
       if (st.over) return;
-      text = text.trim(); if (!text) return;
+      text = bare(text); if (!text) return;
       if (st.conf === null) { $('.confwarn').textContent = 'First say how sure you are.'; return; }
       var cur;
       try { cur = A.parse(text, { vars: it.vars }); } catch (e) { if (!e.isAlg) throw e; echo.className = 'echo err'; echo.textContent = e.message; return; }
@@ -188,10 +202,10 @@
     return w.op === 'add' ? 'Add ' + k + ' to both sides' : w.op === 'sub' ? 'Subtract ' + k + ' from both sides' : w.op === 'mul' ? 'Multiply both sides by ' + k + flip : 'Divide both sides by ' + k + flip;
   }
   function reasonLabel(why, ineq) { return typeof why === 'object' ? opLabel(why, ineq) : REASON[why]; }
-  // the reason for line i of a model solution. In the skill of collecting like terms, the reason names the kind of term collected.
+  // the reason for line i of a model solution. Collecting like terms names the kind of term collected; a formula names what was done to both sides, and with several letters each number goes in place of its letter.
   function stepReason(it, i) {
     var s = it.steps[i];
-    if (it.skill === 'collect' && s.why === 'collect') {
+    if ((it.skill === 'collect' && s.why === 'collect') || (it.kind === 'formula' && typeof s.why === 'object') || (it.kind === 'substitute' && s.why === 'put' && Object.keys(it.env || {}).length > 1)) {
       var size = A.stepSize(taskOf(it), A.parse(i ? it.steps[i - 1].to : it.start, { vars: it.vars }), A.parse(s.to, { vars: it.vars }));
       if (size.one) return rich(size.label, it.vars);
     }
@@ -199,7 +213,16 @@
   }
   function whyOptions(it, idx) {
     var s = it.steps[idx], vars = it.vars, prev = A.parse(idx === 0 ? it.start : it.steps[idx - 1].to, { vars: vars }), cur = A.parse(s.to, { vars: vars }), ineq = isIneq(it), opts = [];
-    if (typeof s.why === 'object') {
+    if (it.kind === 'formula' && typeof s.why === 'object') {
+      var fw = s.why, fname = { add: ['Add ', ' to both sides'], sub: ['Subtract ', ' from both sides'], mul: ['Multiply both sides by ', ''], div: ['Divide both sides by ', ''] };
+      var kAst = A.parse(fw.k, { vars: vars }), right = stepReason(it, idx);
+      opts.push({ label: right, right: true });
+      [{ add: 'sub', sub: 'add', mul: 'div', div: 'mul' }[fw.op], fw.op === 'add' || fw.op === 'sub' ? 'div' : 'sub', fw.op === 'add' || fw.op === 'sub' ? 'mul' : 'add'].forEach(function (op) {
+        if (opts.length >= 3 || A.formulaOpGives(prev, cur, op, kAst)) return; // never offer a reason that would also give the line
+        var label = fname[op][0] + '<span class="m">' + A.toHTML(kAst) + '</span>' + fname[op][1];
+        if (label !== right) opts.push({ label: label, right: false });
+      });
+    } else if (typeof s.why === 'object') {
       var w = s.why, inv = { add: 'sub', sub: 'add', mul: 'div', div: 'mul' }[w.op], n = /^-?\d+$/.test(w.k) ? Number(w.k) : null;
       var alt = n !== null ? String(Math.abs(n) + 1) : w.k.replace(/^(\d*)x/, function (m, d) { return (Number(d || 1) + 1) + 'x'; });
       var cands = [{ op: inv, k: w.k }, { op: w.op, k: alt }, { op: w.op === 'add' || w.op === 'sub' ? 'div' : 'sub', k: n !== null && Math.abs(n) > 1 ? String(Math.abs(n)) : '2' }];
@@ -217,12 +240,14 @@
       opts.push({ label: mine, right: true });
       var kin = [['powers', 'powpow', 'powall'], ['pair', 'dots'], ['group', 'collect']].filter(function (g) { return g.indexOf(s.why) >= 0; })[0] || []; // reasons that overlap are never offered as wrong reasons for one another
       var pool = POOL[it.kind === 'solve' ? 'solve' : it.kind === 'substitute' ? 'substitute' : 'expr'].filter(function (k) { return k !== s.why && REASON[k] !== REASON[s.why] && kin.indexOf(k) < 0; });
-      shuffled(pool, it.id + idx).slice(0, 2).forEach(function (k) { opts.push({ label: REASON[k], right: false }); });
+      var several = it.kind === 'substitute' && Object.keys(it.env || {}).length > 1; // with several letters the wording is plural, as it is on the checked line
+      shuffled(pool, it.id + idx).slice(0, 2).forEach(function (k) { opts.push({ label: k === 'put' && several ? 'Put each number in place of its letter' : REASON[k], right: false }); });
     }
     return { prev: prev, cur: cur, opts: shuffled(opts, it.id + 'o' + idx) };
   }
   function why(root, it, done) {
-    var idx = hash(it.id) % it.steps.length, q = whyOptions(it, idx), over = false;
+    var pick = it.steps.map(function (s, i) { return i; }).filter(function (i) { return it.kind !== 'formula' || typeof it.steps[i].why === 'object'; }); // for a formula, ask about a step that does something to both sides
+    var idx = pick[hash(it.id) % pick.length], q = whyOptions(it, idx), over = false;
     root.innerHTML = '<div class="sheet panel"><h2>Why?</h2><p class="lead">In a model solution, <span class="m">' + A.toHTML(q.prev) + '</span> is followed by <span class="m">' + A.toHTML(q.cur) + '</span>. What makes that step allowed?</p>' +
       '<div class="reasons">' + q.opts.map(function (o, i) { return '<button type="button" class="reason" data-i="' + i + '">' + o.label + '</button>'; }).join('') + '</div><div class="fb" aria-live="polite"></div></div>';
     root.addEventListener('click', function (e) {
@@ -242,8 +267,8 @@
     var texts = clean ? [it.start].concat(it.steps.map(function (s) { return s.to; })) : it.lines;
     var task = taskOf(it), v = it.vars[0], st = { conf: null, over: false };
     var asts = texts.map(function (t) { return A.parse(t, { vars: it.vars }); });
-    var first = '<span class="m">' + A.toHTML(asts[0]) + '</span>' + (it.env ? ' <span class="when">when <span class="m"><i>x</i> = ' + num(it.env.x) + '</span></span>' : '');
-    root.innerHTML = '<div class="sheet squared work"><div class="task"><div class="ask">Check this working: ' + ASK[it.kind].toLowerCase() + '</div><div class="given">' + first + '</div></div>' +
+    var first = givenHTML(it);
+    root.innerHTML = '<div class="sheet squared work"><div class="task"><div class="ask">Check this working: ' + askLower(it) + '</div><div class="given">' + first + '</div></div>' +
       '<ol class="lines">' + asts.slice(1).map(function (a, i) { return '<li class="line"><span class="mark given">Line ' + (i + 1) + '</span><button type="button" class="body pick" data-i="' + (i + 1) + '"><span class="m">' + A.toHTML(a) + '</span></button></li>'; }).join('') + '</ol>' +
       '<div class="choose">' + confHTML() + '<div class="confwarn echo err"></div><p class="lead">Select the first line that does not follow from the one before, or say that every line is fine.</p>' +
       '<button type="button" class="btn quiet" data-none>No mistakes. Every line follows.</button></div><div class="fb" aria-live="polite"></div></div>';
@@ -260,7 +285,8 @@
       } else {
         var li = root.querySelectorAll('.line')[it.bad - 1]; li.classList.add('bad'); li.querySelector('.mark').className = 'mark bad'; li.querySelector('.mark').textContent = 'Broken';
         var w = it.witness, ev;
-        if (w.env) ev = 'At ' + Object.keys(w.env).sort().map(function (k) { return '<span class="m"><i>' + k + '</i> = ' + num(w.env[k]) + '</span>'; }).join(' and ') + ' the line before is worth ' + M(w.left) + ', but this line is worth ' + M(w.right) + '.';
+        if (w.formula) ev = 'Try ' + listOf(Object.keys(w.env).sort().map(function (k) { return '<span class="m"><i>' + k + '</i> = ' + num(w.env[k]) + '</span>'; })) + '. ' + (w.first ? 'These values fit the line before, but they do not fit this line.' : 'These values fit this line, but they do not fit the line before.');
+        else if (w.env) ev = 'At ' + Object.keys(w.env).sort().map(function (k) { return '<span class="m"><i>' + k + '</i> = ' + num(w.env[k]) + '</span>'; }).join(' and ') + ' the line before is worth ' + M(w.left) + ', but this line is worth ' + M(w.right) + '.';
         else if (w.x !== undefined) ev = '<span class="m"><i>' + v + '</i> = ' + num(w.x) + '</span> makes ' + (w.first ? 'the line before true but this line false, so a solution was lost.' : 'this line true but the line before false, so a wrong value was let in.');
         else ev = 'The expression is worth ' + M(w.left) + ', but this line is worth ' + M(w.right) + '.';
         h = '<div class="evidence ' + (right ? 'good' : 'bad') + '"><h3>' + (right ? 'Right: line ' + it.bad + ' is broken' : (i === 0 ? 'There is a mistake' : 'Not that line') + ': line ' + it.bad + ' is the first broken one') + '</h3>' +
@@ -313,7 +339,7 @@
 
   /* ---------- primer: the idea, something to play with, one worked example ---------- */
   function workedHTML(it) {
-    return '<div class="sheet squared work"><div class="task"><div class="ask">Worked example: ' + ASK[it.kind].toLowerCase() + '</div><div class="given">' + givenHTML(it) + '</div></div><ol class="lines">' +
+    return '<div class="sheet squared work"><div class="task"><div class="ask">Worked example: ' + askLower(it) + '</div><div class="given">' + givenHTML(it) + '</div></div><ol class="lines">' +
       it.steps.map(function (s, i) { return '<li class="line"><span class="mark good">Proved</span><span class="body">' + M(s.to) + '<span class="why">' + stepReason(it, i) + '</span></span></li>'; }).join('') + '</ol></div>';
   }
   function primer(root, skill, meta) {

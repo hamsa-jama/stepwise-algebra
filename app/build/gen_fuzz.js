@@ -43,6 +43,16 @@ function idPair(file, a, b, note) {
     G.notIdentityCert(file, a, b, env, note + '  [engine: differs at ' + JSON.stringify(env) + ']');
   } else stats.idUnknown++;
 }
+function fmPair(file, a, b, subject, note) { // two lines of a formula: the engine's verdict, proved again in Lean
+  const r = A.checkStep({ kind: 'formula', v: subject }, a, b);
+  if (r.verdict === 'proved') {
+    try { G.formulaIffCert(file, a, b, subject, note); stats.stProved++; } catch (e) { if (!/no proof template/.test(e.message)) throw e; stats.stNoTemplate++; }
+  } else if (r.verdict === 'refuted') {
+    stats.stRefuted++;
+    const env = {}; for (const k in r.witness.env) env[k] = A.qstr(r.witness.env[k]);
+    G.formulaNotIffCert(file, a, b, env, note + '  [engine: ' + JSON.stringify(env) + ' fits one line and not the other]');
+  } else stats.stUnknown++;
+}
 function stPair(file, a, b, note) {
   const r = A.compareStatements(a, b, 'x');
   if (r.verdict === 'proved') {
@@ -60,13 +70,22 @@ bank.items.concat(bank.worked).filter(it => { if (it.fam === undefined) return t
   const vars = it.vars, start = P(it.start, vars);
   let prev = start;
   it.steps.forEach((s, i) => {
-    mutations(s.to).slice(0, 6).forEach(mt => {
+    if (it.kind === 'formula') { // correct lines the model does not use: the engine must accept them, and Lean must agree
+      const [l, r] = s.to.split(' = ');
+      [`${r} = ${l}`, `2(${l}) = 2(${r})`, `(${l})/3 = (${r})/3`, `${l} - (${r}) = 0`, `${l} + ${vars[1]} = ${r} + ${vars[1]}`, `${vars[1]}(${l}) = ${vars[1]}(${r})`].forEach(alt => {
+        const m = tryParse(alt, vars); if (m) fmPair('FuzzFormula', prev, m, vars[0], `another correct line after ${it.id} step ${i + 1}: ${A.toText(prev)}  ->  ${alt}`);
+      });
+    }
+    const slips = mutations(s.to).slice(0, 6);
+    if (it.kind === 'formula') slips.push(s.to.replace('(', '').replace(')', ''), s.to.replace('/', '*'), s.to.replace(/(\w+) = (.+)/, '$2 = -$1')); // a lost bracket, times for divide, a stray sign
+    slips.forEach(mt => {
       const m = tryParse(mt, vars); if (!m) return;
       const note = `slip on ${it.id} step ${i + 1}: ${A.toText(prev)}  ->  ${mt}`;
-      if (it.kind === 'solve') { if (A.isStatement(m)) stPair('FuzzSolve' + (it.skill === 'quad' ? 'Q' : it.skill === 'ineq' ? 'I' : 'L'), prev, m, note); }
+      if (it.kind === 'formula') { if (m.t === 'rel' && mt !== s.to) fmPair('FuzzFormula', prev, m, vars[0], note); }
+      else if (it.kind === 'solve') { if (A.isStatement(m)) stPair('FuzzSolve' + (it.skill === 'quad' ? 'Q' : it.skill === 'ineq' ? 'I' : 'L'), prev, m, note); }
       else if (it.kind === 'substitute') {
         if (Object.keys(A.astVars(m)).length) return;
-        const eq = A.qeq(A.evalAst(start, { x: A.qparse(it.env.x) }), A.evalAst(m, {}));
+        const eq = A.qeq(A.evalAst(start, Object.fromEntries(Object.entries(it.env).map(([k, v]) => [k, A.qparse(v)]))), A.evalAst(m, {}));
         G.substCert('FuzzSub', start, m, it.env, eq, note); stats[eq ? 'idProved' : 'idRefuted']++;
       }
       else if (!A.isStatement(m)) idPair('FuzzExpr' + (count++ % 3), prev, m, note);
